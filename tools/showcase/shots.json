@@ -1,6 +1,10 @@
 [
+ {"name": "trex", "title": "T. rex", "tag": "dinosaur base", "view": "3/4", "clip": "roar", "t": 1.2, "zoom": 1.08},
+ {"name": "fisherman", "title": "Fisherman", "tag": "person in one op", "view": "3/4", "clip": "idle", "t": 1.2, "zoom": 1.15},
+ {"name": "eagle", "title": "Eagle", "tag": "feathers + flight", "view": "3/4", "clip": "flap", "t": 0.5, "zoom": 1.3},
+ {"name": "battle_tank", "title": "Battle tank", "tag": "tracks + turret", "view": "3/4", "clip": "aim", "t": 1.2, "zoom": 1.2},
  {"name": "understudy", "title": "The Understudy", "tag": "character", "view": "3/4", "clip": "wave", "t": 0.9, "zoom": 1.15},
- {"name": "kitten", "title": "Mitten", "tag": "creature", "view": "3/4", "clip": "walk", "t": 0.2, "zoom": 1.2},
+ {"name": "kitten", "title": "Kitten", "tag": "creature", "view": "3/4", "clip": "walk", "t": 0.2, "zoom": 1.2},
  {"name": "penny_farthing", "title": "Penny farthing", "tag": "mechanism + rider", "view": "3/4", "clip": "tip_hat", "t": 0.9},
  {"name": "pogo_drone", "title": "Pogo drone", "tag": "springs + stunts", "view": "3/4", "clip": "backflip", "t": 0.45},
  {"name": "strider", "title": "Strider", "tag": "IK walker", "view": "3/4", "clip": "walk", "t": 0.3},
@@ -10,5 +14,17 @@
  {"name": "teddy", "title": "Teddy", "tag": "deconstructed STL", "view": "3/4", "clip": "wave", "t": 0.6, "zoom": 1.2},
  {"name": "robot_arm", "title": "Robot arm", "tag": "6-axis IK", "view": "3/4", "clip": "pick_place", "t": 1.0},
  {"name": "lowpoly_person", "title": "Low-poly person", "tag": "532 tris", "view": "3/4", "clip": "walk", "t": 0.3, "zoom": 1.1},
- {"name": "lowpoly_dog", "title": "Low-poly dog", "tag": "598 tris", "view": "3/4", "clip": "trot", "t": 0.2, "zoom": 1.2}
+ {"name": "lowpoly_dog", "title": "Low-poly dog", "tag": "598 tris", "view": "3/4", "clip": "trot", "t": 0.2, "zoom": 1.2},
+ {"name": "tank_2126", "title": "Walking tank", "tag": "tracks on legs, rail gun", "view": "3/4", "clip": "walk", "t": 0.6, "zoom": 1.3},
+ {"name": "tank_2076", "title": "Tank of 2076", "tag": "uncrewed turret", "view": "3/4", "clip": "idle", "t": 0, "zoom": 1.4},
+ {"name": "light_tank", "title": "Light tank", "tag": "vehicle", "view": "3/4", "clip": "idle", "t": 0, "zoom": 1.4},
+ {"name": "rts_worker", "title": "RTS worker", "tag": "nine game clips", "view": "3/4", "clip": "build", "t": 0.5},
+ {"name": "rts_gunner", "title": "RTS gunner", "tag": "seven game clips", "view": "3/4", "clip": "idle", "t": 0},
+ {"name": "rts_steamroller", "title": "RTS steamroller", "tag": "heavy unit", "view": "3/4", "clip": "move", "t": 0.5},
+ {"name": "rts_tower", "title": "RTS gun tower", "tag": "builds itself", "view": "3/4", "clip": "idle", "t": 0},
+ {"name": "rts_ore_field", "title": "RTS ore field", "tag": "is mined out", "view": "3/4", "clip": "idle", "t": 0},
+ {"name": "capsule_pod", "title": "Hotel capsule", "tag": "blind and drawer", "view": "3/4", "clip": "drawer_open", "t": 0.9},
+ {"name": "capsule_bunks", "title": "Capsule bunks", "tag": "curtains that draw", "view": "3/4", "clip": "open", "t": 0.5},
+ {"name": "claw_machine", "title": "Claw machine", "tag": "working gantry", "view": "3/4", "clip": "run", "t": 2},
+ {"name": "lucky_cat", "title": "Lucky cat", "tag": "waving paw", "view": "3/4", "clip": "run", "t": 0.3}
 ]

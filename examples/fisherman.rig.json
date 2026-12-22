@@ -1,0 +1,39 @@
+{
+ "format": "rig-forge/1",
+ "name": "fisherman",
+ "ops": [
+  {
+   "op": "add_person",
+   "style": "stylised",
+   "age": 62,
+   "sex": "male",
+   "weight": 0.3,
+   "skin": 0.3,
+   "beard": "beard",
+   "beardColor": "grey",
+   "hairColor": "grey",
+   "top": "sweater",
+   "topColor": "#2f4a63",
+   "over": "coat",
+   "overColor": "#e8b923",
+   "bottom": "trousers",
+   "bottomColor": "#3b4048",
+   "shoes": "boots",
+   "hat": "beanie",
+   "hatColor": "#a63a2b",
+   "expression": {
+    "smile": 0.5
+   },
+   "seed": 12
+  },
+  {
+   "op": "gesture",
+   "kind": "wave",
+   "into": "idle"
+  },
+  {
+   "op": "gesture",
+   "kind": "talk"
+  }
+ ]
+}

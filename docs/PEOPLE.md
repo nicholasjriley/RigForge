@@ -72,7 +72,10 @@ body's own surface, so they fit every body and bend with it.
   blink.L, blink.R, jawOpen, smile, frown, browsUp, browsDown, squint, surprised, mouthO, mouthE.
 - **Clips:** `idle` and `walk` come with the person and both blink (`clips: false` leaves them out).
 - **Gestures** find everything they need: `{op: 'gesture', kind: 'wave'}`, talk, nod, facepalm... ([GESTURES.md](GESTURES.md)).
-  `hand_clip`, `template_sockets`, `add_ik`, `add_lods` and `add_colliders` work as on any humanoid.
+  `hand_clip`, `template_sockets`, `add_ik` and `add_colliders` work as on any humanoid.
+- For levels of detail, build the same person again with a smaller `tris` (12000, 9000, 6800) rather than `add_lods`: the
+  skin and clothes are open surfaces, which `add_lods` keeps at full detail (it says so in its notes). A long coat starts
+  to tear below about 6,000; the `lowpoly` style is made for less.
 - **Bones:** the humanoid names, plus three per finger (`index1.L`...), `eye.L`, `eye.R` and `jaw`.
 
 ## Gear

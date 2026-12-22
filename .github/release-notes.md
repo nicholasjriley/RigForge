@@ -4,6 +4,7 @@ Rig Forge is an AI-first 3D modeling and rigging tool. Your AI app builds, rigs,
 
 | You use | Download |
 |---|---|
+| Nothing yet, I just want to look | `rig-forge-viewer.html`, then double-click it. Thirteen models with their levels of detail and animation blends, no install |
 | Claude Desktop | `rig-forge-0.7.0.mcpb`, then double-click it |
 | Windows 10/11 | `rig-forge-0.7.0-windows-x64.zip` |
 | Mac with Apple silicon (M1 and later) | `rig-forge-0.7.0-macos-arm64.zip` |
@@ -21,6 +22,8 @@ The packages are not code-signed, so Windows or macOS may warn you the first tim
 
 - `add_person` builds a believable person in one step: body, face, hands, hair, clothes, skeleton, clips and blend shapes, in natural, stylised and low-poly styles.
 - 13 new ready-made starting models: six dinosaurs, an eagle, a songbird, a hummingbird, a kitten, a corn snake, a battle tank and an army truck. That makes 129.
+- 16 new examples, among them tanks of three eras, a small army of RTS robots and pieces of a capsule hotel.
+- A light viewer in one file: levels of detail side by side or by distance, ready-made animation blends, and your own GLBs.
 - Layered clothes stay in order, so a jacket no longer comes through a hood.
 
 Earlier changes are in [CHANGELOG.md](https://github.com/nicholasjriley/RigForge/blob/main/CHANGELOG.md).

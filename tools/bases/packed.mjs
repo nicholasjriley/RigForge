@@ -7,37 +7,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { base, run } from './lib.mjs';
+import { pack as packOps, r5 } from './pack.mjs';
 
 const RF = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const FROM = (process.argv.find((a) => a.startsWith('--from=')) || '').slice(7) || path.join(RF, 'models');
 const only = (process.argv.find((a) => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean);
-
-// numbers: clip keys come at 8 decimals; 5 is under 0.001 degree, and equal first and last keys stay equal
-const r5 = (v) => typeof v === 'number' ? Math.round(v * 1e5) / 1e5 : Array.isArray(v) ? v.map(r5) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, r5(x)])) : v;
-const idOf = (o) => o.id ?? o.name ?? '';
-// every string of an op, mapped (material names appear in several fields)
-const strings = (v, f) => typeof v === 'string' ? f(v) : Array.isArray(v) ? v.map((x) => strings(x, f)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, strings(x, f)])) : v;
-
-// a flying model is built round the origin, half under the ground: move every rest position up (clips are relative)
-const PLACES = new Set(['to', 'head', 'tail', 'at', 'center', 'from', 'via', 'points']);
-const up = (v, dy) => typeof v[0] === 'number' ? [v[0], r5(v[1] + dy), v[2]] : v.map((x) => up(x, dy));
-const lifted = (o, dy) => /clip$|^set_joint$|^settings$/.test(o.op) ? o : Object.fromEntries(Object.entries(o).map(([k, v]) => [k, PLACES.has(k) && Array.isArray(v) && (Array.isArray(v[0]) || v.length === 3) && typeof v.flat()[0] === 'number' ? up(v, dy) : v]));
-
-// cut: ids / names / clips to leave out (an op that names one goes too); set: {id: fields}; material: [old prefix, new prefix]
-function pack(doc, { cut = [], set = {}, material, clips, add = [], lift = 0 }) {
-  const gone = (s) => cut.some((c) => c instanceof RegExp ? c.test(s) : c === s);
-  let ops = JSON.parse(fs.readFileSync(path.join(FROM, `${doc}.rig.json`), 'utf8')).ops.map(r5);
-  ops = ops.filter((o) => !gone(idOf(o)) && !(o.bone && gone(o.bone)) && !(o.op === 'allow_overlap' && (gone(o.a) || gone(o.b))));
-  const noCut = (m) => Object.fromEntries(Object.entries(m).filter(([bone]) => !gone(bone)));
-  ops = ops.map((o) => /clip$/.test(o.op) ? { ...o, ...(o.keys ? { keys: noCut(o.keys) } : {}), ...(o.quats ? { quats: noCut(o.quats) } : {}) } : o);
-  ops = ops.filter((o) => o.op !== 'mech_audit' && o.op !== 'contract'); // a game's own rules for the model
-  if (clips) ops = ops.filter((o) => !/clip$/.test(o.op) || clips.includes(o.name));
-  ops = ops.map((o) => (o.op === 'add_shape' || o.op === 'add_solid' || o.op === 'mark') && set[idOf(o)] ? { ...o, ...set[idOf(o)] } : o);
-  if (lift) ops = ops.map((o) => lifted(o, lift));
-  if (material) ops = strings(ops, (s) => s.startsWith(material[0]) ? material[1] + s.slice(material[0].length) : s);
-  const text = JSON.stringify(ops.filter((o) => o.op !== 'add_material'));
-  return [...ops.filter((o) => o.op !== 'add_material' || text.includes(`"${o.name}"`)), ...add];
-}
 
 const DINO = 'recolour with edit_shape {id, set:{color}} (get_doc lists the parts); gestures footprints {into:\'walk\'}, look_around, breath_fog; render clip \'run\' to see it move.';
 const FLYER = 'recolour with edit_shape {id, set:{color}} (get_doc lists the parts); render clip \'flap\' to see the wings beat.';
@@ -51,7 +25,7 @@ const SNAKE_IDLE = { op: 'add_clip', name: 'idle', duration: 3.2, loop: true, ke
 const MODELS = [
   { type: 'trex', doc: 'dn_trex', height: 2.5, aliases: ['tyrannosaurus', 't_rex', 'tyrannosaurus_rex', 'dinosaur'], next: DINO,
     description: 'a Tyrannosaurus rex (7.6 m long, 2.5 m tall): scaly brown hide with dark bands, heavy skull with graded teeth, two-fingered hands; jaw on bone jaw; clips idle, walk, run, attack, roar; planted feet',
-    material: ['dn_', 'dino_'], cut: ['stripe', 'stripe_neck'] },
+    material: ['dn_', 'dino_'], cut: ['stripe', 'stripe_neck', 'brow'] },
   { type: 'triceratops', doc: 'dn_triceratops', height: 2.3, aliases: ['ceratopsian'], next: DINO,
     description: 'a Triceratops (6.5 m long, 2.3 m tall): barrel body on pillar legs, long brow horns, a rust-coloured frill with bumps round its edge, hooked beak; jaw on bone jaw; clips idle, walk, run (a charge), attack; planted feet',
     material: ['dn_', 'dino_'], set: { frill_signal: { color: '#a5623a', material: 'dn_hide' } } },
@@ -95,7 +69,7 @@ const MODELS = [
 for (const { type, offer = [], doc, height, aliases, description, next, ...how } of MODELS) {
   if (only.length && !only.includes(type)) continue;
   if (!fs.existsSync(path.join(FROM, `${doc}.rig.json`))) { console.log(`${type}: ${doc}.rig.json is not in ${FROM}; the shipped base is left as it is`); continue; }
-  const ops = pack(doc, how), has = (c) => ops.some((o) => /clip$/.test(o.op) && o.name === c), named = (k) => next.includes(k);
+  const ops = packOps(JSON.parse(fs.readFileSync(path.join(FROM, `${doc}.rig.json`), 'utf8')).ops, how), has = (c) => ops.some((o) => /clip$/.test(o.op) && o.name === c), named = (k) => next.includes(k);
   const gestures = ['footprints', 'look_around', 'breath_fog', 'engine_start', 'tail_swish', 'ear_flick', 'tongue_flick'].filter(named).map((kind) => ({ op: 'gesture', kind, ...(kind === 'footprints' ? { into: 'walk' } : /swish|ear|tongue/.test(kind) && has('idle') ? { into: 'idle' } : {}) }));
   base({ type, aliases, offer, description, next, height, ops, gestures });
 }

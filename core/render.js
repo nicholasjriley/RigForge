@@ -274,7 +274,9 @@ export function listRenders({ doc = null, dir = RENDERS, hashOf = null, files = 
 // a screenshot whose sample grid is one of the viewer's own backgrounds: the scene (#2a2e36), the page (#1d2026), or pure
 // black or white (a canvas that drew nothing). A close-up that fills the frame with one object's tones is a picture: a
 // dark tyre at zoom 4 was refused as blank before (its tones are all within a few levels of one another, but not a background)
-const VIEWER_BLANK = [[42, 46, 54], [29, 32, 38], [0, 0, 0], [255, 255, 255]];
+// So is the page with a white box on it and nothing else: Chrome's placeholder (with a small grey icon) for a canvas whose
+// GPU context was lost. A drawn scene always shows some of its own background or a model.
+const VIEWER_BLANK = [[42, 46, 54], [29, 32, 38], [0, 0, 0], [255, 255, 255]], PAGE = VIEWER_BLANK[1], WHITE = VIEWER_BLANK[3];
 export function blankPng(png) {
   let img;
   try { img = decodePng(png); } catch { return false; } // unknown PNG flavour: don't second-guess it
@@ -283,5 +285,7 @@ export function blankPng(png) {
     const i = (y * img.w + x) * 3;
     samples.push([img.rgb[i] * 255, img.rgb[i + 1] * 255, img.rgb[i + 2] * 255]);
   }
-  return VIEWER_BLANK.some((bg) => samples.every((s) => s.every((v, k) => Math.abs(v - bg[k]) <= 3)));
+  const is = (s, bg) => s.every((v, k) => Math.abs(v - bg[k]) <= 3);
+  if (samples.some((s) => is(s, PAGE)) && samples.filter((s) => is(s, PAGE) || is(s, WHITE)).length >= samples.length * 0.99) return true;
+  return VIEWER_BLANK.some((bg) => samples.every((s) => is(s, bg)));
 }

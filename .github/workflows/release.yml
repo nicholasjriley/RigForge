@@ -5,7 +5,7 @@ on:
   push:
     tags: ['v*']
     branches: [main]
-    paths: [.github/workflows/release.yml, 'tools/make-*.mjs', tools/portable-test.mjs, tools/pack-test.mjs] # (tags ignore this list)
+    paths: [.github/workflows/release.yml, 'tools/make-*.mjs', 'tools/viewer/**', tools/viewer-test.mjs, tools/portable-test.mjs, tools/pack-test.mjs] # (tags ignore this list)
   workflow_dispatch:
 permissions:
   contents: read
@@ -28,12 +28,14 @@ jobs:
       - run: npm run gemini
       - run: npm run antigravity
       - run: npm run portable
+      - run: npm run viewer:light
+      - run: npm run test:viewer
       - name: gather
         run: |
           V=$(node -p "require('./package.json').version")
           mkdir release
-          cp dist/share/rig-forge-$V-*.zip dist/rig-forge-$V.mcpb dist/rig-forge-gemini-$V.zip dist/rig-forge-antigravity-$V.zip release/
-          test "$(ls release | wc -l)" = 8
+          cp dist/share/rig-forge-$V-*.zip dist/rig-forge-$V.mcpb dist/rig-forge-gemini-$V.zip dist/rig-forge-antigravity-$V.zip dist/rig-forge-viewer.html release/
+          test "$(ls release | wc -l)" = 9
           cd release && sha256sum * > SHA256SUMS.txt && ls -l && cat SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:

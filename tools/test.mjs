@@ -42,7 +42,8 @@ if (section('examples', ['examples', 'mech'])) for (const f of fs.readdirSync('e
   const glb = await fg.glb();
   const back = await new NodeIO().readBinary(glb);
   const root = back.getRoot();
-  ok(root.listSkins().length === 1, `${f} has one skin`);
+  const skins = fg.state.settings.rig === 'rigid' ? 0 : 1; // (a rigid model is plain nodes)
+  ok(root.listSkins().length === skins, `${f} has ${skins} skin(s), not ${root.listSkins().length}`);
   ok(root.listAnimations().length === fg.state.clips.length, `${f} animations`);
   ok(rep.score >= 85, `${f} score ${rep.score}`);
   // the GLB played by three.js's AnimationMixer equals rig-forge's solve on every baked key (IK, pistons, slides...)
@@ -2706,12 +2707,22 @@ if (section('prop scaffold drop box', ['lite', 'scaffold'])) {
   const nx = scaffold('prop_t', { type: 'prop', size: [1.4, 0.75, 0.7] }).next;
   ok(/set_ops/.test(nx) && /remove: 3/.test(nx) && /main/.test(nx), `a prop scaffold says how to drop its box: ${nx.slice(0, 200)}`);
 }
+// ---------- rounded rotation keys: solve and GLB playback still agree ----------
+if (section('rounded quats', ['quats', 'examples'])) {
+  const q = [0, 0, 0.3827, 0.9239].map((v) => v * 1.001); // 0.1% off unit length
+  const g = await glbCheck(new Forge('rq', { ops: [{ op: 'add_bone', name: 'root', head: [0, 0, 0], tail: [0, 5, 0] }, { op: 'add_bone', name: 'tip', parent: 'root', head: [0, 5, 0], tail: [0, 6, 0] },
+    { op: 'add_solid', name: 'a', kind: 'box', center: [0, 2.5, 0], size: [0.2, 5, 0.2], bone: 'root' }, { op: 'add_solid', name: 'b', kind: 'box', center: [0, 5.5, 0], size: [0.2, 1, 0.2], bone: 'tip' },
+    { op: 'add_clip', name: 'turn', duration: 1, loop: false, quats: { root: [[0, [0, 0, 0, 1]], [0.5, q], [1, q]] } }] }));
+  ok(g.length === 1 && g[0].maxPosErr < 1e-5, `a rotation key 0.1% off unit length plays the same in the GLB (${g[0]?.maxPosErr})`);
+}
 // ---------- shipped bases: every one loads, and a starter with a finished base names it ----------
 if (section('bases', ['bases', 'lite'])) {
   const { scaffold } = await import('../mcp/lite.js'), { findBase } = await import('../mcp/bases.js');
   const all = fs.readdirSync('bases').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(`bases/${f}`, 'utf8')));
   const bad = all.filter((b) => { try { return !new Forge(b.type, { ops: b.ops }).state.bones.length || !b.description || !b.next; } catch { return true; } });
   ok(all.length >= 129 && !bad.length, `${all.length} bases load with bones, a description and a next hint${bad.length ? '; bad: ' + bad.map((b) => b.type) : ''}`);
+  const team = all.flatMap((b) => b.ops.filter((o) => o.color === '#ffffff' && /_signal$/.test(o.material || '')).map((o) => `${b.type}:${o.id || o.name}`));
+  ok(!team.length, `no base keeps a game's white team-colour part${team.length ? ': ' + team.join(' ') : ''}`);
   const offers = all.flatMap((b) => (b.offer || []).map((w) => [w, b.type]));
   const wrong = offers.filter(([w, t]) => findBase(w) || !scaffold('b_t', { type: w }).next.includes(`type:'${t}'`) || !findBase(t));
   ok(offers.length >= 4 && !wrong.length, `a built-in starter names its finished base: ${offers.map((o) => o.join(' -> ')).join(', ')}${wrong.length ? '; wrong: ' + wrong.join(' ') : ''}`);
@@ -2756,6 +2767,12 @@ if (section('blank guard keeps a close-up', ['render', 'blank'])) {
   const twoTone = await sharp({ create: { width: 64, height: 48, channels: 3, background: '#1b1b1d' } }).composite([{ input: rubberLit, top: 24, left: 0 }]).png().toBuffer();
   ok(blankPng(await solid('#2a2e36')) && blankPng(await solid('#1d2026')), 'blankPng: the scene and page backgrounds are blank');
   ok(!blankPng(await solid('#16181c')), 'blankPng: a frame of one dark object tone is a picture, not blank');
+  // a lost GPU context: the page, and Chrome's white 300 x 150 placeholder with its grey icon (seen on a busy machine)
+  const box = async (w, h, background) => sharp({ create: { width: w, height: h, channels: 3, background } }).png().toBuffer();
+  const lost = await sharp({ create: { width: 640, height: 480, channels: 3, background: '#1d2026' } }).composite([{ input: await box(300, 150, '#ffffff'), top: 0, left: 0 }, { input: await box(11, 11, '#848484'), top: 10, left: 10 }]).png().toBuffer();
+  const whiteModel = await sharp({ create: { width: 640, height: 480, channels: 3, background: '#2a2e36' } }).composite([{ input: await box(300, 150, '#ffffff'), top: 100, left: 100 }]).png().toBuffer();
+  ok(blankPng(lost), 'blankPng: a canvas that lost its GPU context is blank');
+  ok(!blankPng(whiteModel), 'blankPng: a white model on the scene background is a picture');
   ok(!blankPng(twoTone) && rubber.length > 0, 'blankPng: a close-up of dark rubber in two tones fills the frame and is a picture');
 }
 
@@ -3460,6 +3477,11 @@ if (section('lowpoly', ['lowpoly', 'facet', 'crowd'])) {
       { op: 'add_solid', name: 'lamp', kind: 'box', center: 'head.mid', size: [0.05, 0.05, 0.05], bone: 'head', emissive: 'self', color: 'yellow' }];
     const rg = {}, gg = await load(await new Forge('lp_glow', { ops: glow }).glb(rg, { single: true, tint: { cloth: 3, nothing: 1 } }));
     ok(gg.parser.json.meshes.length === 1 && gg.parser.json.meshes[0].primitives.length === 2 && rg.crowd.tris.glow === 12 && rg.crowd.unusedTint?.[0] === 'nothing', `single: glow parts get a primitive of their own (${JSON.stringify(rg.crowd.tris)}), unknown tint names reported`);
+    { // a baked model keeps its textures (it came out white); a part left out of the bake keeps its vertex colours
+      const rb = {}, B = Buffer.from(await new Forge('lp_baked', { ops: [...glow.filter((o) => o.name !== 'lamp'), { op: 'add_solid', name: 'badge', kind: 'box', center: 'head.mid', size: [0.05, 0.05, 0.05], bone: 'head', material: 'metal', color: 'red' }, { op: 'settings', textures: 'bake', textureSize: 256, bakeKeep: ['metal'], style: 'smooth' }] }).glb(rb, { single: true }));
+      const j = JSON.parse(B.subarray(20, 20 + B.readUInt32LE(12))), P = j.meshes[0].primitives, bk = P.filter((p) => j.materials[p.material].pbrMetallicRoughness?.baseColorTexture), vc = P.filter((p) => !bk.includes(p));
+      ok(j.meshes.length === 1 && bk.length === 1 && bk[0].attributes.TEXCOORD_0 != null && vc.length === 1 && vc[0].attributes.COLOR_0 != null && rb.crowd.tris.baked > 0 && rb.crowd.tris.base === 12, `single: a baked model keeps its textures, and parts outside the bake their colours (${JSON.stringify(rb.crowd.tris)})`);
+    }
     const rt = {}, tg = await load(await new Forge('lp_tint', { ops: glow }).glb(rt, { tint: { cloth: 3 } }));
     let tagged = 0; tg.scene.traverse((o) => { if (o.isMesh && (o.geometry.attributes._tint || o.geometry.attributes._TINT)) tagged++; });
     ok(tg.parser.json.meshes.length === 2 && tagged === 2, `tint without single: every part carries _TINT (${tagged} meshes)`);

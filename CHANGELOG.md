@@ -12,9 +12,20 @@ version replay unchanged: new behaviour only goes into new ops (core/defaults.js
 - 13 new bases from finished models: T. rex, triceratops, velociraptor, stegosaurus, brachiosaurus, pteranodon, eagle,
   songbird, hummingbird, kitten, corn snake, battle tank and army truck. That makes 129. Asking for a cat, snake, tank or
   truck still gives the plain starter, and now also names the finished one.
+- New examples: a fisherman made by one `add_person` op, a T. rex, an eagle, a battle tank, three more tanks (today, 2076,
+  2126), five RTS pieces (worker, gunner, steamroller, gun tower, ore field) and four from a capsule hotel (capsule, bunks,
+  claw machine, lucky cat). `tools/showcase/packed.mjs` makes those twelve. The README shows twelve models moving; `tools/showcase/gif.mjs` records them.
+- A light viewer in one HTML file, `rig-forge-viewer.html`, attached to each release: thirteen models, their LOD levels (side
+  by side, or by distance), ready-made animation blends, GLB download, and your own GLBs by drag and drop. It opens with a
+  double-click and needs no server or network. `npm run viewer:light` builds it (`tools/viewer/`), `npm run test:viewer`
+  tests it.
+- `single: true` keeps the textures of a baked model (`textures: 'bake'`). They were dropped, so the GLB came out white.
+- Rotation keys typed with a few decimals (not quite unit length) play the same in Rig Forge and in the GLB.
 - The first picture of a model that takes more than about 5 s to build no longer waits out a 60 s timeout.
 - Renders work on Windows machines without a GPU (servers, virtual machines): when the GPU path draws nothing, the picture
   is taken in software instead of being refused as blank.
+- A render whose GPU context is lost halfway (a busy machine) is taken again, instead of returning an empty page with a white
+  box on it.
 - Layered clothes stay in order: a jacket, coat or vest is moved clear of what is under it, and a hood lies over the jacket.
 - The package grows by about 1.9 MB (the body data, `core/people/human.bin`, and the guide's picture), so the size limit in
   `npm run test:pack` is now 10 MB.

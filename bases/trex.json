@@ -9,7 +9,7 @@
  "description": "a Tyrannosaurus rex (7.6 m long, 2.5 m tall): scaly brown hide with dark bands, heavy skull with graded teeth, two-fingered hands; jaw on bone jaw; clips idle, walk, run, attack, roar; planted feet",
  "next": "recolour with edit_shape {id, set:{color}} (get_doc lists the parts); gestures footprints {into:'walk'}, look_around, breath_fog; render clip 'run' to see it move.",
  "height": 2.5,
- "saved": "2026-12-22T20:45:39.740Z",
+ "saved": "2026-12-22T21:04:37.946Z",
  "from": "tools/bases/packed.mjs",
  "ops": [
   {
@@ -599,12 +599,6 @@
    "op": "add_material",
    "name": "dino_mouth",
    "base": "skin",
-   "rough": 0.5
-  },
-  {
-   "op": "add_material",
-   "name": "dino_signal",
-   "base": "paint",
    "rough": 0.5
   },
   {
@@ -4022,24 +4016,6 @@
    "radius": 0.0403,
    "color": "#3c3024",
    "blend": 0.0358
-  },
-  {
-   "op": "mark",
-   "id": "brow",
-   "on": "body",
-   "kind": "ellipsoid",
-   "center": [
-    0,
-    2.4984,
-    3.0158
-   ],
-   "radii": [
-    0.1792,
-    0.0627,
-    0.0403
-   ],
-   "color": "#ffffff",
-   "material": "dino_signal"
   },
   {
    "op": "add_clip",

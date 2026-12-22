@@ -3,6 +3,9 @@
 Rig Forge is an MCP server: your AI (Claude, Cursor, a local model in LM Studio...) gets tools to build rigged,
 animated 3D models and export them as GLB files. It runs on Windows, macOS and Linux.
 
+Only want to look first? [Download the viewer](https://github.com/nicholasjriley/RigForge/releases/latest/download/rig-forge-viewer.html) and double-click it: thirteen
+finished models in one file, nothing to install.
+
 There are two ways to get it:
 - **A git clone** (the main route). Needs Node.js 20.9 or newer ([nodejs.org](https://nodejs.org)).
 - **No Node.js?** Use a portable package or the Claude Desktop extension. Both bring their own Node.

@@ -38,9 +38,9 @@ export async function glbCheck(fg, { samples = 25 } = {}) {
     const clip = new THREE.AnimationClip(anim.getName(), -1, tracks);
     const mixer = new THREE.AnimationMixer(scene);
     const action = mixer.clipAction(clip);
-    const looping = anim.getExtras()?.loop !== false;
-    // a one-shot clip must hold its last frame at t = duration (the default LoopRepeat wraps back to frame 0)
-    if (anim.getExtras()?.loop === false) { action.setLoop(THREE.LoopOnce, 1); action.clampWhenFinished = true; }
+    // hold the last frame at t = duration: the default LoopRepeat wraps back to frame 0, and reading a hair before the end
+    // instead is wrong by up to 60 um where an effect jumps metres in the last key
+    action.setLoop(THREE.LoopOnce, 1); action.clampWhenFinished = true;
     action.play();
     const c = fg.state.clips.find((x) => x.name === anim.getName());
     const { fn, duration } = clipSampler(c, bones);
@@ -60,9 +60,8 @@ export async function glbCheck(fg, { samples = 25 } = {}) {
       action.reset().play(); // a one-shot clip that reached its end is paused: without this every later sample read frame 0
       let maxP = 0, maxDeg = 0, at = null;
       for (const t of times) {
-        // a looping clip wraps to frame 0 AT t = duration in three.js; read its last key just before the wrap
         // (a STEP key at t is stored as float32 and can read a hair after t: a doc with vis bones reads 1 us later)
-        mixer.setTime(looping && t >= duration - 1e-9 ? duration - 1e-6 : hasVis && t < duration - 1e-6 ? t + 1e-6 : t);
+        mixer.setTime(hasVis && t < duration - 1e-6 ? t + 1e-6 : t);
         scene.updateMatrixWorld(true);
         const W = solved(t);
         // (a vis bone's STEP scale holds the frame before: between keys compare it with that frame's solve)

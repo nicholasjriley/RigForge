@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rig Forge viewer</title>
+<style>
+:root { --ink: #eef1ee; --dim: #a9b5b3; --panel: #1b2325; --line: #35423f; --lift: #28332f; --hot: #ffb347; --hot-ink: #241603; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: #55625f; color: var(--ink); font: 14px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; overflow: hidden; }
+button { font: inherit; color: inherit; background: none; border: 1px solid transparent; border-radius: 6px; padding: 6px 11px; min-height: 34px; cursor: pointer; white-space: nowrap; }
+button:hover { background: var(--lift); }
+button:focus-visible, input:focus-visible, a:focus-visible { outline: 2px solid var(--hot); outline-offset: 1px; }
+button[aria-pressed="true"] { background: var(--ink); color: #16201d; }
+header { display: flex; align-items: center; gap: 4px 14px; background: var(--panel); padding: 7px 14px; flex-wrap: wrap; }
+h1 { font-size: 15px; font-weight: 650; margin: 0 6px 0 0; }
+#models { display: flex; gap: 2px 20px; flex-wrap: wrap; flex: 1; }
+#models div { display: flex; align-items: center; gap: 1px; }
+#models span { color: var(--dim); font-size: 13px; margin-right: 5px; white-space: nowrap; }
+#models button { padding: 4px 9px; min-height: 30px; }
+header a, header label { color: var(--dim); text-decoration: none; }
+header a:hover, header label:hover { color: var(--ink); }
+header label { cursor: pointer; }
+#stage { position: relative; min-height: 0; background: radial-gradient(ellipse 75% 85% at 42% 52%, #8b9a94 0%, #6b7a75 45%, #48544f 100%); }
+canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+#tags { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+#tags div { position: absolute; transform: translate(-50%, 0); text-align: center; font-size: 13px; line-height: 1.25; text-shadow: 0 1px 3px #0009; white-space: nowrap; }
+#tags b { display: block; font-variant-numeric: tabular-nums; }
+#lod { position: absolute; right: 14px; top: 14px; width: 214px; background: #1b2325eb; border-radius: 8px; padding: 10px; }
+#lod h2, footer h2 { font-size: 13px; font-weight: 600; color: var(--dim); margin: 0 0 6px; }
+#levels { display: grid; gap: 2px; margin-bottom: 8px; }
+#levels button { display: flex; justify-content: space-between; text-align: left; font-variant-numeric: tabular-nums; }
+#lod .row { display: flex; flex-wrap: wrap; gap: 4px; }
+#lod .row button { border-color: var(--line); flex: 1 1 auto; }
+#lod .row button[aria-pressed="true"] { border-color: var(--ink); }
+#note { color: var(--dim); font-size: 12.5px; margin: 8px 0 0; }
+footer { background: var(--panel); padding: 10px 14px 12px; display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 8px 28px; }
+.set { display: flex; flex-wrap: wrap; gap: 5px; }
+#blends button { border-color: #8a6a36; color: #ffd79c; font-weight: 600; }
+#blends button[aria-pressed="true"] { background: var(--hot); border-color: var(--hot); color: var(--hot-ink); }
+#clips button { border-color: var(--line); }
+#play { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; min-height: 34px; }
+#play button { border-color: var(--line); min-width: 74px; }
+#now { color: var(--dim); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+#play label { display: flex; align-items: center; gap: 8px; color: var(--dim); }
+input[type=range] { accent-color: var(--hot); width: 170px; }
+#gait { color: var(--ink) !important; }
+[hidden] { display: none !important; }
+#msg { position: absolute; left: 50%; top: 45%; transform: translate(-50%, -50%); background: var(--panel); padding: 10px 16px; border-radius: 8px; max-width: 80%; }
+@media (max-width: 760px) {
+  header { padding: 6px 8px; } h1 { width: 100%; } #models { flex-wrap: nowrap; overflow-x: auto; flex: 1 1 100%; }
+  #lod { width: auto; left: 8px; right: 8px; top: 8px; padding: 6px; } #lod h2, #note { display: none; } #levels { grid-auto-flow: column; margin-bottom: 4px; } #levels button { flex-direction: column; padding: 4px 6px; font-size: 12px; line-height: 1.2; }
+  footer { grid-template-columns: minmax(0, 1fr); padding: 8px; max-height: 42vh; overflow-y: auto; } #play { flex-wrap: wrap; } #now { flex: 1 1 100%; order: 9; }
+  input[type=range] { width: 120px; }
+}
+</style>
+<script type="importmap">/*IMPORTMAP*/</script>
+</head>
+<body>
+<header>
+  <h1>Rig Forge viewer</h1>
+  <nav id="models" aria-label="Models"></nav>
+  <label for="file" tabindex="0" id="open">Open a GLB<input id="file" type="file" accept=".glb" hidden></label>
+  <a href="https://github.com/nicholasjriley/RigForge" target="_blank" rel="noopener">Make your own</a>
+</header>
+<main id="stage">
+  <canvas id="view" aria-label="3D view: drag to turn, scroll to zoom"></canvas>
+  <div id="tags"></div>
+  <section id="lod" aria-label="Level of detail">
+    <h2>Level of detail</h2>
+    <div id="levels"></div>
+    <div class="row"><button id="compare" aria-pressed="false">Side by side</button><button id="auto" aria-pressed="false">By distance</button><button id="wire" aria-pressed="false">Wireframe</button><button id="save">Download GLB</button></div>
+    <p id="note"></p>
+  </section>
+  <div id="msg" role="status" hidden></div>
+</main>
+<footer>
+  <section id="blendbox"><h2>Blends</h2><div class="set" id="blends"></div></section>
+  <section><h2>Single clips</h2><div class="set" id="clips"></div></section>
+  <div id="play"><button id="pause">Pause</button><span id="now"></span><label id="gait" hidden>Stand <input id="gear" type="range" min="0" max="1" step="0.01" value="0.5" aria-label="Pace, from standing to the fastest"> <span id="fast">Run</span></label><label>Playback <input id="rate" type="range" min="0.1" max="1.5" step="0.05" value="1" aria-label="Playback speed"><span id="ratev">1.0x</span></label></div>
+</footer>
+<!--DATA-->
+<script type="module">/*APP*/</script>
+</body>
+</html>

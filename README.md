@@ -1,9 +1,74 @@
 # Rig Forge
 
-An AI-first 3D modeling and rigging tool. A model is a **list of JSON ops** (skeleton → flesh → props → clips).
-State is always a replay of that list, so an AI can append, undo, or rewrite any step. Every build gives
-numbers and pictures back: a check score, problems with suggested fix ops, a per-bone bend test, and 4-view renders.
-Output is a skinned, animated, vertex-coloured **GLB** ready for game engines.
+**Ask your AI for a 3D model and get one back rigged, animated and game-ready.** Rig Forge is a modeling and rigging tool
+made for AIs to drive. It plugs into Claude, Gemini and other AI apps over MCP, and exports **GLB** files for game engines.
+
+### [Download the viewer and play with the examples](https://github.com/nicholasjriley/RigForge/releases/latest/download/rig-forge-viewer.html)
+
+One file, 14 MB, nothing to install: download it and double-click. Thirteen rigged models are inside: dinosaurs, tanks, RTS
+robots, a fisherman, pieces of a capsule hotel. Turn them round, step through their levels of detail, mix their animations (a
+T. rex that roars on the run, a robot that welds as it rolls) and save any of them as a GLB. Your own GLB files open in it too.
+
+[![The Rig Forge viewer: a T. rex roaring on the run, with its levels of detail and blends](docs/viewer.jpg)](https://github.com/nicholasjriley/RigForge/releases/latest/download/rig-forge-viewer.html)
+
+<table>
+<tr>
+<td align="center"><img src="docs/anim/trex.gif" width="270" alt="T. rex: a dinosaur base, roaring"><br><b>T. rex</b><br>a dinosaur base, roaring</td>
+<td align="center"><img src="docs/anim/fisherman.gif" width="270" alt="Fisherman: a whole person from one op"><br><b>Fisherman</b><br>a whole person from one op</td>
+<td align="center"><img src="docs/anim/eagle.gif" width="270" alt="Eagle: feathered wings, in flight"><br><b>Eagle</b><br>feathered wings, in flight</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/anim/battle_tank.gif" width="270" alt="Battle tank: turret, gun and tracks"><br><b>Battle tank</b><br>turret, gun and tracks</td>
+<td align="center"><img src="docs/anim/penny_farthing.gif" width="270" alt="Penny farthing: geared pedals, IK rider"><br><b>Penny farthing</b><br>geared pedals, IK rider</td>
+<td align="center"><img src="docs/anim/corner_shop.gif" width="270" alt="Corner shop: a building, then its destruction"><br><b>Corner shop</b><br>a building, then its destruction</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/anim/strider.gif" width="270" alt="Strider: an IK walker with planted feet"><br><b>Strider</b><br>an IK walker with planted feet</td>
+<td align="center"><img src="docs/anim/kitten.gif" width="270" alt="Kitten: a cartoon walk"><br><b>Kitten</b><br>a cartoon walk</td>
+<td align="center"><img src="docs/anim/pogo_drone.gif" width="270" alt="Pogo drone: springs and stunts"><br><b>Pogo drone</b><br>springs and stunts</td>
+</tr>
+<tr>
+<td align="center"><img src="docs/anim/rts_worker.gif" width="270" alt="RTS worker: one of a robot army, with nine game clips"><br><b>RTS worker</b><br>one of a robot army, with nine game clips</td>
+<td align="center"><img src="docs/anim/tank_2126.gif" width="270" alt="Tank of 2126: tracks on legs, a rail gun"><br><b>Tank of 2126</b><br>tracks on legs, a rail gun</td>
+<td align="center"><img src="docs/anim/claw_machine.gif" width="270" alt="Claw machine: from a capsule hotel kit"><br><b>Claw machine</b><br>from a capsule hotel kit</td>
+</tr>
+</table>
+
+Every model above ships in [`examples/`](examples), and each is a plain list of steps that you or your AI can change.
+More of them, with numbers: **[docs/SHOWCASE.md](docs/SHOWCASE.md)**.
+
+- **People in one step:** age, build, face, hair and clothes, with a skeleton, clips and expressions ([docs/PEOPLE.md](docs/PEOPLE.md)).
+- **129 ready-made starting models**, from dinosaurs and birds to wizards, vehicles and buildings ([docs/BASES.md](docs/BASES.md)).
+- **Checks its own work:** every build is scored for floating parts, clashes, sliding feet and joints that tear, and most
+  problems come with a suggested fix. The AI also gets pictures to look at.
+- **Animation built in:** walk cycles, IK, springs, tracks, gears, destruction and a library of named gestures.
+
+## Quick start
+
+1. **Install it.** Download the package for your system from the
+   [latest release](https://github.com/nicholasjriley/RigForge/releases/latest) and double-click **Setup**, or double-click
+   the `.mcpb` file for Claude Desktop. With Node.js 20.9 or later you can use a clone instead: `git clone`, `npm ci`,
+   `node cli.js setup`. Every way is in **[INSTALL.md](INSTALL.md)**. Rig Forge is not on npm yet.
+2. **Ask your AI** for something: *"Use rig-forge to build a small cartoon goblin with a walk cycle and export it."* For a
+   human, just describe them: *"a 60-year-old fisherman in a yellow coat"*. The GLB lands in `out/` in your work folder
+   (`~/RigForge`, or the clone itself).
+3. **Watch it work:** `rig-forge viewer` opens the live viewer (from a clone: `node cli.js viewer`).
+
+If something is wrong, `rig-forge doctor --render` checks the machine (from a clone: `node cli.js doctor --render`). Using a
+small local model? See [docs/LOCAL_AI.md](docs/LOCAL_AI.md).
+
+## How it works
+
+A model is a **list of JSON ops**. This is most of the fisherman above:
+
+```json
+{ "op": "add_person", "style": "stylised", "age": 62, "sex": "male", "beard": "beard", "beardColor": "grey",
+  "top": "sweater", "over": "coat", "overColor": "#e8b923", "shoes": "boots", "hat": "beanie" },
+{ "op": "gesture", "kind": "wave", "into": "idle" }
+```
+
+The model is always a replay of that list, so an AI can add, undo or rewrite any step. Every build gives numbers and
+pictures back: a check score, problems with suggested fix ops, a bend test for each bone, and renders.
 
 ```
 new_skeleton ─► flesh_bone / add_shape (SDF, smooth-blended) ─► manifold levelSet (watertight) ─► simplify to budget
@@ -11,32 +76,6 @@ new_skeleton ─► flesh_bone / add_shape (SDF, smooth-blended) ─► manifold
                                      heat-diffusion skin weights (Baran–Popović) + weight_edit ◄───┘
                                      procedural_clip / add_clip ─► check ─► render ─► export GLB
 ```
-
-## Showcase
-
-![Showcase gallery](docs/showcase/gallery.png)
-
-Twelve examples ship in `examples/`: a character with a face, hands and garments, a creature, a penny farthing with
-its rider, a pogo drone, a legged walker, a rover, a brass telescope with baked wood and brass, a building with
-destruction clips, a teddy deconstructed from an STL, a 6-axis robot arm and two low-poly crowd agents. Each one builds
-from its op list and passes the full check in `npm test`. A fresh install copies them into `~/RigForge/models`. What
-each one shows, its build time and size: **[docs/SHOWCASE.md](docs/SHOWCASE.md)**.
-
-## Quick start
-
-1. **Install** it into your AI app from a git clone (`git clone`, `npm ci`, `node cli.js setup`), or with no Node.js
-   from a portable zip or the Claude Desktop extension
-   ([downloads](https://github.com/nicholasjriley/RigForge/releases/latest)). All of them are in **[INSTALL.md](INSTALL.md)**. Rig Forge is
-   not on npm yet.
-2. **Check** the machine: `rig-forge doctor --render` (from a clone: `node cli.js doctor --render`).
-3. **Ask your AI** something like *"Use rig-forge to build a small cartoon goblin with a walk cycle and export it."* It
-   calls `guide` first, then builds, renders, checks and exports a GLB into `out/` in your work folder (`~/RigForge`,
-   or the clone itself). For a human, just describe them: *"a 60-year-old fisherman in a yellow coat"*.
-4. **Watch** it work: `rig-forge viewer` opens the live viewer.
-
-Next: [docs/BASES.md](docs/BASES.md) (129 ready-made starting models), [docs/PEOPLE.md](docs/PEOPLE.md) (believable
-humans in one op), [docs/LOCAL_AI.md](docs/LOCAL_AI.md) (small
-local models), [docs/SHOWCASE.md](docs/SHOWCASE.md).
 
 **The rest of this file** is the developer reference and build log: how each part works and what changed, section by
 section with dates. You do not need it to use Rig Forge.

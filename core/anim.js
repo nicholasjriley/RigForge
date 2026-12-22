@@ -393,14 +393,17 @@ export function interpKeys(keys, t, mode, loop, duration) {
   if (mode === 'ease') u = ease(u);
   return a.map((v, k) => v + (b[k] - v) * u);
 }
+// A rotation typed or saved with a few decimals is not quite unit length, which scaled the bone a hair here while the GLB's
+// player normalises it (0.2 mm apart on a 7 m T. rex). A key that is unit length already is returned untouched.
+const unit = (q) => { const l = Math.hypot(...q); return Math.abs(l - 1) < 1e-9 || !(l > 0) ? q : q.map((v) => v / l); };
 function slerpKeys(keys, t) {
   const n = keys.length;
-  if (n === 1 || t <= keys[0][0]) return keys[0][1];
-  if (t >= keys[n - 1][0]) return keys[n - 1][1];
+  if (n === 1 || t <= keys[0][0]) return unit(keys[0][1]);
+  if (t >= keys[n - 1][0]) return unit(keys[n - 1][1]);
   let i = 0;
   while (i < n - 2 && t > keys[i + 1][0]) i++;
   const [ta, a] = keys[i], [tb, b] = keys[i + 1];
-  return slerp(a, b, (t - ta) / (tb - ta || 1));
+  return slerp(unit(a), unit(b), (t - ta) / (tb - ta || 1));
 }
 // A key list saved before add_clip validated its keys may be empty or hold wrong shapes: skip it, don't crash.
 const okKeys = (keys, want) => Array.isArray(keys) && keys.length > 0 && keys.every((k) => Array.isArray(k) && typeof k[0] === 'number' && Number.isFinite(k[0])

@@ -195,7 +195,8 @@ function invert(m) {
 // What the crowd agents' pack script did to every crowd agent after export, now done here:
 //   single  every skinned part reachable from the scene (no blend shapes) joined into ONE mesh on one node: a 'base'
 //           primitive (everything lit by its vertex colours) and a 'glow' one (emissive parts: lamps, eyes), so an agent
-//           is one or two draw calls (25 for the flow person before). Parts with blend shapes stay their own meshes.
+//           is one or two draw calls (25 for the flow person before). A material with textures (a baked model) stays as
+//           it is: its triangles are a 'baked' primitive of their own. Parts with blend shapes stay their own meshes.
 //   tint    a _TINT vertex attribute (SCALAR float): 0 = keep the colour, 1-4 = a recolourable channel, mapped from the
 //           material each triangle was made with, so a crowd shader varies colours per instance.
 // Works on the finished document (after rig modes, before writing), so vertex packing (settings.vertices) is kept.
@@ -236,16 +237,19 @@ export function applyCrowd(doc, { single = false, tint = null, name = 'model', a
   const skin = skinned[0].getSkin();
   if (skinned.some((n) => n.getSkin() !== skin)) throw new Error('single: the parts use more than one skin');
   const glowOf = (m) => !!m && m.getEmissiveFactor().some((v) => v > 0.05);
-  // which attributes every primitive has (one missing anywhere is left out of the joined mesh, e.g. NORMAL dropped from
+  // a material with textures (settings.textures 'bake', a texture atlas) holds the look itself: its triangles stay together
+  // under that same material (class 'baked'), or the joined mesh would come out white
+  const textured = (m) => !!m && !!(m.getBaseColorTexture() || m.getEmissiveTexture() || m.getMetallicRoughnessTexture() || m.getNormalTexture() || m.getOcclusionTexture());
+  const baked = [], classOf = (m) => { if (!textured(m)) return glowOf(m) ? 'glow' : 'base'; if (!baked.includes(m)) baked.push(m); const i = baked.indexOf(m); return i ? `baked_${i + 1}` : 'baked'; };
+  // which attributes every primitive of a class has (one missing anywhere is left out of the joined mesh, e.g. NORMAL dropped from
   // flat parts by vertices:'flat' while smooth parts keep it)
   const prims = skinned.flatMap((n) => n.getMesh().listPrimitives().map((p) => ({ n, p })));
-  const sems = ['POSITION', 'NORMAL', 'COLOR_0', 'TEXCOORD_0', 'TANGENT', 'JOINTS_0', 'WEIGHTS_0'].filter((s) => prims.every(({ p }) => p.getAttribute(s)));
-  const partial = ['NORMAL', 'TEXCOORD_0', 'TANGENT'].filter((s) => !sems.includes(s) && prims.some(({ p }) => p.getAttribute(s)));
-  if (partial.includes('NORMAL')) throw new Error("single: some parts carry normals and some don't (settings.vertices 'flat' drops them from flat-shaded parts only): use vertices 'weld' or 'keep' with single, or make every part faceted");
+  const semsOf = (list) => ['POSITION', 'NORMAL', 'COLOR_0', 'TEXCOORD_0', 'TANGENT', 'JOINTS_0', 'WEIGHTS_0'].filter((s) => list.every((p) => p.getAttribute(s)));
+  if (prims.some(({ p }) => p.getAttribute('NORMAL')) && !prims.every(({ p }) => p.getAttribute('NORMAL'))) throw new Error("single: some parts carry normals and some don't (settings.vertices 'flat' drops them from flat-shaded parts only): use vertices 'weld' or 'keep' with single, or make every part faceted");
   // group by class; a mesh's vertex block is copied once per class it has triangles in
   const cls = { base: { blocks: new Map(), idx: [], tris: 0, mats: new Map() }, glow: { blocks: new Map(), idx: [], tris: 0, mats: new Map() } };
   for (const { n, p } of prims) {
-    const k = glowOf(p.getMaterial()) ? 'glow' : 'base', C = cls[k], pos = p.getAttribute('POSITION');
+    const k = classOf(p.getMaterial()), C = (cls[k] ??= { blocks: new Map(), idx: [], tris: 0, mats: new Map(), keep: p.getMaterial() }), pos = p.getAttribute('POSITION');
     let blk = C.blocks.get(pos);
     if (!blk) { blk = { p, mesh: n.getMesh(), base: [...C.blocks.values()].reduce((a, b) => a + b.count, 0), count: pos.getCount() }; C.blocks.set(pos, blk); }
     const ix = p.getIndices()?.getArray() || Uint32Array.from({ length: blk.count }, (_, i) => i);
@@ -253,11 +257,13 @@ export function applyCrowd(doc, { single = false, tint = null, name = 'model', a
     C.tris += ix.length / 3;
     const m = p.getMaterial(); C.mats.set(m, (C.mats.get(m) || 0) + ix.length / 3);
   }
-  const mesh = doc.createMesh(name), report = {};
+  const mesh = doc.createMesh(name), report = {}, partial = [];
   for (const [k, C] of Object.entries(cls)) {
     if (!C.idx.length) continue;
     const blocks = [...C.blocks.values()], nv = blocks.reduce((a, b) => a + b.count, 0);
     const prim = doc.createPrimitive();
+    const sems = semsOf(blocks.map((b) => b.p));
+    for (const s of ['TEXCOORD_0', 'TANGENT']) if (!sems.includes(s) && !partial.includes(s) && blocks.some((b) => b.p.getAttribute(s))) partial.push(s);
     for (const s of sems) {
       const a0 = blocks[0].p.getAttribute(s), size = a0.getElementSize(), Ctor = a0.getArray().constructor;
       const arr = new Ctor(nv * size);
@@ -270,7 +276,8 @@ export function applyCrowd(doc, { single = false, tint = null, name = 'model', a
     prim.setIndices(acc('SCALAR', nv > 65535 ? Uint32Array.from(C.idx) : Uint16Array.from(C.idx)));
     // the look is in the vertex colours: one material per class, the factors of the one most of its triangles used
     const dom = [...C.mats.entries()].sort((a, b) => b[1] - a[1])[0][0];
-    const mat = doc.createMaterial(`${name}_${k}`).setBaseColorFactor([1, 1, 1, 1]).setMetallicFactor(dom?.getMetallicFactor() ?? 0).setRoughnessFactor(dom?.getRoughnessFactor() ?? 0.8);
+    const mat = C.keep || doc.createMaterial(`${name}_${k}`).setBaseColorFactor([1, 1, 1, 1]).setMetallicFactor(dom?.getMetallicFactor() ?? 0).setRoughnessFactor(dom?.getRoughnessFactor() ?? 0.8);
+    if (C.keep) { prim.setMaterial(mat).setExtras({ part: name, kind: 'single', class: k, materials: [mat.getName()].filter(Boolean) }); mesh.addPrimitive(prim); report[k] = C.tris; continue; }
     if (k === 'glow' && dom) mat.setEmissiveFactor(dom.getEmissiveFactor());
     if (dom && dom.getAlphaMode() !== 'OPAQUE') mat.setAlphaMode(dom.getAlphaMode()).setAlpha(dom.getAlpha());
     prim.setMaterial(mat).setExtras({ part: name, kind: 'single', class: k, materials: [...C.mats.keys()].map((m) => m?.getName()).filter(Boolean) });

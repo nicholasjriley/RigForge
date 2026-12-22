@@ -8,13 +8,33 @@ one skin, and play back in three.js exactly as Rig Forge solved it.
 
 ![Showcase gallery](showcase/gallery.png)
 
+Thirteen models to turn, animate and save, in one file with nothing to install: [download the viewer](https://github.com/nicholasjriley/RigForge/releases/latest/download/rig-forge-viewer.html).
+
+Twelve of them moving: the top of the [README on GitHub](https://github.com/nicholasjriley/RigForge#readme).
+
 The numbers come from one fresh Node process per model on the development laptop, run through `tools/lock-run.mjs`
 (`check {flex:true}`, build, GLB, then the three.js playback compare). Nothing was cached. Times are seconds for all of it.
 
 | example | shows | score | tris | bones | clips | time (s) | GLB |
 |---|---|---|---|---|---|---|---|
+| [fisherman](#fisherman-a-person-in-one-op) | person: one `add_person` op, a wave laid into the idle, a talk clip | 94 | 12,480 | 54 | 3 | 2 | 1.2 MB |
+| [trex](#t-rex-eagle-and-battle-tank-finished-bases) | dinosaur: scaled hide, teeth, planted walk and run, attack, roar | 100 | 8,422 | 32 | 5 | 9 | 2.9 MB |
+| [eagle](#t-rex-eagle-and-battle-tank-finished-bases) | bird: feathered wings that fold and beat, soar, flap, stoop | 100 | 7,290 | 23 | 3 | 12 | 2.7 MB |
+| [battle_tank](#t-rex-eagle-and-battle-tank-finished-bases) | vehicle: running tracks, turret and gun, recoil, a hatch that opens | 100 | 22,336 | 33 | 7 | 4 | 1.3 MB |
+| [light_tank](#tanks-of-three-eras-motor-pool) | vehicle: running tracks, aim, recoil, a cab that opens | 100 | 20,134 | 32 | 7 | 8 | 1.2 MB |
+| [tank_2076](#tanks-of-three-eras-motor-pool) | vehicle: uncrewed turret, sensors and a drone bay that deploys | 100 | 25,656 | 43 | 10 | 13 | 1.7 MB |
+| [tank_2126](#tanks-of-three-eras-motor-pool) | vehicle: track units on legs, planted walk, rail gun, drones that launch | 100 | 12,710 | 28 | 10 | 7 | 0.8 MB |
+| [rts_worker](#rts-robots-a-small-army) | game unit: idle, move, attack, gather, build, spawn, hit, death, explode | 100 | 5,160 | 34 | 9 | 2 | 0.4 MB |
+| [rts_gunner](#rts-robots-a-small-army) | game unit: two-legged infantry with a tube gun | 100 | 5,584 | 44 | 7 | 3 | 0.4 MB |
+| [rts_steamroller](#rts-robots-a-small-army) | game unit: a heavy that rams, with smoke rings | 100 | 10,674 | 33 | 7 | 5 | 0.6 MB |
+| [rts_tower](#rts-robots-a-small-army) | game building: constructs itself, tracks, fires, smokes when damaged | 100 | 10,978 | 45 | 7 | 6 | 0.7 MB |
+| [rts_ore_field](#rts-robots-a-small-army) | game resource: chips fly as it is mined, and the crystals run out | 100 | 696 | 24 | 4 | 2 | 0.3 MB |
+| [capsule_pod](#capsule-hotel-pieces) | furniture: a sleeping capsule, slatted blind, bed drawer | 100 | 1,174 | 8 | 4 | 1 | 0.1 MB |
+| [capsule_bunks](#capsule-hotel-pieces) | furniture: two side-entry bunks, curtains, ladder | 100 | 1,792 | 9 | 2 | 3 | 0.2 MB |
+| [claw_machine](#capsule-hotel-pieces) | arcade machine: gantry, cable and three claws, a prize door | 100 | 3,232 | 8 | 3 | 1 | 0.4 MB |
+| [lucky_cat](#capsule-hotel-pieces) | prop: a beckoning cat, low poly, one waving paw | 100 | 1,466 | 2 | 1 | 1 | 0.2 MB |
 | [understudy](#the-understudy-character) | character: anatomical face, jointed hands, waistcoat garment, spring scarf, blink morph | 100 | 57,506 | 59 | 10 | 34 | 4.5 MB |
-| [kitten](#mitten-creature) | creature: stylised kitten, planted IK walk, tool clips, one mesh per bone | 100 | 7,834 | 31 | 5 | 2 | 0.8 MB |
+| [kitten](#kitten-creature) | creature: stylised kitten, planted IK walk, one mesh per bone | 100 | 7,108 | 29 | 2 | 2 | 0.6 MB |
 | [penny_farthing](#penny-farthing-mechanism-and-rider) | mechanism: geared pedals, foot IK on the cranks, a robot rider | 100 | 12,008 | 24 | 3 | 4 | 2.4 MB |
 | [pogo_drone](#pogo-drone-springs-and-stunts) | springs (secondary motion), compressing coil, nine stunt clips at 60 fps | 100 | 7,444 | 12 | 9 | 4 | 1.6 MB |
 | [strider](#strider-ik-walker) | legged machine: IK legs, gait clips, mechanical audit, parts kit | 100 | 11,568 | 29 | 5 | 4 | 2.5 MB |
@@ -26,10 +46,45 @@ The numbers come from one fresh Node process per model on the development laptop
 | [lowpoly_person](#low-poly-crowd-agents) | ultra low poly crowd agent: exact triangle count, walk/run/lean | 100 | 532 | 21 | 5 | 0.2 | 0.2 MB |
 | [lowpoly_dog](#low-poly-crowd-agents) | the same for a quadruped | 100 | 598 | 26 | 5 | 0.2 | 0.06 MB |
 
-People from `add_person` have their own page with a picture: [PEOPLE.md](PEOPLE.md).
+More people from `add_person`, with every option: [PEOPLE.md](PEOPLE.md).
 
 The older examples (`goblin`, `dwarf`, `wolf`, `cyber_dog`, `turret`) are still shipped. The test suite reads several
 of them by name. `wolf` got a planted trot in this pass: its feet used to skate 33 cm backwards per step.
+
+## Fisherman (a person in one op)
+![](showcase/fisherman.png)
+
+One `add_person` op: 62 years old, grey beard, sweater, open yellow coat, boots and a beanie. A second op lays a wave into his
+idle clip, and a third adds a talk clip. Those three ops are the whole file.
+Why it is in: it is the shortest way from a sentence to an animated character.
+
+## T. rex, eagle and battle tank (finished bases)
+![](showcase/trex.png) ![](showcase/eagle.png) ![](showcase/battle_tank.png)
+
+Three of the 129 bases, saved as examples so they open straight away. `new_model {type:'trex'}` gives the same model to
+start from. The T. rex has a baked scale texture and planted feet; the eagle's wings are separate feathers on folding bones;
+the tank's tracks run, its turret and gun aim, and the gun recoils.
+
+## Tanks of three eras (motor pool)
+![](showcase/light_tank.png) ![](showcase/tank_2076.png) ![](showcase/tank_2126.png)
+
+Three from a bigger motor pool. The light tank is a present-day one. The tank of 2076 has an uncrewed turret and
+a bay for a drone. The tank of 2126 stands on four track units on legs: it drives on them or walks, fires a rail gun,
+and launches two drones from its turret. All three aim, fire with recoil, and open up.
+
+## RTS robots (a small army)
+![](showcase/rts_worker.png) ![](showcase/rts_gunner.png) ![](showcase/rts_steamroller.png) ![](showcase/rts_tower.png) ![](showcase/rts_ore_field.png)
+
+One side of a robot strategy game, built only from cylinders, tubes and rings. Each unit has the clips a game needs, from
+`spawn` to `explode`, and every part rides its own bone, so the same clips put a robot together and take it apart. In
+those clips the loose pieces pass through each other on purpose, and each such pair is declared with `allow_overlap`. The
+red parts share one material (`rts_team`): recolour it for the other team.
+
+## Capsule hotel pieces
+![](showcase/capsule_pod.png) ![](showcase/capsule_bunks.png) ![](showcase/claw_machine.png) ![](showcase/lucky_cat.png)
+
+Four pieces of a Japanese capsule hotel kit. They are light enough to place by the dozen, and what should move does: the
+blind and the drawer, the curtains, the claw that travels, drops, grabs and lets go, and the cat's paw.
 
 ## The Understudy (character)
 ![](showcase/understudy.png)
@@ -44,12 +99,11 @@ Fixed for the showcase: the original is a blend-lab model (53 clips, score 58, 1
 clips, bakes 1024 px textures instead of 2048, lowers the hinge limits of three finger joints (middle2 70°, ring2 80°,
 little1 75°) and gives the scarf bones ball limits of ±40°. That made it score 100 in 34 s.
 
-## Mitten (creature)
+## Kitten (creature)
 ![](showcase/kitten.png)
 
-A calico kitten engineer from the Gearfall kittens faction (`gearfall/kittens/kt_mitten.gen.mjs`): a big head with
-illustrated eyes, whiskers, a planted `gait_clip` walk and the deploy / work / stow clips of its tool pack. This copy
-adds `settings {mergeByMaterial:true}`, so the GLB has one mesh per bone instead of 57 parts.
+A calico kitten with a big head, illustrated eyes, whiskers and a planted `gait_clip` walk. It is the `kitten` base.
+`settings {mergeByMaterial:true}` gives the GLB one mesh per bone.
 Why it is in: a creature that reads at a glance and builds in two seconds.
 
 ## Penny farthing (mechanism and rider)
@@ -75,14 +129,12 @@ Why it is in: fast motion and secondary motion that loop cleanly.
 A four-legged cargo walker built from the shared parts kit (`kit/*.mjs`, generator `scifi/kit_strider.gen.mjs`):
 IK legs with pistons, walk / trot gaits with planted feet, kneel and rise, a sensor head and a cargo pod. A
 `mech_audit` checks that every part stays connected and every planted foot stays put.
-The example leaves out the kit unit's Gearfall "kissing mode", the cartoon lips in the nose hatch
-(`tools/showcase/no_kiss.mjs`).
 
 ## Rover (vehicle)
 ![](showcase/rover.png)
 
 A six-wheeled rover from the same kit (`scifi/kit_rover.gen.mjs`): wheels and suspension on joints, seven planted
-wheel contacts that the audit checks for skid, a rear ramp, and a mast that deploys. It builds in under a second. The kissing mode is left out here too.
+wheel contacts that the audit checks for skid, a rear ramp, and a mast that deploys. It builds in under a second.
 
 ## Telescope (hard surface and bake)
 ![](showcase/telescope.png)
@@ -142,5 +194,6 @@ These look good but would not pass the examples bar (score 85+ under `npm test`)
 ```
 node tools/lock-run.mjs node tools/showcase/render.mjs     # docs/showcase/<name>.png (one per tools/showcase/shots.json entry)
 python tools/showcase/gallery.py 4                          # docs/showcase/gallery.png
+node tools/lock-run.mjs node tools/showcase/gif.mjs        # docs/anim/<name>.gif (tools/showcase/clips.json; needs ffmpeg)
 ```
 `render.mjs` copies each example to `models/zz_show_<name>` for the viewer.
