@@ -1,0 +1,100 @@
+# A version tag (v0.7.0) builds every download, tests them on all three systems, then publishes a GitHub Release.
+# Run by hand (workflow_dispatch) it builds and tests the same files but publishes nothing.
+name: release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: the tag matches package.json
+        if: github.ref_type == 'tag'
+        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
+      - run: npm ci
+      # sharp's WebAssembly build goes into the connectors, so one file reads pictures on every system
+      - run: npm i --no-save --force --no-audit --no-fund "@img/sharp-wasm32@$(node -p "require('./package-lock.json').packages['node_modules/@img/sharp-wasm32'].version")"
+      - run: test -d node_modules/@img/sharp-wasm32 && test -d node_modules/@emnapi/runtime && test -d node_modules/tslib
+      - run: npm run bundle
+      - run: npm run gemini
+      - run: npm run antigravity
+      - run: npm run portable
+      - name: gather
+        run: |
+          V=$(node -p "require('./package.json').version")
+          mkdir release
+          cp dist/share/rig-forge-$V-*.zip dist/rig-forge-$V.mcpb dist/rig-forge-gemini-$V.zip dist/rig-forge-antigravity-$V.zip release/
+          test "$(ls release | wc -l)" = 8
+          cd release && sha256sum * > SHA256SUMS.txt && ls -l && cat SHA256SUMS.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release
+          path: release/
+          compression-level: 0
+          retention-days: 7
+
+  test:
+    needs: build
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, targets: linux-x64 }
+          - { os: ubuntu-24.04-arm, targets: linux-arm64 }
+          - { os: windows-latest, targets: windows-x64 }
+          - { os: macos-latest, targets: macos-arm64 macos-x64 } # the Intel package runs through Rosetta
+    runs-on: ${{ matrix.os }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      # there is no Chrome for Linux on ARM, so that job skips the pictures
+      - name: portable packages, with only their own Node
+        run: |
+          for T in ${{ matrix.targets }}; do
+            mkdir -p "try/$T"
+            if [ "$RUNNER_OS" = Windows ]; then /c/Windows/System32/tar.exe -xf release/*-$T.zip -C "try/$T"; else unzip -q release/*-$T.zip -d "try/$T"; fi
+            D=$(ls -d "$PWD"/try/$T/rig-forge-*)
+            N="$D/node/node"; [ "$RUNNER_OS" = Windows ] && N="$D/node/node.exe"
+            "$N" tools/portable-test.mjs "$D" ${{ matrix.os == 'ubuntu-24.04-arm' && '--no-render' || '' }}
+          done
+      - name: connectors (Claude Desktop, Gemini, Antigravity)
+        run: |
+          for F in release/*.mcpb release/*gemini*.zip release/*antigravity*.zip; do
+            X="ext/$(basename "$F")"; mkdir -p "$X"
+            if [ "$RUNNER_OS" = Windows ]; then /c/Windows/System32/tar.exe -xf "$F" -C "$X"; else unzip -q "$F" -d "$X"; fi
+            D=$X; [ -f "$D/cli.js" ] || D=$(dirname "$(ls "$X"/*/cli.js "$X"/*/*/cli.js 2>/dev/null | head -1)")
+            echo "== $F -> $D"
+            node tools/pack-test.mjs --dir "$D" --no-render
+          done
+
+  publish:
+    if: github.ref_type == 'tag'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v4
+        with:
+          name: release
+          path: release
+      - run: gh release create "$GITHUB_REF_NAME" release/* --verify-tag --title "Rig Forge ${GITHUB_REF_NAME#v}" --notes-file .github/release-notes.md
+        env:
+          GH_TOKEN: ${{ github.token }}

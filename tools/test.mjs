@@ -2744,6 +2744,14 @@ if (section('blank guard keeps a close-up', ['render', 'blank'])) {
   ok(!blankPng(twoTone) && rubber.length > 0, 'blankPng: a close-up of dark rubber in two tones fills the frame and is a picture');
 }
 
+// Windows without a GPU (a server, a VM, GitHub's runners): Chrome starts on the GPU path and draws nothing, so every
+// picture was refused as blank. ANGLE's 'gles' does the same on any Windows machine; a render must end up in software.
+if (process.platform === 'win32' && section('render without a GPU', ['render', 'blank'])) {
+  const { execFile } = await import('node:child_process');
+  const out = await new Promise((r) => execFile(process.execPath, ['cli.js', 'doctor', '--render'], { env: { ...process.env, RF_ANGLE: 'gles', RF_PORT: '8497' }, timeout: 120000 }, (e, so, se) => r(`${so}${se}`)));
+  ok(/no Chrome/.test(out) || /ok +headless render: \d{5,} bytes/.test(out), `a GPU path that draws nothing falls back to software: ${/.*headless render.*/.exec(out)?.[0].slice(0, 160)}`);
+}
+
 // a planted point names one clip, a list of clips, or none (every clip of the model)
 if (section('contact clip list', ['mech', 'contacts'])) {
   const rig = [

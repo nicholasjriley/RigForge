@@ -25,7 +25,8 @@ each one shows, its build time and size: **[docs/SHOWCASE.md](docs/SHOWCASE.md)*
 ## Quick start
 
 1. **Install** it into your AI app from a git clone (`git clone`, `npm ci`, `node cli.js setup`), or with no Node.js
-   from a portable zip or the Claude Desktop extension. All of them are in **[INSTALL.md](INSTALL.md)**. Rig Forge is
+   from a portable zip or the Claude Desktop extension
+   ([downloads](https://github.com/nicholasjriley/RigForge/releases/latest)). All of them are in **[INSTALL.md](INSTALL.md)**. Rig Forge is
    not on npm yet.
 2. **Check** the machine: `rig-forge doctor --render` (from a clone: `node cli.js doctor --render`).
 3. **Ask your AI** something like *"Use rig-forge to build a small cartoon goblin with a walk cycle and export it."* It

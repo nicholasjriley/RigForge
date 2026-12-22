@@ -9,6 +9,8 @@ version replay unchanged: new behaviour only goes into new ops (core/defaults.js
 - `add_person`: believable people in one op (body, face, hands, hair, clothes, skeleton, clips, blend shapes), in natural,
   stylised and lowpoly styles. `new_model {type: 'person'}` now starts from it (also human, man, woman, boy, girl, child);
   `humanoid` is still the plain starter body for goblins, robots and toys. Saved docs are unchanged. Guide: docs/PEOPLE.md.
+- Renders work on Windows machines without a GPU (servers, virtual machines): when the GPU path draws nothing, the picture
+  is taken in software instead of being refused as blank.
 - Layered clothes stay in order: a jacket, coat or vest is moved clear of what is under it, and a hood lies over the jacket.
 - The package grows by about 1.9 MB (the body data, `core/people/human.bin`, and the guide's picture), so the size limit in
   `npm run test:pack` is now 10 MB.

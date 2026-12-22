@@ -39,7 +39,7 @@ To update, run `git pull` and then `npm ci`. Your AI app picks up the new code t
 ## No Node.js: portable packages and the Claude Desktop extension
 
 ### Portable packages
-Each zip has its own Node.js.
+Each zip has its own Node.js. Get yours from the [latest release](https://github.com/nicholasjriley/RigForge/releases/latest).
 1. Unzip it and move the folder somewhere it will stay.
 2. Double-click **Setup** (`Setup.cmd` on Windows, `Setup.command` on macOS, `setup.sh` on Linux). Setup checks the
    machine, offers the browser download, and asks before adding Rig Forge to each AI app it finds.
@@ -59,7 +59,7 @@ Build them from a clone with `npm run portable` (on any OS). `node tools/portabl
 one using only what is inside it.
 
 ### Claude Desktop extension
-Download `rig-forge-<version>.mcpb` and double-click it, or go to Settings > Extensions > Install Extension. It asks for
+Download `rig-forge-<version>.mcpb` from the [latest release](https://github.com/nicholasjriley/RigForge/releases/latest) and double-click it, or go to Settings > Extensions > Install Extension. It asks for
 a work folder (default `~/RigForge`) and a tool profile: `full`, or `lite` for small local models. Claude Desktop runs
 it with its own Node. Build it from a clone with `npm run bundle`.
 
@@ -118,7 +118,7 @@ set, a small guide and scaffolds. See [docs/LOCAL_AI.md](docs/LOCAL_AI.md).
 ### Gemini CLI
 From a clone, `node cli.js setup` or `node cli.js config gemini` adds it to `~/.gemini/settings.json`.
 
-There is also an extension zip, `rig-forge-gemini-<version>.zip`:
+There is also an extension zip, `rig-forge-gemini-<version>.zip`, in the [latest release](https://github.com/nicholasjriley/RigForge/releases/latest):
 1. Unzip it, then double-click **Install.cmd** (Windows) or **Install.command** (Mac). Or run
    `gemini extensions install ./rig-forge` from the unzipped folder.
 2. Gemini asks whether to trust the folder: answer `y`.
@@ -130,7 +130,7 @@ One zip serves every OS, and it needs Node.js on your PATH. Build it from a clon
 From a clone, `node cli.js setup` adds it, or paste what `node cli.js config antigravity` prints. In the IDE that goes
 under agent panel > ... > MCP Servers > Manage MCP Servers > View raw config.
 
-There is also a plugin zip, `rig-forge-antigravity-<version>.zip`. Unzip it, then either:
+There is also a plugin zip, `rig-forge-antigravity-<version>.zip`, in the [latest release](https://github.com/nicholasjriley/RigForge/releases/latest). Unzip it, then either:
 - run `agy plugin install ./rig-forge` (or double-click **Install.cmd** / **Install.command**), or
 - in the IDE's agent chat, type `/plugin install <full path of the rig-forge folder>`.
 

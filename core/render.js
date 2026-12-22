@@ -151,6 +151,7 @@ async function viewerHas(port, doc, hash) {
   if (hash && s.hash !== hash) throw new Error(`the viewer on port ${port} serves a different '${doc}' (op hash ${s.hash}, yours ${hash}): another models folder. Point RF_PORT at your own viewer`);
 }
 
+let gpuWorked = false, softwareOnly = false; // what this process has learned about the GPU path (see render)
 export async function render(port, doc, o = {}) {
   const CHROME = findChrome();
   if (!CHROME) throw new Error(NO_BROWSER);
@@ -185,14 +186,18 @@ export async function render(port, doc, o = {}) {
   // A frame of one flat colour means the page never drew the model (it was still loading a big baked GLB, or the
   // viewer was restarting): try once more with a longer budget, then say so instead of returning a blank image.
   // A browser that won't start or draw on the GPU path (no GPU, odd drivers, a VM) gets one software (SwiftShader) try.
-  const angle = defaultAngle();
+  // So does one that starts but draws nothing there, twice (Windows without a GPU: a server, a VM). Until a GPU picture
+  // has worked in this process, that software success is remembered, so the next render doesn't try the GPU again.
+  const angle = softwareOnly ? 'swiftshader' : defaultAngle();
   let r;
   let used = angle;
   try { r = await shoot(9000, angle); }
   catch (e) { if (angle === 'swiftshader' || e.fatal) throw e; used = 'swiftshader'; r = await shoot(25000, used); }
   if (blankPng(r.png)) r = await shoot(25000, used); // usually still loading a big baked GLB: same path, longer budget
+  if (blankPng(r.png) && used !== 'swiftshader') { used = 'swiftshader'; r = await shoot(25000, used); }
+  if (!blankPng(r.png)) { if (used !== 'swiftshader') gpuWorked = true; else if (!gpuWorked) softwareOnly = true; }
   if (!blankPng(r.png) && o.hash) { r.png = stampPng(r.png, { doc, hash: o.hash, code: codeGen(), at: new Date().toISOString(), ...(o.clip ? { clip: o.clip, t: o.t ?? 0 } : {}), ...(o.sheet ? { sheet: o.sheet.length } : {}), ...(o.textures ? { textures: o.textures } : {}) }); fs.writeFileSync(r.path, r.png); }
-  if (blankPng(r.png)) throw new Error(`render of '${doc}' came back blank twice: the viewer did not draw the model in time. A large baked texture (settings textureSize ${'>'} 1024) or a very heavy model can do this; try again, use views:1, or lower textureSize`);
+  if (blankPng(r.png)) throw new Error(`render of '${doc}' came back blank on every try: the viewer did not draw the model in time. A large baked texture (settings textureSize ${'>'} 1024) or a very heavy model can do this; try again, use views:1, or lower textureSize`);
   return r;
 }
 function cropWidth(shot, w) {
