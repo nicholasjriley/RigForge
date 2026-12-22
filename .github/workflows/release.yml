@@ -1,9 +1,11 @@
 # A version tag (v0.7.0) builds every download, tests them on all three systems, then publishes a GitHub Release.
-# Run by hand (workflow_dispatch) it builds and tests the same files but publishes nothing.
+# Run by hand, or by a change to the packaging on main, it builds and tests the same files but publishes nothing.
 name: release
 on:
   push:
     tags: ['v*']
+    branches: [main]
+    paths: [.github/workflows/release.yml, 'tools/make-*.mjs', tools/portable-test.mjs, tools/pack-test.mjs] # (tags ignore this list)
   workflow_dispatch:
 permissions:
   contents: read
