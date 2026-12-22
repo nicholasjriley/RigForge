@@ -51,7 +51,8 @@ jobs:
           - { os: ubuntu-latest, targets: linux-x64 }
           - { os: ubuntu-24.04-arm, targets: linux-arm64 }
           - { os: windows-latest, targets: windows-x64 }
-          - { os: macos-latest, targets: macos-arm64 macos-x64 } # the Intel package runs through Rosetta
+          - { os: macos-latest, targets: macos-arm64 }
+          - { os: macos-15-intel, targets: macos-x64 } # a real Intel Mac: through Rosetta, Chrome's software drawing timed out
     runs-on: ${{ matrix.os }}
     defaults:
       run:
