@@ -1,0 +1,1398 @@
+{
+ "type": "mouse",
+ "aliases": [
+  "mice",
+  "field_mouse",
+  "house_mouse",
+  "barn_mouse"
+ ],
+ "description": "a little grey barn mouse (6 cm, 4 cm at the back): round pear body, pointed head with a pink nose, big round ears on bones, pink paws, a long thin tail; clips idle and walk",
+ "next": "make it act: gestures (ear_flick, tail_swish, look_around, breathe, nod, footprints), e.g. {op:'gesture', kind:'ear_flick', into:'idle'} or {op:'gesture', kind:'tail_swish', into:'walk'}; recolour with edit_shape {id:'belly', set:{color}}. render to see it.",
+ "height": 0.06,
+ "saved": "2026-12-13T15:53:21.015Z",
+ "from": "tools/bases/farm.mjs",
+ "ops": [
+  {
+   "op": "new_skeleton",
+   "template": "quadruped",
+   "params": {
+    "height": 0.043750000000000004,
+    "length": 0.08750000000000001,
+    "neckLength": 0.5,
+    "tailBones": 6,
+    "tailLength": 1,
+    "legWidth": 2.1
+   },
+   "flesh": true,
+   "body": 2,
+   "clips": false
+  },
+  {
+   "op": "remove_shape",
+   "id": "paw.L"
+  },
+  {
+   "op": "remove_shape",
+   "id": "ear_inner.L"
+  },
+  {
+   "op": "remove_shape",
+   "id": "brow.L"
+  },
+  {
+   "op": "remove_shape",
+   "id": "paw.R"
+  },
+  {
+   "op": "remove_shape",
+   "id": "ear_inner.R"
+  },
+  {
+   "op": "remove_shape",
+   "id": "brow.R"
+  },
+  {
+   "op": "remove_shape",
+   "id": "nose"
+  },
+  {
+   "op": "remove_shape",
+   "id": "patch_muzzle"
+  },
+  {
+   "op": "remove_shape",
+   "id": "patch_chest"
+  },
+  {
+   "op": "remove_shape",
+   "id": "patch_belly"
+  },
+  {
+   "op": "remove_shape",
+   "id": "rump"
+  },
+  {
+   "op": "add_shape",
+   "mode": "add",
+   "group": "body",
+   "id": "rump",
+   "kind": "ellipsoid",
+   "center": {
+    "at": "hips.mid",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "radii": [
+    0.028749999999999998,
+    0.025,
+    0.028749999999999998
+   ],
+   "color": "#9b958f",
+   "bone": "hips",
+   "blend": 0.01,
+   "material": "fur"
+  },
+  {
+   "op": "remove_shape",
+   "id": "belly"
+  },
+  {
+   "op": "add_shape",
+   "mode": "add",
+   "group": "body",
+   "id": "belly",
+   "kind": "ellipsoid",
+   "center": {
+    "at": "spine.mid",
+    "offset": [
+     0,
+     0,
+     -0.00375
+    ]
+   },
+   "radii": [
+    0.028749999999999998,
+    0.025,
+    0.0375
+   ],
+   "color": "#9b958f",
+   "bone": "spine",
+   "blend": 0.01,
+   "material": "fur"
+  },
+  {
+   "op": "remove_shape",
+   "id": "chest"
+  },
+  {
+   "op": "add_shape",
+   "mode": "add",
+   "group": "body",
+   "id": "chest",
+   "kind": "ellipsoid",
+   "center": {
+    "at": "chest.mid",
+    "offset": [
+     0,
+     0,
+     -0.0025
+    ]
+   },
+   "radii": [
+    0.0225,
+    0.02125,
+    0.027499999999999997
+   ],
+   "color": "#9b958f",
+   "bone": "chest",
+   "blend": 0.01,
+   "material": "fur"
+  },
+  {
+   "op": "remove_shape",
+   "id": "head"
+  },
+  {
+   "op": "add_shape",
+   "mode": "add",
+   "group": "body",
+   "id": "head",
+   "kind": "ellipsoid",
+   "center": {
+    "at": "head@0.35",
+    "offset": [
+     0,
+     0,
+     -0.00125
+    ]
+   },
+   "radii": [
+    0.0175,
+    0.0175,
+    0.025
+   ],
+   "color": "#9b958f",
+   "bone": "head",
+   "blend": 0.0017500000000000003,
+   "material": "fur"
+  },
+  {
+   "op": "remove_shape",
+   "id": "ear.L"
+  },
+  {
+   "op": "remove_shape",
+   "id": "ear.R"
+  },
+  {
+   "op": "remove_shape",
+   "id": "flesh:tail_1"
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:tail_1",
+   "kind": "capsule",
+   "from": "tail_1@0",
+   "to": "tail_1@1",
+   "radius": [
+    0.004,
+    0.0036249999999999998
+   ],
+   "blend": 0.0025,
+   "color": "#eeb0b3",
+   "bone": "tail_1",
+   "mode": "add",
+   "group": "body",
+   "material": "skin"
+  },
+  {
+   "op": "remove_shape",
+   "id": "flesh:tail_2"
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:tail_2",
+   "kind": "capsule",
+   "from": "tail_2@0",
+   "to": "tail_2@1",
+   "radius": [
+    0.003625,
+    0.00325
+   ],
+   "blend": 0.0025,
+   "color": "#eeb0b3",
+   "bone": "tail_2",
+   "mode": "add",
+   "group": "body",
+   "material": "skin"
+  },
+  {
+   "op": "remove_shape",
+   "id": "flesh:tail_3"
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:tail_3",
+   "kind": "capsule",
+   "from": "tail_3@0",
+   "to": "tail_3@1",
+   "radius": [
+    0.0032500000000000003,
+    0.002875
+   ],
+   "blend": 0.0025,
+   "color": "#eeb0b3",
+   "bone": "tail_3",
+   "mode": "add",
+   "group": "body",
+   "material": "skin"
+  },
+  {
+   "op": "remove_shape",
+   "id": "flesh:tail_4"
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:tail_4",
+   "kind": "capsule",
+   "from": "tail_4@0",
+   "to": "tail_4@1",
+   "radius": [
+    0.002875,
+    0.0025
+   ],
+   "blend": 0.0025,
+   "color": "#eeb0b3",
+   "bone": "tail_4",
+   "mode": "add",
+   "group": "body",
+   "material": "skin"
+  },
+  {
+   "op": "remove_shape",
+   "id": "flesh:tail_5"
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:tail_5",
+   "kind": "capsule",
+   "from": "tail_5@0",
+   "to": "tail_5@1",
+   "radius": [
+    0.0025,
+    0.0021249999999999997
+   ],
+   "blend": 0.0025,
+   "color": "#eeb0b3",
+   "bone": "tail_5",
+   "mode": "add",
+   "group": "body",
+   "material": "skin"
+  },
+  {
+   "op": "remove_shape",
+   "id": "flesh:tail_6"
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:tail_6",
+   "kind": "capsule",
+   "from": "tail_6@0",
+   "to": "tail_6@1",
+   "radius": [
+    0.0021250000000000006,
+    0.00175
+   ],
+   "blend": 0.0025,
+   "color": "#eeb0b3",
+   "bone": "tail_6",
+   "mode": "add",
+   "group": "body",
+   "material": "skin"
+  },
+  {
+   "op": "remove_shape",
+   "id": "eye.L"
+  },
+  {
+   "op": "add_shape",
+   "mode": "add",
+   "group": "eyes",
+   "id": "eye.L",
+   "kind": "sphere",
+   "center": {
+    "at": "head@0.35",
+    "offset": [
+     0.012,
+     0.0077,
+     0.0082
+    ]
+   },
+   "radius": 0.004375,
+   "color": "#141210",
+   "bone": "head",
+   "material": "gloss"
+  },
+  {
+   "op": "edit_shape",
+   "id": "eye.L",
+   "set": {
+    "group": "eyes"
+   }
+  },
+  {
+   "op": "remove_shape",
+   "id": "eye.R"
+  },
+  {
+   "op": "add_shape",
+   "mode": "add",
+   "group": "eyes",
+   "id": "eye.R",
+   "kind": "sphere",
+   "center": {
+    "at": "head@0.35",
+    "offset": [
+     -0.012,
+     0.0077,
+     0.0082
+    ]
+   },
+   "radius": 0.004375,
+   "color": "#141210",
+   "bone": "head",
+   "material": "gloss"
+  },
+  {
+   "op": "edit_shape",
+   "id": "eye.R",
+   "set": {
+    "group": "eyes"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperArm.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.00825,
+      0.01696,
+      2,
+      0,
+      0
+     ],
+     [
+      0.42,
+      0.00779,
+      0.01292,
+      2,
+      0,
+      0
+     ],
+     [
+      0.8,
+      0.00649,
+      0.00775,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.00554,
+      0.00666,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.00443,
+    "blend": 0.00175,
+    "color": "#9b958f",
+    "material": "fur"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerArm.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.00532,
+      0.00669,
+      2,
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.00475,
+      0.00557,
+      2,
+      0,
+      0
+     ],
+     [
+      0.8,
+      0.00361,
+      0.00383,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.00383,
+      0.00422,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.00306,
+    "blend": 0.00131,
+    "color": "#eeb0b3",
+    "material": "skin"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:hand.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.00432,
+      0.00461,
+      2,
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.00384,
+      0.00384,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.00396,
+      0.00381,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.00305,
+    "blend": 0.00088,
+    "color": "#eeb0b3",
+    "material": "skin"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperLeg.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.01147,
+      0.02032,
+      2,
+      0,
+      0
+     ],
+     [
+      0.32,
+      0.01233,
+      0.01993,
+      2,
+      0,
+      0
+     ],
+     [
+      0.76,
+      0.00843,
+      0.01161,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.00654,
+      0.00822,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.00523,
+    "blend": 0.00219,
+    "color": "#9b958f",
+    "material": "fur"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerLeg.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.00629,
+      0.00823,
+      2,
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.00504,
+      0.00636,
+      2,
+      0,
+      0
+     ],
+     [
+      0.85,
+      0.00369,
+      0.00433,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.00387,
+      0.00517,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.0031,
+    "blend": 0.00131,
+    "color": "#eeb0b3",
+    "material": "skin"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:foot.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.00479,
+      0.006,
+      2,
+      0,
+      0
+     ],
+     [
+      0.4,
+      0.00411,
+      0.00448,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.0044,
+      0.00455,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.00352,
+    "blend": 0.00088,
+    "color": "#eeb0b3",
+    "material": "skin"
+   }
+  },
+  {
+   "op": "remove_shape",
+   "id": "flesh:toes.L"
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:toes.L",
+   "kind": "capsule",
+   "from": "toes.L@0",
+   "to": "toes.L@1",
+   "radius": [
+    0.004375,
+    0.00375
+   ],
+   "blend": 0.00088,
+   "color": "#eeb0b3",
+   "bone": "toes.L",
+   "mode": "add",
+   "group": "body",
+   "material": "skin"
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperArm.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.00825,
+      0.01696,
+      2,
+      0,
+      0
+     ],
+     [
+      0.42,
+      0.00779,
+      0.01292,
+      2,
+      0,
+      0
+     ],
+     [
+      0.8,
+      0.00649,
+      0.00775,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.00554,
+      0.00666,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.00443,
+    "blend": 0.00175,
+    "color": "#9b958f",
+    "material": "fur"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerArm.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.00532,
+      0.00669,
+      2,
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.00475,
+      0.00557,
+      2,
+      0,
+      0
+     ],
+     [
+      0.8,
+      0.00361,
+      0.00383,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.00383,
+      0.00422,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.00306,
+    "blend": 0.00131,
+    "color": "#eeb0b3",
+    "material": "skin"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:hand.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.00432,
+      0.00461,
+      2,
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.00384,
+      0.00384,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.00396,
+      0.00381,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.00305,
+    "blend": 0.00088,
+    "color": "#eeb0b3",
+    "material": "skin"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperLeg.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.01147,
+      0.02032,
+      2,
+      0,
+      0
+     ],
+     [
+      0.32,
+      0.01233,
+      0.01993,
+      2,
+      0,
+      0
+     ],
+     [
+      0.76,
+      0.00843,
+      0.01161,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.00654,
+      0.00822,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.00523,
+    "blend": 0.00219,
+    "color": "#9b958f",
+    "material": "fur"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerLeg.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.00629,
+      0.00823,
+      2,
+      0,
+      0
+     ],
+     [
+      0.3,
+      0.00504,
+      0.00636,
+      2,
+      0,
+      0
+     ],
+     [
+      0.85,
+      0.00369,
+      0.00433,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.00387,
+      0.00517,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.0031,
+    "blend": 0.00131,
+    "color": "#eeb0b3",
+    "material": "skin"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:foot.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.00479,
+      0.006,
+      2,
+      0,
+      0
+     ],
+     [
+      0.4,
+      0.00411,
+      0.00448,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.0044,
+      0.00455,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.00352,
+    "blend": 0.00088,
+    "color": "#eeb0b3",
+    "material": "skin"
+   }
+  },
+  {
+   "op": "remove_shape",
+   "id": "flesh:toes.R"
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:toes.R",
+   "kind": "capsule",
+   "from": "toes.R@0",
+   "to": "toes.R@1",
+   "radius": [
+    0.004375,
+    0.00375
+   ],
+   "blend": 0.00088,
+   "color": "#eeb0b3",
+   "bone": "toes.R",
+   "mode": "add",
+   "group": "body",
+   "material": "skin"
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:neck",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.01479,
+      0.0207,
+      2,
+      0,
+      0
+     ],
+     [
+      0.35,
+      0.01473,
+      0.01877,
+      2,
+      0,
+      0
+     ],
+     [
+      0.72,
+      0.01402,
+      0.01758,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.01364,
+      0.0165,
+      2,
+      0,
+      0
+     ]
+    ],
+    "color": "#9b958f",
+    "material": "fur"
+   }
+  },
+  {
+   "op": "remove_shape",
+   "id": "jaw"
+  },
+  {
+   "op": "remove_shape",
+   "id": "muzzle"
+  },
+  {
+   "op": "add_shape",
+   "mode": "add",
+   "group": "body",
+   "id": "muzzle",
+   "kind": "cone",
+   "from": "jaw.head",
+   "to": {
+    "at": "jaw.tail",
+    "offset": [
+     0,
+     0.0025,
+     0.005
+    ]
+   },
+   "radius": 0.013749999999999998,
+   "color": "#9b958f",
+   "bone": "head",
+   "blend": 0.005,
+   "material": "fur",
+   "tipRadius": 0.005
+  },
+  {
+   "op": "add_shape",
+   "id": "jaw",
+   "kind": "capsule",
+   "from": {
+    "at": "jaw.head",
+    "offset": [
+     0,
+     -0.01031,
+     0
+    ]
+   },
+   "to": {
+    "at": "jaw.tail",
+    "offset": [
+     0,
+     -0.01031,
+     -0.00412
+    ]
+   },
+   "radius": [
+    0.00825,
+    0.00756
+   ],
+   "color": "#9b958f",
+   "material": "fur",
+   "bone": "jaw",
+   "blend": 0.00026
+  },
+  {
+   "op": "add_shape",
+   "id": "belly_pale",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": {
+    "at": "spine.mid",
+    "offset": [
+     0,
+     -0.0225,
+     0
+    ]
+   },
+   "radii": [
+    0.03,
+    0.01125,
+    0.043750000000000004
+   ],
+   "color": "#e6e0d8",
+   "material": "fur"
+  },
+  {
+   "op": "add_shape",
+   "id": "nose",
+   "kind": "sphere",
+   "center": {
+    "at": "jaw.tail",
+    "offset": [
+     0,
+     0.0025,
+     0.00625
+    ]
+   },
+   "radius": 0.004375,
+   "bone": "jaw",
+   "color": "#eeb0b3",
+   "material": "gloss",
+   "blend": 0.00125
+  },
+  {
+   "op": "add_bone",
+   "name": "ear.L",
+   "parent": "head",
+   "head": {
+    "at": "head@0.2",
+    "offset": [
+     0.00875,
+     0.01125,
+     -0.005
+    ]
+   },
+   "tail": {
+    "at": "head@0.2",
+    "offset": [
+     0.02,
+     0.0375,
+     -0.00875
+    ]
+   },
+   "role": "antenna"
+  },
+  {
+   "op": "add_shape",
+   "id": "ear.L",
+   "kind": "loft",
+   "from": "ear.L.head",
+   "to": "ear.L.tail",
+   "front": [
+    0,
+    0,
+    1
+   ],
+   "sections": [
+    [
+     0,
+     0.00675,
+     0.00225
+    ],
+    [
+     0.2,
+     0.01275,
+     0.00225
+    ],
+    [
+     0.55,
+     0.015,
+     0.00225
+    ],
+    [
+     0.85,
+     0.01125,
+     0.00225
+    ],
+    [
+     1,
+     0.003,
+     0.00225
+    ]
+   ],
+   "bone": "ear.L",
+   "color": "#9b958f",
+   "material": "fur",
+   "blend": 0.0025
+  },
+  {
+   "op": "add_shape",
+   "id": "ear_inner.L",
+   "kind": "loft",
+   "mode": "paint",
+   "from": {
+    "at": "ear.L@0.1",
+    "offset": [
+     0,
+     0,
+     0.002025
+    ]
+   },
+   "to": {
+    "at": "ear.L@0.9",
+    "offset": [
+     0,
+     0,
+     0.002025
+    ]
+   },
+   "front": [
+    0,
+    0,
+    1
+   ],
+   "sections": [
+    [
+     0,
+     0.00405,
+     0.0013499999999999999
+    ],
+    [
+     0.2,
+     0.007649999999999999,
+     0.0013499999999999999
+    ],
+    [
+     0.55,
+     0.009,
+     0.0013499999999999999
+    ],
+    [
+     0.85,
+     0.00675,
+     0.0013499999999999999
+    ],
+    [
+     1,
+     0.0018,
+     0.0013499999999999999
+    ]
+   ],
+   "color": "#eeb0b3",
+   "material": "skin"
+  },
+  {
+   "op": "add_bone",
+   "name": "ear.R",
+   "parent": "head",
+   "head": {
+    "at": "head@0.2",
+    "offset": [
+     -0.00875,
+     0.01125,
+     -0.005
+    ]
+   },
+   "tail": {
+    "at": "head@0.2",
+    "offset": [
+     -0.02,
+     0.0375,
+     -0.00875
+    ]
+   },
+   "role": "antenna"
+  },
+  {
+   "op": "add_shape",
+   "id": "ear.R",
+   "kind": "loft",
+   "from": "ear.R.head",
+   "to": "ear.R.tail",
+   "front": [
+    0,
+    0,
+    1
+   ],
+   "sections": [
+    [
+     0,
+     0.00675,
+     0.00225
+    ],
+    [
+     0.2,
+     0.01275,
+     0.00225
+    ],
+    [
+     0.55,
+     0.015,
+     0.00225
+    ],
+    [
+     0.85,
+     0.01125,
+     0.00225
+    ],
+    [
+     1,
+     0.003,
+     0.00225
+    ]
+   ],
+   "bone": "ear.R",
+   "color": "#9b958f",
+   "material": "fur",
+   "blend": 0.0025
+  },
+  {
+   "op": "add_shape",
+   "id": "ear_inner.R",
+   "kind": "loft",
+   "mode": "paint",
+   "from": {
+    "at": "ear.R@0.1",
+    "offset": [
+     0,
+     0,
+     0.002025
+    ]
+   },
+   "to": {
+    "at": "ear.R@0.9",
+    "offset": [
+     0,
+     0,
+     0.002025
+    ]
+   },
+   "front": [
+    0,
+    0,
+    1
+   ],
+   "sections": [
+    [
+     0,
+     0.00405,
+     0.0013499999999999999
+    ],
+    [
+     0.2,
+     0.007649999999999999,
+     0.0013499999999999999
+    ],
+    [
+     0.55,
+     0.009,
+     0.0013499999999999999
+    ],
+    [
+     0.85,
+     0.00675,
+     0.0013499999999999999
+    ],
+    [
+     1,
+     0.0018,
+     0.0013499999999999999
+    ]
+   ],
+   "color": "#eeb0b3",
+   "material": "skin"
+  },
+  {
+   "op": "move_joint",
+   "bone": "tail_1",
+   "end": "head",
+   "to": {
+    "at": "hips.head",
+    "offset": [
+     0,
+     -0.005,
+     -0.0225
+    ]
+   }
+  },
+  {
+   "op": "move_joint",
+   "bone": "tail_1",
+   "end": "tail",
+   "to": {
+    "at": "hips.head",
+    "offset": [
+     0,
+     -0.01,
+     -0.0325
+    ]
+   }
+  },
+  {
+   "op": "move_joint",
+   "bone": "tail_2",
+   "end": "tail",
+   "to": {
+    "at": "hips.head",
+    "offset": [
+     0,
+     -0.02,
+     -0.045
+    ]
+   }
+  },
+  {
+   "op": "move_joint",
+   "bone": "tail_3",
+   "end": "tail",
+   "to": {
+    "at": "hips.head",
+    "offset": [
+     0.005,
+     -0.027499999999999997,
+     -0.06
+    ]
+   }
+  },
+  {
+   "op": "move_joint",
+   "bone": "tail_4",
+   "end": "tail",
+   "to": {
+    "at": "hips.head",
+    "offset": [
+     0.0125,
+     -0.03125,
+     -0.0775
+    ]
+   }
+  },
+  {
+   "op": "move_joint",
+   "bone": "tail_5",
+   "end": "tail",
+   "to": {
+    "at": "hips.head",
+    "offset": [
+     0.01875,
+     -0.03125,
+     -0.09625
+    ]
+   }
+  },
+  {
+   "op": "move_joint",
+   "bone": "tail_6",
+   "end": "tail",
+   "to": {
+    "at": "hips.head",
+    "offset": [
+     0.02125,
+     -0.028749999999999998,
+     -0.11499999999999999
+    ]
+   }
+  },
+  {
+   "op": "procedural_clip",
+   "kind": "idle",
+   "planted": true
+  },
+  {
+   "op": "procedural_clip",
+   "kind": "walk",
+   "planted": true
+  }
+ ]
+}

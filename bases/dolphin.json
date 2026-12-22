@@ -1,0 +1,1373 @@
+{
+ "type": "dolphin",
+ "aliases": [
+  "bottlenose",
+  "bottlenose_dolphin"
+ ],
+ "description": "a bottlenose dolphin (2.5 m long, 1.1 m to the fin tip; it swims with its belly about 0.25 m above y = 0): sleek grey body with a pale belly, a round melon forehead, a beak with a smiling mouth (lower beak on bone jaw), a blowhole, a hooked dorsal fin on fin_dorsal, flippers on fin_pectoral.L/.R and horizontal flukes on tailfin; fish-template bones spine_1..4 + head; clip swim (up-and-down kick, loops)",
+ "next": "make it act: gestures splash {at:'head.tail'}, bubbles (from the beak), spin {bone:'spine_1', axis:'z'} (a barrel roll), nod, gulp, e.g. {op:'gesture', kind:'bubbles', into:'swim'}. render clip 'swim' to see it.",
+ "height": 1.1,
+ "saved": "2026-11-26T18:47:54.412Z",
+ "from": "tools/bases/small.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "spine_1",
+   "head": [
+    0,
+    0.52,
+    0.62
+   ],
+   "tail": [
+    0,
+    0.52,
+    0.3
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "spine_2",
+   "parent": "spine_1",
+   "head": [
+    0,
+    0.52,
+    0.3
+   ],
+   "tail": [
+    0,
+    0.52,
+    -0.05
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "spine_3",
+   "parent": "spine_2",
+   "head": [
+    0,
+    0.52,
+    -0.05
+   ],
+   "tail": [
+    0,
+    0.52,
+    -0.4
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "spine_4",
+   "parent": "spine_3",
+   "head": [
+    0,
+    0.52,
+    -0.4
+   ],
+   "tail": [
+    0,
+    0.52,
+    -0.95
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "head",
+   "parent": "spine_1",
+   "head": [
+    0,
+    0.52,
+    0.62
+   ],
+   "tail": [
+    0,
+    0.52,
+    1.24
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "jaw",
+   "parent": "head",
+   "head": [
+    0,
+    0.435,
+    0.8
+   ],
+   "tail": [
+    0,
+    0.435,
+    1.25
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "tailfin",
+   "parent": "spine_4",
+   "head": [
+    0,
+    0.52,
+    -0.95
+   ],
+   "tail": [
+    0,
+    0.52,
+    -1.25
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "fin_pectoral.L",
+   "parent": "spine_1",
+   "head": [
+    0.17,
+    0.4,
+    0.45
+   ],
+   "tail": [
+    0.34,
+    0.26,
+    0.28
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "fin_dorsal",
+   "parent": "spine_2",
+   "head": [
+    0,
+    0.76,
+    0.02
+   ],
+   "tail": [
+    0,
+    1.04,
+    -0.26
+   ]
+  },
+  {
+   "op": "settings",
+   "ownership": 5
+  },
+  {
+   "op": "settings",
+   "detail": 0.014,
+   "groupDetail": {
+    "eyes": 0.003
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "body",
+   "kind": "loft",
+   "from": [
+    0,
+    0.52,
+    -0.98
+   ],
+   "to": [
+    0,
+    0.52,
+    0.92
+   ],
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "sections": [
+    [
+     0,
+     0.04,
+     0.055,
+     2,
+     0,
+     0
+    ],
+    [
+     0.17368,
+     0.12,
+     0.15,
+     2,
+     0,
+     0
+    ],
+    [
+     0.41053,
+     0.22,
+     0.25,
+     2,
+     0,
+     0
+    ],
+    [
+     0.67368,
+     0.24,
+     0.26,
+     2,
+     0,
+     0
+    ],
+    [
+     0.88421,
+     0.19,
+     0.2,
+     2,
+     0,
+     0
+    ],
+    [
+     1,
+     0.1,
+     0.12,
+     2,
+     0,
+     -0.02
+    ]
+   ],
+   "bones": [
+    "spine_1",
+    "spine_2",
+    "spine_3",
+    "spine_4",
+    "head"
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.05
+  },
+  {
+   "op": "add_shape",
+   "id": "melon",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "center": [
+    0,
+    0.55,
+    0.76
+   ],
+   "radii": [
+    0.155,
+    0.16,
+    0.19
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.07
+  },
+  {
+   "op": "add_shape",
+   "id": "beak",
+   "kind": "capsule",
+   "bone": "head",
+   "from": [
+    0,
+    0.47500000000000003,
+    0.88
+   ],
+   "to": [
+    0,
+    0.465,
+    1.19
+   ],
+   "radius": [
+    0.07,
+    0.04
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.05
+  },
+  {
+   "op": "add_shape",
+   "id": "lower_beak",
+   "kind": "capsule",
+   "bone": "jaw",
+   "from": [
+    0,
+    0.42000000000000004,
+    0.82
+   ],
+   "to": [
+    0,
+    0.43200000000000005,
+    1.22
+   ],
+   "radius": [
+    0.085,
+    0.038
+   ],
+   "color": "#e4e9ee",
+   "material": "gloss",
+   "blend": 0.04
+  },
+  {
+   "op": "add_shape",
+   "id": "belly",
+   "kind": "ellipsoid",
+   "bone": "spine_2",
+   "mode": "paint",
+   "color": "#e4e9ee",
+   "center": [
+    0,
+    0.30000000000000004,
+    0.15
+   ],
+   "radii": [
+    0.26,
+    0.15,
+    0.95
+   ],
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "mouth",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#243038",
+   "center": [
+    0,
+    0.445,
+    0.98
+   ],
+   "radii": [
+    0.16,
+    0.009,
+    0.3
+   ],
+   "rotation": [
+    9,
+    0,
+    0
+   ],
+   "blend": 0.004
+  },
+  {
+   "op": "add_shape",
+   "id": "eye.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": [
+    0.18105,
+    0.5,
+    0.72
+   ],
+   "radius": 0.026,
+   "color": "#0b0c0e",
+   "material": "gloss",
+   "group": "eyes",
+   "blend": 0.003,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "glint.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": [
+    0.20105,
+    0.512,
+    0.733
+   ],
+   "radius": 0.007,
+   "color": "#ffffff",
+   "material": "gloss",
+   "group": "eyes",
+   "blend": 0.002,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "blowhole",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#243038",
+   "center": [
+    0,
+    0.77,
+    0.58
+   ],
+   "radii": [
+    0.035,
+    0.03,
+    0.015
+   ],
+   "blend": 0.004
+  },
+  {
+   "op": "add_solid",
+   "name": "flipper.L",
+   "kind": "hull",
+   "bone": "fin_pectoral.L",
+   "points": [
+    [
+     0.16,
+     0.42000000000000004,
+     0.52
+    ],
+    [
+     0.16,
+     0.39,
+     0.4
+    ],
+    [
+     0.37,
+     0.24,
+     0.24
+    ],
+    [
+     0.33,
+     0.28,
+     0.32
+    ]
+   ],
+   "radius": 0.016,
+   "segments": 6,
+   "color": "#71879a",
+   "material": "gloss",
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "fluke.L",
+   "kind": "hull",
+   "bone": "tailfin",
+   "points": [
+    [
+     0,
+     0.52,
+     -0.9
+    ],
+    [
+     0.08,
+     0.52,
+     -0.93
+    ],
+    [
+     0.4,
+     0.52,
+     -1.15
+    ],
+    [
+     0.36,
+     0.52,
+     -1.24
+    ],
+    [
+     0.12,
+     0.52,
+     -1.16
+    ],
+    [
+     0,
+     0.52,
+     -1.1
+    ]
+   ],
+   "radius": 0.018,
+   "segments": 6,
+   "color": "#71879a",
+   "material": "gloss",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal0",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    0.72,
+    0.06
+   ],
+   "radii": [
+    0.032,
+    0.05,
+    0.17
+   ],
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal1",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    0.75745,
+    0.0502
+   ],
+   "radii": [
+    0.03071,
+    0.04786,
+    0.15929
+   ],
+   "rotation": [
+    -2.85714,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal2",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    0.79265,
+    0.03796
+   ],
+   "radii": [
+    0.02943,
+    0.04571,
+    0.14857
+   ],
+   "rotation": [
+    -5.71429,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal3",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    0.82561,
+    0.02327
+   ],
+   "radii": [
+    0.02814,
+    0.04357,
+    0.13786
+   ],
+   "rotation": [
+    -8.57143,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal4",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    0.85633,
+    0.00612
+   ],
+   "radii": [
+    0.02686,
+    0.04143,
+    0.12714
+   ],
+   "rotation": [
+    -11.42857,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal5",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    0.8848,
+    -0.01347
+   ],
+   "radii": [
+    0.02557,
+    0.03929,
+    0.11643
+   ],
+   "rotation": [
+    -14.28571,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal6",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    0.91102,
+    -0.03551
+   ],
+   "radii": [
+    0.02429,
+    0.03714,
+    0.10571
+   ],
+   "rotation": [
+    -17.14286,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal7",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    0.935,
+    -0.06
+   ],
+   "radii": [
+    0.023,
+    0.035,
+    0.095
+   ],
+   "rotation": [
+    -20,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal8",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    0.95673,
+    -0.08694
+   ],
+   "radii": [
+    0.02171,
+    0.03286,
+    0.08429
+   ],
+   "rotation": [
+    -22.85714,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal9",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    0.97622,
+    -0.11633
+   ],
+   "radii": [
+    0.02043,
+    0.03071,
+    0.07357
+   ],
+   "rotation": [
+    -25.71429,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal10",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    0.99347,
+    -0.14816
+   ],
+   "radii": [
+    0.01914,
+    0.02857,
+    0.06286
+   ],
+   "rotation": [
+    -28.57143,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal11",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    1.00847,
+    -0.18245
+   ],
+   "radii": [
+    0.01786,
+    0.02643,
+    0.05214
+   ],
+   "rotation": [
+    -31.42857,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal12",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    1.02122,
+    -0.21918
+   ],
+   "radii": [
+    0.01657,
+    0.02429,
+    0.04143
+   ],
+   "rotation": [
+    -34.28571,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal13",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    1.03173,
+    -0.25837
+   ],
+   "radii": [
+    0.01529,
+    0.02214,
+    0.03071
+   ],
+   "rotation": [
+    -37.14286,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "dorsal14",
+   "kind": "ellipsoid",
+   "bone": "fin_dorsal",
+   "center": [
+    0,
+    1.04,
+    -0.3
+   ],
+   "radii": [
+    0.014,
+    0.02,
+    0.02
+   ],
+   "rotation": [
+    -40,
+    0,
+    0
+   ],
+   "color": "#71879a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_clip",
+   "name": "swim",
+   "duration": 1.4,
+   "interp": "smooth",
+   "keys": {
+    "head": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.175,
+      [
+       -2.12132,
+       0,
+       0
+      ]
+     ],
+     [
+      0.35,
+      [
+       -3,
+       0,
+       0
+      ]
+     ],
+     [
+      0.525,
+      [
+       -2.12132,
+       0,
+       0
+      ]
+     ],
+     [
+      0.7,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.875,
+      [
+       2.12132,
+       0,
+       0
+      ]
+     ],
+     [
+      1.05,
+      [
+       3,
+       0,
+       0
+      ]
+     ],
+     [
+      1.225,
+      [
+       2.12132,
+       0,
+       0
+      ]
+     ],
+     [
+      1.4,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "spine_1": [
+     [
+      0,
+      [
+       -1.12928,
+       0,
+       0
+      ]
+     ],
+     [
+      0.175,
+      [
+       0.36868,
+       0,
+       0
+      ]
+     ],
+     [
+      0.35,
+      [
+       1.65067,
+       0,
+       0
+      ]
+     ],
+     [
+      0.525,
+      [
+       1.96573,
+       0,
+       0
+      ]
+     ],
+     [
+      0.7,
+      [
+       1.12928,
+       0,
+       0
+      ]
+     ],
+     [
+      0.875,
+      [
+       -0.36868,
+       0,
+       0
+      ]
+     ],
+     [
+      1.05,
+      [
+       -1.65067,
+       0,
+       0
+      ]
+     ],
+     [
+      1.225,
+      [
+       -1.96573,
+       0,
+       0
+      ]
+     ],
+     [
+      1.4,
+      [
+       -1.12928,
+       0,
+       0
+      ]
+     ]
+    ],
+    "spine_2": [
+     [
+      0,
+      [
+       -4.6602,
+       0,
+       0
+      ]
+     ],
+     [
+      0.175,
+      [
+       -2.01413,
+       0,
+       0
+      ]
+     ],
+     [
+      0.35,
+      [
+       1.81179,
+       0,
+       0
+      ]
+     ],
+     [
+      0.525,
+      [
+       4.57638,
+       0,
+       0
+      ]
+     ],
+     [
+      0.7,
+      [
+       4.6602,
+       0,
+       0
+      ]
+     ],
+     [
+      0.875,
+      [
+       2.01413,
+       0,
+       0
+      ]
+     ],
+     [
+      1.05,
+      [
+       -1.81179,
+       0,
+       0
+      ]
+     ],
+     [
+      1.225,
+      [
+       -4.57638,
+       0,
+       0
+      ]
+     ],
+     [
+      1.4,
+      [
+       -4.6602,
+       0,
+       0
+      ]
+     ]
+    ],
+    "spine_3": [
+     [
+      0,
+      [
+       -8.76463,
+       0,
+       0
+      ]
+     ],
+     [
+      0.175,
+      [
+       -7.64343,
+       0,
+       0
+      ]
+     ],
+     [
+      0.35,
+      [
+       -2.04482,
+       0,
+       0
+      ]
+     ],
+     [
+      0.525,
+      [
+       4.75162,
+       0,
+       0
+      ]
+     ],
+     [
+      0.7,
+      [
+       8.76463,
+       0,
+       0
+      ]
+     ],
+     [
+      0.875,
+      [
+       7.64343,
+       0,
+       0
+      ]
+     ],
+     [
+      1.05,
+      [
+       2.04482,
+       0,
+       0
+      ]
+     ],
+     [
+      1.225,
+      [
+       -4.75162,
+       0,
+       0
+      ]
+     ],
+     [
+      1.4,
+      [
+       -8.76463,
+       0,
+       0
+      ]
+     ]
+    ],
+    "spine_4": [
+     [
+      0,
+      [
+       -8.78102,
+       0,
+       0
+      ]
+     ],
+     [
+      0.175,
+      [
+       -12.98753,
+       0,
+       0
+      ]
+     ],
+     [
+      0.35,
+      [
+       -9.58612,
+       0,
+       0
+      ]
+     ],
+     [
+      0.525,
+      [
+       -0.56929,
+       0,
+       0
+      ]
+     ],
+     [
+      0.7,
+      [
+       8.78102,
+       0,
+       0
+      ]
+     ],
+     [
+      0.875,
+      [
+       12.98753,
+       0,
+       0
+      ]
+     ],
+     [
+      1.05,
+      [
+       9.58612,
+       0,
+       0
+      ]
+     ],
+     [
+      1.225,
+      [
+       0.56929,
+       0,
+       0
+      ]
+     ],
+     [
+      1.4,
+      [
+       -8.78102,
+       0,
+       0
+      ]
+     ]
+    ],
+    "tailfin": [
+     [
+      0,
+      [
+       -2.8224,
+       0,
+       0
+      ]
+     ],
+     [
+      0.175,
+      [
+       -15.99635,
+       0,
+       0
+      ]
+     ],
+     [
+      0.35,
+      [
+       -19.79985,
+       0,
+       0
+      ]
+     ],
+     [
+      0.525,
+      [
+       -12.00487,
+       0,
+       0
+      ]
+     ],
+     [
+      0.7,
+      [
+       2.8224,
+       0,
+       0
+      ]
+     ],
+     [
+      0.875,
+      [
+       15.99635,
+       0,
+       0
+      ]
+     ],
+     [
+      1.05,
+      [
+       19.79985,
+       0,
+       0
+      ]
+     ],
+     [
+      1.225,
+      [
+       12.00487,
+       0,
+       0
+      ]
+     ],
+     [
+      1.4,
+      [
+       -2.8224,
+       0,
+       0
+      ]
+     ]
+    ],
+    "fin_pectoral.L": [
+     [
+      0,
+      [
+       0,
+       0,
+       8.41471
+      ]
+     ],
+     [
+      0.35,
+      [
+       0,
+       0,
+       5.40302
+      ]
+     ],
+     [
+      0.7,
+      [
+       0,
+       0,
+       -8.41471
+      ]
+     ],
+     [
+      1.05,
+      [
+       0,
+       0,
+       -5.40302
+      ]
+     ],
+     [
+      1.4,
+      [
+       0,
+       0,
+       8.41471
+      ]
+     ]
+    ],
+    "fin_pectoral.R": [
+     [
+      0,
+      [
+       0,
+       0,
+       -8.41471
+      ]
+     ],
+     [
+      0.35,
+      [
+       0,
+       0,
+       -5.40302
+      ]
+     ],
+     [
+      0.7,
+      [
+       0,
+       0,
+       8.41471
+      ]
+     ],
+     [
+      1.05,
+      [
+       0,
+       0,
+       5.40302
+      ]
+     ],
+     [
+      1.4,
+      [
+       0,
+       0,
+       -8.41471
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,522 @@
+{
+ "type": "worm",
+ "aliases": [
+  "earthworm",
+  "nightcrawler",
+  "wormy"
+ ],
+ "description": "a pink earthworm (0.2 m long, 0.017 m thick) lying on the ground: serpent bones spine_1..10 with head forward, a raised ring at every segment, a pale saddle (clitellum) near the front, tiny eyes and a smile; clips wriggle (S-wave) and crawl (a hump rolls along it)",
+ "next": "make it act: gestures peristalsis (inches along), slither, nod, look_around, e.g. {op:'gesture', kind:'look_around'}. render to see it.",
+ "height": 0.017,
+ "saved": "2026-11-26T18:44:16.135Z",
+ "from": "tools/bases/small.mjs",
+ "ops": [
+  {
+   "op": "new_skeleton",
+   "template": "serpent",
+   "flesh": true,
+   "params": {
+    "length": 0.2,
+    "segments": 10,
+    "radius": 0.0085,
+    "jaw": false
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:spine_1",
+   "set": {
+    "color": "#e08c86",
+    "material": "gloss",
+    "radius": 0.0085
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:spine_2",
+   "set": {
+    "color": "#e08c86",
+    "material": "gloss",
+    "radius": 0.0085
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:spine_3",
+   "set": {
+    "color": "#e08c86",
+    "material": "gloss",
+    "radius": 0.0085
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:spine_4",
+   "set": {
+    "color": "#e08c86",
+    "material": "gloss",
+    "radius": 0.0085
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:spine_5",
+   "set": {
+    "color": "#e08c86",
+    "material": "gloss",
+    "radius": 0.0085
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:spine_6",
+   "set": {
+    "color": "#e08c86",
+    "material": "gloss",
+    "radius": 0.0085
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:spine_7",
+   "set": {
+    "color": "#e08c86",
+    "material": "gloss",
+    "radius": 0.0085
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:spine_8",
+   "set": {
+    "color": "#e08c86",
+    "material": "gloss",
+    "radius": 0.0085
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:spine_9",
+   "set": {
+    "color": "#e08c86",
+    "material": "gloss",
+    "radius": [
+     0.0074800000000000005,
+     0.0064600000000000005
+    ]
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:spine_10",
+   "set": {
+    "color": "#e08c86",
+    "material": "gloss",
+    "radius": [
+     0.0064600000000000005,
+     0.00544
+    ]
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "head",
+   "set": {
+    "color": "#e08c86",
+    "material": "gloss"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "eye.L",
+   "set": {
+    "radius": 0.0018,
+    "color": "#151010",
+    "material": "gloss"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "eye.R",
+   "set": {
+    "radius": 0.0018,
+    "color": "#151010",
+    "material": "gloss"
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "ring0",
+   "kind": "torus",
+   "bone": "spine_1",
+   "center": "spine_1@0",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring1",
+   "kind": "torus",
+   "bone": "spine_1",
+   "center": "spine_1@0.5",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring2",
+   "kind": "torus",
+   "bone": "spine_2",
+   "center": "spine_2@0",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring3",
+   "kind": "torus",
+   "bone": "spine_2",
+   "center": "spine_2@0.5",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring4",
+   "kind": "torus",
+   "bone": "spine_3",
+   "center": "spine_3@0",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring5",
+   "kind": "torus",
+   "bone": "spine_3",
+   "center": "spine_3@0.5",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring6",
+   "kind": "torus",
+   "bone": "spine_4",
+   "center": "spine_4@0",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring7",
+   "kind": "torus",
+   "bone": "spine_4",
+   "center": "spine_4@0.5",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring8",
+   "kind": "torus",
+   "bone": "spine_5",
+   "center": "spine_5@0",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring9",
+   "kind": "torus",
+   "bone": "spine_5",
+   "center": "spine_5@0.5",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring10",
+   "kind": "torus",
+   "bone": "spine_6",
+   "center": "spine_6@0",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring11",
+   "kind": "torus",
+   "bone": "spine_6",
+   "center": "spine_6@0.5",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring12",
+   "kind": "torus",
+   "bone": "spine_7",
+   "center": "spine_7@0",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring13",
+   "kind": "torus",
+   "bone": "spine_7",
+   "center": "spine_7@0.5",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring14",
+   "kind": "torus",
+   "bone": "spine_8",
+   "center": "spine_8@0",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring15",
+   "kind": "torus",
+   "bone": "spine_8",
+   "center": "spine_8@0.5",
+   "radius": 0.00833,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring16",
+   "kind": "torus",
+   "bone": "spine_9",
+   "center": "spine_9@0",
+   "radius": 0.00733,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring17",
+   "kind": "torus",
+   "bone": "spine_9",
+   "center": "spine_9@0.5",
+   "radius": 0.00733,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "ring18",
+   "kind": "torus",
+   "bone": "spine_10",
+   "center": "spine_10@0",
+   "radius": 0.00633,
+   "thickness": 0.00119,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "color": "#c8706b",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "settings",
+   "detail": 0.0011
+  },
+  {
+   "op": "add_shape",
+   "id": "saddle",
+   "kind": "capsule",
+   "bone": "spine_3",
+   "from": "spine_2@0.5",
+   "to": "spine_3@0.9",
+   "radius": 0.01037,
+   "color": "#f2b49a",
+   "material": "gloss",
+   "blend": 0.003
+  },
+  {
+   "op": "add_shape",
+   "id": "smile",
+   "kind": "torus",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#7a2f2c",
+   "center": {
+    "at": "head@0.75",
+    "offset": [
+     0,
+     -0.0018,
+     0.003
+    ]
+   },
+   "radius": 0.0042,
+   "thickness": 0.0008,
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "blend": 0.0005
+  },
+  {
+   "op": "procedural_clip",
+   "kind": "slither",
+   "name": "wriggle",
+   "amount": 0.8
+  },
+  {
+   "op": "gesture",
+   "kind": "peristalsis",
+   "name": "crawl"
+  }
+ ]
+}

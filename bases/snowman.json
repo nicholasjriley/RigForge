@@ -1,0 +1,1006 @@
+{
+ "type": "snowman",
+ "aliases": [
+  "snow_man",
+  "frosty_snowman",
+  "snow_figure"
+ ],
+ "description": "a snowman (1.6 m): three snowballs on bones hips / chest / head, coal eyes, smile and buttons, a carrot nose, stick arms with twig fingers on bones upperArm/lowerArm/hand.L/R, a red striped scarf and a black top hat with a red band on bone hat; clip idle (sways, looks about)",
+ "next": "make it act: gestures wave {into:'idle'}, tip_hat, falling_leaves {style:'snow', from:[0,2.3,0], radius:1.1, into:'idle'} (snow falls round it), look_around, nod, shiver, e.g. {op:'gesture', kind:'wave', side:'L'}; recolour the scarf with edit_shape {id:'scarf', set:{color}} (scarf, scarf_tail). render to see it.",
+ "height": 1.6,
+ "saved": "2026-12-19T18:26:44.245Z",
+ "from": "tools/bases/fantasy.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "hips",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.55,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "chest",
+   "parent": "hips",
+   "head": [
+    0,
+    0.55,
+    0
+   ],
+   "tail": [
+    0,
+    0.98,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "neck",
+   "parent": "chest",
+   "head": [
+    0,
+    0.98,
+    0
+   ],
+   "tail": [
+    0,
+    1.04,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "head",
+   "parent": "neck",
+   "head": [
+    0,
+    1.04,
+    0
+   ],
+   "tail": [
+    0,
+    1.34,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "hat",
+   "parent": "head",
+   "head": [
+    0,
+    1.3,
+    0
+   ],
+   "tail": [
+    0,
+    1.6,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "shoulder.L",
+   "parent": "chest",
+   "head": [
+    0.05,
+    0.85,
+    0
+   ],
+   "tail": [
+    0.17,
+    0.86,
+    0
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "upperArm.L",
+   "parent": "shoulder.L",
+   "head": [
+    0.17,
+    0.86,
+    0
+   ],
+   "tail": [
+    0.4,
+    0.92,
+    0
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "lowerArm.L",
+   "parent": "upperArm.L",
+   "head": [
+    0.4,
+    0.92,
+    0
+   ],
+   "tail": [
+    0.6,
+    1.02,
+    0.03
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "hand.L",
+   "parent": "lowerArm.L",
+   "head": [
+    0.6,
+    1.02,
+    0.03
+   ],
+   "tail": [
+    0.68,
+    1.08,
+    0.04
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "ball_bottom",
+   "kind": "ellipsoid",
+   "center": [
+    0,
+    0.29,
+    0
+   ],
+   "radii": [
+    0.34,
+    0.29,
+    0.33
+   ],
+   "bone": "hips",
+   "color": "#f6f9fc",
+   "material": "matte",
+   "blend": 0.05,
+   "displace": {
+    "amp": 0.006,
+    "scale": 0.05,
+    "seed": 1
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "ball_middle",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.75,
+    0
+   ],
+   "radius": 0.24,
+   "bone": "chest",
+   "color": "#f6f9fc",
+   "material": "matte",
+   "blend": 0.05,
+   "displace": {
+    "amp": 0.005,
+    "scale": 0.05,
+    "seed": 2
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "ball_head",
+   "kind": "sphere",
+   "center": [
+    0,
+    1.15,
+    0
+   ],
+   "radius": 0.17,
+   "bone": "head",
+   "color": "#f6f9fc",
+   "material": "matte",
+   "blend": 0.04,
+   "displace": {
+    "amp": 0.004,
+    "scale": 0.04,
+    "seed": 3
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "eye.R",
+   "kind": "sphere",
+   "center": [
+    -0.06,
+    1.2,
+    0.152
+   ],
+   "radius": 0.028,
+   "bone": "head",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.004
+  },
+  {
+   "op": "add_shape",
+   "id": "eye.L",
+   "kind": "sphere",
+   "center": [
+    0.06,
+    1.2,
+    0.152
+   ],
+   "radius": 0.028,
+   "bone": "head",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.004
+  },
+  {
+   "op": "add_shape",
+   "id": "smile1",
+   "kind": "sphere",
+   "center": [
+    -0.072,
+    1.127,
+    0.1483
+   ],
+   "radius": 0.016,
+   "bone": "head",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.003
+  },
+  {
+   "op": "add_shape",
+   "id": "smile2",
+   "kind": "sphere",
+   "center": [
+    -0.036,
+    1.103,
+    0.1554
+   ],
+   "radius": 0.016,
+   "bone": "head",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.003
+  },
+  {
+   "op": "add_shape",
+   "id": "smile3",
+   "kind": "sphere",
+   "center": [
+    0,
+    1.095,
+    0.1569
+   ],
+   "radius": 0.016,
+   "bone": "head",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.003
+  },
+  {
+   "op": "add_shape",
+   "id": "smile4",
+   "kind": "sphere",
+   "center": [
+    0.036,
+    1.103,
+    0.1554
+   ],
+   "radius": 0.016,
+   "bone": "head",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.003
+  },
+  {
+   "op": "add_shape",
+   "id": "smile5",
+   "kind": "sphere",
+   "center": [
+    0.072,
+    1.127,
+    0.1483
+   ],
+   "radius": 0.016,
+   "bone": "head",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.003
+  },
+  {
+   "op": "add_shape",
+   "id": "nose",
+   "kind": "cone",
+   "from": [
+    0,
+    1.16,
+    0.15
+   ],
+   "to": [
+    0.01,
+    1.14,
+    0.33
+   ],
+   "radius": 0.028,
+   "tipRadius": 0.006,
+   "bone": "head",
+   "group": "carrot",
+   "color": "#f07a1a",
+   "material": "matte",
+   "blend": 0.005
+  },
+  {
+   "op": "add_shape",
+   "id": "button1",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.85,
+    0.215
+   ],
+   "radius": 0.026,
+   "bone": "chest",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.004
+  },
+  {
+   "op": "add_shape",
+   "id": "button2",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.74,
+    0.24
+   ],
+   "radius": 0.026,
+   "bone": "chest",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.004
+  },
+  {
+   "op": "add_shape",
+   "id": "button3",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.63,
+    0.225
+   ],
+   "radius": 0.026,
+   "bone": "chest",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.004
+  },
+  {
+   "op": "add_shape",
+   "id": "button4",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.42,
+    0.315
+   ],
+   "radius": 0.026,
+   "bone": "hips",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.004
+  },
+  {
+   "op": "add_shape",
+   "id": "button5",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.27,
+    0.33
+   ],
+   "radius": 0.026,
+   "bone": "hips",
+   "group": "coal",
+   "color": "#1c1c1e",
+   "material": "matte",
+   "blend": 0.004
+  },
+  {
+   "op": "add_shape",
+   "id": "stick_upper.L",
+   "kind": "capsule",
+   "from": {
+    "at": "upperArm.L.head",
+    "offset": [
+     -0.04,
+     0,
+     0
+    ]
+   },
+   "to": "upperArm.L.tail",
+   "radius": [
+    0.02,
+    0.017
+   ],
+   "bone": "upperArm.L",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "stick_lower.L",
+   "kind": "capsule",
+   "from": "lowerArm.L.head",
+   "to": "lowerArm.L.tail",
+   "radius": [
+    0.017,
+    0.014
+   ],
+   "bone": "lowerArm.L",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "twig1.L",
+   "kind": "capsule",
+   "from": "hand.L.head",
+   "to": {
+    "at": "hand.L.head",
+    "offset": [
+     0.1,
+     0.07,
+     0.01
+    ]
+   },
+   "radius": [
+    0.013,
+    0.009
+   ],
+   "bone": "hand.L",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.006
+  },
+  {
+   "op": "add_shape",
+   "id": "twig2.L",
+   "kind": "capsule",
+   "from": "hand.L.head",
+   "to": {
+    "at": "hand.L.head",
+    "offset": [
+     0.07,
+     0.11,
+     0.03
+    ]
+   },
+   "radius": [
+    0.013,
+    0.009
+   ],
+   "bone": "hand.L",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.006
+  },
+  {
+   "op": "add_shape",
+   "id": "twig3.L",
+   "kind": "capsule",
+   "from": "hand.L.head",
+   "to": {
+    "at": "hand.L.head",
+    "offset": [
+     0.11,
+     0.02,
+     -0.02
+    ]
+   },
+   "radius": [
+    0.013,
+    0.009
+   ],
+   "bone": "hand.L",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.006
+  },
+  {
+   "op": "add_shape",
+   "id": "elbow_twig.L",
+   "kind": "capsule",
+   "from": "upperArm.L@0.6",
+   "to": {
+    "at": "upperArm.L@0.6",
+    "offset": [
+     0.05,
+     0.08,
+     -0.01
+    ]
+   },
+   "radius": [
+    0.012,
+    0.009
+   ],
+   "bone": "upperArm.L",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.006
+  },
+  {
+   "op": "add_shape",
+   "id": "stick_upper.R",
+   "kind": "capsule",
+   "from": {
+    "at": "upperArm.R.head",
+    "offset": [
+     0.04,
+     0,
+     0
+    ]
+   },
+   "to": "upperArm.R.tail",
+   "radius": [
+    0.02,
+    0.017
+   ],
+   "bone": "upperArm.R",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "stick_lower.R",
+   "kind": "capsule",
+   "from": "lowerArm.R.head",
+   "to": "lowerArm.R.tail",
+   "radius": [
+    0.017,
+    0.014
+   ],
+   "bone": "lowerArm.R",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "twig1.R",
+   "kind": "capsule",
+   "from": "hand.R.head",
+   "to": {
+    "at": "hand.R.head",
+    "offset": [
+     -0.1,
+     0.07,
+     0.01
+    ]
+   },
+   "radius": [
+    0.013,
+    0.009
+   ],
+   "bone": "hand.R",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.006
+  },
+  {
+   "op": "add_shape",
+   "id": "twig2.R",
+   "kind": "capsule",
+   "from": "hand.R.head",
+   "to": {
+    "at": "hand.R.head",
+    "offset": [
+     -0.07,
+     0.11,
+     0.03
+    ]
+   },
+   "radius": [
+    0.013,
+    0.009
+   ],
+   "bone": "hand.R",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.006
+  },
+  {
+   "op": "add_shape",
+   "id": "twig3.R",
+   "kind": "capsule",
+   "from": "hand.R.head",
+   "to": {
+    "at": "hand.R.head",
+    "offset": [
+     -0.11,
+     0.02,
+     -0.02
+    ]
+   },
+   "radius": [
+    0.013,
+    0.009
+   ],
+   "bone": "hand.R",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.006
+  },
+  {
+   "op": "add_shape",
+   "id": "elbow_twig.R",
+   "kind": "capsule",
+   "from": "upperArm.R@0.6",
+   "to": {
+    "at": "upperArm.R@0.6",
+    "offset": [
+     -0.05,
+     0.08,
+     -0.01
+    ]
+   },
+   "radius": [
+    0.012,
+    0.009
+   ],
+   "bone": "upperArm.R",
+   "group": "sticks",
+   "color": "#6b4a2b",
+   "material": "wood",
+   "blend": 0.006
+  },
+  {
+   "op": "add_shape",
+   "id": "scarf",
+   "kind": "torus",
+   "center": [
+    0,
+    1,
+    0
+   ],
+   "radius": 0.135,
+   "thickness": 0.045,
+   "bone": "neck",
+   "group": "scarf",
+   "color": "#d2302f",
+   "material": "cloth",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "scarf_tail",
+   "kind": "loft",
+   "from": [
+    0.09,
+    1,
+    0.13
+   ],
+   "to": [
+    0.13,
+    0.72,
+    0.25
+   ],
+   "front": [
+    0,
+    0.2,
+    1
+   ],
+   "sections": [
+    [
+     0,
+     0.055,
+     0.02
+    ],
+    [
+     0.8,
+     0.06,
+     0.02
+    ],
+    [
+     1,
+     0.062,
+     0.018
+    ]
+   ],
+   "bone": "chest",
+   "group": "scarf",
+   "color": "#d2302f",
+   "material": "cloth",
+   "blend": 0.015
+  },
+  {
+   "op": "add_shape",
+   "id": "scarf_stripe1",
+   "kind": "box",
+   "mode": "paint",
+   "center": [
+    0.125,
+    0.76,
+    0.235
+   ],
+   "size": [
+    0.16,
+    0.014,
+    0.1
+   ],
+   "group": "scarf",
+   "color": "#f4e9d8",
+   "material": "cloth"
+  },
+  {
+   "op": "add_shape",
+   "id": "scarf_stripe2",
+   "kind": "box",
+   "mode": "paint",
+   "center": [
+    0.125,
+    0.8,
+    0.235
+   ],
+   "size": [
+    0.16,
+    0.014,
+    0.1
+   ],
+   "group": "scarf",
+   "color": "#f4e9d8",
+   "material": "cloth"
+  },
+  {
+   "op": "add_shape",
+   "id": "hat_brim",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.29,
+    0
+   ],
+   "to": [
+    0,
+    1.31,
+    0
+   ],
+   "radius": 0.2,
+   "rounding": 0.006,
+   "bone": "hat",
+   "group": "hat",
+   "color": "#1f1f24",
+   "material": "cloth",
+   "blend": 0.005
+  },
+  {
+   "op": "add_shape",
+   "id": "hat_crown",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.3,
+    0
+   ],
+   "to": [
+    0,
+    1.58,
+    0
+   ],
+   "radius": 0.125,
+   "rounding": 0.01,
+   "bone": "hat",
+   "group": "hat",
+   "color": "#1f1f24",
+   "material": "cloth",
+   "blend": 0.005
+  },
+  {
+   "op": "add_shape",
+   "id": "hat_band",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.315,
+    0
+   ],
+   "to": [
+    0,
+    1.365,
+    0
+   ],
+   "radius": 0.131,
+   "bone": "hat",
+   "group": "hatband",
+   "color": "#d2302f",
+   "material": "cloth",
+   "blend": 0.002
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 3,
+   "interp": "smooth",
+   "keys": {
+    "chest": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.75,
+      [
+       0,
+       0,
+       2
+      ]
+     ],
+     [
+      1.5,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      2.25,
+      [
+       0,
+       0,
+       -2
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "head": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.9,
+      [
+       3,
+       4,
+       -2
+      ]
+     ],
+     [
+      1.8,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      2.6,
+      [
+       2,
+       -4,
+       2
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "upperArm.L": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       0,
+       0,
+       6
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "upperArm.R": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       0,
+       0,
+       -6
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "op": "settings",
+   "unfold": true,
+   "groupTris": {
+    "sticks": 1600
+   }
+  }
+ ]
+}

@@ -1,0 +1,379 @@
+{
+ "type": "candle",
+ "aliases": [
+  "taper",
+  "chamberstick",
+  "candlestick"
+ ],
+ "description": "a lit wax candle (0.2 m) in a brass chamberstick with a finger ring, wax drips down its side; the flame sits on bone wick; clip flicker (a calm candle flame, loops)",
+ "next": "make it act: gestures smoke {from:'wick.tail', color:'#e8e8ee'} (blown out wisp), drip {from:{at:'candle@0.6', offset:[0.022,0,0]}, color:'#f2e4c4'} (wax), flame {style:'gas', color:'#4cff6a'} (witch fire), sparkle {at:'wick.tail'}. render clip 'flicker' to see it.",
+ "height": 0.2,
+ "saved": "2026-11-26T17:32:51.555Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "candle",
+   "head": [
+    0,
+    0.02,
+    0
+   ],
+   "tail": [
+    0,
+    0.152,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "wick",
+   "head": [
+    0,
+    0.152,
+    0
+   ],
+   "tail": [
+    0,
+    0.168,
+    0
+   ],
+   "parent": "candle"
+  },
+  {
+   "op": "add_solid",
+   "name": "dish",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.072,
+     0
+    ],
+    [
+     0.08,
+     0.008
+    ],
+    [
+     0.082,
+     0.018
+    ],
+    [
+     0.075,
+     0.02
+    ],
+    [
+     0.07,
+     0.011
+    ],
+    [
+     0.032,
+     0.009
+    ],
+    [
+     0.03,
+     0.032
+    ],
+    [
+     0.024,
+     0.034
+    ],
+    [
+     0,
+     0.034
+    ]
+   ],
+   "bone": "root",
+   "color": "#c08a3e",
+   "material": "gold",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "finger_ring",
+   "kind": "revolve",
+   "from": [
+    0.088,
+    0.016,
+    0
+   ],
+   "to": [
+    0.088,
+    0.016,
+    0.1
+   ],
+   "profile": [
+    [
+     0.0225,
+     0
+    ],
+    [
+     0.0214,
+     0.0032
+    ],
+    [
+     0.0187,
+     0.0052
+    ],
+    [
+     0.0153,
+     0.0052
+    ],
+    [
+     0.0126,
+     0.0032
+    ],
+    [
+     0.0115,
+     0
+    ],
+    [
+     0.0126,
+     -0.0032
+    ],
+    [
+     0.0153,
+     -0.0052
+    ],
+    [
+     0.0187,
+     -0.0052
+    ],
+    [
+     0.0214,
+     -0.0032
+    ]
+   ],
+   "bone": "root",
+   "color": "#c08a3e",
+   "material": "gold",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "finger_ring_cut",
+   "kind": "box",
+   "center": [
+    0.061,
+    0.016,
+    0
+   ],
+   "size": [
+    0.054,
+    0.054,
+    0.054
+   ],
+   "bone": "root"
+  },
+  {
+   "op": "boolean",
+   "target": "finger_ring",
+   "tool": "finger_ring_cut",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "wax",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0.03
+    ],
+    [
+     0.022,
+     0.03
+    ],
+    [
+     0.022,
+     0.148
+    ],
+    [
+     0.019,
+     0.154
+    ],
+    [
+     0.008,
+     0.149
+    ],
+    [
+     0,
+     0.149
+    ]
+   ],
+   "bone": "candle",
+   "color": "#f2e4c4",
+   "material": "matte",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "drip_1",
+   "kind": "hull",
+   "points": [
+    [
+     0.0193,
+     0.146,
+     0.0082
+    ],
+    [
+     0.0193,
+     0.111,
+     0.0082
+    ]
+   ],
+   "bone": "candle",
+   "color": "#f2e4c4",
+   "material": "matte",
+   "radius": 0.0055,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "drip_2",
+   "kind": "hull",
+   "points": [
+    [
+     -0.014,
+     0.146,
+     0.0157
+    ],
+    [
+     -0.014,
+     0.096,
+     0.0157
+    ]
+   ],
+   "bone": "candle",
+   "color": "#f2e4c4",
+   "material": "matte",
+   "radius": 0.004999999999999999,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "drip_3",
+   "kind": "hull",
+   "points": [
+    [
+     -0.0121,
+     0.146,
+     -0.0172
+    ],
+    [
+     -0.0121,
+     0.118,
+     -0.0172
+    ]
+   ],
+   "bone": "candle",
+   "color": "#f2e4c4",
+   "material": "matte",
+   "radius": 0.0045,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "wax_pool",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0.03
+    ],
+    [
+     0.03,
+     0.03
+    ],
+    [
+     0.028,
+     0.036
+    ],
+    [
+     0,
+     0.036
+    ]
+   ],
+   "bone": "candle",
+   "color": "#f2e4c4",
+   "material": "matte",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "wick_thread",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.148,
+    0
+   ],
+   "to": [
+    0,
+    0.163,
+    0
+   ],
+   "radius": 0.0025,
+   "bone": "wick",
+   "color": "#2a2320",
+   "material": "matte",
+   "segments": 6
+  },
+  {
+   "op": "gesture",
+   "kind": "flame",
+   "name": "flicker",
+   "style": "calm",
+   "size": 0.01,
+   "height": 0.04
+  }
+ ]
+}

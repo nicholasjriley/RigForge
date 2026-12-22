@@ -1,0 +1,97 @@
+<!doctype html>
+<!-- &poses=clip@t;clip@t: side views of exactly those poses instead of the gait / attack tiles. A name with a '/' is a URL
+     (label = its file name): compare a build in out/ with the shipped copy in one sheet. -->
+<!-- Head-and-neck contact sheet for birds, from GLBs: one row per bird, tiles = side, front, top (bind pose) and the
+     side view at the lowest head point of its attack / jab / peck clip, each framed on the neck + head + bill skin.
+     ?base=<url prefix of the GLBs>&names=a,b,c[&report=<neckbeak json url>][&title=...][&tile=240]
+     Sets window.done when drawn (tools/shot.mjs in gearfall, or any headless capture). Served from a folder that
+     also serves rig-forge's node_modules at /rig-forge/node_modules (see the importmap). -->
+<html><head><meta charset="utf-8"><title>neck + beak sheet</title>
+<style>body{margin:0;background:#1d2128;color:#dfe3ea;font:13px system-ui,sans-serif}h1{font-size:16px;margin:8px 10px}
+.row{display:flex;align-items:stretch;border-top:1px solid #333a45}.lab{width:190px;padding:6px 8px;box-sizing:border-box}
+.lab b{font-size:14px}.lab .v{margin-top:4px;font-size:11px;line-height:1.35;color:#ffb36b}.lab .ok{color:#8fd694}
+.cell{position:relative}.cell span{position:absolute;left:4px;top:2px;font-size:10px;color:#9aa4b2}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/rig-forge/node_modules/three/build/three.module.js","three/addons/":"/rig-forge/node_modules/three/examples/jsm/"}}</script>
+</head><body><h1 id="title"></h1><div id="rows"></div>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+const q = new URLSearchParams(location.search), base = q.get('base') || '/gearfall/assets/units/', names = (q.get('names') || '').split(',').filter(Boolean), T = +(q.get('tile') || 240);
+document.getElementById('title').textContent = q.get('title') || 'necks and beaks';
+const report = q.get('report') ? await (await fetch(q.get('report'))).json().catch(() => ({})) : {};
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(T, T); renderer.outputColorSpace = THREE.SRGBColorSpace;
+const loader = new GLTFLoader();
+const VIEWS = [['side', [1, 0, 0], [0, 1, 0]], ['front', [0, 0, 1], [0, 1, 0]], ['top', [0, 1, 0], [0, 0, 1]]];
+const PICK = /^(attack|jab|stab|strike|peck)/;
+function skinBox(root, want) { // box of the skinned vertices owned by bones matching `want`, plus parts named bill/jaw
+  const box = new THREE.Box3(), v = new THREE.Vector3();
+  root.updateMatrixWorld(true);
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const pos = o.geometry.attributes.position, si = o.geometry.attributes.skinIndex, sw = o.geometry.attributes.skinWeight;
+    const bill = /bill|jaw|beak|mandible/i.test(o.name) || /bill|jaw|beak/i.test(o.parent?.name || '');
+    for (let i = 0; i < pos.count; i++) {
+      let ok = bill;
+      if (!ok && o.isSkinnedMesh && si) { let w = 0, j = -1; for (let k = 0; k < 4; k++) if (sw.getComponent(i, k) > w) { w = sw.getComponent(i, k); j = si.getComponent(i, k); } ok = j >= 0 && want.test(o.skeleton.bones[j].name); }
+      if (!ok) continue;
+      if (o.isSkinnedMesh) o.getVertexPosition(i, v).applyMatrix4(o.matrixWorld); else v.fromBufferAttribute(pos, i).applyMatrix4(o.matrixWorld);
+      box.expandByPoint(v);
+    }
+  });
+  return box;
+}
+function shot(scene, box, dir, up) {
+  const c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3()), r = Math.max(s.x, s.y, s.z) * 0.62 + 1e-3;
+  const cam = new THREE.OrthographicCamera(-r, r, r, -r, 0.01, 200);
+  cam.position.copy(c).addScaledVector(new THREE.Vector3(...dir), 50); cam.up.set(...up); cam.lookAt(c);
+  renderer.render(scene, cam);
+  const out = document.createElement('canvas'); out.width = T; out.height = T; out.getContext('2d').drawImage(renderer.domElement, 0, 0);
+  return out;
+}
+const rows = document.getElementById('rows');
+for (const name of names) {
+  const row = document.createElement('div'); row.className = 'row';
+  const lab = document.createElement('div'); lab.className = 'lab';
+  const R = report[name] || report[name.split('/').pop().replace(/\.glb$/, '')];
+  lab.innerHTML = `<b>${name}</b>` + (R ? (R.ok && !R.fails.length ? '<div class="v ok">PASS</div>' : R.ok ? `<div class="v ok">PASS</div><div class="v">${R.fails.map((f) => `~${f.code} ${typeof f.value === 'number' ? f.value : ''} @${f.at}`).join('<br>')}</div>` : `<div class="v">${R.fails.map((f) => `${f.severity === 'warn' ? '~' : ''}${f.code} ${typeof f.value === 'number' ? f.value : ''} @${f.at}`).join('<br>')}</div>`) : '');
+  row.appendChild(lab); rows.appendChild(row);
+  let gltf;
+  try { gltf = await loader.loadAsync(name.includes('/') ? name : base + name + '.glb'); } catch (e) { lab.innerHTML += `<div class="v">load failed</div>`; continue; }
+  const scene = new THREE.Scene(); scene.background = new THREE.Color('#2a303a');
+  scene.add(new THREE.HemisphereLight('#ffffff', '#445', 1.6)); const d = new THREE.DirectionalLight('#fff', 1.8); d.position.set(3, 5, 4); scene.add(d);
+  scene.add(gltf.scene);
+  gltf.scene.traverse((o) => { if (o.isMesh) o.frustumCulled = false; });
+  const rest = []; gltf.scene.traverse((o) => rest.push([o, o.position.clone(), o.quaternion.clone(), o.scale.clone()]));
+  const reset = () => { for (const [o, p, r, sc] of rest) { o.position.copy(p); o.quaternion.copy(r); o.scale.copy(sc); } gltf.scene.updateMatrixWorld(true); };
+  const want = /^(neck_\d+|head|jaw|crest|throat)$/;
+  const box = skinBox(gltf.scene, want);
+  const tiles = VIEWS.map(([lbl, dir, up]) => [lbl, shot(scene, box, dir, up)]);
+  // the clip pose with the head lowest
+  const POSES = q.get('poses') ? q.get('poses').split(';').map((x) => x.split('@')) : null;
+  if (POSES) for (const [cn, ct] of POSES) {
+    reset(); const c = gltf.animations.find((a) => a.name === cn); if (!c) continue;
+    const mixer = new THREE.AnimationMixer(gltf.scene); mixer.clipAction(c).play(); mixer.setTime(+ct); gltf.scene.updateMatrixWorld(true);
+    tiles.push([`${cn} ${ct}s`, shot(scene, skinBox(gltf.scene, want), [1, 0, 0], [0, 1, 0])]);
+    mixer.stopAllAction(); mixer.uncacheRoot(gltf.scene);
+  }
+  const gait = POSES ? null : gltf.animations.find((a) => /^(walk|run|waddle|hop|gait|stride|swim)/.test(a.name));
+  if (gait) {
+    const mixer = new THREE.AnimationMixer(gltf.scene); mixer.clipAction(gait).play(); mixer.setTime(gait.duration * 0.3); gltf.scene.updateMatrixWorld(true);
+    tiles.push([`${gait.name} ${(gait.duration * 0.3).toFixed(2)}s`, shot(scene, skinBox(gltf.scene, want), [1, 0, 0], [0, 1, 0])]);
+    mixer.stopAllAction(); mixer.uncacheRoot(gltf.scene);
+  }
+  reset();
+  const clip = POSES ? null : gltf.animations.find((a) => PICK.test(a.name));
+  if (clip) {
+    const mixer = new THREE.AnimationMixer(gltf.scene), act = mixer.clipAction(clip); act.play();
+    const head = gltf.scene.getObjectByName('head'); let best = 0, by = Infinity; const v = new THREE.Vector3();
+    for (let k = 0; k <= 12; k++) { mixer.setTime((clip.duration * k) / 12); gltf.scene.updateMatrixWorld(true); head.getWorldPosition(v); if (v.y < by) { by = v.y; best = (clip.duration * k) / 12; } }
+    mixer.setTime(best); gltf.scene.updateMatrixWorld(true);
+    tiles.push([`${clip.name} ${best.toFixed(2)}s`, shot(scene, skinBox(gltf.scene, want), [1, 0, 0], [0, 1, 0])]);
+  }
+  for (const [lbl, cv] of tiles) { const cell = document.createElement('div'); cell.className = 'cell'; cell.appendChild(cv); const s = document.createElement('span'); s.textContent = lbl; cell.appendChild(s); row.appendChild(cell); }
+  gltf.scene.traverse((o) => { if (o.isMesh) { o.geometry.dispose(); [].concat(o.material).forEach((m) => { for (const k in m) if (m[k]?.isTexture) m[k].dispose(); m.dispose(); }); } });
+}
+window.done = true;
+</script></body></html>

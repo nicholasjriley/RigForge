@@ -1,0 +1,1441 @@
+{
+ "type": "windmill",
+ "aliases": [
+  "wind_mill",
+  "grain_mill",
+  "tower_mill"
+ ],
+ "description": "a country windmill (8 m to the top sail): a tapered octagonal cream tower on a stone plinth with a door, windows and trim bands, a red-brown domed cap on bone cap (hinge y, turns it into the wind), four lattice sails with cloth on a hub on bone sails (hinge z, at the front +z); clip turn (the sails go round once every 6 s, loops)",
+ "next": "make it act: gestures spin {bone:'sails', axis:'z', period:2, reverse:true} (a strong wind), rotor_spin {rotors:['sails'], mode:'spinup'}, fireflies {at:'tower.mid', radius:3}, falling_leaves {from:[0,7,0], style:'snow', radius:3}, flag {pole:'cap'}. render clip 'turn' to see it.",
+ "height": 8,
+ "saved": "2026-11-26T18:07:35.694Z",
+ "from": "tools/bases/scenery.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "tower",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    5.3,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "cap",
+   "head": [
+    0,
+    5.3,
+    0
+   ],
+   "tail": [
+    0,
+    6.5,
+    0
+   ],
+   "parent": "tower"
+  },
+  {
+   "op": "set_joint",
+   "bone": "cap",
+   "type": "hinge",
+   "axis": "y",
+   "min": -180,
+   "max": 180
+  },
+  {
+   "op": "add_bone",
+   "name": "sails",
+   "head": [
+    0,
+    5.6,
+    1.7
+   ],
+   "tail": [
+    0,
+    5.6,
+    2.15
+   ],
+   "parent": "cap"
+  },
+  {
+   "op": "set_joint",
+   "bone": "sails",
+   "type": "hinge",
+   "axis": "z",
+   "min": -100000,
+   "max": 100000
+  },
+  {
+   "op": "add_solid",
+   "name": "plinth",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.35,
+    0
+   ],
+   "radius": 1.62,
+   "bone": "tower",
+   "color": "#7e7f7c",
+   "material": "stone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tower_body",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0.3
+    ],
+    [
+     1.5,
+     0.3
+    ],
+    [
+     0.98,
+     5.35
+    ],
+    [
+     0,
+     5.35
+    ]
+   ],
+   "bone": "tower",
+   "color": "#efe6d2",
+   "material": "paint",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "band_1",
+   "kind": "cone",
+   "from": [
+    0,
+    1.8,
+    0
+   ],
+   "to": [
+    0,
+    1.92,
+    0
+   ],
+   "radius": 1.3755,
+   "tipRadius": 1.3655,
+   "bone": "tower",
+   "color": "#b9a98a",
+   "material": "paint",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "band_2",
+   "kind": "cone",
+   "from": [
+    0,
+    3.6,
+    0
+   ],
+   "to": [
+    0,
+    3.72,
+    0
+   ],
+   "radius": 1.1902,
+   "tipRadius": 1.1802,
+   "bone": "tower",
+   "color": "#b9a98a",
+   "material": "paint",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "door",
+   "kind": "box",
+   "center": [
+    0,
+    0.95,
+    1.36
+   ],
+   "size": [
+    0.75,
+    1.3,
+    0.16
+   ],
+   "bone": "tower",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "door_frame",
+   "kind": "box",
+   "center": [
+    0,
+    1,
+    1.33
+   ],
+   "size": [
+    0.92,
+    1.45,
+    0.12
+   ],
+   "bone": "tower",
+   "color": "#c8b892",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "window_1",
+   "kind": "box",
+   "center": [
+    0,
+    2.75,
+    1.1729
+   ],
+   "size": [
+    0.5,
+    0.62,
+    0.14
+   ],
+   "bone": "tower",
+   "color": "#c8b892",
+   "material": "paint",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "window_glass_1",
+   "kind": "box",
+   "center": [
+    0,
+    2.75,
+    1.2029
+   ],
+   "size": [
+    0.36,
+    0.48,
+    0.12
+   ],
+   "bone": "tower",
+   "color": "#2e3a48",
+   "material": "gloss",
+   "emissive": "#ffcf7a",
+   "glow": 0.25,
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "window_2",
+   "kind": "box",
+   "center": [
+    0,
+    4.3,
+    1.0228
+   ],
+   "size": [
+    0.5,
+    0.62,
+    0.14
+   ],
+   "bone": "tower",
+   "color": "#c8b892",
+   "material": "paint",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "window_glass_2",
+   "kind": "box",
+   "center": [
+    0,
+    4.3,
+    1.0528
+   ],
+   "size": [
+    0.36,
+    0.48,
+    0.12
+   ],
+   "bone": "tower",
+   "color": "#2e3a48",
+   "material": "gloss",
+   "emissive": "#ffcf7a",
+   "glow": 0.25,
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "window_3",
+   "kind": "box",
+   "center": [
+    1.1196,
+    3.3,
+    0
+   ],
+   "size": [
+    0.5,
+    0.62,
+    0.14
+   ],
+   "bone": "tower",
+   "color": "#c8b892",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "window_glass_3",
+   "kind": "box",
+   "center": [
+    1.1496,
+    3.3,
+    0
+   ],
+   "size": [
+    0.36,
+    0.48,
+    0.12
+   ],
+   "bone": "tower",
+   "color": "#2e3a48",
+   "material": "gloss",
+   "emissive": "#ffcf7a",
+   "glow": 0.25,
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "window_4",
+   "kind": "box",
+   "center": [
+    -1.1196,
+    3.3,
+    0
+   ],
+   "size": [
+    0.5,
+    0.62,
+    0.14
+   ],
+   "bone": "tower",
+   "color": "#c8b892",
+   "material": "paint",
+   "rotation": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "window_glass_4",
+   "kind": "box",
+   "center": [
+    -1.1496,
+    3.3,
+    0
+   ],
+   "size": [
+    0.36,
+    0.48,
+    0.12
+   ],
+   "bone": "tower",
+   "color": "#2e3a48",
+   "material": "gloss",
+   "emissive": "#ffcf7a",
+   "glow": 0.25,
+   "rotation": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "window_5",
+   "kind": "box",
+   "center": [
+    0,
+    4,
+    -1.0519
+   ],
+   "size": [
+    0.5,
+    0.62,
+    0.14
+   ],
+   "bone": "tower",
+   "color": "#c8b892",
+   "material": "paint",
+   "rotation": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "window_glass_5",
+   "kind": "box",
+   "center": [
+    0,
+    4,
+    -1.0819
+   ],
+   "size": [
+    0.36,
+    0.48,
+    0.12
+   ],
+   "bone": "tower",
+   "color": "#2e3a48",
+   "material": "gloss",
+   "emissive": "#ffcf7a",
+   "glow": 0.25,
+   "rotation": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "cap_roof",
+   "kind": "revolve",
+   "from": [
+    0,
+    5.25,
+    0
+   ],
+   "to": [
+    0,
+    6.25,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     1.2,
+     0
+    ],
+    [
+     1.16,
+     0.22
+    ],
+    [
+     0.82,
+     0.72
+    ],
+    [
+     0.3,
+     1.1
+    ],
+    [
+     0,
+     1.2
+    ]
+   ],
+   "bone": "cap",
+   "color": "#8a3b2a",
+   "material": "wood",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "cap_knob",
+   "kind": "sphere",
+   "center": [
+    0,
+    6.48,
+    0
+   ],
+   "radius": 0.13,
+   "bone": "cap",
+   "color": "#d9a63c",
+   "material": "gold",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "windshaft",
+   "kind": "cylinder",
+   "from": [
+    0,
+    5.6,
+    0.5
+   ],
+   "to": [
+    0,
+    5.6,
+    1.85
+   ],
+   "radius": 0.15,
+   "bone": "sails",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "hub",
+   "kind": "cylinder",
+   "from": [
+    0,
+    5.6,
+    1.58
+   ],
+   "to": [
+    0,
+    5.6,
+    1.88
+   ],
+   "radius": 0.32,
+   "bone": "sails",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "hub_cap",
+   "kind": "cone",
+   "from": [
+    0,
+    5.6,
+    1.88
+   ],
+   "to": [
+    0,
+    5.6,
+    2.04
+   ],
+   "radius": 0.2,
+   "tipRadius": 0.06,
+   "bone": "sails",
+   "color": "#3e4148",
+   "material": "iron",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_spar_1",
+   "kind": "box",
+   "center": [
+    -1.2374,
+    6.8374,
+    1.7
+   ],
+   "size": [
+    0.14,
+    3.3,
+    0.12
+   ],
+   "bone": "sails",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_cloth_1",
+   "kind": "box",
+   "center": [
+    -1.0748,
+    7.2829,
+    1.69
+   ],
+   "size": [
+    0.66,
+    2.5,
+    0.03
+   ],
+   "bone": "sails",
+   "color": "#f3ecd8",
+   "material": "cloth",
+   "rotation": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_rail_1",
+   "kind": "box",
+   "center": [
+    -0.8132,
+    7.5445,
+    1.73
+   ],
+   "size": [
+    0.06,
+    2.6,
+    0.06
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_1_1",
+   "kind": "box",
+   "center": [
+    -0.2333,
+    6.4273,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_1_2",
+   "kind": "box",
+   "center": [
+    -0.5728,
+    6.7667,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_1_3",
+   "kind": "box",
+   "center": [
+    -0.9122,
+    7.1061,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_1_4",
+   "kind": "box",
+   "center": [
+    -1.2516,
+    7.4455,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_1_5",
+   "kind": "box",
+   "center": [
+    -1.591,
+    7.785,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_1_6",
+   "kind": "box",
+   "center": [
+    -1.9304,
+    8.1244,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    45
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_spar_2",
+   "kind": "box",
+   "center": [
+    -1.2374,
+    4.3626,
+    1.7
+   ],
+   "size": [
+    0.14,
+    3.3,
+    0.12
+   ],
+   "bone": "sails",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_cloth_2",
+   "kind": "box",
+   "center": [
+    -1.6829,
+    4.5252,
+    1.69
+   ],
+   "size": [
+    0.66,
+    2.5,
+    0.03
+   ],
+   "bone": "sails",
+   "color": "#f3ecd8",
+   "material": "cloth",
+   "rotation": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_rail_2",
+   "kind": "box",
+   "center": [
+    -1.9445,
+    4.7868,
+    1.73
+   ],
+   "size": [
+    0.06,
+    2.6,
+    0.06
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_2_1",
+   "kind": "box",
+   "center": [
+    -0.8273,
+    5.3667,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_2_2",
+   "kind": "box",
+   "center": [
+    -1.1667,
+    5.0272,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_2_3",
+   "kind": "box",
+   "center": [
+    -1.5061,
+    4.6878,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_2_4",
+   "kind": "box",
+   "center": [
+    -1.8455,
+    4.3484,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_2_5",
+   "kind": "box",
+   "center": [
+    -2.185,
+    4.009,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_2_6",
+   "kind": "box",
+   "center": [
+    -2.5244,
+    3.6696,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    135
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_spar_3",
+   "kind": "box",
+   "center": [
+    1.2374,
+    4.3626,
+    1.7
+   ],
+   "size": [
+    0.14,
+    3.3,
+    0.12
+   ],
+   "bone": "sails",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    225
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_cloth_3",
+   "kind": "box",
+   "center": [
+    1.0748,
+    3.9171,
+    1.69
+   ],
+   "size": [
+    0.66,
+    2.5,
+    0.03
+   ],
+   "bone": "sails",
+   "color": "#f3ecd8",
+   "material": "cloth",
+   "rotation": [
+    0,
+    0,
+    225
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_rail_3",
+   "kind": "box",
+   "center": [
+    0.8132,
+    3.6555,
+    1.73
+   ],
+   "size": [
+    0.06,
+    2.6,
+    0.06
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    225
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_3_1",
+   "kind": "box",
+   "center": [
+    0.2333,
+    4.7727,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    225
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_3_2",
+   "kind": "box",
+   "center": [
+    0.5728,
+    4.4333,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    225
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_3_3",
+   "kind": "box",
+   "center": [
+    0.9122,
+    4.0939,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    225
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_3_4",
+   "kind": "box",
+   "center": [
+    1.2516,
+    3.7545,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    225
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_3_5",
+   "kind": "box",
+   "center": [
+    1.591,
+    3.415,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    225
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_3_6",
+   "kind": "box",
+   "center": [
+    1.9304,
+    3.0756,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    225
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_spar_4",
+   "kind": "box",
+   "center": [
+    1.2374,
+    6.8374,
+    1.7
+   ],
+   "size": [
+    0.14,
+    3.3,
+    0.12
+   ],
+   "bone": "sails",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_cloth_4",
+   "kind": "box",
+   "center": [
+    1.6829,
+    6.6748,
+    1.69
+   ],
+   "size": [
+    0.66,
+    2.5,
+    0.03
+   ],
+   "bone": "sails",
+   "color": "#f3ecd8",
+   "material": "cloth",
+   "rotation": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_rail_4",
+   "kind": "box",
+   "center": [
+    1.9445,
+    6.4132,
+    1.73
+   ],
+   "size": [
+    0.06,
+    2.6,
+    0.06
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_4_1",
+   "kind": "box",
+   "center": [
+    0.8273,
+    5.8333,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_4_2",
+   "kind": "box",
+   "center": [
+    1.1667,
+    6.1728,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_4_3",
+   "kind": "box",
+   "center": [
+    1.5061,
+    6.5122,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_4_4",
+   "kind": "box",
+   "center": [
+    1.8455,
+    6.8516,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_4_5",
+   "kind": "box",
+   "center": [
+    2.185,
+    7.191,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "sail_bar_4_6",
+   "kind": "box",
+   "center": [
+    2.5244,
+    7.5304,
+    1.735
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.05
+   ],
+   "bone": "sails",
+   "color": "#9a6a3a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    315
+   ]
+  },
+  {
+   "op": "allow_overlap",
+   "a": "windshaft",
+   "b": "cap_roof",
+   "why": "the windshaft runs out through the cap"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "door*",
+   "b": "tower_body",
+   "why": "the door is set into the tower"
+  },
+  {
+   "op": "add_clip",
+   "name": "turn",
+   "duration": 6,
+   "keys": {
+    "sails": [
+     [
+      0,
+      0
+     ],
+     [
+      1.5,
+      -90
+     ],
+     [
+      3,
+      -180
+     ],
+     [
+      4.5,
+      -270
+     ],
+     [
+      6,
+      -360
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,653 @@
+{
+ "type": "signpost",
+ "aliases": [
+  "sign_post",
+  "fingerpost",
+  "guidepost",
+  "waymarker"
+ ],
+ "description": "a wooden crossroads signpost (1.8 m): a capped post on crossed feet with three arrow boards pointing different ways, and a blue painted sign with a gold emblem hanging on chains from an arm (bone sign, hinge x); clip idle (the hanging sign creaks to and fro)",
+ "next": "make it act: gestures flag {pole:'post'} (a pennant on top), fireflies {at:'post.mid', radius:0.6}, falling_leaves {from:[0,2.2,0]}, poof. Turn an arrow: edit_solid {name:'arrow_1', set:{rotation:[0,yaw,0]}} (and its _text_a/_text_b). render clip 'idle' to see it.",
+ "height": 1.8,
+ "saved": "2026-11-26T17:33:34.747Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.1,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "post",
+   "head": [
+    0,
+    0.1,
+    0
+   ],
+   "tail": [
+    0,
+    1.72,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "sign",
+   "head": [
+    0.3,
+    0.98,
+    0
+   ],
+   "tail": [
+    0.3,
+    0.78,
+    0
+   ],
+   "parent": "post"
+  },
+  {
+   "op": "set_joint",
+   "bone": "sign",
+   "type": "hinge",
+   "axis": "x",
+   "min": -25,
+   "max": 25
+  },
+  {
+   "op": "add_solid",
+   "name": "foot_x",
+   "kind": "box",
+   "center": [
+    0,
+    0.03,
+    0
+   ],
+   "size": [
+    0.42,
+    0.06,
+    0.09
+   ],
+   "bone": "root",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "foot_z",
+   "kind": "box",
+   "center": [
+    0,
+    0.03,
+    0
+   ],
+   "size": [
+    0.09,
+    0.06,
+    0.42
+   ],
+   "bone": "root",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "post_beam",
+   "kind": "box",
+   "center": [
+    0,
+    0.89,
+    0
+   ],
+   "size": [
+    0.1,
+    1.66,
+    0.1
+   ],
+   "bone": "post",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "chamfer": 0.01
+  },
+  {
+   "op": "add_solid",
+   "name": "post_cap",
+   "kind": "hull",
+   "points": [
+    [
+     -0.07,
+     1.72,
+     -0.07
+    ],
+    [
+     -0.07,
+     1.72,
+     0.07
+    ],
+    [
+     0.07,
+     1.72,
+     -0.07
+    ],
+    [
+     0.07,
+     1.72,
+     0.07
+    ],
+    [
+     0,
+     1.8,
+     0
+    ]
+   ],
+   "bone": "post",
+   "color": "#9c3b2c",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "arrow_1",
+   "kind": "extrude",
+   "center": [
+    0,
+    1.57,
+    0
+   ],
+   "profile": [
+    [
+     -0.04,
+     -0.075
+    ],
+    [
+     0.45,
+     -0.075
+    ],
+    [
+     0.56,
+     0
+    ],
+    [
+     0.45,
+     0.075
+    ],
+    [
+     -0.04,
+     0.075
+    ]
+   ],
+   "depth": 0.025,
+   "bone": "post",
+   "color": "#c9a46a",
+   "material": "wood",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "arrow_1_text_a",
+   "kind": "extrude",
+   "center": [
+    0,
+    1.57,
+    0
+   ],
+   "profile": [
+    [
+     0.06,
+     0.018
+    ],
+    [
+     0.38,
+     0.018
+    ],
+    [
+     0.38,
+     0.038
+    ],
+    [
+     0.06,
+     0.038
+    ]
+   ],
+   "depth": 0.029,
+   "bone": "post",
+   "color": "#4a2f17",
+   "material": "paint",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "arrow_1_text_b",
+   "kind": "extrude",
+   "center": [
+    0,
+    1.57,
+    0
+   ],
+   "profile": [
+    [
+     0.06,
+     -0.038
+    ],
+    [
+     0.3,
+     -0.038
+    ],
+    [
+     0.3,
+     -0.018
+    ],
+    [
+     0.06,
+     -0.018
+    ]
+   ],
+   "depth": 0.029,
+   "bone": "post",
+   "color": "#4a2f17",
+   "material": "paint",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "arrow_2",
+   "kind": "extrude",
+   "center": [
+    0,
+    1.39,
+    0
+   ],
+   "profile": [
+    [
+     -0.04,
+     -0.075
+    ],
+    [
+     0.45,
+     -0.075
+    ],
+    [
+     0.56,
+     0
+    ],
+    [
+     0.45,
+     0.075
+    ],
+    [
+     -0.04,
+     0.075
+    ]
+   ],
+   "depth": 0.025,
+   "bone": "post",
+   "color": "#b88f55",
+   "material": "wood",
+   "rotation": [
+    0,
+    150,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "arrow_2_text_a",
+   "kind": "extrude",
+   "center": [
+    0,
+    1.39,
+    0
+   ],
+   "profile": [
+    [
+     0.06,
+     0.018
+    ],
+    [
+     0.38,
+     0.018
+    ],
+    [
+     0.38,
+     0.038
+    ],
+    [
+     0.06,
+     0.038
+    ]
+   ],
+   "depth": 0.029,
+   "bone": "post",
+   "color": "#4a2f17",
+   "material": "paint",
+   "rotation": [
+    0,
+    150,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "arrow_2_text_b",
+   "kind": "extrude",
+   "center": [
+    0,
+    1.39,
+    0
+   ],
+   "profile": [
+    [
+     0.06,
+     -0.038
+    ],
+    [
+     0.3,
+     -0.038
+    ],
+    [
+     0.3,
+     -0.018
+    ],
+    [
+     0.06,
+     -0.018
+    ]
+   ],
+   "depth": 0.029,
+   "bone": "post",
+   "color": "#4a2f17",
+   "material": "paint",
+   "rotation": [
+    0,
+    150,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "arrow_3",
+   "kind": "extrude",
+   "center": [
+    0,
+    1.21,
+    0
+   ],
+   "profile": [
+    [
+     -0.04,
+     -0.075
+    ],
+    [
+     0.45,
+     -0.075
+    ],
+    [
+     0.56,
+     0
+    ],
+    [
+     0.45,
+     0.075
+    ],
+    [
+     -0.04,
+     0.075
+    ]
+   ],
+   "depth": 0.025,
+   "bone": "post",
+   "color": "#c9a46a",
+   "material": "wood",
+   "rotation": [
+    0,
+    -40,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "arrow_3_text_a",
+   "kind": "extrude",
+   "center": [
+    0,
+    1.21,
+    0
+   ],
+   "profile": [
+    [
+     0.06,
+     0.018
+    ],
+    [
+     0.38,
+     0.018
+    ],
+    [
+     0.38,
+     0.038
+    ],
+    [
+     0.06,
+     0.038
+    ]
+   ],
+   "depth": 0.029,
+   "bone": "post",
+   "color": "#4a2f17",
+   "material": "paint",
+   "rotation": [
+    0,
+    -40,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "arrow_3_text_b",
+   "kind": "extrude",
+   "center": [
+    0,
+    1.21,
+    0
+   ],
+   "profile": [
+    [
+     0.06,
+     -0.038
+    ],
+    [
+     0.3,
+     -0.038
+    ],
+    [
+     0.3,
+     -0.018
+    ],
+    [
+     0.06,
+     -0.018
+    ]
+   ],
+   "depth": 0.029,
+   "bone": "post",
+   "color": "#4a2f17",
+   "material": "paint",
+   "rotation": [
+    0,
+    -40,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "arm",
+   "kind": "box",
+   "center": [
+    0.275,
+    1,
+    0
+   ],
+   "size": [
+    0.45,
+    0.04,
+    0.045
+   ],
+   "bone": "post",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.005
+  },
+  {
+   "op": "add_solid",
+   "name": "arm_brace",
+   "kind": "cylinder",
+   "from": [
+    0.05,
+    0.9,
+    0
+   ],
+   "to": [
+    0.12,
+    0.982,
+    0
+   ],
+   "radius": 0.012,
+   "bone": "post",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "chain_1",
+   "kind": "cylinder",
+   "from": [
+    0.16,
+    0.955,
+    0
+   ],
+   "to": [
+    0.16,
+    0.98,
+    0
+   ],
+   "radius": 0.004,
+   "bone": "sign",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "chain_2",
+   "kind": "cylinder",
+   "from": [
+    0.44,
+    0.955,
+    0
+   ],
+   "to": [
+    0.44,
+    0.98,
+    0
+   ],
+   "radius": 0.004,
+   "bone": "sign",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "sign_board",
+   "kind": "box",
+   "center": [
+    0.3,
+    0.86,
+    0
+   ],
+   "size": [
+    0.34,
+    0.2,
+    0.03
+   ],
+   "bone": "sign",
+   "color": "#2f5d8a",
+   "material": "paint",
+   "chamfer": 0.004
+  },
+  {
+   "op": "add_solid",
+   "name": "sign_emblem",
+   "kind": "cylinder",
+   "from": [
+    0.3,
+    0.86,
+    -0.0175
+   ],
+   "to": [
+    0.3,
+    0.86,
+    0.0175
+   ],
+   "radius": 0.06,
+   "bone": "sign",
+   "color": "#e2b43c",
+   "material": "gold",
+   "segments": 16
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 3.5,
+   "interp": "smooth",
+   "keys": {
+    "sign": [
+     [
+      0,
+      0
+     ],
+     [
+      0.9,
+      12
+     ],
+     [
+      1.75,
+      0
+     ],
+     [
+      2.6,
+      -10
+     ],
+     [
+      3.5,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

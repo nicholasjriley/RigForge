@@ -1,0 +1,1334 @@
+{
+ "type": "cactus",
+ "aliases": [
+  "saguaro",
+  "saguaro_cactus",
+  "desert_cactus"
+ ],
+ "description": "a saguaro cactus (2.5 m) on a sand mound: a ribbed green column on bones trunk_1..3 with rows of pale spines, two arms that bend up (bones arm_L1/arm_L2, arm_R1/arm_R2), a pink flower on top (bone flower) and a pink bud on the right arm (bone flower_2); clip idle (a gentle sway in the hot wind)",
+ "next": "make it act: gestures sparkle {at:'flower.tail'}, fireflies {at:'flower.tail', radius:0.6} (bees), wilt {mode:'cycle'} (it droops in the heat), dust_motes {beam:true}, poof. render clip 'idle' to see it.",
+ "height": 2.5,
+ "saved": "2026-11-26T18:07:27.258Z",
+ "from": "tools/bases/scenery.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.1,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "trunk_1",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.9,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "trunk_2",
+   "head": [
+    0,
+    0.9,
+    0
+   ],
+   "tail": [
+    0,
+    1.75,
+    0
+   ],
+   "parent": "trunk_1"
+  },
+  {
+   "op": "add_bone",
+   "name": "trunk_3",
+   "head": [
+    0,
+    1.75,
+    0
+   ],
+   "tail": [
+    0,
+    2.2,
+    0
+   ],
+   "parent": "trunk_2"
+  },
+  {
+   "op": "add_bone",
+   "name": "arm_L1",
+   "head": [
+    -0.12,
+    0.95,
+    0
+   ],
+   "tail": [
+    -0.62,
+    0.98,
+    0
+   ],
+   "parent": "trunk_2"
+  },
+  {
+   "op": "add_bone",
+   "name": "arm_L2",
+   "head": [
+    -0.62,
+    0.98,
+    0
+   ],
+   "tail": [
+    -0.64,
+    1.62,
+    0
+   ],
+   "parent": "arm_L1"
+  },
+  {
+   "op": "add_bone",
+   "name": "arm_R1",
+   "head": [
+    0.12,
+    1.35,
+    0
+   ],
+   "tail": [
+    0.58,
+    1.4,
+    0
+   ],
+   "parent": "trunk_2"
+  },
+  {
+   "op": "add_bone",
+   "name": "arm_R2",
+   "head": [
+    0.58,
+    1.4,
+    0
+   ],
+   "tail": [
+    0.6,
+    1.95,
+    0
+   ],
+   "parent": "arm_R1"
+  },
+  {
+   "op": "add_bone",
+   "name": "flower",
+   "head": [
+    0,
+    2.42,
+    0
+   ],
+   "tail": [
+    0,
+    2.52,
+    0
+   ],
+   "parent": "trunk_3"
+  },
+  {
+   "op": "add_bone",
+   "name": "flower_2",
+   "head": [
+    0.6,
+    2.08,
+    0
+   ],
+   "tail": [
+    0.6,
+    2.16,
+    0
+   ],
+   "parent": "arm_R2"
+  },
+  {
+   "op": "add_solid",
+   "name": "sand",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.6,
+     0
+    ],
+    [
+     0.42,
+     0.05
+    ],
+    [
+     0,
+     0.08
+    ]
+   ],
+   "bone": "root",
+   "color": "#dcc38c",
+   "material": "matte",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "pebble_1",
+   "kind": "sphere",
+   "center": [
+    0.5,
+    0.03,
+    0.25
+   ],
+   "radius": 0.05,
+   "bone": "root",
+   "color": "#6c6d6a",
+   "material": "stone",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "pebble_2",
+   "kind": "sphere",
+   "center": [
+    -0.38,
+    0.03,
+    -0.42
+   ],
+   "radius": 0.04,
+   "bone": "root",
+   "color": "#6c6d6a",
+   "material": "stone",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "trunk_1",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.9,
+    0
+   ],
+   "radius": 0.27,
+   "bone": "trunk_1",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "trunk_joint_1",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.9,
+    0
+   ],
+   "radius": 0.27,
+   "bone": "trunk_2",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "trunk_2",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.9,
+    0
+   ],
+   "to": [
+    0,
+    1.75,
+    0
+   ],
+   "radius": 0.27,
+   "bone": "trunk_2",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "trunk_joint_2",
+   "kind": "sphere",
+   "center": [
+    0,
+    1.75,
+    0
+   ],
+   "radius": 0.27,
+   "bone": "trunk_3",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "trunk_3",
+   "kind": "cone",
+   "from": [
+    0,
+    1.75,
+    0
+   ],
+   "to": [
+    0,
+    2.2,
+    0
+   ],
+   "radius": 0.27,
+   "tipRadius": 0.25,
+   "bone": "trunk_3",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "trunk_top",
+   "kind": "sphere",
+   "center": [
+    0,
+    2.2,
+    0
+   ],
+   "radius": 0.25,
+   "bone": "trunk_3",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "rib_trunk_1",
+   "kind": "cone",
+   "from": [
+    0.255,
+    0,
+    0
+   ],
+   "to": [
+    0.255,
+    0.9,
+    0
+   ],
+   "radius": 0.045,
+   "tipRadius": 0.045,
+   "bone": "trunk_1",
+   "color": "#5ea446",
+   "material": "matte",
+   "segments": 6,
+   "pattern": {
+    "count": 12,
+    "axis": "y",
+    "center": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "rib_trunk_2",
+   "kind": "cone",
+   "from": [
+    0.255,
+    0.9,
+    0
+   ],
+   "to": [
+    0.255,
+    1.75,
+    0
+   ],
+   "radius": 0.045,
+   "tipRadius": 0.045,
+   "bone": "trunk_2",
+   "color": "#5ea446",
+   "material": "matte",
+   "segments": 6,
+   "pattern": {
+    "count": 12,
+    "axis": "y",
+    "center": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "rib_trunk_3",
+   "kind": "cone",
+   "from": [
+    0.255,
+    1.75,
+    0
+   ],
+   "to": [
+    0.235,
+    2.2,
+    0
+   ],
+   "radius": 0.045,
+   "tipRadius": 0.04,
+   "bone": "trunk_3",
+   "color": "#5ea446",
+   "material": "matte",
+   "segments": 6,
+   "pattern": {
+    "count": 12,
+    "axis": "y",
+    "center": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "spine_row_1",
+   "kind": "cone",
+   "from": [
+    0.29,
+    0.3,
+    0
+   ],
+   "to": [
+    0.345,
+    0.3,
+    0
+   ],
+   "radius": 0.012,
+   "tipRadius": 0.001,
+   "bone": "trunk_1",
+   "color": "#f3ead2",
+   "material": "matte",
+   "segments": 5,
+   "pattern": {
+    "count": 12,
+    "axis": "y",
+    "center": [
+     0,
+     0.3,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "spine_row_2",
+   "kind": "cone",
+   "from": [
+    0.29,
+    0.65,
+    0
+   ],
+   "to": [
+    0.345,
+    0.65,
+    0
+   ],
+   "radius": 0.012,
+   "tipRadius": 0.001,
+   "bone": "trunk_1",
+   "color": "#f3ead2",
+   "material": "matte",
+   "segments": 5,
+   "pattern": {
+    "count": 12,
+    "axis": "y",
+    "center": [
+     0,
+     0.65,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "spine_row_3",
+   "kind": "cone",
+   "from": [
+    0.29,
+    1.15,
+    0
+   ],
+   "to": [
+    0.345,
+    1.15,
+    0
+   ],
+   "radius": 0.012,
+   "tipRadius": 0.001,
+   "bone": "trunk_2",
+   "color": "#f3ead2",
+   "material": "matte",
+   "segments": 5,
+   "pattern": {
+    "count": 12,
+    "axis": "y",
+    "center": [
+     0,
+     1.15,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "spine_row_4",
+   "kind": "cone",
+   "from": [
+    0.29,
+    1.5,
+    0
+   ],
+   "to": [
+    0.345,
+    1.5,
+    0
+   ],
+   "radius": 0.012,
+   "tipRadius": 0.001,
+   "bone": "trunk_2",
+   "color": "#f3ead2",
+   "material": "matte",
+   "segments": 5,
+   "pattern": {
+    "count": 12,
+    "axis": "y",
+    "center": [
+     0,
+     1.5,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "spine_row_5",
+   "kind": "cone",
+   "from": [
+    0.29,
+    1.95,
+    0
+   ],
+   "to": [
+    0.345,
+    1.95,
+    0
+   ],
+   "radius": 0.012,
+   "tipRadius": 0.001,
+   "bone": "trunk_3",
+   "color": "#f3ead2",
+   "material": "matte",
+   "segments": 5,
+   "pattern": {
+    "count": 12,
+    "axis": "y",
+    "center": [
+     0,
+     1.95,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "arm_L_out",
+   "kind": "cylinder",
+   "from": [
+    -0.12,
+    0.95,
+    0
+   ],
+   "to": [
+    -0.62,
+    0.98,
+    0
+   ],
+   "radius": 0.17,
+   "bone": "arm_L1",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "arm_L_elbow",
+   "kind": "sphere",
+   "center": [
+    -0.62,
+    0.98,
+    0
+   ],
+   "radius": 0.17,
+   "bone": "arm_L2",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "arm_L_up",
+   "kind": "cone",
+   "from": [
+    -0.62,
+    0.98,
+    0
+   ],
+   "to": [
+    -0.64,
+    1.62,
+    0
+   ],
+   "radius": 0.17,
+   "tipRadius": 0.16,
+   "bone": "arm_L2",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "arm_L_tip",
+   "kind": "sphere",
+   "center": [
+    -0.64,
+    1.62,
+    0
+   ],
+   "radius": 0.16,
+   "bone": "arm_L2",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "rib_arm_L",
+   "kind": "cylinder",
+   "from": [
+    -0.465,
+    0.98,
+    0
+   ],
+   "to": [
+    -0.492,
+    1.62,
+    0
+   ],
+   "radius": 0.03,
+   "bone": "arm_L2",
+   "color": "#5ea446",
+   "material": "matte",
+   "segments": 6,
+   "pattern": {
+    "count": 10,
+    "axis": "y",
+    "center": [
+     -0.62,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "spine_arm_L",
+   "kind": "cone",
+   "from": [
+    -0.445,
+    1.3,
+    0
+   ],
+   "to": [
+    -0.4,
+    1.3,
+    0
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "arm_L2",
+   "color": "#f3ead2",
+   "material": "matte",
+   "segments": 5,
+   "pattern": {
+    "count": 10,
+    "axis": "y",
+    "center": [
+     -0.62,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "arm_R_out",
+   "kind": "cylinder",
+   "from": [
+    0.12,
+    1.35,
+    0
+   ],
+   "to": [
+    0.58,
+    1.4,
+    0
+   ],
+   "radius": 0.17,
+   "bone": "arm_R1",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "arm_R_elbow",
+   "kind": "sphere",
+   "center": [
+    0.58,
+    1.4,
+    0
+   ],
+   "radius": 0.17,
+   "bone": "arm_R2",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "arm_R_up",
+   "kind": "cone",
+   "from": [
+    0.58,
+    1.4,
+    0
+   ],
+   "to": [
+    0.6,
+    1.95,
+    0
+   ],
+   "radius": 0.17,
+   "tipRadius": 0.16,
+   "bone": "arm_R2",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "arm_R_tip",
+   "kind": "sphere",
+   "center": [
+    0.6,
+    1.95,
+    0
+   ],
+   "radius": 0.16,
+   "bone": "arm_R2",
+   "color": "#4f8f3a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "rib_arm_R",
+   "kind": "cylinder",
+   "from": [
+    0.735,
+    1.4,
+    0
+   ],
+   "to": [
+    0.748,
+    1.95,
+    0
+   ],
+   "radius": 0.03,
+   "bone": "arm_R2",
+   "color": "#5ea446",
+   "material": "matte",
+   "segments": 6,
+   "pattern": {
+    "count": 10,
+    "axis": "y",
+    "center": [
+     0.58,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "spine_arm_R",
+   "kind": "cone",
+   "from": [
+    0.755,
+    1.675,
+    0
+   ],
+   "to": [
+    0.8,
+    1.675,
+    0
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "arm_R2",
+   "color": "#f3ead2",
+   "material": "matte",
+   "segments": 5,
+   "pattern": {
+    "count": 10,
+    "axis": "y",
+    "center": [
+     0.58,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "flower_petal_1",
+   "kind": "hull",
+   "points": [
+    [
+     0.0215,
+     2.4447,
+     0
+    ],
+    [
+     0.059,
+     2.4704,
+     0.0442
+    ],
+    [
+     0.059,
+     2.4704,
+     -0.0442
+    ],
+    [
+     0.0912,
+     2.4924,
+     0.039
+    ],
+    [
+     0.0912,
+     2.4924,
+     -0.039
+    ],
+    [
+     0.1288,
+     2.5181,
+     0
+    ]
+   ],
+   "bone": "flower",
+   "color": "#ff8aa6",
+   "material": "matte",
+   "radius": 0.0117,
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "flower_petal_2",
+   "kind": "hull",
+   "points": [
+    [
+     0.0066,
+     2.4447,
+     0.0204
+    ],
+    [
+     -0.0238,
+     2.4704,
+     0.0698
+    ],
+    [
+     0.0603,
+     2.4704,
+     0.0425
+    ],
+    [
+     -0.0089,
+     2.4924,
+     0.0988
+    ],
+    [
+     0.0653,
+     2.4924,
+     0.0747
+    ],
+    [
+     0.0398,
+     2.5181,
+     0.1225
+    ]
+   ],
+   "bone": "flower",
+   "color": "#ff6b8f",
+   "material": "matte",
+   "radius": 0.0117,
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "flower_petal_3",
+   "kind": "hull",
+   "points": [
+    [
+     -0.0174,
+     2.4447,
+     0.0126
+    ],
+    [
+     -0.0737,
+     2.4704,
+     -0.0011
+    ],
+    [
+     -0.0218,
+     2.4704,
+     0.0704
+    ],
+    [
+     -0.0967,
+     2.4924,
+     0.0221
+    ],
+    [
+     -0.0509,
+     2.4924,
+     0.0852
+    ],
+    [
+     -0.1042,
+     2.5181,
+     0.0757
+    ]
+   ],
+   "bone": "flower",
+   "color": "#ff8aa6",
+   "material": "matte",
+   "radius": 0.0117,
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "flower_petal_4",
+   "kind": "hull",
+   "points": [
+    [
+     -0.0174,
+     2.4447,
+     -0.0126
+    ],
+    [
+     -0.0218,
+     2.4704,
+     -0.0704
+    ],
+    [
+     -0.0737,
+     2.4704,
+     0.0011
+    ],
+    [
+     -0.0509,
+     2.4924,
+     -0.0852
+    ],
+    [
+     -0.0967,
+     2.4924,
+     -0.0221
+    ],
+    [
+     -0.1042,
+     2.5181,
+     -0.0757
+    ]
+   ],
+   "bone": "flower",
+   "color": "#ff6b8f",
+   "material": "matte",
+   "radius": 0.0117,
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "flower_petal_5",
+   "kind": "hull",
+   "points": [
+    [
+     0.0066,
+     2.4447,
+     -0.0204
+    ],
+    [
+     0.0603,
+     2.4704,
+     -0.0425
+    ],
+    [
+     -0.0238,
+     2.4704,
+     -0.0698
+    ],
+    [
+     0.0653,
+     2.4924,
+     -0.0747
+    ],
+    [
+     -0.0089,
+     2.4924,
+     -0.0988
+    ],
+    [
+     0.0398,
+     2.5181,
+     -0.1225
+    ]
+   ],
+   "bone": "flower",
+   "color": "#ff8aa6",
+   "material": "matte",
+   "radius": 0.0117,
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "flower_heart",
+   "kind": "sphere",
+   "center": [
+    0,
+    2.4495,
+    0
+   ],
+   "radius": 0.0416,
+   "bone": "flower",
+   "color": "#f5c518",
+   "material": "matte",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "bud_petal_1",
+   "kind": "hull",
+   "points": [
+    [
+     0.6149,
+     2.1002,
+     0
+    ],
+    [
+     0.6409,
+     2.1179,
+     0.0306
+    ],
+    [
+     0.6409,
+     2.1179,
+     -0.0306
+    ],
+    [
+     0.6631,
+     2.1332,
+     0.027
+    ],
+    [
+     0.6631,
+     2.1332,
+     -0.027
+    ],
+    [
+     0.6891,
+     2.151,
+     0
+    ]
+   ],
+   "bone": "flower_2",
+   "color": "#ff8aa6",
+   "material": "matte",
+   "radius": 0.0081,
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "bud_petal_2",
+   "kind": "hull",
+   "points": [
+    [
+     0.6046,
+     2.1002,
+     0.0141
+    ],
+    [
+     0.5835,
+     2.1179,
+     0.0483
+    ],
+    [
+     0.6417,
+     2.1179,
+     0.0294
+    ],
+    [
+     0.5938,
+     2.1332,
+     0.0684
+    ],
+    [
+     0.6452,
+     2.1332,
+     0.0517
+    ],
+    [
+     0.6275,
+     2.151,
+     0.0848
+    ]
+   ],
+   "bone": "flower_2",
+   "color": "#ff6b8f",
+   "material": "matte",
+   "radius": 0.0081,
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "bud_petal_3",
+   "kind": "hull",
+   "points": [
+    [
+     0.588,
+     2.1002,
+     0.0087
+    ],
+    [
+     0.549,
+     2.1179,
+     -0.0007
+    ],
+    [
+     0.5849,
+     2.1179,
+     0.0488
+    ],
+    [
+     0.533,
+     2.1332,
+     0.0153
+    ],
+    [
+     0.5648,
+     2.1332,
+     0.059
+    ],
+    [
+     0.5279,
+     2.151,
+     0.0524
+    ]
+   ],
+   "bone": "flower_2",
+   "color": "#ff8aa6",
+   "material": "matte",
+   "radius": 0.0081,
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "bud_petal_4",
+   "kind": "hull",
+   "points": [
+    [
+     0.588,
+     2.1002,
+     -0.0087
+    ],
+    [
+     0.5849,
+     2.1179,
+     -0.0488
+    ],
+    [
+     0.549,
+     2.1179,
+     0.0007
+    ],
+    [
+     0.5648,
+     2.1332,
+     -0.059
+    ],
+    [
+     0.533,
+     2.1332,
+     -0.0153
+    ],
+    [
+     0.5279,
+     2.151,
+     -0.0524
+    ]
+   ],
+   "bone": "flower_2",
+   "color": "#ff6b8f",
+   "material": "matte",
+   "radius": 0.0081,
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "bud_petal_5",
+   "kind": "hull",
+   "points": [
+    [
+     0.6046,
+     2.1002,
+     -0.0141
+    ],
+    [
+     0.6417,
+     2.1179,
+     -0.0294
+    ],
+    [
+     0.5835,
+     2.1179,
+     -0.0483
+    ],
+    [
+     0.6452,
+     2.1332,
+     -0.0517
+    ],
+    [
+     0.5938,
+     2.1332,
+     -0.0684
+    ],
+    [
+     0.6275,
+     2.151,
+     -0.0848
+    ]
+   ],
+   "bone": "flower_2",
+   "color": "#ff8aa6",
+   "material": "matte",
+   "radius": 0.0081,
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "bud_heart",
+   "kind": "sphere",
+   "center": [
+    0.6,
+    2.1035,
+    0
+   ],
+   "radius": 0.0288,
+   "bone": "flower_2",
+   "color": "#f5c518",
+   "material": "matte",
+   "segments": 8
+  },
+  {
+   "op": "allow_overlap",
+   "a": "trunk_*",
+   "b": "*",
+   "why": "column segments, ribs and spines are one cactus"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "arm_*",
+   "b": "*",
+   "why": "the arms grow out of the column"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "rib_*",
+   "b": "*",
+   "why": "ribs run along the column and arms"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "spine_*",
+   "b": "*",
+   "why": "spines sit on the ribs"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "flower_*",
+   "b": "*",
+   "why": "the flower sits on the top"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "bud_*",
+   "b": "*",
+   "why": "the bud sits on the arm tip"
+  },
+  {
+   "op": "gesture",
+   "kind": "sway",
+   "name": "idle",
+   "wind": [
+    1,
+    0,
+    0.2
+   ],
+   "amount": 0.25
+  }
+ ]
+}

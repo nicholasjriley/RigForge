@@ -1,0 +1,1143 @@
+{
+ "type": "bee",
+ "aliases": [
+  "bumblebee",
+  "honeybee",
+  "honey_bee",
+  "bumble_bee"
+ ],
+ "description": "a cartoon bumblebee (0.05 m long, about twice life size so it is workable; hovering about 0.04 m up, it does not touch the ground): black fuzzy thorax with a yellow collar, a round yellow abdomen with three black stripes, a stinger on bone stinger, big dark eyes, elbowed antennae antenna_1..2.L/.R, six dangling legs, clear glossy wings on wing_1.L/.R (hinge z, -30..70 deg); clip buzz (wings beat 12 times a second, the body bobs)",
+ "next": "make it act: gestures hover (drifts and bobs), look_around, nod, dust_motes (pollen in the air), symbols {style:'hearts'}, e.g. {op:'gesture', kind:'hover', into:'buzz'}. render clip 'buzz' to see it.",
+ "height": 0.04,
+ "saved": "2026-11-26T18:45:27.869Z",
+ "from": "tools/bases/small.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "thorax",
+   "head": [
+    0,
+    0.04,
+    -0.003
+   ],
+   "tail": [
+    0,
+    0.04,
+    0.009
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "head",
+   "parent": "thorax",
+   "head": [
+    0,
+    0.04,
+    0.009
+   ],
+   "tail": [
+    0,
+    0.04,
+    0.021
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "abdomen",
+   "parent": "thorax",
+   "head": [
+    0,
+    0.04,
+    -0.003
+   ],
+   "tail": [
+    0,
+    0.036,
+    -0.027
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "stinger",
+   "parent": "abdomen",
+   "head": [
+    0,
+    0.036,
+    -0.0285
+   ],
+   "tail": [
+    0,
+    0.0335,
+    -0.0365
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "antenna_1.L",
+   "parent": "head",
+   "head": [
+    0.0022,
+    0.0455,
+    0.0185
+   ],
+   "tail": [
+    0.004,
+    0.0525,
+    0.021
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "antenna_2.L",
+   "parent": "antenna_1.L",
+   "head": [
+    0.004,
+    0.0525,
+    0.021
+   ],
+   "tail": [
+    0.0075,
+    0.0545,
+    0.0295
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "wing_1.L",
+   "parent": "thorax",
+   "head": [
+    0.003,
+    0.0475,
+    0.005
+   ],
+   "tail": [
+    0.03,
+    0.0475,
+    -0.006
+   ],
+   "mirror": true
+  },
+  {
+   "op": "set_joint",
+   "bone": "wing_1.L",
+   "type": "hinge",
+   "axis": "z",
+   "min": -30,
+   "max": 70,
+   "mirror": true
+  },
+  {
+   "op": "settings",
+   "detail": 0.0004,
+   "groupDetail": {
+    "eyes": 0.0003,
+    "legs": 0.0003
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "thorax",
+   "kind": "sphere",
+   "bone": "thorax",
+   "center": [
+    0,
+    0.0405,
+    0.003
+   ],
+   "radius": 0.0088,
+   "color": "#1d1a17",
+   "material": "fur",
+   "blend": 0.003
+  },
+  {
+   "op": "add_shape",
+   "id": "collar",
+   "kind": "ellipsoid",
+   "bone": "thorax",
+   "center": [
+    0,
+    0.042,
+    0.0075
+   ],
+   "radii": [
+    0.0085,
+    0.0075,
+    0.0045
+   ],
+   "color": "#f4c22b",
+   "material": "fur",
+   "blend": 0.003
+  },
+  {
+   "op": "add_shape",
+   "id": "abdomen",
+   "kind": "ellipsoid",
+   "bone": "abdomen",
+   "center": [
+    0,
+    0.038,
+    -0.0145
+   ],
+   "radii": [
+    0.0115,
+    0.0108,
+    0.0155
+   ],
+   "rotation": [
+    -8,
+    0,
+    0
+   ],
+   "color": "#f4c22b",
+   "material": "fur",
+   "blend": 0.003
+  },
+  {
+   "op": "add_shape",
+   "id": "stripe0",
+   "kind": "box",
+   "bone": "abdomen",
+   "mode": "paint",
+   "color": "#1d1a17",
+   "center": [
+    0,
+    0.038,
+    -0.0085
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.0036
+   ],
+   "rotation": [
+    -8,
+    0,
+    0
+   ],
+   "blend": 0.0006
+  },
+  {
+   "op": "add_shape",
+   "id": "stripe1",
+   "kind": "box",
+   "bone": "abdomen",
+   "mode": "paint",
+   "color": "#1d1a17",
+   "center": [
+    0,
+    0.038,
+    -0.016
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.0036
+   ],
+   "rotation": [
+    -8,
+    0,
+    0
+   ],
+   "blend": 0.0006
+  },
+  {
+   "op": "add_shape",
+   "id": "stripe2",
+   "kind": "box",
+   "bone": "abdomen",
+   "mode": "paint",
+   "color": "#1d1a17",
+   "center": [
+    0,
+    0.038,
+    -0.0235
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.0036
+   ],
+   "rotation": [
+    -8,
+    0,
+    0
+   ],
+   "blend": 0.0006
+  },
+  {
+   "op": "add_shape",
+   "id": "tail",
+   "kind": "sphere",
+   "bone": "abdomen",
+   "center": [
+    0,
+    0.035500000000000004,
+    -0.0283
+   ],
+   "radius": 0.0032,
+   "color": "#1d1a17",
+   "material": "fur",
+   "blend": 0.002
+  },
+  {
+   "op": "add_shape",
+   "id": "stinger",
+   "kind": "cone",
+   "bone": "stinger",
+   "from": [
+    0,
+    0.035500000000000004,
+    -0.0295
+   ],
+   "to": [
+    0,
+    0.0332,
+    -0.0372
+   ],
+   "radius": 0.0014,
+   "tipRadius": 0.0002,
+   "color": "#111111",
+   "material": "gloss",
+   "blend": 0.001
+  },
+  {
+   "op": "add_shape",
+   "id": "head",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "center": [
+    0,
+    0.0395,
+    0.0155
+   ],
+   "radii": [
+    0.0068,
+    0.0066,
+    0.0055
+   ],
+   "color": "#1d1a17",
+   "material": "fur",
+   "blend": 0.002
+  },
+  {
+   "op": "add_shape",
+   "id": "eye.L",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "center": [
+    0.0047,
+    0.0408,
+    0.0168
+   ],
+   "radii": [
+    0.0028,
+    0.0042,
+    0.0036
+   ],
+   "rotation": [
+    0,
+    25,
+    0
+   ],
+   "color": "#2a1f18",
+   "material": "gloss",
+   "group": "eyes",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "glint.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": [
+    0.0066,
+    0.0428,
+    0.0188
+   ],
+   "radius": 0.0008,
+   "color": "#ffffff",
+   "material": "gloss",
+   "group": "eyes",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "antenna_1.L",
+   "kind": "cylinder",
+   "bone": "antenna_1.L",
+   "from": [
+    0.0022,
+    0.0455,
+    0.0185
+   ],
+   "to": [
+    0.004,
+    0.052500000000000005,
+    0.021
+   ],
+   "radius": 0.0006,
+   "segments": 6,
+   "color": "#1d1a17",
+   "material": "matte",
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "elbow.L",
+   "kind": "sphere",
+   "bone": "antenna_1.L",
+   "center": [
+    0.004,
+    0.052500000000000005,
+    0.021
+   ],
+   "radius": 0.0006,
+   "segments": 6,
+   "color": "#1d1a17",
+   "material": "matte",
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "antenna_2.L",
+   "kind": "cylinder",
+   "bone": "antenna_2.L",
+   "from": [
+    0.004,
+    0.052500000000000005,
+    0.021
+   ],
+   "to": [
+    0.0075,
+    0.0545,
+    0.0295
+   ],
+   "radius": 0.0006,
+   "tipRadius": 0.0008,
+   "segments": 6,
+   "color": "#1d1a17",
+   "material": "matte",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg1a.L",
+   "kind": "capsule",
+   "bone": "thorax",
+   "from": [
+    0.004,
+    0.034,
+    0.007
+   ],
+   "to": [
+    0.009,
+    0.029,
+    0.004
+   ],
+   "radius": [
+    0.001,
+    0.0008
+   ],
+   "color": "#1d1a17",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg1b.L",
+   "kind": "capsule",
+   "bone": "thorax",
+   "from": [
+    0.009,
+    0.029,
+    0.004
+   ],
+   "to": [
+    0.0083,
+    0.022,
+    0.001
+   ],
+   "radius": [
+    0.0008,
+    0.0006
+   ],
+   "color": "#1d1a17",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg2a.L",
+   "kind": "capsule",
+   "bone": "thorax",
+   "from": [
+    0.004,
+    0.034,
+    0.002
+   ],
+   "to": [
+    0.0095,
+    0.029,
+    0.001
+   ],
+   "radius": [
+    0.001,
+    0.0008
+   ],
+   "color": "#1d1a17",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg2b.L",
+   "kind": "capsule",
+   "bone": "thorax",
+   "from": [
+    0.0095,
+    0.029,
+    0.001
+   ],
+   "to": [
+    0.0091,
+    0.022,
+    -0.001
+   ],
+   "radius": [
+    0.0008,
+    0.0006
+   ],
+   "color": "#1d1a17",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg3a.L",
+   "kind": "capsule",
+   "bone": "thorax",
+   "from": [
+    0.004,
+    0.034,
+    -0.003
+   ],
+   "to": [
+    0.01,
+    0.029,
+    -0.002
+   ],
+   "radius": [
+    0.001,
+    0.0008
+   ],
+   "color": "#1d1a17",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg3b.L",
+   "kind": "capsule",
+   "bone": "thorax",
+   "from": [
+    0.01,
+    0.029,
+    -0.002
+   ],
+   "to": [
+    0.0099,
+    0.022,
+    -0.003
+   ],
+   "radius": [
+    0.0008,
+    0.0006
+   ],
+   "color": "#1d1a17",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "forewing.L",
+   "kind": "hull",
+   "bone": "wing_1.L",
+   "points": [
+    [
+     0.03039,
+     0.0478,
+     -0.00768
+    ],
+    [
+     0.03031,
+     0.0478,
+     -0.00559
+    ],
+    [
+     0.02858,
+     0.0478,
+     -0.00301
+    ],
+    [
+     0.02538,
+     0.0478,
+     -0.00024
+    ],
+    [
+     0.02111,
+     0.0478,
+     0.00237
+    ],
+    [
+     0.01629,
+     0.0478,
+     0.00452
+    ],
+    [
+     0.01149,
+     0.0478,
+     0.00594
+    ],
+    [
+     0.0073,
+     0.0478,
+     0.00647
+    ],
+    [
+     0.00422,
+     0.0478,
+     0.00603
+    ],
+    [
+     0.00261,
+     0.0478,
+     0.00468
+    ],
+    [
+     0.00269,
+     0.0478,
+     0.00259
+    ],
+    [
+     0.00442,
+     0.0478,
+     0.00001
+    ],
+    [
+     0.00762,
+     0.0478,
+     -0.00276
+    ],
+    [
+     0.01189,
+     0.0478,
+     -0.00537
+    ],
+    [
+     0.01671,
+     0.0478,
+     -0.00752
+    ],
+    [
+     0.02151,
+     0.0478,
+     -0.00894
+    ],
+    [
+     0.0257,
+     0.0478,
+     -0.00947
+    ],
+    [
+     0.02878,
+     0.0478,
+     -0.00903
+    ]
+   ],
+   "radius": 0.0003,
+   "segments": 6,
+   "color": "#dff1ff",
+   "material": "gloss",
+   "opacity": 0.45,
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "hindwing.L",
+   "kind": "hull",
+   "bone": "wing_1.L",
+   "points": [
+    [
+     0.02054,
+     0.0472,
+     -0.01478
+    ],
+    [
+     0.02087,
+     0.0472,
+     -0.01335
+    ],
+    [
+     0.0202,
+     0.0472,
+     -0.01134
+    ],
+    [
+     0.0186,
+     0.0472,
+     -0.00898
+    ],
+    [
+     0.01626,
+     0.0472,
+     -0.00656
+    ],
+    [
+     0.01347,
+     0.0472,
+     -0.00438
+    ],
+    [
+     0.01056,
+     0.0472,
+     -0.0027
+    ],
+    [
+     0.00789,
+     0.0472,
+     -0.00171
+    ],
+    [
+     0.00577,
+     0.0472,
+     -0.00155
+    ],
+    [
+     0.00446,
+     0.0472,
+     -0.00222
+    ],
+    [
+     0.00413,
+     0.0472,
+     -0.00365
+    ],
+    [
+     0.0048,
+     0.0472,
+     -0.00566
+    ],
+    [
+     0.0064,
+     0.0472,
+     -0.00802
+    ],
+    [
+     0.00874,
+     0.0472,
+     -0.01044
+    ],
+    [
+     0.01153,
+     0.0472,
+     -0.01262
+    ],
+    [
+     0.01444,
+     0.0472,
+     -0.0143
+    ],
+    [
+     0.01711,
+     0.0472,
+     -0.01529
+    ],
+    [
+     0.01923,
+     0.0472,
+     -0.01545
+    ]
+   ],
+   "radius": 0.0003,
+   "segments": 6,
+   "color": "#dff1ff",
+   "material": "gloss",
+   "opacity": 0.45,
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "wingvein.L",
+   "kind": "box",
+   "bone": "wing_1.L",
+   "center": [
+    0.0145,
+    0.0478,
+    0.0021
+   ],
+   "size": [
+    0.026,
+    0.0007,
+    0.0005
+   ],
+   "rotation": [
+    0,
+    24,
+    0
+   ],
+   "color": "#7a6a4a",
+   "material": "matte",
+   "mirror": true
+  },
+  {
+   "op": "add_clip",
+   "name": "buzz",
+   "duration": 1,
+   "fps": 120,
+   "keys": {
+    "wing_1.L": [
+     [
+      0,
+      -25
+     ],
+     [
+      0.041666666666666664,
+      55
+     ],
+     [
+      0.08333333333333333,
+      -25
+     ],
+     [
+      0.125,
+      55
+     ],
+     [
+      0.16666666666666666,
+      -25
+     ],
+     [
+      0.20833333333333334,
+      55
+     ],
+     [
+      0.25,
+      -25
+     ],
+     [
+      0.2916666666666667,
+      55
+     ],
+     [
+      0.3333333333333333,
+      -25
+     ],
+     [
+      0.375,
+      55
+     ],
+     [
+      0.4166666666666667,
+      -25
+     ],
+     [
+      0.4583333333333333,
+      55
+     ],
+     [
+      0.5,
+      -25
+     ],
+     [
+      0.5416666666666666,
+      55
+     ],
+     [
+      0.5833333333333334,
+      -25
+     ],
+     [
+      0.625,
+      55
+     ],
+     [
+      0.6666666666666666,
+      -25
+     ],
+     [
+      0.7083333333333334,
+      55
+     ],
+     [
+      0.75,
+      -25
+     ],
+     [
+      0.7916666666666666,
+      55
+     ],
+     [
+      0.8333333333333334,
+      -25
+     ],
+     [
+      0.875,
+      55
+     ],
+     [
+      0.9166666666666666,
+      -25
+     ],
+     [
+      0.9583333333333334,
+      55
+     ],
+     [
+      1,
+      -25
+     ]
+    ],
+    "wing_1.R": [
+     [
+      0,
+      -25
+     ],
+     [
+      0.041666666666666664,
+      55
+     ],
+     [
+      0.08333333333333333,
+      -25
+     ],
+     [
+      0.125,
+      55
+     ],
+     [
+      0.16666666666666666,
+      -25
+     ],
+     [
+      0.20833333333333334,
+      55
+     ],
+     [
+      0.25,
+      -25
+     ],
+     [
+      0.2916666666666667,
+      55
+     ],
+     [
+      0.3333333333333333,
+      -25
+     ],
+     [
+      0.375,
+      55
+     ],
+     [
+      0.4166666666666667,
+      -25
+     ],
+     [
+      0.4583333333333333,
+      55
+     ],
+     [
+      0.5,
+      -25
+     ],
+     [
+      0.5416666666666666,
+      55
+     ],
+     [
+      0.5833333333333334,
+      -25
+     ],
+     [
+      0.625,
+      55
+     ],
+     [
+      0.6666666666666666,
+      -25
+     ],
+     [
+      0.7083333333333334,
+      55
+     ],
+     [
+      0.75,
+      -25
+     ],
+     [
+      0.7916666666666666,
+      55
+     ],
+     [
+      0.8333333333333334,
+      -25
+     ],
+     [
+      0.875,
+      55
+     ],
+     [
+      0.9166666666666666,
+      -25
+     ],
+     [
+      0.9583333333333334,
+      55
+     ],
+     [
+      1,
+      -25
+     ]
+    ],
+    "abdomen": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.25,
+      [
+       5,
+       0,
+       0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.75,
+      [
+       5,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "antenna_1.L": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.5,
+      [
+       -8,
+       0,
+       3
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "antenna_1.R": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.5,
+      [
+       -8,
+       0,
+       -3
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "moves": {
+    "thorax": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       0.003,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

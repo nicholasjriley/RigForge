@@ -1,0 +1,943 @@
+{
+ "type": "lighthouse",
+ "aliases": [
+  "light_house",
+  "beacon_tower",
+  "lighthouse_tower"
+ ],
+ "description": "a red-and-white striped lighthouse (10 m) on a rock plinth: tapered tower with a blue door and lit windows, an iron gallery with a railing, a glass lamp room with a glowing lamp, lenses and reflectors on bone lamp (hinge y), a red roof with a lightning rod on bone rod; clip idle (the lamp turns every 8 s and two light beams sweep round)",
+ "next": "make it act: gestures blinker {lights:['lamp'], pattern:'beacon', color:'#ff3020', rate:0.5} (a fast red warning light), blinker {lights:['lamp'], pattern:'blink', rate:0.5, color:'#ffe58a'} (flashing), flag {pole:'rod'}, sparkle {at:'lamp.mid'}, smoke {from:'rod.tail', color:'#e8e8ee'} (sea fog). render clip 'idle' to see it.",
+ "height": 10,
+ "saved": "2026-11-26T18:07:37.552Z",
+ "from": "tools/bases/scenery.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "tower",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    7.6,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "lamp",
+   "head": [
+    0,
+    7.95,
+    0
+   ],
+   "tail": [
+    0,
+    8.6,
+    0
+   ],
+   "parent": "tower"
+  },
+  {
+   "op": "set_joint",
+   "bone": "lamp",
+   "type": "hinge",
+   "axis": "y",
+   "min": -100000,
+   "max": 100000
+  },
+  {
+   "op": "add_bone",
+   "name": "rod",
+   "head": [
+    0,
+    9.65,
+    0
+   ],
+   "tail": [
+    0,
+    10.05,
+    0
+   ],
+   "parent": "tower"
+  },
+  {
+   "op": "add_solid",
+   "name": "rocks",
+   "kind": "hull",
+   "points": [
+    [
+     2,
+     0,
+     0
+    ],
+    [
+     1.7155,
+     0,
+     1.2632
+    ],
+    [
+     0.6936,
+     0,
+     1.9017
+    ],
+    [
+     -0.6162,
+     0,
+     2.0454
+    ],
+    [
+     -1.7135,
+     0,
+     1.1776
+    ],
+    [
+     -2.24,
+     0,
+     0.0034
+    ],
+    [
+     -1.6203,
+     0,
+     -1.1725
+    ],
+    [
+     -0.6596,
+     0,
+     -2.0433
+    ],
+    [
+     0.6868,
+     0,
+     -1.9037
+    ],
+    [
+     1.6147,
+     0,
+     -1.2687
+    ],
+    [
+     1.6718,
+     0.55,
+     0.5172
+    ],
+    [
+     0.8171,
+     0.63,
+     1.5475
+    ],
+    [
+     -0.5158,
+     0.55,
+     1.6723
+    ],
+    [
+     -1.5469,
+     0.63,
+     0.8183
+    ],
+    [
+     -1.6727,
+     0.55,
+     -0.5145
+    ],
+    [
+     -0.8196,
+     0.63,
+     -1.5462
+    ],
+    [
+     0.5132,
+     0.55,
+     -1.6731
+    ],
+    [
+     1.5456,
+     0.63,
+     -0.8208
+    ]
+   ],
+   "bone": "tower",
+   "color": "#7d7a74",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "stripe_1",
+   "kind": "cone",
+   "from": [
+    0,
+    0.6,
+    0
+   ],
+   "to": [
+    0,
+    1.7333,
+    0
+   ],
+   "radius": 1.5,
+   "tipRadius": 1.4083,
+   "bone": "tower",
+   "color": "#d23a2c",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "stripe_2",
+   "kind": "cone",
+   "from": [
+    0,
+    1.7333,
+    0
+   ],
+   "to": [
+    0,
+    2.8667,
+    0
+   ],
+   "radius": 1.4083,
+   "tipRadius": 1.3167,
+   "bone": "tower",
+   "color": "#f4f1ea",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "stripe_3",
+   "kind": "cone",
+   "from": [
+    0,
+    2.8667,
+    0
+   ],
+   "to": [
+    0,
+    4,
+    0
+   ],
+   "radius": 1.3167,
+   "tipRadius": 1.225,
+   "bone": "tower",
+   "color": "#d23a2c",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "stripe_4",
+   "kind": "cone",
+   "from": [
+    0,
+    4,
+    0
+   ],
+   "to": [
+    0,
+    5.1333,
+    0
+   ],
+   "radius": 1.225,
+   "tipRadius": 1.1333,
+   "bone": "tower",
+   "color": "#f4f1ea",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "stripe_5",
+   "kind": "cone",
+   "from": [
+    0,
+    5.1333,
+    0
+   ],
+   "to": [
+    0,
+    6.2667,
+    0
+   ],
+   "radius": 1.1333,
+   "tipRadius": 1.0417,
+   "bone": "tower",
+   "color": "#d23a2c",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "stripe_6",
+   "kind": "cone",
+   "from": [
+    0,
+    6.2667,
+    0
+   ],
+   "to": [
+    0,
+    7.4,
+    0
+   ],
+   "radius": 1.0417,
+   "tipRadius": 0.95,
+   "bone": "tower",
+   "color": "#f4f1ea",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "door",
+   "kind": "box",
+   "center": [
+    0,
+    1.45,
+    1.4
+   ],
+   "size": [
+    0.7,
+    1.3,
+    0.2
+   ],
+   "bone": "tower",
+   "color": "#24506e",
+   "material": "paint",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "door_step",
+   "kind": "box",
+   "center": [
+    0,
+    0.66,
+    1.58
+   ],
+   "size": [
+    0.9,
+    0.12,
+    0.4
+   ],
+   "bone": "tower",
+   "color": "#b4aea2",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "window_1",
+   "kind": "box",
+   "center": [
+    0,
+    2.9,
+    1.2746
+   ],
+   "size": [
+    0.36,
+    0.5,
+    0.16
+   ],
+   "bone": "tower",
+   "color": "#26303a",
+   "material": "gloss",
+   "emissive": "#ffd27a",
+   "glow": 0.25,
+   "rotation": [
+    0,
+    0,
+    0
+   ],
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "window_2",
+   "kind": "box",
+   "center": [
+    0,
+    4.4,
+    -1.1569
+   ],
+   "size": [
+    0.36,
+    0.5,
+    0.16
+   ],
+   "bone": "tower",
+   "color": "#26303a",
+   "material": "gloss",
+   "emissive": "#ffd27a",
+   "glow": 0.25,
+   "rotation": [
+    0,
+    180,
+    0
+   ],
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "window_3",
+   "kind": "box",
+   "center": [
+    0.9203,
+    5.6,
+    0.5314
+   ],
+   "size": [
+    0.36,
+    0.5,
+    0.16
+   ],
+   "bone": "tower",
+   "color": "#26303a",
+   "material": "gloss",
+   "emissive": "#ffd27a",
+   "glow": 0.25,
+   "rotation": [
+    0,
+    60,
+    0
+   ],
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "gallery",
+   "kind": "cylinder",
+   "from": [
+    0,
+    7.4,
+    0
+   ],
+   "to": [
+    0,
+    7.6,
+    0
+   ],
+   "radius": 1.6,
+   "bone": "tower",
+   "color": "#2e3238",
+   "material": "iron",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "gallery_corbel",
+   "kind": "cone",
+   "from": [
+    0,
+    7,
+    0
+   ],
+   "to": [
+    0,
+    7.4,
+    0
+   ],
+   "radius": 0.9824,
+   "tipRadius": 1.55,
+   "bone": "tower",
+   "color": "#2e3238",
+   "material": "iron",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "rail_post",
+   "kind": "cylinder",
+   "from": [
+    1.52,
+    7.6,
+    0
+   ],
+   "to": [
+    1.52,
+    8.15,
+    0
+   ],
+   "radius": 0.03,
+   "bone": "tower",
+   "color": "#2e3238",
+   "material": "iron",
+   "segments": 6,
+   "pattern": {
+    "count": 16,
+    "axis": "y",
+    "center": [
+     0,
+     7.6,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "rail",
+   "kind": "revolve",
+   "from": [
+    0,
+    8.15,
+    0
+   ],
+   "to": [
+    0,
+    8.25,
+    0
+   ],
+   "profile": [
+    [
+     1.56,
+     0
+    ],
+    [
+     1.5524,
+     0.0235
+    ],
+    [
+     1.5324,
+     0.038
+    ],
+    [
+     1.5076,
+     0.038
+    ],
+    [
+     1.4876,
+     0.0235
+    ],
+    [
+     1.48,
+     0
+    ],
+    [
+     1.4876,
+     -0.0235
+    ],
+    [
+     1.5076,
+     -0.038
+    ],
+    [
+     1.5324,
+     -0.038
+    ],
+    [
+     1.5524,
+     -0.0235
+    ]
+   ],
+   "bone": "tower",
+   "color": "#2e3238",
+   "material": "iron",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "rail_mid",
+   "kind": "revolve",
+   "from": [
+    0,
+    7.88,
+    0
+   ],
+   "to": [
+    0,
+    7.98,
+    0
+   ],
+   "profile": [
+    [
+     1.545,
+     0
+    ],
+    [
+     1.5402,
+     0.0147
+    ],
+    [
+     1.5277,
+     0.0238
+    ],
+    [
+     1.5123,
+     0.0238
+    ],
+    [
+     1.4998,
+     0.0147
+    ],
+    [
+     1.495,
+     0
+    ],
+    [
+     1.4998,
+     -0.0147
+    ],
+    [
+     1.5123,
+     -0.0238
+    ],
+    [
+     1.5277,
+     -0.0238
+    ],
+    [
+     1.5402,
+     -0.0147
+    ]
+   ],
+   "bone": "tower",
+   "color": "#2e3238",
+   "material": "iron",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_wall",
+   "kind": "cylinder",
+   "from": [
+    0,
+    7.6,
+    0
+   ],
+   "to": [
+    0,
+    7.92,
+    0
+   ],
+   "radius": 0.88,
+   "bone": "tower",
+   "color": "#d23a2c",
+   "material": "paint",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "glass",
+   "kind": "cylinder",
+   "from": [
+    0,
+    7.92,
+    0
+   ],
+   "to": [
+    0,
+    8.9,
+    0
+   ],
+   "radius": 0.82,
+   "bone": "tower",
+   "color": "#d8f0f4",
+   "material": "gloss",
+   "opacity": 0.3,
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "glass_in",
+   "kind": "cylinder",
+   "from": [
+    0,
+    7.9,
+    0
+   ],
+   "to": [
+    0,
+    8.95,
+    0
+   ],
+   "radius": 0.78,
+   "bone": "tower",
+   "segments": 16
+  },
+  {
+   "op": "boolean",
+   "target": "glass",
+   "tool": "glass_in",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "mullion",
+   "kind": "cylinder",
+   "from": [
+    0.83,
+    7.92,
+    0
+   ],
+   "to": [
+    0.83,
+    8.9,
+    0
+   ],
+   "radius": 0.035,
+   "bone": "tower",
+   "color": "#2e3238",
+   "material": "iron",
+   "segments": 6,
+   "pattern": {
+    "count": 8,
+    "axis": "y",
+    "center": [
+     0,
+     7.92,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "pedestal",
+   "kind": "cylinder",
+   "from": [
+    0,
+    7.6,
+    0
+   ],
+   "to": [
+    0,
+    7.95,
+    0
+   ],
+   "radius": 0.16,
+   "bone": "tower",
+   "color": "#2e3238",
+   "material": "iron",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_bulb",
+   "kind": "sphere",
+   "center": [
+    0,
+    8.3,
+    0
+   ],
+   "radius": 0.24,
+   "bone": "lamp",
+   "color": "#ffe9a0",
+   "material": "glow",
+   "emissive": "#ffe58a",
+   "glow": 1.5,
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "lens_B",
+   "kind": "cylinder",
+   "from": [
+    0,
+    8.3,
+    -0.2
+   ],
+   "to": [
+    0,
+    8.3,
+    -0.34
+   ],
+   "radius": 0.27,
+   "bone": "lamp",
+   "color": "#fff4c0",
+   "material": "glow",
+   "emissive": "#ffe9a0",
+   "glow": 1.2,
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "lens_F",
+   "kind": "cylinder",
+   "from": [
+    0,
+    8.3,
+    0.2
+   ],
+   "to": [
+    0,
+    8.3,
+    0.34
+   ],
+   "radius": 0.27,
+   "bone": "lamp",
+   "color": "#fff4c0",
+   "material": "glow",
+   "emissive": "#ffe9a0",
+   "glow": 1.2,
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "reflector_L",
+   "kind": "box",
+   "center": [
+    -0.3,
+    8.3,
+    0
+   ],
+   "size": [
+    0.06,
+    0.6,
+    0.5
+   ],
+   "bone": "lamp",
+   "color": "#c8a24a",
+   "material": "brushed"
+  },
+  {
+   "op": "add_solid",
+   "name": "reflector_R",
+   "kind": "box",
+   "center": [
+    0.3,
+    8.3,
+    0
+   ],
+   "size": [
+    0.06,
+    0.6,
+    0.5
+   ],
+   "bone": "lamp",
+   "color": "#c8a24a",
+   "material": "brushed"
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_cage",
+   "kind": "cylinder",
+   "from": [
+    0,
+    7.95,
+    0
+   ],
+   "to": [
+    0,
+    8.62,
+    0
+   ],
+   "radius": 0.03,
+   "bone": "lamp",
+   "color": "#2e3238",
+   "material": "iron",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "roof",
+   "kind": "revolve",
+   "from": [
+    0,
+    8.88,
+    0
+   ],
+   "to": [
+    0,
+    9.88,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     1.02,
+     0
+    ],
+    [
+     0.98,
+     0.08
+    ],
+    [
+     0.5,
+     0.5
+    ],
+    [
+     0.14,
+     0.74
+    ],
+    [
+     0,
+     0.76
+    ]
+   ],
+   "bone": "tower",
+   "color": "#b23026",
+   "material": "paint",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "finial",
+   "kind": "sphere",
+   "center": [
+    0,
+    9.7,
+    0
+   ],
+   "radius": 0.14,
+   "bone": "tower",
+   "color": "#2e3238",
+   "material": "iron",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "lightning_rod",
+   "kind": "cylinder",
+   "from": [
+    0,
+    9.65,
+    0
+   ],
+   "to": [
+    0,
+    10.05,
+    0
+   ],
+   "radius": 0.025,
+   "bone": "rod",
+   "color": "#2e3238",
+   "material": "iron",
+   "segments": 6
+  },
+  {
+   "op": "allow_overlap",
+   "a": "door*",
+   "b": "stripe_*",
+   "why": "the door is set into the tower"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "lamp_cage",
+   "b": "pedestal",
+   "why": "the lamp spindle sits in its pedestal"
+  },
+  {
+   "op": "gesture",
+   "kind": "spin",
+   "bone": "lamp",
+   "axis": "y",
+   "period": 8,
+   "name": "idle"
+  },
+  {
+   "op": "gesture",
+   "kind": "blinker",
+   "into": "idle",
+   "lights": [
+    "lamp"
+   ],
+   "pattern": "beacon",
+   "rate": 0.125,
+   "color": "#ffe58a",
+   "amount": 3
+  }
+ ]
+}

@@ -1,0 +1,1057 @@
+{
+ "type": "submarine",
+ "aliases": [
+  "sub",
+  "u_boat",
+  "submersible"
+ ],
+ "description": "a chunky toy submarine (10 m long, 4 m to the periscope) resting on its keel: orange cigar hull with a cream stripe and ten glowing portholes, a conning tower with a two-stage periscope (slide bones periscope_1 / periscope_2, head on bone scope, hinge y) and a hatch on bone hatch (hinge x, 0 to -110 opens), teal cross tail fins, a three-blade brass propeller on bone propeller (hinge z), a lamp on the nose (bone lamp); clip cruise (the prop spins, the hull bobs, bubbles stream off the prop; loops)",
+ "next": "make it act: gestures telescope (the periscope shoots up and looks round), hatch {bone:'hatch'} (the hatch pops open), rotor_spin {rotors:['propeller'], mode:'spinup'}, bubbles {from:'propeller.tail'}, blinker {lights:['lamp'], pattern:'beacon'}, hover {height:1.5} (it swims up). render clip 'cruise'.",
+ "height": 4.05,
+ "saved": "2026-11-26T18:17:25.896Z",
+ "from": "tools/bases/vehicles.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "body",
+   "head": [
+    0,
+    1.25,
+    -1
+   ],
+   "tail": [
+    0,
+    1.25,
+    1
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "propeller",
+   "head": [
+    0,
+    1.25,
+    -4.45
+   ],
+   "tail": [
+    0,
+    1.25,
+    -4.95
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "propeller",
+   "type": "hinge",
+   "axis": "z"
+  },
+  {
+   "op": "add_bone",
+   "name": "periscope_1",
+   "head": [
+    0,
+    3,
+    0.3
+   ],
+   "tail": [
+    0,
+    3.55,
+    0.3
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "periscope_1",
+   "type": "slide",
+   "axis": "y",
+   "min": 0,
+   "max": 0.55
+  },
+  {
+   "op": "add_bone",
+   "name": "periscope_2",
+   "head": [
+    0,
+    3.3,
+    0.3
+   ],
+   "tail": [
+    0,
+    3.85,
+    0.3
+   ],
+   "parent": "periscope_1"
+  },
+  {
+   "op": "set_joint",
+   "bone": "periscope_2",
+   "type": "slide",
+   "axis": "y",
+   "min": 0,
+   "max": 0.45
+  },
+  {
+   "op": "add_bone",
+   "name": "scope",
+   "head": [
+    0,
+    3.85,
+    0.3
+   ],
+   "tail": [
+    0,
+    4.05,
+    0.3
+   ],
+   "parent": "periscope_2"
+  },
+  {
+   "op": "set_joint",
+   "bone": "scope",
+   "type": "hinge",
+   "axis": "y",
+   "min": -170,
+   "max": 170
+  },
+  {
+   "op": "add_bone",
+   "name": "hatch",
+   "head": [
+    0,
+    3.32,
+    0.98
+   ],
+   "tail": [
+    0,
+    3.32,
+    1.52
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "hatch",
+   "type": "hinge",
+   "axis": "x",
+   "min": -110,
+   "max": 0
+  },
+  {
+   "op": "add_bone",
+   "name": "lamp",
+   "head": [
+    0,
+    1.62,
+    4.7
+   ],
+   "tail": [
+    0,
+    1.62,
+    4.95
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_solid",
+   "name": "hull",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.25,
+    -4.4
+   ],
+   "to": [
+    0,
+    1.25,
+    5
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.45,
+     0.25
+    ],
+    [
+     0.85,
+     1
+    ],
+    [
+     1.1,
+     2.2
+    ],
+    [
+     1.15,
+     3.2
+    ],
+    [
+     1.15,
+     6.6
+    ],
+    [
+     1.05,
+     7.8
+    ],
+    [
+     0.75,
+     8.8
+    ],
+    [
+     0.35,
+     9.3
+    ],
+    [
+     0,
+     9.4
+    ]
+   ],
+   "bone": "body",
+   "color": "#e9772e",
+   "material": "paint",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "stripe",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.25,
+    -4.4
+   ],
+   "to": [
+    0,
+    1.25,
+    5
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.465,
+     0.25
+    ],
+    [
+     0.865,
+     1
+    ],
+    [
+     1.115,
+     2.2
+    ],
+    [
+     1.165,
+     3.2
+    ],
+    [
+     1.165,
+     6.6
+    ],
+    [
+     1.065,
+     7.8
+    ],
+    [
+     0.765,
+     8.8
+    ],
+    [
+     0.365,
+     9.3
+    ],
+    [
+     0,
+     9.4
+    ]
+   ],
+   "bone": "body",
+   "color": "#f1e4c4",
+   "material": "paint",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "stripe_band",
+   "kind": "box",
+   "center": [
+    0,
+    1.35,
+    0
+   ],
+   "size": [
+    3,
+    0.24,
+    12
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "stripe",
+   "tool": "stripe_band",
+   "mode": "intersect"
+  },
+  {
+   "op": "add_solid",
+   "name": "keel",
+   "kind": "box",
+   "center": [
+    0,
+    0.14,
+    0.3
+   ],
+   "size": [
+    0.34,
+    0.28,
+    6.4
+   ],
+   "bone": "body",
+   "color": "#33363d",
+   "material": "metal",
+   "chamfer": 0.04
+  },
+  {
+   "op": "add_solid",
+   "name": "porthole_rim_R",
+   "kind": "cylinder",
+   "from": [
+    -1,
+    1.62,
+    -2
+   ],
+   "to": [
+    -1.17,
+    1.62,
+    -2
+   ],
+   "radius": 0.19,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14,
+   "pattern": {
+    "count": 5,
+    "step": [
+     0,
+     0,
+     1.2
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "porthole_glass_R",
+   "kind": "cylinder",
+   "from": [
+    -1.05,
+    1.62,
+    -2
+   ],
+   "to": [
+    -1.185,
+    1.62,
+    -2
+   ],
+   "radius": 0.13,
+   "bone": "body",
+   "color": "#ffd76a",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 0.8,
+   "segments": 14,
+   "pattern": {
+    "count": 5,
+    "step": [
+     0,
+     0,
+     1.2
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "porthole_rim_L",
+   "kind": "cylinder",
+   "from": [
+    1,
+    1.62,
+    -2
+   ],
+   "to": [
+    1.17,
+    1.62,
+    -2
+   ],
+   "radius": 0.19,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14,
+   "pattern": {
+    "count": 5,
+    "step": [
+     0,
+     0,
+     1.2
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "porthole_glass_L",
+   "kind": "cylinder",
+   "from": [
+    1.05,
+    1.62,
+    -2
+   ],
+   "to": [
+    1.185,
+    1.62,
+    -2
+   ],
+   "radius": 0.13,
+   "bone": "body",
+   "color": "#ffd76a",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 0.8,
+   "segments": 14,
+   "pattern": {
+    "count": 5,
+    "step": [
+     0,
+     0,
+     1.2
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "tower",
+   "kind": "box",
+   "center": [
+    0,
+    2.65,
+    0.8
+   ],
+   "size": [
+    0.85,
+    1.4,
+    2.2
+   ],
+   "bone": "body",
+   "color": "#e9772e",
+   "material": "paint",
+   "round": 0.3
+  },
+  {
+   "op": "add_solid",
+   "name": "tower_band",
+   "kind": "box",
+   "center": [
+    0,
+    3.05,
+    0.8
+   ],
+   "size": [
+    0.88,
+    0.14,
+    2.23
+   ],
+   "bone": "body",
+   "color": "#2f8f9d",
+   "material": "paint",
+   "round": 0.06
+  },
+  {
+   "op": "add_solid",
+   "name": "tower_plane_R",
+   "kind": "box",
+   "center": [
+    -0.75,
+    2.65,
+    1.3
+   ],
+   "size": [
+    0.7,
+    0.08,
+    0.45
+   ],
+   "bone": "body",
+   "color": "#2f8f9d",
+   "material": "paint",
+   "round": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "tower_plane_L",
+   "kind": "box",
+   "center": [
+    0.75,
+    2.65,
+    1.3
+   ],
+   "size": [
+    0.7,
+    0.08,
+    0.45
+   ],
+   "bone": "body",
+   "color": "#2f8f9d",
+   "material": "paint",
+   "round": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "tower_window",
+   "kind": "cylinder",
+   "from": [
+    0,
+    2.75,
+    1.85
+   ],
+   "to": [
+    0,
+    2.75,
+    1.93
+   ],
+   "radius": 0.14,
+   "bone": "body",
+   "color": "#ffd76a",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 0.8,
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "hatch_ring",
+   "kind": "cylinder",
+   "from": [
+    0,
+    3.3,
+    1.25
+   ],
+   "to": [
+    0,
+    3.33,
+    1.25
+   ],
+   "radius": 0.31,
+   "bone": "body",
+   "color": "#33363d",
+   "material": "metal",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "hatch_lid",
+   "kind": "cylinder",
+   "from": [
+    0,
+    3.33,
+    1.25
+   ],
+   "to": [
+    0,
+    3.39,
+    1.25
+   ],
+   "radius": 0.28,
+   "bone": "hatch",
+   "color": "#2f8f9d",
+   "material": "paint",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "hatch_wheel",
+   "kind": "revolve",
+   "from": [
+    0,
+    3.44,
+    1.25
+   ],
+   "to": [
+    0,
+    3.54,
+    1.25
+   ],
+   "profile": [
+    [
+     0.14,
+     0
+    ],
+    [
+     0.1362,
+     0.0118
+    ],
+    [
+     0.1262,
+     0.019
+    ],
+    [
+     0.1138,
+     0.019
+    ],
+    [
+     0.1038,
+     0.0118
+    ],
+    [
+     0.1,
+     0
+    ],
+    [
+     0.1038,
+     -0.0118
+    ],
+    [
+     0.1138,
+     -0.019
+    ],
+    [
+     0.1262,
+     -0.019
+    ],
+    [
+     0.1362,
+     -0.0118
+    ]
+   ],
+   "bone": "hatch",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "hatch_hub",
+   "kind": "cylinder",
+   "from": [
+    0,
+    3.38,
+    1.25
+   ],
+   "to": [
+    0,
+    3.45,
+    1.25
+   ],
+   "radius": 0.03,
+   "bone": "hatch",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "periscope_tube_1",
+   "kind": "cylinder",
+   "from": [
+    0,
+    2.95,
+    0.3
+   ],
+   "to": [
+    0,
+    3.6,
+    0.3
+   ],
+   "radius": 0.1,
+   "bone": "periscope_1",
+   "color": "#33363d",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "periscope_tube_2",
+   "kind": "cylinder",
+   "from": [
+    0,
+    3.25,
+    0.3
+   ],
+   "to": [
+    0,
+    3.88,
+    0.3
+   ],
+   "radius": 0.07,
+   "bone": "periscope_2",
+   "color": "#8d929b",
+   "material": "steel",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "scope_head",
+   "kind": "box",
+   "center": [
+    0,
+    3.95,
+    0.36
+   ],
+   "size": [
+    0.16,
+    0.18,
+    0.26
+   ],
+   "bone": "scope",
+   "color": "#33363d",
+   "material": "metal",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "scope_lens",
+   "kind": "cylinder",
+   "from": [
+    0,
+    3.96,
+    0.48
+   ],
+   "to": [
+    0,
+    3.96,
+    0.51
+   ],
+   "radius": 0.06,
+   "bone": "scope",
+   "color": "#7fd0ff",
+   "material": "gloss",
+   "emissive": "#4fb6ff",
+   "glow": 0.4,
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "rudder",
+   "kind": "hull",
+   "points": [
+    [
+     0,
+     1.25,
+     -3.3
+    ],
+    [
+     0,
+     2.75,
+     -3.95
+    ],
+    [
+     0,
+     2.75,
+     -4.3
+    ],
+    [
+     0,
+     1.25,
+     -4.32
+    ],
+    [
+     0,
+     0.35,
+     -4.2
+    ],
+    [
+     0,
+     0.35,
+     -3.9
+    ]
+   ],
+   "bone": "body",
+   "color": "#2f8f9d",
+   "material": "paint",
+   "radius": 0.06,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "dive_planes",
+   "kind": "hull",
+   "points": [
+    [
+     0,
+     1.25,
+     -3.3
+    ],
+    [
+     1.75,
+     1.25,
+     -3.95
+    ],
+    [
+     1.75,
+     1.25,
+     -4.3
+    ],
+    [
+     0,
+     1.25,
+     -4.32
+    ],
+    [
+     -1.75,
+     1.25,
+     -3.95
+    ],
+    [
+     -1.75,
+     1.25,
+     -4.3
+    ]
+   ],
+   "bone": "body",
+   "color": "#2f8f9d",
+   "material": "paint",
+   "radius": 0.06,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "prop_hub",
+   "kind": "cone",
+   "from": [
+    0,
+    1.25,
+    -4.38
+   ],
+   "to": [
+    0,
+    1.25,
+    -4.98
+   ],
+   "radius": 0.22,
+   "tipRadius": 0.06,
+   "bone": "propeller",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "prop_blade",
+   "kind": "box",
+   "center": [
+    0,
+    1.75,
+    -4.6
+   ],
+   "size": [
+    0.34,
+    0.95,
+    0.07
+   ],
+   "bone": "propeller",
+   "color": "#c99a3e",
+   "material": "gold",
+   "rotation": [
+    0,
+    28,
+    0
+   ],
+   "round": 0.02,
+   "pattern": {
+    "count": 3,
+    "axis": "z",
+    "center": [
+     0,
+     1.25,
+     -4.6
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_glass",
+   "kind": "sphere",
+   "center": [
+    0,
+    1.62,
+    4.73
+   ],
+   "radius": 0.15,
+   "bone": "lamp",
+   "color": "#fff4c8",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 1.2,
+   "segments": 10
+  },
+  {
+   "op": "allow_overlap",
+   "a": "periscope_tube_*",
+   "b": "tower*",
+   "why": "the periscope slides up out of the tower"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "periscope_tube_1",
+   "b": "periscope_tube_2",
+   "why": "telescoping periscope stages"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "scope_*",
+   "b": "periscope_tube_2",
+   "why": "the head sits on the top stage"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "prop_hub",
+   "b": "hull",
+   "why": "the prop shaft leaves the hull"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "hatch_*",
+   "b": "hatch_ring",
+   "why": "the hatch seats in its ring"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "hatch_*",
+   "b": "tower*",
+   "why": "the hatch seats on the tower"
+  },
+  {
+   "op": "add_clip",
+   "name": "cruise",
+   "duration": 3,
+   "interp": "smooth",
+   "keys": {
+    "propeller": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      -180
+     ],
+     [
+      0.5,
+      -360
+     ],
+     [
+      0.75,
+      -540
+     ],
+     [
+      1,
+      -720
+     ],
+     [
+      1.25,
+      -900
+     ],
+     [
+      1.5,
+      -1080
+     ],
+     [
+      1.75,
+      -1260
+     ],
+     [
+      2,
+      -1440
+     ],
+     [
+      2.25,
+      -1620
+     ],
+     [
+      2.5,
+      -1800
+     ],
+     [
+      2.75,
+      -1980
+     ],
+     [
+      3,
+      -2160
+     ]
+    ]
+   },
+   "moves": {
+    "body": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.75,
+      [
+       0,
+       0.1,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       0,
+       0.14,
+       0
+      ]
+     ],
+     [
+      2.25,
+      [
+       0,
+       0.06,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "op": "gesture",
+   "kind": "bubbles",
+   "into": "cruise",
+   "from": "propeller.tail",
+   "every": 0.4,
+   "rise": 2.5,
+   "size": 0.1
+  }
+ ]
+}

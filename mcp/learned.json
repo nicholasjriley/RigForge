@@ -1,0 +1,201 @@
+[
+  {
+    "date": "2026-12-14",
+    "run": "20261214-0338-desk_standing",
+    "title": "a view on its own is one view",
+    "text": "render {view:'right', clip, t} now gives one picture. Without a view you get the 4-view sheet, and views:4 asks for it. Pass views only to set a count.",
+    "profile": "both"
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-0338-desk_standing",
+    "title": "a prop box can be dropped",
+    "ops": [
+      "new_model"
+    ],
+    "text": "new_model {type:'prop'} starts with a box 'main' on bone 'body'. For a desk or chair, set_ops {at:1, remove:3, ops:[...]} drops it; then add your own bones, solids and mech_audit.",
+    "profile": "both"
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-0555-office_chair_task",
+    "title": "A material bump shows only when textures is bake",
+    "ops": [
+      "add_material",
+      "settings"
+    ],
+    "text": "add_material bump (weave, ribs, noise, leather...) is baked into the normal map only with settings {textures:'bake'}. On the default vertex textures it is dropped, and check now warns bump-lost with that fix.",
+    "profile": "both"
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-0555-office_chair_task",
+    "title": "mech_audit contacts take a clip list, or every clip",
+    "ops": [
+      "mech_audit"
+    ],
+    "text": "A mech_audit contact's clip can be a list of names, or left out to plant the point in every clip: five castors through four clips is five contacts, not twenty.",
+    "profile": "both"
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-0632-sofa_bed",
+    "title": "A foot riding a slide is reported as dragging",
+    "ops": [
+      "mech_audit",
+      "set_joint"
+    ],
+    "text": "A mech_audit contact with slide:false may travel only as far as its bone rolls it. A foot on a sliding seat drags, and check warns in mm: roll it as a wheel, or plant it on a bone that does not slide.",
+    "profile": "both"
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-0632-sofa_bed",
+    "title": "A slide tolerance can hide a drag",
+    "ops": [
+      "mech_audit"
+    ],
+    "text": "A contact's numeric slide tolerance can cover a foot dragging along the floor. check now warns when a tolerance over 5 cm covers a skid over 5 cm. Plant the foot only in the clip window where it stays put.",
+    "profile": "both"
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-0632-sofa_bed",
+    "title": "A clash can be gated on another joint, not narrowed",
+    "ops": [
+      "set_joint"
+    ],
+    "text": "A joint that clashes only while another sits in some position (a back folding out of a seat still in) gets set_joint when, gated on that other joint: all the travel is kept. A narrower limit cuts it.",
+    "profile": "both"
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-1432-stinky_gnome_b1214",
+    "title": "Hide a hand-made effect with add_bone rest:hidden",
+    "ops": [
+      "add_bone",
+      "add_clip"
+    ],
+    "text": "A flash, stink ribbon or fly you model yourself: give it its own leaf bone, add_bone rest:'hidden', and show it with add_clip scales. It is gone at bind and in other clips."
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-1432-stinky_gnome_b1214",
+    "title": "Soft clouds: smooth, see-through, with a shell",
+    "ops": [
+      "add_solid"
+    ],
+    "text": "A cloud built from solids: add_solid smooth:true, opacity about 0.6, plus one bigger shell at 0.2. Flat, opaque balls read as rocks."
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-1432-stinky_gnome_b1214",
+    "title": "check reports a beard or tail sinking in",
+    "ops": [
+      "check",
+      "add_shape"
+    ],
+    "text": "soft-clash: a hanging part (beard, hair, tail) sinks into another mesh during a clip. Give it its own add_shape group: parts inside one mesh are not tested."
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-1432-ray_blaster_b1214",
+    "title": "A gesture start moves a one-off effect",
+    "ops": [
+      "gesture"
+    ],
+    "text": "start moves recoil, poof, confetti and other one-off effects to that second. A looping effect (steam) just shows from then on."
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-1432-ray_blaster_b1214",
+    "title": "A dark cutter leaves a dark opening",
+    "ops": [
+      "boolean",
+      "add_solid"
+    ],
+    "text": "boolean subtract keeps the cutter's colour and material on the cut faces: give the cutter a near-black color and skip the liner part."
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-2138-swing_lamp_b1214b",
+    "title": "A light that switches is add_solid switchable",
+    "ops": [
+      "add_solid",
+      "add_clip"
+    ],
+    "text": "A lamp or screen that turns on: add_solid {switchable:true, bone} (dark at rest), then add_clip {lights:{name:[[0,0],[0.4,1]]}}. A glow colour on its own is on in every pose.",
+    "profile": "both"
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-2138-platform_bed_b1214b",
+    "title": "A dark hairline on cloth is a folded triangle",
+    "ops": [
+      "settings"
+    ],
+    "text": "A thin dark line or slit on smooth flesh (bedding, cushions) is a triangle folded by simplifying, not the normal map: check says fold-over; settings {unfold:true} fixes it."
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261214-2138-platform_bed_b1214b",
+    "title": "A big change of shape needs a bone, not a morph",
+    "ops": [
+      "add_morph"
+    ],
+    "text": "A morph that swings or reshapes a flap or lid tears it (check: morph-torn). Give that part its own bone and rigid group and key the bone in the clip."
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261215-0137-taxi_b1214d",
+    "title": "Copy a hull before cutting it",
+    "ops": [
+      "add_solid",
+      "boolean",
+      "copy_solid"
+    ],
+    "text": "copy_solid {from, name} or boolean keepTool:true: one hull makes a shell's cavity, its glass and its doors without typing the points again."
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261215-0137-gt_b1214d",
+    "title": "Merge a machine's parts before export",
+    "ops": [
+      "settings",
+      "mech_audit"
+    ],
+    "text": "Every rigid part is a draw call: on a vehicle or machine set settings {mergeByMaterial:true}: one mesh per bone in the file, checks still see each part. check says draw-calls (warns with a contract)."
+  },
+  {
+    "date": "2026-12-14",
+    "run": "20261215-0137-garden_b1214d",
+    "title": "A cut door needs triangles",
+    "ops": [
+      "add_shape",
+      "settings"
+    ],
+    "text": "A voxel panel with openings smears when simplified hard: check torn-surface gives the groupTris to reserve. Its edges stay a bit rough; for crisp door or window edges make the panel a solid."
+  },
+  {
+    "date": "2026-12-16",
+    "run": "20261216-0300-barflow_b1215",
+    "title": "A neck loft ends in a flat cap: bury it in the head",
+    "ops": [
+      "add_shape",
+      "edit_shape",
+      "new_skeleton"
+    ],
+    "text": "A loft ends in a flat cap. Let a neck loft end inside the head and taper its last section (about 0.05 of body height), or the cap corner shows as a sharp horn behind the head. New quadruped starters taper (neckTaper)."
+  },
+  {
+    "date": "2026-12-19",
+    "run": "docs/ISSUES.md RF-017",
+    "title": "A bone that only carries solids: take it out of skinning",
+    "ops": [
+      "add_bone",
+      "weight_edit",
+      "add_solid"
+    ],
+    "text": "A bone carrying only solids (axle, crest, hat, effect) still pulls skin from flesh near it. Give add_bone deform:false, or weight_edit {bone, mode:'release'} for an existing bone, so moving it stretches nothing."
+  }
+]

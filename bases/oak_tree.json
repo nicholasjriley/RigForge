@@ -1,0 +1,619 @@
+{
+ "type": "oak_tree",
+ "aliases": [
+  "oak",
+  "tree",
+  "deciduous_tree",
+  "shade_tree"
+ ],
+ "description": "a big round oak tree (5 m): a chunky faceted trunk on bones trunk_1..3 with root flares and a knothole, three branches (branch.L, branch.R, branch_back), a round crown of ten leafy clumps on bone canopy (tail = crown centre, ~1.9 m across); clip idle (the tree sways in the wind, a gust once a loop)",
+ "next": "make it act: gestures falling_leaves (autumn leaves drop from the canopy; style:'petals' for blossom, style:'snow'), fireflies {at:'canopy.tail', radius:2.5}, sway {wind:[1,0,0], amount:0.8} (a storm), poof. Recolour the crown: edit_solid {name:'crown_1', set:{color}} (crown_1..crown_10). render clip 'idle' to see it.",
+ "height": 5,
+ "saved": "2026-11-26T18:07:22.466Z",
+ "from": "tools/bases/scenery.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.15,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "trunk_1",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0.03,
+    1.15,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "trunk_2",
+   "head": [
+    0.03,
+    1.15,
+    0
+   ],
+   "tail": [
+    0.1,
+    2.05,
+    0.02
+   ],
+   "parent": "trunk_1"
+  },
+  {
+   "op": "add_bone",
+   "name": "trunk_3",
+   "head": [
+    0.1,
+    2.05,
+    0.02
+   ],
+   "tail": [
+    0.06,
+    2.85,
+    0.05
+   ],
+   "parent": "trunk_2"
+  },
+  {
+   "op": "add_bone",
+   "name": "branch.L",
+   "head": [
+    0.04,
+    1.8,
+    0.02
+   ],
+   "tail": [
+    -1,
+    2.95,
+    0.25
+   ],
+   "parent": "trunk_2"
+  },
+  {
+   "op": "add_bone",
+   "name": "branch.R",
+   "head": [
+    0.1,
+    2.3,
+    0.02
+   ],
+   "tail": [
+    1.05,
+    3.2,
+    -0.25
+   ],
+   "parent": "trunk_3"
+  },
+  {
+   "op": "add_bone",
+   "name": "branch_back",
+   "head": [
+    0.08,
+    2.5,
+    0.03
+   ],
+   "tail": [
+    0.15,
+    3.3,
+    -0.95
+   ],
+   "parent": "trunk_3"
+  },
+  {
+   "op": "add_bone",
+   "name": "canopy",
+   "head": [
+    0.06,
+    2.85,
+    0.05
+   ],
+   "tail": [
+    0.05,
+    3.75,
+    0.05
+   ],
+   "parent": "trunk_3"
+  },
+  {
+   "op": "add_solid",
+   "name": "trunk_1",
+   "kind": "cone",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0.03,
+    1.15,
+    0
+   ],
+   "radius": 0.36,
+   "tipRadius": 0.3,
+   "bone": "trunk_1",
+   "color": "#7a5232",
+   "material": "wood",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "trunk_2",
+   "kind": "cone",
+   "from": [
+    0.03,
+    1.15,
+    0
+   ],
+   "to": [
+    0.1,
+    2.05,
+    0.02
+   ],
+   "radius": 0.3,
+   "tipRadius": 0.25,
+   "bone": "trunk_2",
+   "color": "#7a5232",
+   "material": "wood",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "trunk_joint_1",
+   "kind": "sphere",
+   "center": [
+    0.03,
+    1.15,
+    0
+   ],
+   "radius": 0.3,
+   "bone": "trunk_2",
+   "color": "#7a5232",
+   "material": "wood",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "trunk_3",
+   "kind": "cone",
+   "from": [
+    0.1,
+    2.05,
+    0.02
+   ],
+   "to": [
+    0.05,
+    3.2,
+    0.05
+   ],
+   "radius": 0.25,
+   "tipRadius": 0.19,
+   "bone": "trunk_3",
+   "color": "#7a5232",
+   "material": "wood",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "trunk_joint_2",
+   "kind": "sphere",
+   "center": [
+    0.1,
+    2.05,
+    0.02
+   ],
+   "radius": 0.25,
+   "bone": "trunk_3",
+   "color": "#7a5232",
+   "material": "wood",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "root_flare_1",
+   "kind": "hull",
+   "points": [
+    [
+     0.1879,
+     0.5,
+     0.0684
+    ],
+    [
+     0.4229,
+     0.11,
+     0.1539
+    ],
+    [
+     0.6578,
+     0.09,
+     0.2394
+    ]
+   ],
+   "bone": "root",
+   "color": "#5e3d22",
+   "material": "wood",
+   "radius": 0.09,
+   "segments": 7
+  },
+  {
+   "op": "add_solid",
+   "name": "root_flare_2",
+   "kind": "hull",
+   "points": [
+    [
+     -0.007,
+     0.5,
+     0.1999
+    ],
+    [
+     -0.0157,
+     0.11,
+     0.4497
+    ],
+    [
+     -0.0244,
+     0.09,
+     0.6996
+    ]
+   ],
+   "bone": "root",
+   "color": "#5e3d22",
+   "material": "wood",
+   "radius": 0.09,
+   "segments": 7
+  },
+  {
+   "op": "add_solid",
+   "name": "root_flare_3",
+   "kind": "hull",
+   "points": [
+    [
+     -0.1923,
+     0.5,
+     0.0551
+    ],
+    [
+     -0.4326,
+     0.11,
+     0.124
+    ],
+    [
+     -0.6729,
+     0.09,
+     0.1929
+    ]
+   ],
+   "bone": "root",
+   "color": "#5e3d22",
+   "material": "wood",
+   "radius": 0.09,
+   "segments": 7
+  },
+  {
+   "op": "add_solid",
+   "name": "root_flare_4",
+   "kind": "hull",
+   "points": [
+    [
+     -0.1118,
+     0.5,
+     -0.1658
+    ],
+    [
+     -0.2516,
+     0.11,
+     -0.3731
+    ],
+    [
+     -0.3914,
+     0.09,
+     -0.5803
+    ]
+   ],
+   "bone": "root",
+   "color": "#5e3d22",
+   "material": "wood",
+   "radius": 0.09,
+   "segments": 7
+  },
+  {
+   "op": "add_solid",
+   "name": "root_flare_5",
+   "kind": "hull",
+   "points": [
+    [
+     0.1231,
+     0.5,
+     -0.1576
+    ],
+    [
+     0.277,
+     0.11,
+     -0.3546
+    ],
+    [
+     0.431,
+     0.09,
+     -0.5516
+    ]
+   ],
+   "bone": "root",
+   "color": "#5e3d22",
+   "material": "wood",
+   "radius": 0.09,
+   "segments": 7
+  },
+  {
+   "op": "add_solid",
+   "name": "branch_L",
+   "kind": "cone",
+   "from": [
+    0.04,
+    1.8,
+    0.02
+   ],
+   "to": [
+    -1,
+    2.95,
+    0.25
+   ],
+   "radius": 0.13,
+   "tipRadius": 0.07,
+   "bone": "branch.L",
+   "color": "#7a5232",
+   "material": "wood",
+   "segments": 7
+  },
+  {
+   "op": "add_solid",
+   "name": "branch_R",
+   "kind": "cone",
+   "from": [
+    0.1,
+    2.3,
+    0.02
+   ],
+   "to": [
+    1.05,
+    3.2,
+    -0.25
+   ],
+   "radius": 0.12,
+   "tipRadius": 0.065,
+   "bone": "branch.R",
+   "color": "#7a5232",
+   "material": "wood",
+   "segments": 7
+  },
+  {
+   "op": "add_solid",
+   "name": "branch_back",
+   "kind": "cone",
+   "from": [
+    0.08,
+    2.5,
+    0.03
+   ],
+   "to": [
+    0.15,
+    3.3,
+    -0.95
+   ],
+   "radius": 0.11,
+   "tipRadius": 0.06,
+   "bone": "branch_back",
+   "color": "#7a5232",
+   "material": "wood",
+   "segments": 7
+  },
+  {
+   "op": "add_solid",
+   "name": "knothole",
+   "kind": "cylinder",
+   "from": [
+    0.055,
+    1.45,
+    0.24
+   ],
+   "to": [
+    0.055,
+    1.45,
+    0.31
+   ],
+   "radius": 0.075,
+   "bone": "trunk_2",
+   "color": "#3a2716",
+   "material": "wood",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "crown_1",
+   "kind": "sphere",
+   "center": [
+    0.05,
+    3.95,
+    0.05
+   ],
+   "radius": 1.05,
+   "bone": "canopy",
+   "color": "#5b9a3c",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "crown_2",
+   "kind": "sphere",
+   "center": [
+    1.05,
+    3.55,
+    0.3
+   ],
+   "radius": 0.82,
+   "bone": "canopy",
+   "color": "#4a8532",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "crown_3",
+   "kind": "sphere",
+   "center": [
+    -1.05,
+    3.6,
+    0.2
+   ],
+   "radius": 0.86,
+   "bone": "canopy",
+   "color": "#5b9a3c",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "crown_4",
+   "kind": "sphere",
+   "center": [
+    0.3,
+    3.45,
+    1
+   ],
+   "radius": 0.82,
+   "bone": "canopy",
+   "color": "#72b04a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "crown_5",
+   "kind": "sphere",
+   "center": [
+    -0.3,
+    3.62,
+    -0.98
+   ],
+   "radius": 0.84,
+   "bone": "canopy",
+   "color": "#4a8532",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "crown_6",
+   "kind": "sphere",
+   "center": [
+    0.8,
+    4.2,
+    -0.6
+   ],
+   "radius": 0.68,
+   "bone": "canopy",
+   "color": "#72b04a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "crown_7",
+   "kind": "sphere",
+   "center": [
+    -0.7,
+    4.25,
+    0.6
+   ],
+   "radius": 0.7,
+   "bone": "canopy",
+   "color": "#72b04a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "crown_8",
+   "kind": "sphere",
+   "center": [
+    0.85,
+    3.3,
+    -0.8
+   ],
+   "radius": 0.62,
+   "bone": "canopy",
+   "color": "#5b9a3c",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "crown_9",
+   "kind": "sphere",
+   "center": [
+    -0.85,
+    3.25,
+    -0.4
+   ],
+   "radius": 0.6,
+   "bone": "canopy",
+   "color": "#72b04a",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "crown_10",
+   "kind": "sphere",
+   "center": [
+    -0.45,
+    3.2,
+    0.75
+   ],
+   "radius": 0.6,
+   "bone": "canopy",
+   "color": "#4a8532",
+   "material": "matte",
+   "segments": 10
+  },
+  {
+   "op": "allow_overlap",
+   "a": "trunk_*",
+   "b": "*",
+   "why": "trunk segments, flares and branches grow out of one another"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "branch_*",
+   "b": "crown_*",
+   "why": "branches reach into the leafy crown"
+  },
+  {
+   "op": "gesture",
+   "kind": "sway",
+   "name": "idle",
+   "wind": [
+    1,
+    0,
+    0.3
+   ],
+   "amount": 0.35
+  }
+ ]
+}

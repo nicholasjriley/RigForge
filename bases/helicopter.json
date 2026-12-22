@@ -1,0 +1,768 @@
+{
+ "type": "helicopter",
+ "aliases": [
+  "chopper",
+  "heli",
+  "copter",
+  "whirlybird"
+ ],
+ "description": "a chunky orange helicopter (9 m long, 3.9 m tall, 9 m rotor) on skids: cabin with a glass bubble nose and two seats, engine cowl, tail boom, cream fin and tailplane; a four-blade main rotor on bone rotor (hinge y), a tail rotor on bone tail_rotor (hinge x), a red beacon on bone beacon atop the fin; clip idle (both rotors spin as blurs, the airframe buzzes)",
+ "next": "make it act: gestures rotor_spin {mode:'spinup'} (start up), rotor_spin {mode:'winddown'} (shut down), hover {height:1.5} (lift off and hold), blinker {lights:['beacon'], pattern:'double'}, dust_motes {at:[0,0.3,0], radius:4} (downwash dust). render clip 'idle'.",
+ "height": 3.9,
+ "saved": "2026-11-26T18:17:19.617Z",
+ "from": "tools/bases/vehicles.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "body",
+   "head": [
+    0,
+    1.6,
+    0
+   ],
+   "tail": [
+    0,
+    1.6,
+    1.2
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "rotor",
+   "head": [
+    0,
+    3.15,
+    0.25
+   ],
+   "tail": [
+    0,
+    3.5,
+    0.25
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "rotor",
+   "type": "hinge",
+   "axis": "y"
+  },
+  {
+   "op": "add_bone",
+   "name": "tail_rotor",
+   "head": [
+    0.14,
+    3,
+    -5.75
+   ],
+   "tail": [
+    0.42,
+    3,
+    -5.75
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "tail_rotor",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "add_bone",
+   "name": "beacon",
+   "head": [
+    0,
+    3.82,
+    -6
+   ],
+   "tail": [
+    0,
+    3.98,
+    -6
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_solid",
+   "name": "cabin",
+   "kind": "box",
+   "center": [
+    0,
+    1.75,
+    0.15
+   ],
+   "size": [
+    2.1,
+    1.9,
+    2.6
+   ],
+   "bone": "body",
+   "color": "#e0572c",
+   "material": "paint",
+   "round": 0.42
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_ball",
+   "kind": "sphere",
+   "center": [
+    0,
+    1.75,
+    1.35
+   ],
+   "radius": 1.02,
+   "bone": "body",
+   "color": "#e0572c",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_keep",
+   "kind": "box",
+   "center": [
+    0,
+    1,
+    1.35
+   ],
+   "size": [
+    3,
+    1.5,
+    3
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "nose_ball",
+   "tool": "nose_keep",
+   "mode": "intersect"
+  },
+  {
+   "op": "add_solid",
+   "name": "canopy",
+   "kind": "sphere",
+   "center": [
+    0,
+    1.75,
+    1.35
+   ],
+   "radius": 1,
+   "bone": "body",
+   "color": "#9fd4ee",
+   "material": "gloss",
+   "opacity": 0.45,
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "canopy_keep",
+   "kind": "box",
+   "center": [
+    0,
+    2.5,
+    1.45
+   ],
+   "size": [
+    3,
+    1.5,
+    3
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "canopy",
+   "tool": "canopy_keep",
+   "mode": "intersect"
+  },
+  {
+   "op": "add_solid",
+   "name": "canopy_in",
+   "kind": "sphere",
+   "center": [
+    0,
+    1.75,
+    1.35
+   ],
+   "radius": 0.94,
+   "bone": "body",
+   "segments": 20
+  },
+  {
+   "op": "boolean",
+   "target": "canopy",
+   "tool": "canopy_in",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "cabin_stripe",
+   "kind": "box",
+   "center": [
+    0,
+    1.3,
+    0.15
+   ],
+   "size": [
+    2.14,
+    0.2,
+    2.62
+   ],
+   "bone": "body",
+   "color": "#f1ede4",
+   "material": "paint",
+   "round": 0.05
+  },
+  {
+   "op": "add_solid",
+   "name": "door_window",
+   "kind": "box",
+   "center": [
+    0,
+    2.05,
+    -0.1
+   ],
+   "size": [
+    2.14,
+    0.6,
+    0.9
+   ],
+   "bone": "body",
+   "color": "#7fb8d8",
+   "material": "gloss",
+   "round": 0.08
+  },
+  {
+   "op": "add_solid",
+   "name": "seat_R",
+   "kind": "box",
+   "center": [
+    -0.4,
+    1.35,
+    1.25
+   ],
+   "size": [
+    0.55,
+    0.7,
+    0.45
+   ],
+   "bone": "body",
+   "color": "#34363c",
+   "material": "leather",
+   "round": 0.08
+  },
+  {
+   "op": "add_solid",
+   "name": "seat_L",
+   "kind": "box",
+   "center": [
+    0.4,
+    1.35,
+    1.25
+   ],
+   "size": [
+    0.55,
+    0.7,
+    0.45
+   ],
+   "bone": "body",
+   "color": "#34363c",
+   "material": "leather",
+   "round": 0.08
+  },
+  {
+   "op": "add_solid",
+   "name": "engine_cowl",
+   "kind": "box",
+   "center": [
+    0,
+    2.85,
+    -0.3
+   ],
+   "size": [
+    1.2,
+    0.5,
+    1.8
+   ],
+   "bone": "body",
+   "color": "#e0572c",
+   "material": "paint",
+   "round": 0.18
+  },
+  {
+   "op": "add_solid",
+   "name": "engine_exhaust",
+   "kind": "cylinder",
+   "from": [
+    0.45,
+    2.85,
+    -1.1
+   ],
+   "to": [
+    0.62,
+    2.95,
+    -1.35
+   ],
+   "radius": 0.12,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "boom",
+   "kind": "cone",
+   "from": [
+    0,
+    2.15,
+    -0.9
+   ],
+   "to": [
+    0,
+    2.75,
+    -5.85
+   ],
+   "radius": 0.48,
+   "tipRadius": 0.2,
+   "bone": "body",
+   "color": "#e0572c",
+   "material": "paint",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "tail_fin",
+   "kind": "hull",
+   "points": [
+    [
+     0,
+     2.6,
+     -5
+    ],
+    [
+     0,
+     2.75,
+     -6.1
+    ],
+    [
+     0,
+     3.8,
+     -6.3
+    ],
+    [
+     0,
+     3.65,
+     -5.75
+    ]
+   ],
+   "bone": "body",
+   "color": "#f1ede4",
+   "material": "paint",
+   "radius": 0.07,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tailplane",
+   "kind": "box",
+   "center": [
+    0,
+    2.6,
+    -5
+   ],
+   "size": [
+    1.7,
+    0.09,
+    0.5
+   ],
+   "bone": "body",
+   "color": "#e0572c",
+   "material": "paint",
+   "round": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "mast",
+   "kind": "cylinder",
+   "from": [
+    0,
+    3,
+    0.25
+   ],
+   "to": [
+    0,
+    3.2,
+    0.25
+   ],
+   "radius": 0.14,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "rotor_hub",
+   "kind": "cylinder",
+   "from": [
+    0,
+    3.15,
+    0.25
+   ],
+   "to": [
+    0,
+    3.38,
+    0.25
+   ],
+   "radius": 0.24,
+   "bone": "rotor",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "rotor_blade",
+   "kind": "box",
+   "center": [
+    2.3,
+    3.27,
+    0.25
+   ],
+   "size": [
+    4.3,
+    0.08,
+    0.34
+   ],
+   "bone": "rotor",
+   "color": "#2a2c31",
+   "material": "paint",
+   "pattern": {
+    "count": 4,
+    "axis": "y",
+    "center": [
+     0,
+     3.27,
+     0.25
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "rotor_tip",
+   "kind": "box",
+   "center": [
+    4.35,
+    3.27,
+    0.25
+   ],
+   "size": [
+    0.3,
+    0.085,
+    0.345
+   ],
+   "bone": "rotor",
+   "color": "#f2c230",
+   "material": "paint",
+   "pattern": {
+    "count": 4,
+    "axis": "y",
+    "center": [
+     0,
+     3.27,
+     0.25
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "tail_hub",
+   "kind": "cylinder",
+   "from": [
+    0.06,
+    3,
+    -5.75
+   ],
+   "to": [
+    0.4,
+    3,
+    -5.75
+   ],
+   "radius": 0.09,
+   "bone": "tail_rotor",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "tail_blade",
+   "kind": "box",
+   "center": [
+    0.35,
+    3,
+    -5.75
+   ],
+   "size": [
+    0.07,
+    1.35,
+    0.18
+   ],
+   "bone": "tail_rotor",
+   "color": "#2a2c31",
+   "material": "paint",
+   "pattern": {
+    "count": 2,
+    "axis": "x",
+    "center": [
+     0.35,
+     3,
+     -5.75
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "beacon_lens",
+   "kind": "sphere",
+   "center": [
+    0,
+    3.9,
+    -6
+   ],
+   "radius": 0.1,
+   "bone": "beacon",
+   "color": "#ff3a2a",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 1,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "skid_R",
+   "kind": "cylinder",
+   "from": [
+    -1.05,
+    0.1,
+    -1.4
+   ],
+   "to": [
+    -1.05,
+    0.1,
+    2
+   ],
+   "radius": 0.1,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "skid_tip_R",
+   "kind": "cylinder",
+   "from": [
+    -1.05,
+    0.1,
+    2
+   ],
+   "to": [
+    -1.05,
+    0.38,
+    2.35
+   ],
+   "radius": 0.1,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "skid_knee_R",
+   "kind": "sphere",
+   "center": [
+    -1.05,
+    0.1,
+    2
+   ],
+   "radius": 0.1,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "skid_leg_R1",
+   "kind": "cylinder",
+   "from": [
+    -0.735,
+    0.95,
+    -0.7
+   ],
+   "to": [
+    -1.05,
+    0.12,
+    -0.75
+   ],
+   "radius": 0.07,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "skid_leg_R2",
+   "kind": "cylinder",
+   "from": [
+    -0.735,
+    0.95,
+    1.2
+   ],
+   "to": [
+    -1.05,
+    0.12,
+    1.15
+   ],
+   "radius": 0.07,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "skid_L",
+   "kind": "cylinder",
+   "from": [
+    1.05,
+    0.1,
+    -1.4
+   ],
+   "to": [
+    1.05,
+    0.1,
+    2
+   ],
+   "radius": 0.1,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "skid_tip_L",
+   "kind": "cylinder",
+   "from": [
+    1.05,
+    0.1,
+    2
+   ],
+   "to": [
+    1.05,
+    0.38,
+    2.35
+   ],
+   "radius": 0.1,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "skid_knee_L",
+   "kind": "sphere",
+   "center": [
+    1.05,
+    0.1,
+    2
+   ],
+   "radius": 0.1,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "skid_leg_L1",
+   "kind": "cylinder",
+   "from": [
+    0.735,
+    0.95,
+    -0.7
+   ],
+   "to": [
+    1.05,
+    0.12,
+    -0.75
+   ],
+   "radius": 0.07,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "skid_leg_L2",
+   "kind": "cylinder",
+   "from": [
+    0.735,
+    0.95,
+    1.2
+   ],
+   "to": [
+    1.05,
+    0.12,
+    1.15
+   ],
+   "radius": 0.07,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "allow_overlap",
+   "a": "rotor_hub",
+   "b": "mast",
+   "why": "the rotor hub turns on its mast"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "tail_hub",
+   "b": "tail_fin",
+   "why": "the tail rotor hub sits on the fin"
+  },
+  {
+   "op": "gesture",
+   "kind": "rotor_spin",
+   "mode": "run",
+   "name": "idle"
+  }
+ ]
+}

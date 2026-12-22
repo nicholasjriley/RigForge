@@ -1,0 +1,1761 @@
+{
+ "type": "tractor",
+ "aliases": [
+  "farm_tractor",
+  "farmtractor"
+ ],
+ "description": "a chunky farm tractor (3.5 m long, 2.65 m to the canopy): orange hood with a cream stripe, grille and chrome headlamps (bones lamp.L / lamp.R), big rear wheels with tread lugs and cream rims (bones wheel_rear.L/R) and small front wheels (wheel_front.L/R), all hinge x following wheel_rear.L (+ rolls forward), orange fenders, a seat, a steering wheel on bone steering (turns about its column), a roll-bar canopy, an exhaust stack on bone exhaust, a tow hitch; clips idle (the engine ticks over and rumbles, smoke puffs from the stack; loops) and drive (the wheels roll, the steering wheel turns, the stack chuffs; loops)",
+ "next": "make it act: gestures engine_start (it cranks, catches and idles), exhaust {backfire:3}, tyre_tracks {ground:'mud'}, burnout (stuck in the mud), blinker {lights:['lamp.L','lamp.R'], pattern:'alternate'}. A driver sits on the seat (y 1.62, z -0.85) with hands on the steering wheel (centre [0,1.75,-0.35]). render clip 'idle' or 'drive'.",
+ "height": 2.65,
+ "saved": "2026-11-26T18:17:33.187Z",
+ "from": "tools/bases/vehicles.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "body",
+   "head": [
+    0,
+    1,
+    -0.4
+   ],
+   "tail": [
+    0,
+    1,
+    0.6
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "exhaust",
+   "head": [
+    0.24,
+    1.62,
+    1.35
+   ],
+   "tail": [
+    0.24,
+    2.4,
+    1.35
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_bone",
+   "name": "steering",
+   "head": [
+    0,
+    1.2,
+    0.05
+   ],
+   "tail": [
+    0,
+    1.75,
+    -0.35
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "steering",
+   "type": "hinge",
+   "axis": "roll",
+   "min": -540,
+   "max": 540
+  },
+  {
+   "op": "add_bone",
+   "name": "lamp.L",
+   "head": [
+    0.3,
+    1.4,
+    1.9
+   ],
+   "tail": [
+    0.3,
+    1.4,
+    2.02
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_bone",
+   "name": "lamp.R",
+   "head": [
+    -0.3,
+    1.4,
+    1.9
+   ],
+   "tail": [
+    -0.3,
+    1.4,
+    2.02
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_rear.L",
+   "head": [
+    0.86,
+    0.75,
+    -0.75
+   ],
+   "tail": [
+    1.06,
+    0.75,
+    -0.75
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear.L_tyre",
+   "kind": "revolve",
+   "from": [
+    0.64,
+    0.75,
+    -0.75
+   ],
+   "to": [
+    1.08,
+    0.75,
+    -0.75
+   ],
+   "profile": [
+    [
+     0.4125,
+     0
+    ],
+    [
+     0.66,
+     0
+    ],
+    [
+     0.7,
+     0.05
+    ],
+    [
+     0.7,
+     0.39
+    ],
+    [
+     0.66,
+     0.44
+    ],
+    [
+     0.4125,
+     0.44
+    ]
+   ],
+   "bone": "wheel_rear.L",
+   "color": "#232427",
+   "material": "rubber",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear.L_lug",
+   "kind": "box",
+   "center": [
+    0.86,
+    1.47,
+    -0.75
+   ],
+   "size": [
+    0.4048,
+    0.06,
+    0.15
+   ],
+   "bone": "wheel_rear.L",
+   "color": "#232427",
+   "material": "rubber",
+   "pattern": {
+    "count": 16,
+    "axis": "x",
+    "center": [
+     0.86,
+     0.75,
+     -0.75
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear.L_rim",
+   "kind": "revolve",
+   "from": [
+    0.772,
+    0.75,
+    -0.75
+   ],
+   "to": [
+    1.014,
+    0.75,
+    -0.75
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.42,
+     0
+    ],
+    [
+     0.42,
+     0.242
+    ],
+    [
+     0.225,
+     0.242
+    ],
+    [
+     0.15,
+     0.176
+    ],
+    [
+     0,
+     0.176
+    ]
+   ],
+   "bone": "wheel_rear.L",
+   "color": "#efe3c2",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear.L_hubcap",
+   "kind": "cylinder",
+   "from": [
+    0.992,
+    0.75,
+    -0.75
+   ],
+   "to": [
+    1.052,
+    0.75,
+    -0.75
+   ],
+   "radius": 0.12,
+   "bone": "wheel_rear.L",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear.L_nut",
+   "kind": "sphere",
+   "center": [
+    1.0008,
+    0.975,
+    -0.75
+   ],
+   "radius": 0.03,
+   "bone": "wheel_rear.L",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 6,
+   "pattern": {
+    "count": 6,
+    "axis": "x",
+    "center": [
+     0.86,
+     0.75,
+     -0.75
+    ]
+   }
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_rear.R",
+   "head": [
+    -0.86,
+    0.75,
+    -0.75
+   ],
+   "tail": [
+    -1.06,
+    0.75,
+    -0.75
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear.R_tyre",
+   "kind": "revolve",
+   "from": [
+    -1.08,
+    0.75,
+    -0.75
+   ],
+   "to": [
+    -0.64,
+    0.75,
+    -0.75
+   ],
+   "profile": [
+    [
+     0.4125,
+     0
+    ],
+    [
+     0.66,
+     0
+    ],
+    [
+     0.7,
+     0.05
+    ],
+    [
+     0.7,
+     0.39
+    ],
+    [
+     0.66,
+     0.44
+    ],
+    [
+     0.4125,
+     0.44
+    ]
+   ],
+   "bone": "wheel_rear.R",
+   "color": "#232427",
+   "material": "rubber",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear.R_lug",
+   "kind": "box",
+   "center": [
+    -0.86,
+    1.47,
+    -0.75
+   ],
+   "size": [
+    0.4048,
+    0.06,
+    0.15
+   ],
+   "bone": "wheel_rear.R",
+   "color": "#232427",
+   "material": "rubber",
+   "pattern": {
+    "count": 16,
+    "axis": "x",
+    "center": [
+     -0.86,
+     0.75,
+     -0.75
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear.R_rim",
+   "kind": "revolve",
+   "from": [
+    -0.772,
+    0.75,
+    -0.75
+   ],
+   "to": [
+    -1.014,
+    0.75,
+    -0.75
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.42,
+     0
+    ],
+    [
+     0.42,
+     0.242
+    ],
+    [
+     0.225,
+     0.242
+    ],
+    [
+     0.15,
+     0.176
+    ],
+    [
+     0,
+     0.176
+    ]
+   ],
+   "bone": "wheel_rear.R",
+   "color": "#efe3c2",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear.R_hubcap",
+   "kind": "cylinder",
+   "from": [
+    -0.992,
+    0.75,
+    -0.75
+   ],
+   "to": [
+    -1.052,
+    0.75,
+    -0.75
+   ],
+   "radius": 0.12,
+   "bone": "wheel_rear.R",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear.R_nut",
+   "kind": "sphere",
+   "center": [
+    -1.0008,
+    0.975,
+    -0.75
+   ],
+   "radius": 0.03,
+   "bone": "wheel_rear.R",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 6,
+   "pattern": {
+    "count": 6,
+    "axis": "x",
+    "center": [
+     -0.86,
+     0.75,
+     -0.75
+    ]
+   }
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_front.L",
+   "head": [
+    0.72,
+    0.42,
+    1.25
+   ],
+   "tail": [
+    0.92,
+    0.42,
+    1.25
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front.L_tyre",
+   "kind": "revolve",
+   "from": [
+    0.59,
+    0.42,
+    1.25
+   ],
+   "to": [
+    0.85,
+    0.42,
+    1.25
+   ],
+   "profile": [
+    [
+     0.231,
+     0
+    ],
+    [
+     0.33,
+     0
+    ],
+    [
+     0.37,
+     0.05
+    ],
+    [
+     0.37,
+     0.21
+    ],
+    [
+     0.33,
+     0.26
+    ],
+    [
+     0.231,
+     0.26
+    ]
+   ],
+   "bone": "wheel_front.L",
+   "color": "#232427",
+   "material": "rubber",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front.L_lug",
+   "kind": "box",
+   "center": [
+    0.72,
+    0.81,
+    1.25
+   ],
+   "size": [
+    0.2392,
+    0.06,
+    0.084
+   ],
+   "bone": "wheel_front.L",
+   "color": "#232427",
+   "material": "rubber",
+   "pattern": {
+    "count": 16,
+    "axis": "x",
+    "center": [
+     0.72,
+     0.42,
+     1.25
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front.L_rim",
+   "kind": "revolve",
+   "from": [
+    0.668,
+    0.42,
+    1.25
+   ],
+   "to": [
+    0.811,
+    0.42,
+    1.25
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.2352,
+     0
+    ],
+    [
+     0.2352,
+     0.143
+    ],
+    [
+     0.126,
+     0.143
+    ],
+    [
+     0.084,
+     0.104
+    ],
+    [
+     0,
+     0.104
+    ]
+   ],
+   "bone": "wheel_front.L",
+   "color": "#efe3c2",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front.L_hubcap",
+   "kind": "cylinder",
+   "from": [
+    0.798,
+    0.42,
+    1.25
+   ],
+   "to": [
+    0.858,
+    0.42,
+    1.25
+   ],
+   "radius": 0.0672,
+   "bone": "wheel_front.L",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front.L_nut",
+   "kind": "sphere",
+   "center": [
+    0.8032,
+    0.546,
+    1.25
+   ],
+   "radius": 0.0168,
+   "bone": "wheel_front.L",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 6,
+   "pattern": {
+    "count": 6,
+    "axis": "x",
+    "center": [
+     0.72,
+     0.42,
+     1.25
+    ]
+   }
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_front.R",
+   "head": [
+    -0.72,
+    0.42,
+    1.25
+   ],
+   "tail": [
+    -0.92,
+    0.42,
+    1.25
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front.R_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.85,
+    0.42,
+    1.25
+   ],
+   "to": [
+    -0.59,
+    0.42,
+    1.25
+   ],
+   "profile": [
+    [
+     0.231,
+     0
+    ],
+    [
+     0.33,
+     0
+    ],
+    [
+     0.37,
+     0.05
+    ],
+    [
+     0.37,
+     0.21
+    ],
+    [
+     0.33,
+     0.26
+    ],
+    [
+     0.231,
+     0.26
+    ]
+   ],
+   "bone": "wheel_front.R",
+   "color": "#232427",
+   "material": "rubber",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front.R_lug",
+   "kind": "box",
+   "center": [
+    -0.72,
+    0.81,
+    1.25
+   ],
+   "size": [
+    0.2392,
+    0.06,
+    0.084
+   ],
+   "bone": "wheel_front.R",
+   "color": "#232427",
+   "material": "rubber",
+   "pattern": {
+    "count": 16,
+    "axis": "x",
+    "center": [
+     -0.72,
+     0.42,
+     1.25
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front.R_rim",
+   "kind": "revolve",
+   "from": [
+    -0.668,
+    0.42,
+    1.25
+   ],
+   "to": [
+    -0.811,
+    0.42,
+    1.25
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.2352,
+     0
+    ],
+    [
+     0.2352,
+     0.143
+    ],
+    [
+     0.126,
+     0.143
+    ],
+    [
+     0.084,
+     0.104
+    ],
+    [
+     0,
+     0.104
+    ]
+   ],
+   "bone": "wheel_front.R",
+   "color": "#efe3c2",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front.R_hubcap",
+   "kind": "cylinder",
+   "from": [
+    -0.798,
+    0.42,
+    1.25
+   ],
+   "to": [
+    -0.858,
+    0.42,
+    1.25
+   ],
+   "radius": 0.0672,
+   "bone": "wheel_front.R",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front.R_nut",
+   "kind": "sphere",
+   "center": [
+    -0.8032,
+    0.546,
+    1.25
+   ],
+   "radius": 0.0168,
+   "bone": "wheel_front.R",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 6,
+   "pattern": {
+    "count": 6,
+    "axis": "x",
+    "center": [
+     -0.72,
+     0.42,
+     1.25
+    ]
+   }
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_rear.L",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_rear.R",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_rear.L"
+   }
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_front.L",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_rear.L",
+    "ratio": 1.7857
+   }
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_front.R",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_rear.L",
+    "ratio": 1.7857
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "engine_block",
+   "kind": "box",
+   "center": [
+    0,
+    0.82,
+    0.95
+   ],
+   "size": [
+    0.6,
+    0.5,
+    1.9
+   ],
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "chamfer": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "front_axle",
+   "kind": "box",
+   "center": [
+    0,
+    0.42,
+    1.25
+   ],
+   "size": [
+    1.2,
+    0.16,
+    0.18
+   ],
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "axle_mount",
+   "kind": "box",
+   "center": [
+    0,
+    0.6,
+    1.25
+   ],
+   "size": [
+    0.3,
+    0.36,
+    0.22
+   ],
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "hood",
+   "kind": "box",
+   "center": [
+    0,
+    1.3,
+    1.02
+   ],
+   "size": [
+    0.86,
+    0.62,
+    1.75
+   ],
+   "bone": "body",
+   "color": "#e8742a",
+   "material": "paint",
+   "round": 0.08
+  },
+  {
+   "op": "add_solid",
+   "name": "hood_stripe",
+   "kind": "box",
+   "center": [
+    0,
+    1.3,
+    1.02
+   ],
+   "size": [
+    0.88,
+    0.08,
+    1.77
+   ],
+   "bone": "body",
+   "color": "#efe3c2",
+   "material": "paint",
+   "round": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "grille",
+   "kind": "box",
+   "center": [
+    0,
+    1.2,
+    1.9
+   ],
+   "size": [
+    0.72,
+    0.66,
+    0.06
+   ],
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "grille_bar",
+   "kind": "box",
+   "center": [
+    0,
+    0.97,
+    1.935
+   ],
+   "size": [
+    0.62,
+    0.035,
+    0.03
+   ],
+   "bone": "body",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "pattern": {
+    "count": 6,
+    "step": [
+     0,
+     0.09,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_R_body",
+   "kind": "cylinder",
+   "from": [
+    -0.3,
+    1.4,
+    1.86
+   ],
+   "to": [
+    -0.3,
+    1.4,
+    1.97
+   ],
+   "radius": 0.08,
+   "bone": "body",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_R_glass",
+   "kind": "cylinder",
+   "from": [
+    -0.3,
+    1.4,
+    1.96
+   ],
+   "to": [
+    -0.3,
+    1.4,
+    1.99
+   ],
+   "radius": 0.065,
+   "bone": "lamp.R",
+   "color": "#fff4c8",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 1.1,
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_L_body",
+   "kind": "cylinder",
+   "from": [
+    0.3,
+    1.4,
+    1.86
+   ],
+   "to": [
+    0.3,
+    1.4,
+    1.97
+   ],
+   "radius": 0.08,
+   "bone": "body",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_L_glass",
+   "kind": "cylinder",
+   "from": [
+    0.3,
+    1.4,
+    1.96
+   ],
+   "to": [
+    0.3,
+    1.4,
+    1.99
+   ],
+   "radius": 0.065,
+   "bone": "lamp.L",
+   "color": "#fff4c8",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 1.1,
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "exhaust_pipe",
+   "kind": "cylinder",
+   "from": [
+    0.24,
+    1.58,
+    1.35
+   ],
+   "to": [
+    0.24,
+    2.3,
+    1.35
+   ],
+   "radius": 0.055,
+   "bone": "exhaust",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "exhaust_cap",
+   "kind": "cylinder",
+   "from": [
+    0.24,
+    2.3,
+    1.35
+   ],
+   "to": [
+    0.24,
+    2.4,
+    1.35
+   ],
+   "radius": 0.075,
+   "bone": "exhaust",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "air_intake",
+   "kind": "cylinder",
+   "from": [
+    -0.24,
+    1.58,
+    1.15
+   ],
+   "to": [
+    -0.24,
+    1.95,
+    1.15
+   ],
+   "radius": 0.07,
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "air_cap",
+   "kind": "sphere",
+   "center": [
+    -0.24,
+    1.97,
+    1.15
+   ],
+   "radius": 0.1,
+   "bone": "body",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "rear_housing",
+   "kind": "box",
+   "center": [
+    0,
+    0.9,
+    -0.6
+   ],
+   "size": [
+    0.9,
+    0.62,
+    1.4
+   ],
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "chamfer": 0.04
+  },
+  {
+   "op": "add_solid",
+   "name": "rear_axle",
+   "kind": "cylinder",
+   "from": [
+    -0.64,
+    0.75,
+    -0.75
+   ],
+   "to": [
+    0.64,
+    0.75,
+    -0.75
+   ],
+   "radius": 0.14,
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "footplate",
+   "kind": "box",
+   "center": [
+    0,
+    1.22,
+    -0.45
+   ],
+   "size": [
+    1.18,
+    0.06,
+    1.1
+   ],
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_R",
+   "kind": "box",
+   "center": [
+    -0.86,
+    1.6,
+    -0.75
+   ],
+   "size": [
+    0.54,
+    0.07,
+    1.2
+   ],
+   "bone": "body",
+   "color": "#e8742a",
+   "material": "paint",
+   "round": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_lip_R",
+   "kind": "box",
+   "center": [
+    -0.86,
+    1.42,
+    -0.15
+   ],
+   "size": [
+    0.54,
+    0.38,
+    0.07
+   ],
+   "bone": "body",
+   "color": "#e8742a",
+   "material": "paint",
+   "round": 0.03,
+   "rotation": [
+    -25,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_wall_R",
+   "kind": "box",
+   "center": [
+    -0.6,
+    1.39,
+    -0.75
+   ],
+   "size": [
+    0.04,
+    0.46,
+    1.1
+   ],
+   "bone": "body",
+   "color": "#e8742a",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "step_R",
+   "kind": "box",
+   "center": [
+    -0.65,
+    0.98,
+    -0.02
+   ],
+   "size": [
+    0.1,
+    0.05,
+    0.3
+   ],
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_L",
+   "kind": "box",
+   "center": [
+    0.86,
+    1.6,
+    -0.75
+   ],
+   "size": [
+    0.54,
+    0.07,
+    1.2
+   ],
+   "bone": "body",
+   "color": "#e8742a",
+   "material": "paint",
+   "round": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_lip_L",
+   "kind": "box",
+   "center": [
+    0.86,
+    1.42,
+    -0.15
+   ],
+   "size": [
+    0.54,
+    0.38,
+    0.07
+   ],
+   "bone": "body",
+   "color": "#e8742a",
+   "material": "paint",
+   "round": 0.03,
+   "rotation": [
+    -25,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_wall_L",
+   "kind": "box",
+   "center": [
+    0.6,
+    1.39,
+    -0.75
+   ],
+   "size": [
+    0.04,
+    0.46,
+    1.1
+   ],
+   "bone": "body",
+   "color": "#e8742a",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "step_L",
+   "kind": "box",
+   "center": [
+    0.65,
+    0.98,
+    -0.02
+   ],
+   "size": [
+    0.1,
+    0.05,
+    0.3
+   ],
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "seat_base",
+   "kind": "box",
+   "center": [
+    0,
+    1.38,
+    -0.85
+   ],
+   "size": [
+    0.42,
+    0.3,
+    0.38
+   ],
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "seat",
+   "kind": "box",
+   "center": [
+    0,
+    1.56,
+    -0.85
+   ],
+   "size": [
+    0.5,
+    0.1,
+    0.46
+   ],
+   "bone": "body",
+   "color": "#3b3e45",
+   "material": "leather",
+   "round": 0.04
+  },
+  {
+   "op": "add_solid",
+   "name": "seat_back",
+   "kind": "box",
+   "center": [
+    0,
+    1.82,
+    -1.09
+   ],
+   "size": [
+    0.5,
+    0.46,
+    0.1
+   ],
+   "bone": "body",
+   "color": "#3b3e45",
+   "material": "leather",
+   "round": 0.04,
+   "rotation": [
+    -10,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "dash",
+   "kind": "box",
+   "center": [
+    0,
+    1.45,
+    0.08
+   ],
+   "size": [
+    0.6,
+    0.45,
+    0.16
+   ],
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "chamfer": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "steering_column",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.3,
+    0.05
+   ],
+   "to": [
+    0,
+    1.75,
+    -0.35
+   ],
+   "radius": 0.035,
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "steering_wheel",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.75,
+    -0.35
+   ],
+   "to": [
+    0,
+    1.832,
+    -0.407
+   ],
+   "profile": [
+    [
+     0.212,
+     0
+    ],
+    [
+     0.2056,
+     0.0156
+    ],
+    [
+     0.19,
+     0.022
+    ],
+    [
+     0.1744,
+     0.0156
+    ],
+    [
+     0.168,
+     0
+    ],
+    [
+     0.1744,
+     -0.0156
+    ],
+    [
+     0.19,
+     -0.022
+    ],
+    [
+     0.2056,
+     -0.0156
+    ]
+   ],
+   "bone": "steering",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 18
+  },
+  {
+   "op": "add_solid",
+   "name": "steering_spoke",
+   "kind": "box",
+   "center": [
+    0,
+    1.75,
+    -0.35
+   ],
+   "size": [
+    0.38,
+    0.03,
+    0.03
+   ],
+   "bone": "steering",
+   "color": "#30333a",
+   "material": "metal",
+   "rotation": [
+    -35,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "roll_post_R1",
+   "kind": "cylinder",
+   "from": [
+    -0.6,
+    1.62,
+    -1.3
+   ],
+   "to": [
+    -0.6,
+    2.55,
+    -1.3
+   ],
+   "radius": 0.04,
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "roll_post_R2",
+   "kind": "cylinder",
+   "from": [
+    -0.6,
+    1.62,
+    -0.15
+   ],
+   "to": [
+    -0.6,
+    2.55,
+    -0.15
+   ],
+   "radius": 0.04,
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "roll_post_L1",
+   "kind": "cylinder",
+   "from": [
+    0.6,
+    1.62,
+    -1.3
+   ],
+   "to": [
+    0.6,
+    2.55,
+    -1.3
+   ],
+   "radius": 0.04,
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "roll_post_L2",
+   "kind": "cylinder",
+   "from": [
+    0.6,
+    1.62,
+    -0.15
+   ],
+   "to": [
+    0.6,
+    2.55,
+    -0.15
+   ],
+   "radius": 0.04,
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "canopy",
+   "kind": "box",
+   "center": [
+    0,
+    2.6,
+    -0.72
+   ],
+   "size": [
+    1.45,
+    0.1,
+    1.5
+   ],
+   "bone": "body",
+   "color": "#efe3c2",
+   "material": "paint",
+   "round": 0.04
+  },
+  {
+   "op": "add_solid",
+   "name": "hitch",
+   "kind": "box",
+   "center": [
+    0,
+    0.72,
+    -1.38
+   ],
+   "size": [
+    0.3,
+    0.14,
+    0.24
+   ],
+   "bone": "body",
+   "color": "#30333a",
+   "material": "metal",
+   "chamfer": 0.02
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_*",
+   "b": "rear_axle",
+   "why": "the wheels turn on the axle"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_front*",
+   "b": "front_axle",
+   "why": "the wheels turn on the axle"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "steering*",
+   "b": "dash",
+   "why": "the column rises out of the dash"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "steering*",
+   "b": "steering_column",
+   "why": "the wheel turns on its column"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "exhaust_*",
+   "b": "hood",
+   "why": "the stack comes out of the hood"
+  },
+  {
+   "op": "gesture",
+   "kind": "engine_idle",
+   "name": "idle",
+   "exhaust": "exhaust.tail"
+  },
+  {
+   "op": "add_clip",
+   "name": "drive",
+   "duration": 2,
+   "keys": {
+    "wheel_rear.L": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      45
+     ],
+     [
+      0.5,
+      90
+     ],
+     [
+      0.75,
+      135
+     ],
+     [
+      1,
+      180
+     ],
+     [
+      1.25,
+      225
+     ],
+     [
+      1.5,
+      270
+     ],
+     [
+      1.75,
+      315
+     ],
+     [
+      2,
+      360
+     ]
+    ],
+    "steering": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      20
+     ],
+     [
+      1.5,
+      -20
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "gesture",
+   "kind": "exhaust",
+   "into": "drive"
+  }
+ ]
+}

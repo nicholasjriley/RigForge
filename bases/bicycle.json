@@ -1,0 +1,1458 @@
+{
+ "type": "bicycle",
+ "aliases": [
+  "bike",
+  "push_bike",
+  "pushbike",
+  "cycle"
+ ],
+ "description": "a classic bicycle (1.7 m long, 1.07 m to the bell) standing on a kickstand: red diamond frame (bone frame), 12-spoke wheels on bones wheel_front / wheel_rear (hinge x, the rear follows the front; + rolls forward), fork, chrome handlebar with leather grips, a bell and a front lamp on bone handlebar (hinge about the head tube, -45..45 steers), cranks and chainring on bone crank (hinge x) with pedals on bones pedal.L / pedal.R (they counter-turn to stay level), chain, leather saddle (top y 0.99, z -0.25); clip ride (wheels and cranks turn; loops)",
+ "next": "make it act: gestures tyre_tracks (rolling along in the dirt), skid (a skid stop), blinker {lights:['lamp'], pattern:'blink'}, confetti {from:'handlebar.tail'}. A rider sits on the saddle (y 0.99, z -0.25), hands on the grips (x +-0.26, y 1.0, z 0.27), feet on pedal.L / pedal.R. render clip 'ride'.",
+ "height": 1.07,
+ "saved": "2026-11-26T18:17:31.031Z",
+ "from": "tools/bases/vehicles.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.1,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "frame",
+   "head": [
+    0,
+    0.3,
+    -0.06
+   ],
+   "tail": [
+    0,
+    0.86,
+    -0.22
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "handlebar",
+   "head": [
+    0,
+    0.74,
+    0.42
+   ],
+   "tail": [
+    0,
+    0.92,
+    0.36
+   ],
+   "parent": "frame"
+  },
+  {
+   "op": "set_joint",
+   "bone": "handlebar",
+   "type": "hinge",
+   "axis": "roll",
+   "min": -45,
+   "max": 45
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_front",
+   "head": [
+    0,
+    0.34,
+    0.553
+   ],
+   "tail": [
+    0.12,
+    0.34,
+    0.553
+   ],
+   "parent": "handlebar"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_front",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_rear",
+   "head": [
+    0,
+    0.34,
+    -0.52
+   ],
+   "tail": [
+    0.12,
+    0.34,
+    -0.52
+   ],
+   "parent": "frame"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_rear",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_front"
+   }
+  },
+  {
+   "op": "add_bone",
+   "name": "crank",
+   "head": [
+    0,
+    0.3,
+    -0.06
+   ],
+   "tail": [
+    -0.12,
+    0.3,
+    -0.06
+   ],
+   "parent": "frame"
+  },
+  {
+   "op": "set_joint",
+   "bone": "crank",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "add_bone",
+   "name": "pedal.L",
+   "head": [
+    0.15,
+    0.13,
+    -0.06
+   ],
+   "tail": [
+    0.22,
+    0.13,
+    -0.06
+   ],
+   "parent": "crank"
+  },
+  {
+   "op": "add_bone",
+   "name": "pedal.R",
+   "head": [
+    -0.15,
+    0.47,
+    -0.06
+   ],
+   "tail": [
+    -0.22,
+    0.47,
+    -0.06
+   ],
+   "parent": "crank"
+  },
+  {
+   "op": "set_joint",
+   "bone": "pedal.L",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "crank",
+    "ratio": -1
+   }
+  },
+  {
+   "op": "set_joint",
+   "bone": "pedal.R",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "crank",
+    "ratio": -1
+   }
+  },
+  {
+   "op": "add_bone",
+   "name": "lamp",
+   "head": [
+    0,
+    0.9,
+    0.44
+   ],
+   "tail": [
+    0,
+    0.9,
+    0.52
+   ],
+   "parent": "handlebar"
+  },
+  {
+   "op": "add_solid",
+   "name": "top_tube",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.86,
+    -0.22
+   ],
+   "to": [
+    0,
+    0.92,
+    0.36
+   ],
+   "radius": 0.024,
+   "bone": "frame",
+   "color": "#d23b2e",
+   "material": "paint",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "down_tube",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.3,
+    -0.06
+   ],
+   "to": [
+    0,
+    0.74,
+    0.42
+   ],
+   "radius": 0.028,
+   "bone": "frame",
+   "color": "#d23b2e",
+   "material": "paint",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "seat_tube",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.3,
+    -0.06
+   ],
+   "to": [
+    0,
+    0.9,
+    -0.2315
+   ],
+   "radius": 0.026,
+   "bone": "frame",
+   "color": "#d23b2e",
+   "material": "paint",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "head_tube",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.71,
+    0.43
+   ],
+   "to": [
+    0,
+    0.95,
+    0.35
+   ],
+   "radius": 0.032,
+   "bone": "frame",
+   "color": "#d23b2e",
+   "material": "paint",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "chain_stay_R",
+   "kind": "cylinder",
+   "from": [
+    -0.03,
+    0.3,
+    -0.06
+   ],
+   "to": [
+    -0.05,
+    0.34,
+    -0.52
+   ],
+   "radius": 0.015,
+   "bone": "frame",
+   "color": "#d23b2e",
+   "material": "paint",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "seat_stay_R",
+   "kind": "cylinder",
+   "from": [
+    -0.02,
+    0.86,
+    -0.22
+   ],
+   "to": [
+    -0.05,
+    0.34,
+    -0.52
+   ],
+   "radius": 0.014,
+   "bone": "frame",
+   "color": "#d23b2e",
+   "material": "paint",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "chain_stay_L",
+   "kind": "cylinder",
+   "from": [
+    0.03,
+    0.3,
+    -0.06
+   ],
+   "to": [
+    0.05,
+    0.34,
+    -0.52
+   ],
+   "radius": 0.015,
+   "bone": "frame",
+   "color": "#d23b2e",
+   "material": "paint",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "seat_stay_L",
+   "kind": "cylinder",
+   "from": [
+    0.02,
+    0.86,
+    -0.22
+   ],
+   "to": [
+    0.05,
+    0.34,
+    -0.52
+   ],
+   "radius": 0.014,
+   "bone": "frame",
+   "color": "#d23b2e",
+   "material": "paint",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "bb_shell",
+   "kind": "cylinder",
+   "from": [
+    -0.05,
+    0.3,
+    -0.06
+   ],
+   "to": [
+    0.05,
+    0.3,
+    -0.06
+   ],
+   "radius": 0.035,
+   "bone": "frame",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "seat_post",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.86,
+    -0.22
+   ],
+   "to": [
+    0,
+    0.95,
+    -0.246
+   ],
+   "radius": 0.017,
+   "bone": "frame",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "saddle",
+   "kind": "hull",
+   "points": [
+    [
+     0,
+     0.965,
+     -0.1
+    ],
+    [
+     0,
+     0.985,
+     -0.32
+    ],
+    [
+     0.035,
+     0.96,
+     -0.14
+    ],
+    [
+     -0.035,
+     0.96,
+     -0.14
+    ],
+    [
+     0.09,
+     0.97,
+     -0.29
+    ],
+    [
+     -0.09,
+     0.97,
+     -0.29
+    ],
+    [
+     0.08,
+     0.99,
+     -0.33
+    ],
+    [
+     -0.08,
+     0.99,
+     -0.33
+    ],
+    [
+     0.05,
+     0.95,
+     -0.3
+    ],
+    [
+     -0.05,
+     0.95,
+     -0.3
+    ]
+   ],
+   "bone": "frame",
+   "color": "#6b3f22",
+   "material": "leather",
+   "radius": 0.022,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "kickstand",
+   "kind": "cylinder",
+   "from": [
+    0.045,
+    0.32,
+    -0.3
+   ],
+   "to": [
+    0.17,
+    0.02,
+    -0.42
+   ],
+   "radius": 0.012,
+   "bone": "frame",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "kickstand_foot",
+   "kind": "cylinder",
+   "from": [
+    0.17,
+    0,
+    -0.42
+   ],
+   "to": [
+    0.17,
+    0.025,
+    -0.42
+   ],
+   "radius": 0.03,
+   "bone": "frame",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "fork_R",
+   "kind": "cylinder",
+   "from": [
+    -0.04,
+    0.72,
+    0.427
+   ],
+   "to": [
+    -0.04,
+    0.34,
+    0.553
+   ],
+   "radius": 0.015,
+   "bone": "handlebar",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "fork_L",
+   "kind": "cylinder",
+   "from": [
+    0.04,
+    0.72,
+    0.427
+   ],
+   "to": [
+    0.04,
+    0.34,
+    0.553
+   ],
+   "radius": 0.015,
+   "bone": "handlebar",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "fork_crown",
+   "kind": "box",
+   "center": [
+    0,
+    0.71,
+    0.43
+   ],
+   "size": [
+    0.13,
+    0.04,
+    0.06
+   ],
+   "bone": "handlebar",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "stem",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.94,
+    0.355
+   ],
+   "to": [
+    0,
+    1,
+    0.31
+   ],
+   "radius": 0.019,
+   "bone": "handlebar",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "handlebar_bar",
+   "kind": "cylinder",
+   "from": [
+    -0.29,
+    1,
+    0.27
+   ],
+   "to": [
+    0.29,
+    1,
+    0.27
+   ],
+   "radius": 0.016,
+   "bone": "handlebar",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "bar_rise_R",
+   "kind": "cylinder",
+   "from": [
+    -0.07,
+    1,
+    0.31
+   ],
+   "to": [
+    -0.18,
+    1,
+    0.27
+   ],
+   "radius": 0.016,
+   "bone": "handlebar",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "bar_rise_L",
+   "kind": "cylinder",
+   "from": [
+    0.07,
+    1,
+    0.31
+   ],
+   "to": [
+    0.18,
+    1,
+    0.27
+   ],
+   "radius": 0.016,
+   "bone": "handlebar",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "bar_center",
+   "kind": "cylinder",
+   "from": [
+    -0.07,
+    1,
+    0.31
+   ],
+   "to": [
+    0.07,
+    1,
+    0.31
+   ],
+   "radius": 0.016,
+   "bone": "handlebar",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "grip_R",
+   "kind": "cylinder",
+   "from": [
+    -0.2,
+    1,
+    0.27
+   ],
+   "to": [
+    -0.31,
+    1,
+    0.27
+   ],
+   "radius": 0.024,
+   "bone": "handlebar",
+   "color": "#6b3f22",
+   "material": "leather",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "grip_L",
+   "kind": "cylinder",
+   "from": [
+    0.2,
+    1,
+    0.27
+   ],
+   "to": [
+    0.31,
+    1,
+    0.27
+   ],
+   "radius": 0.024,
+   "bone": "handlebar",
+   "color": "#6b3f22",
+   "material": "leather",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "bell",
+   "kind": "revolve",
+   "from": [
+    0.12,
+    1.016,
+    0.27
+   ],
+   "to": [
+    0.12,
+    1.07,
+    0.27
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.028,
+     0
+    ],
+    [
+     0.026,
+     0.02
+    ],
+    [
+     0.012,
+     0.035
+    ],
+    [
+     0,
+     0.038
+    ]
+   ],
+   "bone": "handlebar",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_bracket",
+   "kind": "box",
+   "center": [
+    0,
+    0.92,
+    0.395
+   ],
+   "size": [
+    0.03,
+    0.03,
+    0.08
+   ],
+   "bone": "handlebar",
+   "color": "#2d3038",
+   "material": "metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_body",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.9,
+    0.42
+   ],
+   "to": [
+    0,
+    0.9,
+    0.5
+   ],
+   "radius": 0.045,
+   "bone": "handlebar",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_glass",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.9,
+    0.495
+   ],
+   "to": [
+    0,
+    0.9,
+    0.51
+   ],
+   "radius": 0.036,
+   "bone": "lamp",
+   "color": "#fff4c8",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 1.1,
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.0225,
+    0.34,
+    0.553
+   ],
+   "to": [
+    0.0225,
+    0.34,
+    0.553
+   ],
+   "profile": [
+    [
+     0.284,
+     0
+    ],
+    [
+     0.3288,
+     0
+    ],
+    [
+     0.34,
+     0.0113
+    ],
+    [
+     0.34,
+     0.0338
+    ],
+    [
+     0.3288,
+     0.045
+    ],
+    [
+     0.284,
+     0.045
+    ]
+   ],
+   "bone": "wheel_front",
+   "color": "#26272b",
+   "material": "rubber",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front_rim",
+   "kind": "revolve",
+   "from": [
+    -0.0157,
+    0.34,
+    0.553
+   ],
+   "to": [
+    0.0158,
+    0.34,
+    0.553
+   ],
+   "profile": [
+    [
+     0.2672,
+     0
+    ],
+    [
+     0.2896,
+     0
+    ],
+    [
+     0.2896,
+     0.0315
+    ],
+    [
+     0.2672,
+     0.0315
+    ]
+   ],
+   "bone": "wheel_front",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front_hub",
+   "kind": "cylinder",
+   "from": [
+    -0.0325,
+    0.34,
+    0.553
+   ],
+   "to": [
+    0.0325,
+    0.34,
+    0.553
+   ],
+   "radius": 0.028,
+   "bone": "wheel_front",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_front_spoke",
+   "kind": "box",
+   "center": [
+    0,
+    0.482,
+    0.553
+   ],
+   "size": [
+    0.0158,
+    0.284,
+    0.008
+   ],
+   "bone": "wheel_front",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "pattern": {
+    "count": 12,
+    "axis": "x",
+    "center": [
+     0,
+     0.34,
+     0.553
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.0225,
+    0.34,
+    -0.52
+   ],
+   "to": [
+    0.0225,
+    0.34,
+    -0.52
+   ],
+   "profile": [
+    [
+     0.284,
+     0
+    ],
+    [
+     0.3288,
+     0
+    ],
+    [
+     0.34,
+     0.0113
+    ],
+    [
+     0.34,
+     0.0338
+    ],
+    [
+     0.3288,
+     0.045
+    ],
+    [
+     0.284,
+     0.045
+    ]
+   ],
+   "bone": "wheel_rear",
+   "color": "#26272b",
+   "material": "rubber",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear_rim",
+   "kind": "revolve",
+   "from": [
+    -0.0157,
+    0.34,
+    -0.52
+   ],
+   "to": [
+    0.0158,
+    0.34,
+    -0.52
+   ],
+   "profile": [
+    [
+     0.2672,
+     0
+    ],
+    [
+     0.2896,
+     0
+    ],
+    [
+     0.2896,
+     0.0315
+    ],
+    [
+     0.2672,
+     0.0315
+    ]
+   ],
+   "bone": "wheel_rear",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear_hub",
+   "kind": "cylinder",
+   "from": [
+    -0.0325,
+    0.34,
+    -0.52
+   ],
+   "to": [
+    0.0325,
+    0.34,
+    -0.52
+   ],
+   "radius": 0.028,
+   "bone": "wheel_rear",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_rear_spoke",
+   "kind": "box",
+   "center": [
+    0,
+    0.482,
+    -0.52
+   ],
+   "size": [
+    0.0158,
+    0.284,
+    0.008
+   ],
+   "bone": "wheel_rear",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "pattern": {
+    "count": 12,
+    "axis": "x",
+    "center": [
+     0,
+     0.34,
+     -0.52
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "sprocket",
+   "kind": "cylinder",
+   "from": [
+    -0.06,
+    0.34,
+    -0.52
+   ],
+   "to": [
+    -0.045,
+    0.34,
+    -0.52
+   ],
+   "radius": 0.05,
+   "bone": "wheel_rear",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "chainring",
+   "kind": "cylinder",
+   "from": [
+    -0.07,
+    0.3,
+    -0.06
+   ],
+   "to": [
+    -0.055,
+    0.3,
+    -0.06
+   ],
+   "radius": 0.1,
+   "bone": "crank",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 18
+  },
+  {
+   "op": "add_solid",
+   "name": "crank_arm_L",
+   "kind": "box",
+   "center": [
+    0.075,
+    0.215,
+    -0.06
+   ],
+   "size": [
+    0.02,
+    0.2,
+    0.035
+   ],
+   "bone": "crank",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "chamfer": 0.005
+  },
+  {
+   "op": "add_solid",
+   "name": "crank_arm_R",
+   "kind": "box",
+   "center": [
+    -0.085,
+    0.385,
+    -0.06
+   ],
+   "size": [
+    0.02,
+    0.2,
+    0.035
+   ],
+   "bone": "crank",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "chamfer": 0.005
+  },
+  {
+   "op": "add_solid",
+   "name": "pedal_L_block",
+   "kind": "box",
+   "center": [
+    0.16,
+    0.13,
+    -0.06
+   ],
+   "size": [
+    0.1,
+    0.025,
+    0.07
+   ],
+   "bone": "pedal.L",
+   "color": "#2d3038",
+   "material": "metal",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "pedal_R_block",
+   "kind": "box",
+   "center": [
+    -0.17,
+    0.47,
+    -0.06
+   ],
+   "size": [
+    0.1,
+    0.025,
+    0.07
+   ],
+   "bone": "pedal.R",
+   "color": "#2d3038",
+   "material": "metal",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "pedal_L_spindle",
+   "kind": "cylinder",
+   "from": [
+    0.085,
+    0.13,
+    -0.06
+   ],
+   "to": [
+    0.11,
+    0.13,
+    -0.06
+   ],
+   "radius": 0.008,
+   "bone": "pedal.L",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "pedal_R_spindle",
+   "kind": "cylinder",
+   "from": [
+    -0.095,
+    0.47,
+    -0.06
+   ],
+   "to": [
+    -0.12,
+    0.47,
+    -0.06
+   ],
+   "radius": 0.008,
+   "bone": "pedal.R",
+   "color": "#d8dde2",
+   "material": "chrome",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "chain_top",
+   "kind": "cylinder",
+   "from": [
+    -0.0625,
+    0.4,
+    -0.06
+   ],
+   "to": [
+    -0.0525,
+    0.39,
+    -0.52
+   ],
+   "radius": 0.007,
+   "bone": "frame",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "chain_bottom",
+   "kind": "cylinder",
+   "from": [
+    -0.0625,
+    0.2,
+    -0.06
+   ],
+   "to": [
+    -0.0525,
+    0.29,
+    -0.52
+   ],
+   "radius": 0.007,
+   "bone": "frame",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 10
+  },
+  {
+   "op": "allow_overlap",
+   "a": "chain_*",
+   "b": "chainring",
+   "why": "the chain wraps the chainring"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "chain_*",
+   "b": "sprocket",
+   "why": "the chain wraps the sprocket"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_*",
+   "b": "*stay*",
+   "why": "the axle sits in the dropouts"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_front*",
+   "b": "fork_*",
+   "why": "the axle sits in the fork ends"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "crank_*",
+   "b": "bb_shell",
+   "why": "the cranks turn in the bottom bracket"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "chainring",
+   "b": "bb_shell",
+   "why": "the chainring turns on the bottom bracket"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "chainring",
+   "b": "chain_stay_R",
+   "why": "the chainring sits by the chain stay"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "pedal_*",
+   "b": "crank_arm_*",
+   "why": "the pedal spindle screws into the crank"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "handlebar*",
+   "b": "head_tube",
+   "why": "the steerer turns in the head tube"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "fork_*",
+   "b": "head_tube",
+   "why": "the steerer turns in the head tube"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "fork_crown",
+   "b": "down_tube",
+   "why": "the fork crown sits under the head tube"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "stem",
+   "b": "*_tube",
+   "why": "the stem turns in the head tube"
+  },
+  {
+   "op": "add_clip",
+   "name": "ride",
+   "duration": 1.6,
+   "keys": {
+    "wheel_front": [
+     [
+      0,
+      0
+     ],
+     [
+      0.08,
+      45
+     ],
+     [
+      0.16,
+      90
+     ],
+     [
+      0.24,
+      135
+     ],
+     [
+      0.32,
+      180
+     ],
+     [
+      0.4,
+      225
+     ],
+     [
+      0.48,
+      270
+     ],
+     [
+      0.56,
+      315
+     ],
+     [
+      0.64,
+      360
+     ],
+     [
+      0.72,
+      405
+     ],
+     [
+      0.8,
+      450
+     ],
+     [
+      0.88,
+      495
+     ],
+     [
+      0.96,
+      540
+     ],
+     [
+      1.04,
+      585
+     ],
+     [
+      1.12,
+      630
+     ],
+     [
+      1.2,
+      675
+     ],
+     [
+      1.28,
+      720
+     ],
+     [
+      1.36,
+      765
+     ],
+     [
+      1.44,
+      810
+     ],
+     [
+      1.52,
+      855
+     ],
+     [
+      1.6,
+      900
+     ]
+    ],
+    "crank": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      45
+     ],
+     [
+      0.4,
+      90
+     ],
+     [
+      0.6,
+      135
+     ],
+     [
+      0.8,
+      180
+     ],
+     [
+      1,
+      225
+     ],
+     [
+      1.2,
+      270
+     ],
+     [
+      1.4,
+      315
+     ],
+     [
+      1.6,
+      360
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,344 @@
+{
+ "type": "sword",
+ "aliases": [
+  "longsword",
+  "broadsword"
+ ],
+ "description": "a knight's longsword (1.0 m) standing on its point: diamond-section steel blade with a fuller on bone sword, gold crossguard, leather-wrapped grip and gold pommel on bone hilt, a ruby on bone gem; clip idle (turns slowly on its point, the ruby glints)",
+ "next": "make it act: gestures electric_arc {from:'sword.head', to:'sword.tail'} (lightning blade), sparks {from:'sword.tail', mode:'burst'}, sparkle {at:'gem.tail'}, hover. To hold it: attach the doc to a hand socket (grip on bone hilt). render clip 'idle' to see it.",
+ "height": 1,
+ "saved": "2026-11-26T17:35:48.357Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.05,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "sword",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.74,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "hilt",
+   "head": [
+    0,
+    0.74,
+    0
+   ],
+   "tail": [
+    0,
+    0.945,
+    0
+   ],
+   "parent": "sword"
+  },
+  {
+   "op": "add_bone",
+   "name": "gem",
+   "head": [
+    0,
+    0.945,
+    0.035
+   ],
+   "tail": [
+    0,
+    0.945,
+    0.055
+   ],
+   "parent": "hilt"
+  },
+  {
+   "op": "add_solid",
+   "name": "blade",
+   "kind": "hull",
+   "points": [
+    [
+     0,
+     0,
+     0
+    ],
+    [
+     -0.04,
+     0.1,
+     0
+    ],
+    [
+     -0.046,
+     0.74,
+     0
+    ],
+    [
+     0.04,
+     0.1,
+     0
+    ],
+    [
+     0.046,
+     0.74,
+     0
+    ],
+    [
+     0,
+     0.1,
+     -0.011
+    ],
+    [
+     0,
+     0.74,
+     -0.011
+    ],
+    [
+     0,
+     0.1,
+     0.011
+    ],
+    [
+     0,
+     0.74,
+     0.011
+    ]
+   ],
+   "bone": "sword",
+   "color": "#b9c0c8",
+   "material": "steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "fuller",
+   "kind": "box",
+   "center": [
+    0,
+    0.47,
+    0
+   ],
+   "size": [
+    0.012,
+    0.5,
+    0.0215
+   ],
+   "bone": "sword",
+   "color": "#8d949c",
+   "material": "steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "crossguard",
+   "kind": "box",
+   "center": [
+    0,
+    0.758,
+    0
+   ],
+   "size": [
+    0.27,
+    0.036,
+    0.05
+   ],
+   "bone": "hilt",
+   "color": "#e2b43c",
+   "material": "gold",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "guard_end_L",
+   "kind": "sphere",
+   "center": [
+    -0.14,
+    0.758,
+    0
+   ],
+   "radius": 0.028,
+   "bone": "hilt",
+   "color": "#e2b43c",
+   "material": "gold",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "guard_end_R",
+   "kind": "sphere",
+   "center": [
+    0.14,
+    0.758,
+    0
+   ],
+   "radius": 0.028,
+   "bone": "hilt",
+   "color": "#e2b43c",
+   "material": "gold",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "grip",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.77,
+    0
+   ],
+   "to": [
+    0,
+    0.92,
+    0
+   ],
+   "radius": 0.022,
+   "bone": "hilt",
+   "color": "#5a3520",
+   "material": "leather",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "wrap_1",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.79,
+    0
+   ],
+   "to": [
+    0,
+    0.798,
+    0
+   ],
+   "radius": 0.025,
+   "bone": "hilt",
+   "color": "#3e2414",
+   "material": "leather",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "wrap_2",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.83,
+    0
+   ],
+   "to": [
+    0,
+    0.838,
+    0
+   ],
+   "radius": 0.025,
+   "bone": "hilt",
+   "color": "#3e2414",
+   "material": "leather",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "wrap_3",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.87,
+    0
+   ],
+   "to": [
+    0,
+    0.878,
+    0
+   ],
+   "radius": 0.025,
+   "bone": "hilt",
+   "color": "#3e2414",
+   "material": "leather",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "wrap_4",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.91,
+    0
+   ],
+   "to": [
+    0,
+    0.918,
+    0
+   ],
+   "radius": 0.025,
+   "bone": "hilt",
+   "color": "#3e2414",
+   "material": "leather",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "pommel",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.945,
+    0
+   ],
+   "radius": 0.038,
+   "bone": "hilt",
+   "color": "#e2b43c",
+   "material": "gold",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "ruby",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.945,
+    0.033
+   ],
+   "radius": 0.014,
+   "bone": "hilt",
+   "color": "#d0203a",
+   "material": "gloss",
+   "emissive": "self",
+   "glow": 0.4,
+   "segments": 10
+  },
+  {
+   "op": "gesture",
+   "kind": "spin",
+   "bone": "sword",
+   "axis": "y",
+   "period": 8,
+   "name": "idle"
+  },
+  {
+   "op": "gesture",
+   "kind": "sparkle",
+   "into": "idle",
+   "at": "gem.tail",
+   "count": 4,
+   "radius": 0.05,
+   "color": "#ff8a9a"
+  }
+ ]
+}

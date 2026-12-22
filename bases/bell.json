@@ -1,0 +1,740 @@
+{
+ "type": "bell",
+ "aliases": [
+  "church_bell",
+  "temple_bell",
+  "bell_frame"
+ ],
+ "description": "a bronze bell (0.5 m frame, 0.6 m to the ridge) hung on an iron axle in a little wooden A-frame with a red ridge cap: bell on bone bell (hinge x, -45..45), clapper on bone clapper (hinge x, -24..24); clip ring (the bell swings to and fro, the clapper lags behind)",
+ "next": "make it act: gestures sparkle {at:'bell.tail'}, confetti {from:'bell.tail'} (celebration), dust_motes {beam:true}, poof. render clip 'ring' to see it.",
+ "height": 0.6,
+ "saved": "2026-11-26T17:33:33.118Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.05,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "frame",
+   "head": [
+    0,
+    0.05,
+    0
+   ],
+   "tail": [
+    0,
+    0.46,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "bell",
+   "head": [
+    0,
+    0.46,
+    0
+   ],
+   "tail": [
+    0,
+    0.22,
+    0
+   ],
+   "parent": "frame"
+  },
+  {
+   "op": "set_joint",
+   "bone": "bell",
+   "type": "hinge",
+   "axis": "x",
+   "min": -45,
+   "max": 45
+  },
+  {
+   "op": "add_bone",
+   "name": "clapper",
+   "head": [
+    0,
+    0.385,
+    0
+   ],
+   "tail": [
+    0,
+    0.23,
+    0
+   ],
+   "parent": "bell"
+  },
+  {
+   "op": "set_joint",
+   "bone": "clapper",
+   "type": "hinge",
+   "axis": "x",
+   "min": -24,
+   "max": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "foot_L",
+   "kind": "box",
+   "center": [
+    -0.18,
+    0.0175,
+    0
+   ],
+   "size": [
+    0.06,
+    0.035,
+    0.27
+   ],
+   "bone": "frame",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "post_L",
+   "kind": "box",
+   "center": [
+    -0.18,
+    0.285,
+    0
+   ],
+   "size": [
+    0.045,
+    0.5,
+    0.045
+   ],
+   "bone": "frame",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "chamfer": 0.005
+  },
+  {
+   "op": "add_solid",
+   "name": "brace_LB",
+   "kind": "cylinder",
+   "from": [
+    -0.18,
+    0.035,
+    -0.1
+   ],
+   "to": [
+    -0.18,
+    0.2,
+    -0.018
+   ],
+   "radius": 0.012,
+   "bone": "frame",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "brace_LF",
+   "kind": "cylinder",
+   "from": [
+    -0.18,
+    0.035,
+    0.1
+   ],
+   "to": [
+    -0.18,
+    0.2,
+    0.018
+   ],
+   "radius": 0.012,
+   "bone": "frame",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "foot_R",
+   "kind": "box",
+   "center": [
+    0.18,
+    0.0175,
+    0
+   ],
+   "size": [
+    0.06,
+    0.035,
+    0.27
+   ],
+   "bone": "frame",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "post_R",
+   "kind": "box",
+   "center": [
+    0.18,
+    0.285,
+    0
+   ],
+   "size": [
+    0.045,
+    0.5,
+    0.045
+   ],
+   "bone": "frame",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "chamfer": 0.005
+  },
+  {
+   "op": "add_solid",
+   "name": "brace_RB",
+   "kind": "cylinder",
+   "from": [
+    0.18,
+    0.035,
+    -0.1
+   ],
+   "to": [
+    0.18,
+    0.2,
+    -0.018
+   ],
+   "radius": 0.012,
+   "bone": "frame",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "brace_RF",
+   "kind": "cylinder",
+   "from": [
+    0.18,
+    0.035,
+    0.1
+   ],
+   "to": [
+    0.18,
+    0.2,
+    0.018
+   ],
+   "radius": 0.012,
+   "bone": "frame",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "crossbeam",
+   "kind": "box",
+   "center": [
+    0,
+    0.555,
+    0
+   ],
+   "size": [
+    0.46,
+    0.04,
+    0.065
+   ],
+   "bone": "frame",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "ridge",
+   "kind": "hull",
+   "points": [
+    [
+     -0.24,
+     0.575,
+     -0.04
+    ],
+    [
+     0.24,
+     0.575,
+     -0.04
+    ],
+    [
+     -0.24,
+     0.575,
+     0.04
+    ],
+    [
+     0.24,
+     0.575,
+     0.04
+    ],
+    [
+     -0.24,
+     0.6,
+     0
+    ],
+    [
+     0.24,
+     0.6,
+     0
+    ]
+   ],
+   "bone": "frame",
+   "color": "#9c3b2c",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle",
+   "kind": "cylinder",
+   "from": [
+    -0.2,
+    0.46,
+    0
+   ],
+   "to": [
+    0.2,
+    0.46,
+    0
+   ],
+   "radius": 0.02,
+   "bone": "frame",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "strap_L",
+   "kind": "revolve",
+   "from": [
+    -0.032,
+    0.46,
+    0
+   ],
+   "to": [
+    0.068,
+    0.46,
+    0
+   ],
+   "profile": [
+    [
+     0.0315,
+     0
+    ],
+    [
+     0.0305,
+     0.0029
+    ],
+    [
+     0.028,
+     0.0048
+    ],
+    [
+     0.025,
+     0.0048
+    ],
+    [
+     0.0225,
+     0.0029
+    ],
+    [
+     0.0215,
+     0
+    ],
+    [
+     0.0225,
+     -0.0029
+    ],
+    [
+     0.025,
+     -0.0048
+    ],
+    [
+     0.028,
+     -0.0048
+    ],
+    [
+     0.0305,
+     -0.0029
+    ]
+   ],
+   "bone": "bell",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "strap_R",
+   "kind": "revolve",
+   "from": [
+    0.032,
+    0.46,
+    0
+   ],
+   "to": [
+    0.132,
+    0.46,
+    0
+   ],
+   "profile": [
+    [
+     0.0315,
+     0
+    ],
+    [
+     0.0305,
+     0.0029
+    ],
+    [
+     0.028,
+     0.0048
+    ],
+    [
+     0.025,
+     0.0048
+    ],
+    [
+     0.0225,
+     0.0029
+    ],
+    [
+     0.0215,
+     0
+    ],
+    [
+     0.0225,
+     -0.0029
+    ],
+    [
+     0.025,
+     -0.0048
+    ],
+    [
+     0.028,
+     -0.0048
+    ],
+    [
+     0.0305,
+     -0.0029
+    ]
+   ],
+   "bone": "bell",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "yoke",
+   "kind": "box",
+   "center": [
+    0,
+    0.416,
+    0
+   ],
+   "size": [
+    0.09,
+    0.034,
+    0.05
+   ],
+   "bone": "bell",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.005
+  },
+  {
+   "op": "add_solid",
+   "name": "bell_body",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.4,
+    0
+   ],
+   "to": [
+    0,
+    -1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.045,
+     0
+    ],
+    [
+     0.06,
+     0.015
+    ],
+    [
+     0.068,
+     0.07
+    ],
+    [
+     0.078,
+     0.12
+    ],
+    [
+     0.1,
+     0.16
+    ],
+    [
+     0.118,
+     0.183
+    ],
+    [
+     0.122,
+     0.195
+    ],
+    [
+     0,
+     0.195
+    ]
+   ],
+   "bone": "bell",
+   "color": "#c9962f",
+   "material": "gold",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "bell_hollow",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.4,
+    0
+   ],
+   "to": [
+    0,
+    -1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0.015
+    ],
+    [
+     0.044,
+     0.015
+    ],
+    [
+     0.053,
+     0.03
+    ],
+    [
+     0.058,
+     0.07
+    ],
+    [
+     0.068,
+     0.12
+    ],
+    [
+     0.088,
+     0.16
+    ],
+    [
+     0.104,
+     0.183
+    ],
+    [
+     0.106,
+     0.21
+    ],
+    [
+     0,
+     0.21
+    ]
+   ],
+   "bone": "bell",
+   "segments": 20
+  },
+  {
+   "op": "boolean",
+   "target": "bell_body",
+   "tool": "bell_hollow",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "bell_band",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.29,
+    0
+   ],
+   "to": [
+    0,
+    0.39,
+    0
+   ],
+   "profile": [
+    [
+     0.078,
+     0
+    ],
+    [
+     0.077,
+     0.0029
+    ],
+    [
+     0.0745,
+     0.0048
+    ],
+    [
+     0.0715,
+     0.0048
+    ],
+    [
+     0.069,
+     0.0029
+    ],
+    [
+     0.068,
+     0
+    ],
+    [
+     0.069,
+     -0.0029
+    ],
+    [
+     0.0715,
+     -0.0048
+    ],
+    [
+     0.0745,
+     -0.0048
+    ],
+    [
+     0.077,
+     -0.0029
+    ]
+   ],
+   "bone": "bell",
+   "color": "#c9962f",
+   "material": "gold",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "clapper_rod",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.385,
+    0
+   ],
+   "to": [
+    0,
+    0.25,
+    0
+   ],
+   "radius": 0.006,
+   "bone": "clapper",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "clapper_ball",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.24,
+    0
+   ],
+   "radius": 0.022,
+   "bone": "clapper",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 10
+  },
+  {
+   "op": "add_clip",
+   "name": "ring",
+   "duration": 2,
+   "interp": "smooth",
+   "keys": {
+    "bell": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      30
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1.5,
+      -30
+     ],
+     [
+      2,
+      0
+     ]
+    ],
+    "clapper": [
+     [
+      0,
+      0
+     ],
+     [
+      0.45,
+      -12
+     ],
+     [
+      0.62,
+      -16
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1.45,
+      12
+     ],
+     [
+      1.62,
+      16
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

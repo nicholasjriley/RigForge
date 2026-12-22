@@ -1,0 +1,1205 @@
+{
+ "type": "jellyfish",
+ "aliases": [
+  "jelly",
+  "medusa",
+  "man_o_war"
+ ],
+ "description": "a jellyfish: a soft see-through bell over eight trailing tentacles, pulsing as it swims (clip swim)",
+ "next": "change it: colour with edit_shape {id, set:{color}}; a glow: edit_shape set emissive; drifting up: gesture hover into:'swim'. render clip 'swim' to see it.",
+ "saved": "2026-11-26T03:21:05.701Z",
+ "from": "tools/gestures/demos/organic.mjs jellyfishRig()",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "body",
+   "head": [
+    0,
+    0.545,
+    0
+   ],
+   "tail": [
+    0,
+    0.575,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "bell",
+   "parent": "body",
+   "head": [
+    0,
+    0.6,
+    0
+   ],
+   "tail": [
+    0,
+    0.78,
+    0
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "bell",
+   "kind": "ellipsoid",
+   "center": [
+    0,
+    0.655,
+    0
+   ],
+   "radii": [
+    0.2,
+    0.125,
+    0.2
+   ],
+   "color": "#f29ac8",
+   "material": "gloss",
+   "bone": "bell"
+  },
+  {
+   "op": "add_shape",
+   "id": "hollow",
+   "kind": "ellipsoid",
+   "center": [
+    0,
+    0.585,
+    0
+   ],
+   "radii": [
+    0.17,
+    0.085,
+    0.17
+   ],
+   "mode": "subtract",
+   "bone": "bell"
+  },
+  {
+   "op": "add_shape",
+   "id": "inner",
+   "kind": "ellipsoid",
+   "center": [
+    0,
+    0.71,
+    0
+   ],
+   "radii": [
+    0.09,
+    0.05,
+    0.09
+   ],
+   "color": "#d0508f",
+   "mode": "paint",
+   "bone": "bell"
+  },
+  {
+   "op": "add_chain",
+   "name": "tent1",
+   "parent": "body",
+   "from": [
+    0.16171098534380487,
+    0.58,
+    0.0327804395811851
+   ],
+   "to": [
+    0.2021387316797561,
+    0.08,
+    0.040975549476481375
+   ],
+   "count": 6
+  },
+  {
+   "op": "add_shape",
+   "id": "tent1_1",
+   "kind": "capsule",
+   "from": "tent1_1.head",
+   "to": "tent1_1.tail",
+   "radius": [
+    0.009800000000000001,
+    0.009200000000000002
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent1_1"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent1_2",
+   "kind": "capsule",
+   "from": "tent1_2.head",
+   "to": "tent1_2.tail",
+   "radius": [
+    0.0091,
+    0.0085
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent1_2"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent1_3",
+   "kind": "capsule",
+   "from": "tent1_3.head",
+   "to": "tent1_3.tail",
+   "radius": [
+    0.008400000000000001,
+    0.007800000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent1_3"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent1_4",
+   "kind": "capsule",
+   "from": "tent1_4.head",
+   "to": "tent1_4.tail",
+   "radius": [
+    0.0077,
+    0.0071
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent1_4"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent1_5",
+   "kind": "capsule",
+   "from": "tent1_5.head",
+   "to": "tent1_5.tail",
+   "radius": [
+    0.007000000000000001,
+    0.006400000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent1_5"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent1_6",
+   "kind": "capsule",
+   "from": "tent1_6.head",
+   "to": "tent1_6.tail",
+   "radius": [
+    0.006300000000000001,
+    0.005700000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent1_6"
+  },
+  {
+   "op": "add_chain",
+   "name": "tent2",
+   "parent": "body",
+   "from": [
+    0.09116766321083095,
+    0.58,
+    0.13752620544709473
+   ],
+   "to": [
+    0.11395957901353868,
+    0.08,
+    0.1719077568088684
+   ],
+   "count": 6
+  },
+  {
+   "op": "add_shape",
+   "id": "tent2_1",
+   "kind": "capsule",
+   "from": "tent2_1.head",
+   "to": "tent2_1.tail",
+   "radius": [
+    0.009800000000000001,
+    0.009200000000000002
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent2_1"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent2_2",
+   "kind": "capsule",
+   "from": "tent2_2.head",
+   "to": "tent2_2.tail",
+   "radius": [
+    0.0091,
+    0.0085
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent2_2"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent2_3",
+   "kind": "capsule",
+   "from": "tent2_3.head",
+   "to": "tent2_3.tail",
+   "radius": [
+    0.008400000000000001,
+    0.007800000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent2_3"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent2_4",
+   "kind": "capsule",
+   "from": "tent2_4.head",
+   "to": "tent2_4.tail",
+   "radius": [
+    0.0077,
+    0.0071
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent2_4"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent2_5",
+   "kind": "capsule",
+   "from": "tent2_5.head",
+   "to": "tent2_5.tail",
+   "radius": [
+    0.007000000000000001,
+    0.006400000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent2_5"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent2_6",
+   "kind": "capsule",
+   "from": "tent2_6.head",
+   "to": "tent2_6.tail",
+   "radius": [
+    0.006300000000000001,
+    0.005700000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent2_6"
+  },
+  {
+   "op": "add_chain",
+   "name": "tent3",
+   "parent": "body",
+   "from": [
+    -0.03278043958118508,
+    0.58,
+    0.16171098534380487
+   ],
+   "to": [
+    -0.040975549476481354,
+    0.08,
+    0.2021387316797561
+   ],
+   "count": 6
+  },
+  {
+   "op": "add_shape",
+   "id": "tent3_1",
+   "kind": "capsule",
+   "from": "tent3_1.head",
+   "to": "tent3_1.tail",
+   "radius": [
+    0.009800000000000001,
+    0.009200000000000002
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent3_1"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent3_2",
+   "kind": "capsule",
+   "from": "tent3_2.head",
+   "to": "tent3_2.tail",
+   "radius": [
+    0.0091,
+    0.0085
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent3_2"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent3_3",
+   "kind": "capsule",
+   "from": "tent3_3.head",
+   "to": "tent3_3.tail",
+   "radius": [
+    0.008400000000000001,
+    0.007800000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent3_3"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent3_4",
+   "kind": "capsule",
+   "from": "tent3_4.head",
+   "to": "tent3_4.tail",
+   "radius": [
+    0.0077,
+    0.0071
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent3_4"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent3_5",
+   "kind": "capsule",
+   "from": "tent3_5.head",
+   "to": "tent3_5.tail",
+   "radius": [
+    0.007000000000000001,
+    0.006400000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent3_5"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent3_6",
+   "kind": "capsule",
+   "from": "tent3_6.head",
+   "to": "tent3_6.tail",
+   "radius": [
+    0.006300000000000001,
+    0.005700000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent3_6"
+  },
+  {
+   "op": "add_chain",
+   "name": "tent4",
+   "parent": "body",
+   "from": [
+    -0.13752620544709473,
+    0.58,
+    0.09116766321083092
+   ],
+   "to": [
+    -0.1719077568088684,
+    0.08,
+    0.11395957901353865
+   ],
+   "count": 6
+  },
+  {
+   "op": "add_shape",
+   "id": "tent4_1",
+   "kind": "capsule",
+   "from": "tent4_1.head",
+   "to": "tent4_1.tail",
+   "radius": [
+    0.009800000000000001,
+    0.009200000000000002
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent4_1"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent4_2",
+   "kind": "capsule",
+   "from": "tent4_2.head",
+   "to": "tent4_2.tail",
+   "radius": [
+    0.0091,
+    0.0085
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent4_2"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent4_3",
+   "kind": "capsule",
+   "from": "tent4_3.head",
+   "to": "tent4_3.tail",
+   "radius": [
+    0.008400000000000001,
+    0.007800000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent4_3"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent4_4",
+   "kind": "capsule",
+   "from": "tent4_4.head",
+   "to": "tent4_4.tail",
+   "radius": [
+    0.0077,
+    0.0071
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent4_4"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent4_5",
+   "kind": "capsule",
+   "from": "tent4_5.head",
+   "to": "tent4_5.tail",
+   "radius": [
+    0.007000000000000001,
+    0.006400000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent4_5"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent4_6",
+   "kind": "capsule",
+   "from": "tent4_6.head",
+   "to": "tent4_6.tail",
+   "radius": [
+    0.006300000000000001,
+    0.005700000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent4_6"
+  },
+  {
+   "op": "add_chain",
+   "name": "tent5",
+   "parent": "body",
+   "from": [
+    -0.16171098534380487,
+    0.58,
+    -0.03278043958118511
+   ],
+   "to": [
+    -0.2021387316797561,
+    0.08,
+    -0.04097554947648138
+   ],
+   "count": 6
+  },
+  {
+   "op": "add_shape",
+   "id": "tent5_1",
+   "kind": "capsule",
+   "from": "tent5_1.head",
+   "to": "tent5_1.tail",
+   "radius": [
+    0.009800000000000001,
+    0.009200000000000002
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent5_1"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent5_2",
+   "kind": "capsule",
+   "from": "tent5_2.head",
+   "to": "tent5_2.tail",
+   "radius": [
+    0.0091,
+    0.0085
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent5_2"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent5_3",
+   "kind": "capsule",
+   "from": "tent5_3.head",
+   "to": "tent5_3.tail",
+   "radius": [
+    0.008400000000000001,
+    0.007800000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent5_3"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent5_4",
+   "kind": "capsule",
+   "from": "tent5_4.head",
+   "to": "tent5_4.tail",
+   "radius": [
+    0.0077,
+    0.0071
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent5_4"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent5_5",
+   "kind": "capsule",
+   "from": "tent5_5.head",
+   "to": "tent5_5.tail",
+   "radius": [
+    0.007000000000000001,
+    0.006400000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent5_5"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent5_6",
+   "kind": "capsule",
+   "from": "tent5_6.head",
+   "to": "tent5_6.tail",
+   "radius": [
+    0.006300000000000001,
+    0.005700000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent5_6"
+  },
+  {
+   "op": "add_chain",
+   "name": "tent6",
+   "parent": "body",
+   "from": [
+    -0.09116766321083095,
+    0.58,
+    -0.13752620544709473
+   ],
+   "to": [
+    -0.11395957901353868,
+    0.08,
+    -0.1719077568088684
+   ],
+   "count": 6
+  },
+  {
+   "op": "add_shape",
+   "id": "tent6_1",
+   "kind": "capsule",
+   "from": "tent6_1.head",
+   "to": "tent6_1.tail",
+   "radius": [
+    0.009800000000000001,
+    0.009200000000000002
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent6_1"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent6_2",
+   "kind": "capsule",
+   "from": "tent6_2.head",
+   "to": "tent6_2.tail",
+   "radius": [
+    0.0091,
+    0.0085
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent6_2"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent6_3",
+   "kind": "capsule",
+   "from": "tent6_3.head",
+   "to": "tent6_3.tail",
+   "radius": [
+    0.008400000000000001,
+    0.007800000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent6_3"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent6_4",
+   "kind": "capsule",
+   "from": "tent6_4.head",
+   "to": "tent6_4.tail",
+   "radius": [
+    0.0077,
+    0.0071
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent6_4"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent6_5",
+   "kind": "capsule",
+   "from": "tent6_5.head",
+   "to": "tent6_5.tail",
+   "radius": [
+    0.007000000000000001,
+    0.006400000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent6_5"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent6_6",
+   "kind": "capsule",
+   "from": "tent6_6.head",
+   "to": "tent6_6.tail",
+   "radius": [
+    0.006300000000000001,
+    0.005700000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent6_6"
+  },
+  {
+   "op": "add_chain",
+   "name": "tent7",
+   "parent": "body",
+   "from": [
+    0.0327804395811851,
+    0.58,
+    -0.16171098534380487
+   ],
+   "to": [
+    0.040975549476481375,
+    0.08,
+    -0.2021387316797561
+   ],
+   "count": 6
+  },
+  {
+   "op": "add_shape",
+   "id": "tent7_1",
+   "kind": "capsule",
+   "from": "tent7_1.head",
+   "to": "tent7_1.tail",
+   "radius": [
+    0.009800000000000001,
+    0.009200000000000002
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent7_1"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent7_2",
+   "kind": "capsule",
+   "from": "tent7_2.head",
+   "to": "tent7_2.tail",
+   "radius": [
+    0.0091,
+    0.0085
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent7_2"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent7_3",
+   "kind": "capsule",
+   "from": "tent7_3.head",
+   "to": "tent7_3.tail",
+   "radius": [
+    0.008400000000000001,
+    0.007800000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent7_3"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent7_4",
+   "kind": "capsule",
+   "from": "tent7_4.head",
+   "to": "tent7_4.tail",
+   "radius": [
+    0.0077,
+    0.0071
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent7_4"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent7_5",
+   "kind": "capsule",
+   "from": "tent7_5.head",
+   "to": "tent7_5.tail",
+   "radius": [
+    0.007000000000000001,
+    0.006400000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent7_5"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent7_6",
+   "kind": "capsule",
+   "from": "tent7_6.head",
+   "to": "tent7_6.tail",
+   "radius": [
+    0.006300000000000001,
+    0.005700000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent7_6"
+  },
+  {
+   "op": "add_chain",
+   "name": "tent8",
+   "parent": "body",
+   "from": [
+    0.13752620544709473,
+    0.58,
+    -0.09116766321083095
+   ],
+   "to": [
+    0.1719077568088684,
+    0.08,
+    -0.11395957901353868
+   ],
+   "count": 6
+  },
+  {
+   "op": "add_shape",
+   "id": "tent8_1",
+   "kind": "capsule",
+   "from": "tent8_1.head",
+   "to": "tent8_1.tail",
+   "radius": [
+    0.009800000000000001,
+    0.009200000000000002
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent8_1"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent8_2",
+   "kind": "capsule",
+   "from": "tent8_2.head",
+   "to": "tent8_2.tail",
+   "radius": [
+    0.0091,
+    0.0085
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent8_2"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent8_3",
+   "kind": "capsule",
+   "from": "tent8_3.head",
+   "to": "tent8_3.tail",
+   "radius": [
+    0.008400000000000001,
+    0.007800000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent8_3"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent8_4",
+   "kind": "capsule",
+   "from": "tent8_4.head",
+   "to": "tent8_4.tail",
+   "radius": [
+    0.0077,
+    0.0071
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent8_4"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent8_5",
+   "kind": "capsule",
+   "from": "tent8_5.head",
+   "to": "tent8_5.tail",
+   "radius": [
+    0.007000000000000001,
+    0.006400000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent8_5"
+  },
+  {
+   "op": "add_shape",
+   "id": "tent8_6",
+   "kind": "capsule",
+   "from": "tent8_6.head",
+   "to": "tent8_6.tail",
+   "radius": [
+    0.006300000000000001,
+    0.005700000000000001
+   ],
+   "color": "#f7c0dc",
+   "material": "gloss",
+   "bone": "tent8_6"
+  },
+  {
+   "op": "add_chain",
+   "name": "oral1",
+   "parent": "body",
+   "from": [
+    0.03181980515339464,
+    0.53,
+    0.03181980515339464
+   ],
+   "to": [
+    0.05091168824543142,
+    0.26,
+    0.050911688245431415
+   ],
+   "count": 4
+  },
+  {
+   "op": "add_shape",
+   "id": "oral1_1",
+   "kind": "capsule",
+   "from": "oral1_1.head",
+   "to": "oral1_1.tail",
+   "radius": [
+    0.019,
+    0.016
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral1_1",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral1_2",
+   "kind": "capsule",
+   "from": "oral1_2.head",
+   "to": "oral1_2.tail",
+   "radius": [
+    0.016,
+    0.013
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral1_2",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral1_3",
+   "kind": "capsule",
+   "from": "oral1_3.head",
+   "to": "oral1_3.tail",
+   "radius": [
+    0.012999999999999998,
+    0.009999999999999998
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral1_3",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral1_4",
+   "kind": "capsule",
+   "from": "oral1_4.head",
+   "to": "oral1_4.tail",
+   "radius": [
+    0.009999999999999998,
+    0.006999999999999999
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral1_4",
+   "blend": 0.01
+  },
+  {
+   "op": "add_chain",
+   "name": "oral2",
+   "parent": "body",
+   "from": [
+    -0.03181980515339464,
+    0.53,
+    0.03181980515339464
+   ],
+   "to": [
+    -0.050911688245431415,
+    0.26,
+    0.05091168824543142
+   ],
+   "count": 4
+  },
+  {
+   "op": "add_shape",
+   "id": "oral2_1",
+   "kind": "capsule",
+   "from": "oral2_1.head",
+   "to": "oral2_1.tail",
+   "radius": [
+    0.019,
+    0.016
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral2_1",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral2_2",
+   "kind": "capsule",
+   "from": "oral2_2.head",
+   "to": "oral2_2.tail",
+   "radius": [
+    0.016,
+    0.013
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral2_2",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral2_3",
+   "kind": "capsule",
+   "from": "oral2_3.head",
+   "to": "oral2_3.tail",
+   "radius": [
+    0.012999999999999998,
+    0.009999999999999998
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral2_3",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral2_4",
+   "kind": "capsule",
+   "from": "oral2_4.head",
+   "to": "oral2_4.tail",
+   "radius": [
+    0.009999999999999998,
+    0.006999999999999999
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral2_4",
+   "blend": 0.01
+  },
+  {
+   "op": "add_chain",
+   "name": "oral3",
+   "parent": "body",
+   "from": [
+    -0.031819805153394644,
+    0.53,
+    -0.03181980515339464
+   ],
+   "to": [
+    -0.05091168824543143,
+    0.26,
+    -0.050911688245431415
+   ],
+   "count": 4
+  },
+  {
+   "op": "add_shape",
+   "id": "oral3_1",
+   "kind": "capsule",
+   "from": "oral3_1.head",
+   "to": "oral3_1.tail",
+   "radius": [
+    0.019,
+    0.016
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral3_1",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral3_2",
+   "kind": "capsule",
+   "from": "oral3_2.head",
+   "to": "oral3_2.tail",
+   "radius": [
+    0.016,
+    0.013
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral3_2",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral3_3",
+   "kind": "capsule",
+   "from": "oral3_3.head",
+   "to": "oral3_3.tail",
+   "radius": [
+    0.012999999999999998,
+    0.009999999999999998
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral3_3",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral3_4",
+   "kind": "capsule",
+   "from": "oral3_4.head",
+   "to": "oral3_4.tail",
+   "radius": [
+    0.009999999999999998,
+    0.006999999999999999
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral3_4",
+   "blend": 0.01
+  },
+  {
+   "op": "add_chain",
+   "name": "oral4",
+   "parent": "body",
+   "from": [
+    0.03181980515339463,
+    0.53,
+    -0.031819805153394644
+   ],
+   "to": [
+    0.05091168824543141,
+    0.26,
+    -0.05091168824543143
+   ],
+   "count": 4
+  },
+  {
+   "op": "add_shape",
+   "id": "oral4_1",
+   "kind": "capsule",
+   "from": "oral4_1.head",
+   "to": "oral4_1.tail",
+   "radius": [
+    0.019,
+    0.016
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral4_1",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral4_2",
+   "kind": "capsule",
+   "from": "oral4_2.head",
+   "to": "oral4_2.tail",
+   "radius": [
+    0.016,
+    0.013
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral4_2",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral4_3",
+   "kind": "capsule",
+   "from": "oral4_3.head",
+   "to": "oral4_3.tail",
+   "radius": [
+    0.012999999999999998,
+    0.009999999999999998
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral4_3",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "oral4_4",
+   "kind": "capsule",
+   "from": "oral4_4.head",
+   "to": "oral4_4.tail",
+   "radius": [
+    0.009999999999999998,
+    0.006999999999999999
+   ],
+   "color": "#e47ab4",
+   "material": "gloss",
+   "bone": "oral4_4",
+   "blend": 0.01
+  },
+  {
+   "op": "gesture",
+   "kind": "jellyfish_pulse",
+   "name": "swim"
+  }
+ ]
+}

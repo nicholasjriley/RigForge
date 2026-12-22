@@ -1,0 +1,2889 @@
+{
+ "type": "train",
+ "aliases": [
+  "locomotive",
+  "steam_engine",
+  "steam_train",
+  "choo_choo",
+  "loco"
+ ],
+ "description": "a toy steam locomotive (8 m long, 4 m to the chimney top): red boiler with brass bands, black smokebox and chimney (bone chimney), a brass steam dome and sand dome, a brass whistle (bone whistle), green cab with windows and a black roof, steam cylinders, a steel cowcatcher and red buffer beam, a headlamp (bone lamp); six red driving wheels (wheel_1..3.L/R) and four pony wheels (pony_1..2.L/R) on hinge-x bones that all follow wheel_1.L (+ rolls forward), steel coupling rods on bones rod.L / rod.R; clip chug (the wheels turn, the rods go round on the crank pins, coal smoke puffs from the chimney; loops)",
+ "next": "make it act: gestures smoke {from:'chimney.tail', color:'#e8e8ee'} (white steam smoke), steam {from:'whistle.tail', dir:[0,1,0], mode:'whoosh'} (the whistle blows), smoke_ring {from:'chimney.tail'}, blinker {lights:['lamp'], pattern:'pulse'}, tyre_tracks. render clip 'chug'.",
+ "height": 3.95,
+ "saved": "2026-11-26T18:17:29.606Z",
+ "from": "tools/bases/vehicles.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "body",
+   "head": [
+    0,
+    1.3,
+    -1
+   ],
+   "tail": [
+    0,
+    1.3,
+    1
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "chimney",
+   "head": [
+    0,
+    2.8,
+    3.25
+   ],
+   "tail": [
+    0,
+    3.95,
+    3.25
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_bone",
+   "name": "whistle",
+   "head": [
+    0,
+    2.75,
+    -0.75
+   ],
+   "tail": [
+    0,
+    3.15,
+    -0.75
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_bone",
+   "name": "lamp",
+   "head": [
+    0,
+    3,
+    3.42
+   ],
+   "tail": [
+    0,
+    3,
+    3.62
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_bone",
+   "name": "rod.L",
+   "head": [
+    1,
+    0.9,
+    -2
+   ],
+   "tail": [
+    1,
+    0.9,
+    0.8
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_bone",
+   "name": "rod.R",
+   "head": [
+    -1,
+    0.9,
+    -2
+   ],
+   "tail": [
+    -1,
+    0.9,
+    0.8
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_solid",
+   "name": "frame",
+   "kind": "box",
+   "center": [
+    0,
+    0.92,
+    0.15
+   ],
+   "size": [
+    1.24,
+    0.75,
+    6.9
+   ],
+   "bone": "body",
+   "color": "#26272b",
+   "material": "iron"
+  },
+  {
+   "op": "add_solid",
+   "name": "running_board",
+   "kind": "box",
+   "center": [
+    0,
+    1.34,
+    1.25
+   ],
+   "size": [
+    2.16,
+    0.08,
+    4.5
+   ],
+   "bone": "body",
+   "color": "#26272b",
+   "material": "iron"
+  },
+  {
+   "op": "add_solid",
+   "name": "valance",
+   "kind": "box",
+   "center": [
+    0,
+    1.29,
+    1.25
+   ],
+   "size": [
+    2.2,
+    0.06,
+    4.52
+   ],
+   "bone": "body",
+   "color": "#c63a2c",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "buffer_beam",
+   "kind": "box",
+   "center": [
+    0,
+    1.07,
+    3.62
+   ],
+   "size": [
+    2.2,
+    0.36,
+    0.16
+   ],
+   "bone": "body",
+   "color": "#c63a2c",
+   "material": "paint",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "buffer_R",
+   "kind": "cylinder",
+   "from": [
+    -0.75,
+    1.07,
+    3.7
+   ],
+   "to": [
+    -0.75,
+    1.07,
+    3.95
+   ],
+   "radius": 0.13,
+   "bone": "body",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "buffer_L",
+   "kind": "cylinder",
+   "from": [
+    0.75,
+    1.07,
+    3.7
+   ],
+   "to": [
+    0.75,
+    1.07,
+    3.95
+   ],
+   "radius": 0.13,
+   "bone": "body",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "cowcatcher",
+   "kind": "hull",
+   "points": [
+    [
+     1,
+     0.12,
+     3.68
+    ],
+    [
+     -1,
+     0.12,
+     3.68
+    ],
+    [
+     1,
+     0.9,
+     3.68
+    ],
+    [
+     -1,
+     0.9,
+     3.68
+    ],
+    [
+     0,
+     0.12,
+     4.38
+    ],
+    [
+     0,
+     0.9,
+     3.86
+    ]
+   ],
+   "bone": "body",
+   "color": "#8d929b",
+   "material": "steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "boiler",
+   "kind": "cylinder",
+   "from": [
+    0,
+    2.05,
+    -1
+   ],
+   "to": [
+    0,
+    2.05,
+    3
+   ],
+   "radius": 0.75,
+   "bone": "body",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "boiler_band_1",
+   "kind": "cylinder",
+   "from": [
+    0,
+    2.05,
+    -0.2
+   ],
+   "to": [
+    0,
+    2.05,
+    -0.1
+   ],
+   "radius": 0.775,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "boiler_band_2",
+   "kind": "cylinder",
+   "from": [
+    0,
+    2.05,
+    1
+   ],
+   "to": [
+    0,
+    2.05,
+    1.1
+   ],
+   "radius": 0.775,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "boiler_band_3",
+   "kind": "cylinder",
+   "from": [
+    0,
+    2.05,
+    2.2
+   ],
+   "to": [
+    0,
+    2.05,
+    2.3
+   ],
+   "radius": 0.775,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "smokebox",
+   "kind": "cylinder",
+   "from": [
+    0,
+    2.05,
+    2.95
+   ],
+   "to": [
+    0,
+    2.05,
+    3.55
+   ],
+   "radius": 0.8,
+   "bone": "body",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "smokebox_door",
+   "kind": "cylinder",
+   "from": [
+    0,
+    2.05,
+    3.55
+   ],
+   "to": [
+    0,
+    2.05,
+    3.62
+   ],
+   "radius": 0.62,
+   "bone": "body",
+   "color": "#33363d",
+   "material": "iron",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "door_handle",
+   "kind": "sphere",
+   "center": [
+    0,
+    2.05,
+    3.65
+   ],
+   "radius": 0.07,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "chimney_stack",
+   "kind": "cylinder",
+   "from": [
+    0,
+    2.6,
+    3.25
+   ],
+   "to": [
+    0,
+    3.7,
+    3.25
+   ],
+   "radius": 0.22,
+   "bone": "chimney",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "chimney_flare",
+   "kind": "cone",
+   "from": [
+    0,
+    3.6,
+    3.25
+   ],
+   "to": [
+    0,
+    3.95,
+    3.25
+   ],
+   "radius": 0.22,
+   "tipRadius": 0.36,
+   "bone": "chimney",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "steam_dome",
+   "kind": "revolve",
+   "from": [
+    0,
+    2.6,
+    1.6
+   ],
+   "to": [
+    0,
+    3.6,
+    1.6
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.38,
+     0
+    ],
+    [
+     0.36,
+     0.25
+    ],
+    [
+     0.3,
+     0.45
+    ],
+    [
+     0.16,
+     0.55
+    ],
+    [
+     0,
+     0.58
+    ]
+   ],
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 18
+  },
+  {
+   "op": "add_solid",
+   "name": "sand_dome",
+   "kind": "revolve",
+   "from": [
+    0,
+    2.6,
+    0.3
+   ],
+   "to": [
+    0,
+    3.6,
+    0.3
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.3,
+     0
+    ],
+    [
+     0.28,
+     0.2
+    ],
+    [
+     0.2,
+     0.34
+    ],
+    [
+     0,
+     0.38
+    ]
+   ],
+   "bone": "body",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "whistle_pipe",
+   "kind": "cylinder",
+   "from": [
+    0,
+    2.75,
+    -0.75
+   ],
+   "to": [
+    0,
+    3.05,
+    -0.75
+   ],
+   "radius": 0.05,
+   "bone": "whistle",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "whistle_bell",
+   "kind": "revolve",
+   "from": [
+    0,
+    3,
+    -0.75
+   ],
+   "to": [
+    0,
+    4,
+    -0.75
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.09,
+     0
+    ],
+    [
+     0.09,
+     0.14
+    ],
+    [
+     0.05,
+     0.18
+    ],
+    [
+     0,
+     0.18
+    ]
+   ],
+   "bone": "whistle",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_box",
+   "kind": "box",
+   "center": [
+    0,
+    3,
+    3.3
+   ],
+   "size": [
+    0.34,
+    0.32,
+    0.3
+   ],
+   "bone": "body",
+   "color": "#26272b",
+   "material": "iron",
+   "chamfer": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_lens",
+   "kind": "cylinder",
+   "from": [
+    0,
+    3,
+    3.44
+   ],
+   "to": [
+    0,
+    3,
+    3.5
+   ],
+   "radius": 0.12,
+   "bone": "lamp",
+   "color": "#fff4c8",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 1.3,
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "steam_cylinder_R",
+   "kind": "cylinder",
+   "from": [
+    -1,
+    1.02,
+    1.65
+   ],
+   "to": [
+    -1,
+    1.02,
+    2.55
+   ],
+   "radius": 0.23,
+   "bone": "body",
+   "color": "#2f6b4a",
+   "material": "paint",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "steam_cylinder_L",
+   "kind": "cylinder",
+   "from": [
+    1,
+    1.02,
+    1.65
+   ],
+   "to": [
+    1,
+    1.02,
+    2.55
+   ],
+   "radius": 0.23,
+   "bone": "body",
+   "color": "#2f6b4a",
+   "material": "paint",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "cab",
+   "kind": "box",
+   "center": [
+    0,
+    2.35,
+    -2.15
+   ],
+   "size": [
+    2.1,
+    2.1,
+    2.3
+   ],
+   "bone": "body",
+   "color": "#2f6b4a",
+   "material": "paint",
+   "chamfer": 0.04
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_hollow",
+   "kind": "box",
+   "center": [
+    0,
+    2.5,
+    -2.3
+   ],
+   "size": [
+    1.9,
+    2.1,
+    2.3
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "cab",
+   "tool": "cab_hollow",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_side_window_R",
+   "kind": "box",
+   "center": [
+    -1,
+    2.75,
+    -1.75
+   ],
+   "size": [
+    0.3,
+    0.65,
+    0.8
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_side_window_L",
+   "kind": "box",
+   "center": [
+    1,
+    2.75,
+    -1.75
+   ],
+   "size": [
+    0.3,
+    0.65,
+    0.8
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "cab",
+   "tool": "cab_side_window_R",
+   "mode": "subtract"
+  },
+  {
+   "op": "boolean",
+   "target": "cab",
+   "tool": "cab_side_window_L",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_front_window_R",
+   "kind": "cylinder",
+   "from": [
+    -0.55,
+    2.85,
+    -1.2
+   ],
+   "to": [
+    -0.55,
+    2.85,
+    -0.9
+   ],
+   "radius": 0.2,
+   "bone": "body",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_front_window_L",
+   "kind": "cylinder",
+   "from": [
+    0.55,
+    2.85,
+    -1.2
+   ],
+   "to": [
+    0.55,
+    2.85,
+    -0.9
+   ],
+   "radius": 0.2,
+   "bone": "body",
+   "segments": 12
+  },
+  {
+   "op": "boolean",
+   "target": "cab",
+   "tool": "cab_front_window_R",
+   "mode": "subtract"
+  },
+  {
+   "op": "boolean",
+   "target": "cab",
+   "tool": "cab_front_window_L",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_roof",
+   "kind": "box",
+   "center": [
+    0,
+    3.47,
+    -2.15
+   ],
+   "size": [
+    2.4,
+    0.12,
+    2.6
+   ],
+   "bone": "body",
+   "color": "#26272b",
+   "material": "iron",
+   "round": 0.05
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_floor",
+   "kind": "box",
+   "center": [
+    0,
+    1.36,
+    -2.15
+   ],
+   "size": [
+    2.1,
+    0.12,
+    2.3
+   ],
+   "bone": "body",
+   "color": "#26272b",
+   "material": "iron"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_stripe",
+   "kind": "box",
+   "center": [
+    0,
+    1.95,
+    -2.15
+   ],
+   "size": [
+    2.14,
+    0.1,
+    2.34
+   ],
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_stripe_in",
+   "kind": "box",
+   "center": [
+    0,
+    2.1,
+    -2.3
+   ],
+   "size": [
+    1.94,
+    0.5,
+    2.3
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "cab_stripe",
+   "tool": "cab_stripe_in",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_1.L",
+   "head": [
+    0.82,
+    0.62,
+    -2
+   ],
+   "tail": [
+    0.97,
+    0.62,
+    -2
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_1.L",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_1.L_tyre",
+   "kind": "revolve",
+   "from": [
+    0.74,
+    0.62,
+    -2
+   ],
+   "to": [
+    0.9,
+    0.62,
+    -2
+   ],
+   "profile": [
+    [
+     0.496,
+     0
+    ],
+    [
+     0.5952,
+     0
+    ],
+    [
+     0.62,
+     0.04
+    ],
+    [
+     0.62,
+     0.12
+    ],
+    [
+     0.5952,
+     0.16
+    ],
+    [
+     0.496,
+     0.16
+    ]
+   ],
+   "bone": "wheel_1.L",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_1.L_rim",
+   "kind": "revolve",
+   "from": [
+    0.764,
+    0.62,
+    -2
+   ],
+   "to": [
+    0.876,
+    0.62,
+    -2
+   ],
+   "profile": [
+    [
+     0.4588,
+     0
+    ],
+    [
+     0.5084,
+     0
+    ],
+    [
+     0.5084,
+     0.112
+    ],
+    [
+     0.4588,
+     0.112
+    ]
+   ],
+   "bone": "wheel_1.L",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_1.L_hub",
+   "kind": "cylinder",
+   "from": [
+    0.73,
+    0.62,
+    -2
+   ],
+   "to": [
+    0.91,
+    0.62,
+    -2
+   ],
+   "radius": 0.0992,
+   "bone": "wheel_1.L",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_1.L_spoke",
+   "kind": "box",
+   "center": [
+    0.82,
+    0.868,
+    -2
+   ],
+   "size": [
+    0.056,
+    0.496,
+    0.05
+   ],
+   "bone": "wheel_1.L",
+   "color": "#c63a2c",
+   "material": "paint",
+   "pattern": {
+    "count": 8,
+    "axis": "x",
+    "center": [
+     0.82,
+     0.62,
+     -2
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_1.L_crankpin",
+   "kind": "cylinder",
+   "from": [
+    0.88,
+    0.9,
+    -2
+   ],
+   "to": [
+    1.02,
+    0.9,
+    -2
+   ],
+   "radius": 0.045,
+   "bone": "wheel_1.L",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 8
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_2.L",
+   "head": [
+    0.82,
+    0.62,
+    -0.6
+   ],
+   "tail": [
+    0.97,
+    0.62,
+    -0.6
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_2.L",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_1.L",
+    "ratio": 1
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_2.L_tyre",
+   "kind": "revolve",
+   "from": [
+    0.74,
+    0.62,
+    -0.6
+   ],
+   "to": [
+    0.9,
+    0.62,
+    -0.6
+   ],
+   "profile": [
+    [
+     0.496,
+     0
+    ],
+    [
+     0.5952,
+     0
+    ],
+    [
+     0.62,
+     0.04
+    ],
+    [
+     0.62,
+     0.12
+    ],
+    [
+     0.5952,
+     0.16
+    ],
+    [
+     0.496,
+     0.16
+    ]
+   ],
+   "bone": "wheel_2.L",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_2.L_rim",
+   "kind": "revolve",
+   "from": [
+    0.764,
+    0.62,
+    -0.6
+   ],
+   "to": [
+    0.876,
+    0.62,
+    -0.6
+   ],
+   "profile": [
+    [
+     0.4588,
+     0
+    ],
+    [
+     0.5084,
+     0
+    ],
+    [
+     0.5084,
+     0.112
+    ],
+    [
+     0.4588,
+     0.112
+    ]
+   ],
+   "bone": "wheel_2.L",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_2.L_hub",
+   "kind": "cylinder",
+   "from": [
+    0.73,
+    0.62,
+    -0.6
+   ],
+   "to": [
+    0.91,
+    0.62,
+    -0.6
+   ],
+   "radius": 0.0992,
+   "bone": "wheel_2.L",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_2.L_spoke",
+   "kind": "box",
+   "center": [
+    0.82,
+    0.868,
+    -0.6
+   ],
+   "size": [
+    0.056,
+    0.496,
+    0.05
+   ],
+   "bone": "wheel_2.L",
+   "color": "#c63a2c",
+   "material": "paint",
+   "pattern": {
+    "count": 8,
+    "axis": "x",
+    "center": [
+     0.82,
+     0.62,
+     -0.6
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_2.L_crankpin",
+   "kind": "cylinder",
+   "from": [
+    0.88,
+    0.9,
+    -0.6
+   ],
+   "to": [
+    1.02,
+    0.9,
+    -0.6
+   ],
+   "radius": 0.045,
+   "bone": "wheel_2.L",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 8
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_3.L",
+   "head": [
+    0.82,
+    0.62,
+    0.8
+   ],
+   "tail": [
+    0.97,
+    0.62,
+    0.8
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_3.L",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_1.L",
+    "ratio": 1
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_3.L_tyre",
+   "kind": "revolve",
+   "from": [
+    0.74,
+    0.62,
+    0.8
+   ],
+   "to": [
+    0.9,
+    0.62,
+    0.8
+   ],
+   "profile": [
+    [
+     0.496,
+     0
+    ],
+    [
+     0.5952,
+     0
+    ],
+    [
+     0.62,
+     0.04
+    ],
+    [
+     0.62,
+     0.12
+    ],
+    [
+     0.5952,
+     0.16
+    ],
+    [
+     0.496,
+     0.16
+    ]
+   ],
+   "bone": "wheel_3.L",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_3.L_rim",
+   "kind": "revolve",
+   "from": [
+    0.764,
+    0.62,
+    0.8
+   ],
+   "to": [
+    0.876,
+    0.62,
+    0.8
+   ],
+   "profile": [
+    [
+     0.4588,
+     0
+    ],
+    [
+     0.5084,
+     0
+    ],
+    [
+     0.5084,
+     0.112
+    ],
+    [
+     0.4588,
+     0.112
+    ]
+   ],
+   "bone": "wheel_3.L",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_3.L_hub",
+   "kind": "cylinder",
+   "from": [
+    0.73,
+    0.62,
+    0.8
+   ],
+   "to": [
+    0.91,
+    0.62,
+    0.8
+   ],
+   "radius": 0.0992,
+   "bone": "wheel_3.L",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_3.L_spoke",
+   "kind": "box",
+   "center": [
+    0.82,
+    0.868,
+    0.8
+   ],
+   "size": [
+    0.056,
+    0.496,
+    0.05
+   ],
+   "bone": "wheel_3.L",
+   "color": "#c63a2c",
+   "material": "paint",
+   "pattern": {
+    "count": 8,
+    "axis": "x",
+    "center": [
+     0.82,
+     0.62,
+     0.8
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_3.L_crankpin",
+   "kind": "cylinder",
+   "from": [
+    0.88,
+    0.9,
+    0.8
+   ],
+   "to": [
+    1.02,
+    0.9,
+    0.8
+   ],
+   "radius": 0.045,
+   "bone": "wheel_3.L",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 8
+  },
+  {
+   "op": "add_bone",
+   "name": "pony_1.L",
+   "head": [
+    0.82,
+    0.36,
+    2.4
+   ],
+   "tail": [
+    0.97,
+    0.36,
+    2.4
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "pony_1.L",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_1.L",
+    "ratio": 1.7222
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_1.L_tyre",
+   "kind": "revolve",
+   "from": [
+    0.755,
+    0.36,
+    2.4
+   ],
+   "to": [
+    0.885,
+    0.36,
+    2.4
+   ],
+   "profile": [
+    [
+     0.288,
+     0
+    ],
+    [
+     0.3456,
+     0
+    ],
+    [
+     0.36,
+     0.0325
+    ],
+    [
+     0.36,
+     0.0975
+    ],
+    [
+     0.3456,
+     0.13
+    ],
+    [
+     0.288,
+     0.13
+    ]
+   ],
+   "bone": "pony_1.L",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_1.L_rim",
+   "kind": "revolve",
+   "from": [
+    0.7745,
+    0.36,
+    2.4
+   ],
+   "to": [
+    0.8655,
+    0.36,
+    2.4
+   ],
+   "profile": [
+    [
+     0.2664,
+     0
+    ],
+    [
+     0.2952,
+     0
+    ],
+    [
+     0.2952,
+     0.091
+    ],
+    [
+     0.2664,
+     0.091
+    ]
+   ],
+   "bone": "pony_1.L",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_1.L_hub",
+   "kind": "cylinder",
+   "from": [
+    0.745,
+    0.36,
+    2.4
+   ],
+   "to": [
+    0.895,
+    0.36,
+    2.4
+   ],
+   "radius": 0.0576,
+   "bone": "pony_1.L",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_1.L_spoke",
+   "kind": "box",
+   "center": [
+    0.82,
+    0.504,
+    2.4
+   ],
+   "size": [
+    0.0455,
+    0.288,
+    0.05
+   ],
+   "bone": "pony_1.L",
+   "color": "#c63a2c",
+   "material": "paint",
+   "pattern": {
+    "count": 8,
+    "axis": "x",
+    "center": [
+     0.82,
+     0.36,
+     2.4
+    ]
+   }
+  },
+  {
+   "op": "add_bone",
+   "name": "pony_2.L",
+   "head": [
+    0.82,
+    0.36,
+    3.2
+   ],
+   "tail": [
+    0.97,
+    0.36,
+    3.2
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "pony_2.L",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_1.L",
+    "ratio": 1.7222
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_2.L_tyre",
+   "kind": "revolve",
+   "from": [
+    0.755,
+    0.36,
+    3.2
+   ],
+   "to": [
+    0.885,
+    0.36,
+    3.2
+   ],
+   "profile": [
+    [
+     0.288,
+     0
+    ],
+    [
+     0.3456,
+     0
+    ],
+    [
+     0.36,
+     0.0325
+    ],
+    [
+     0.36,
+     0.0975
+    ],
+    [
+     0.3456,
+     0.13
+    ],
+    [
+     0.288,
+     0.13
+    ]
+   ],
+   "bone": "pony_2.L",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_2.L_rim",
+   "kind": "revolve",
+   "from": [
+    0.7745,
+    0.36,
+    3.2
+   ],
+   "to": [
+    0.8655,
+    0.36,
+    3.2
+   ],
+   "profile": [
+    [
+     0.2664,
+     0
+    ],
+    [
+     0.2952,
+     0
+    ],
+    [
+     0.2952,
+     0.091
+    ],
+    [
+     0.2664,
+     0.091
+    ]
+   ],
+   "bone": "pony_2.L",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_2.L_hub",
+   "kind": "cylinder",
+   "from": [
+    0.745,
+    0.36,
+    3.2
+   ],
+   "to": [
+    0.895,
+    0.36,
+    3.2
+   ],
+   "radius": 0.0576,
+   "bone": "pony_2.L",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_2.L_spoke",
+   "kind": "box",
+   "center": [
+    0.82,
+    0.504,
+    3.2
+   ],
+   "size": [
+    0.0455,
+    0.288,
+    0.05
+   ],
+   "bone": "pony_2.L",
+   "color": "#c63a2c",
+   "material": "paint",
+   "pattern": {
+    "count": 8,
+    "axis": "x",
+    "center": [
+     0.82,
+     0.36,
+     3.2
+    ]
+   }
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_1.R",
+   "head": [
+    -0.82,
+    0.62,
+    -2
+   ],
+   "tail": [
+    -0.97,
+    0.62,
+    -2
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_1.R",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_1.L",
+    "ratio": 1
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_1.R_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.9,
+    0.62,
+    -2
+   ],
+   "to": [
+    -0.74,
+    0.62,
+    -2
+   ],
+   "profile": [
+    [
+     0.496,
+     0
+    ],
+    [
+     0.5952,
+     0
+    ],
+    [
+     0.62,
+     0.04
+    ],
+    [
+     0.62,
+     0.12
+    ],
+    [
+     0.5952,
+     0.16
+    ],
+    [
+     0.496,
+     0.16
+    ]
+   ],
+   "bone": "wheel_1.R",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_1.R_rim",
+   "kind": "revolve",
+   "from": [
+    -0.876,
+    0.62,
+    -2
+   ],
+   "to": [
+    -0.764,
+    0.62,
+    -2
+   ],
+   "profile": [
+    [
+     0.4588,
+     0
+    ],
+    [
+     0.5084,
+     0
+    ],
+    [
+     0.5084,
+     0.112
+    ],
+    [
+     0.4588,
+     0.112
+    ]
+   ],
+   "bone": "wheel_1.R",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_1.R_hub",
+   "kind": "cylinder",
+   "from": [
+    -0.91,
+    0.62,
+    -2
+   ],
+   "to": [
+    -0.73,
+    0.62,
+    -2
+   ],
+   "radius": 0.0992,
+   "bone": "wheel_1.R",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_1.R_spoke",
+   "kind": "box",
+   "center": [
+    -0.82,
+    0.868,
+    -2
+   ],
+   "size": [
+    0.056,
+    0.496,
+    0.05
+   ],
+   "bone": "wheel_1.R",
+   "color": "#c63a2c",
+   "material": "paint",
+   "pattern": {
+    "count": 8,
+    "axis": "x",
+    "center": [
+     -0.82,
+     0.62,
+     -2
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_1.R_crankpin",
+   "kind": "cylinder",
+   "from": [
+    -0.88,
+    0.9,
+    -2
+   ],
+   "to": [
+    -1.02,
+    0.9,
+    -2
+   ],
+   "radius": 0.045,
+   "bone": "wheel_1.R",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 8
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_2.R",
+   "head": [
+    -0.82,
+    0.62,
+    -0.6
+   ],
+   "tail": [
+    -0.97,
+    0.62,
+    -0.6
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_2.R",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_1.L",
+    "ratio": 1
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_2.R_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.9,
+    0.62,
+    -0.6
+   ],
+   "to": [
+    -0.74,
+    0.62,
+    -0.6
+   ],
+   "profile": [
+    [
+     0.496,
+     0
+    ],
+    [
+     0.5952,
+     0
+    ],
+    [
+     0.62,
+     0.04
+    ],
+    [
+     0.62,
+     0.12
+    ],
+    [
+     0.5952,
+     0.16
+    ],
+    [
+     0.496,
+     0.16
+    ]
+   ],
+   "bone": "wheel_2.R",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_2.R_rim",
+   "kind": "revolve",
+   "from": [
+    -0.876,
+    0.62,
+    -0.6
+   ],
+   "to": [
+    -0.764,
+    0.62,
+    -0.6
+   ],
+   "profile": [
+    [
+     0.4588,
+     0
+    ],
+    [
+     0.5084,
+     0
+    ],
+    [
+     0.5084,
+     0.112
+    ],
+    [
+     0.4588,
+     0.112
+    ]
+   ],
+   "bone": "wheel_2.R",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_2.R_hub",
+   "kind": "cylinder",
+   "from": [
+    -0.91,
+    0.62,
+    -0.6
+   ],
+   "to": [
+    -0.73,
+    0.62,
+    -0.6
+   ],
+   "radius": 0.0992,
+   "bone": "wheel_2.R",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_2.R_spoke",
+   "kind": "box",
+   "center": [
+    -0.82,
+    0.868,
+    -0.6
+   ],
+   "size": [
+    0.056,
+    0.496,
+    0.05
+   ],
+   "bone": "wheel_2.R",
+   "color": "#c63a2c",
+   "material": "paint",
+   "pattern": {
+    "count": 8,
+    "axis": "x",
+    "center": [
+     -0.82,
+     0.62,
+     -0.6
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_2.R_crankpin",
+   "kind": "cylinder",
+   "from": [
+    -0.88,
+    0.9,
+    -0.6
+   ],
+   "to": [
+    -1.02,
+    0.9,
+    -0.6
+   ],
+   "radius": 0.045,
+   "bone": "wheel_2.R",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 8
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_3.R",
+   "head": [
+    -0.82,
+    0.62,
+    0.8
+   ],
+   "tail": [
+    -0.97,
+    0.62,
+    0.8
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_3.R",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_1.L",
+    "ratio": 1
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_3.R_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.9,
+    0.62,
+    0.8
+   ],
+   "to": [
+    -0.74,
+    0.62,
+    0.8
+   ],
+   "profile": [
+    [
+     0.496,
+     0
+    ],
+    [
+     0.5952,
+     0
+    ],
+    [
+     0.62,
+     0.04
+    ],
+    [
+     0.62,
+     0.12
+    ],
+    [
+     0.5952,
+     0.16
+    ],
+    [
+     0.496,
+     0.16
+    ]
+   ],
+   "bone": "wheel_3.R",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_3.R_rim",
+   "kind": "revolve",
+   "from": [
+    -0.876,
+    0.62,
+    0.8
+   ],
+   "to": [
+    -0.764,
+    0.62,
+    0.8
+   ],
+   "profile": [
+    [
+     0.4588,
+     0
+    ],
+    [
+     0.5084,
+     0
+    ],
+    [
+     0.5084,
+     0.112
+    ],
+    [
+     0.4588,
+     0.112
+    ]
+   ],
+   "bone": "wheel_3.R",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_3.R_hub",
+   "kind": "cylinder",
+   "from": [
+    -0.91,
+    0.62,
+    0.8
+   ],
+   "to": [
+    -0.73,
+    0.62,
+    0.8
+   ],
+   "radius": 0.0992,
+   "bone": "wheel_3.R",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_3.R_spoke",
+   "kind": "box",
+   "center": [
+    -0.82,
+    0.868,
+    0.8
+   ],
+   "size": [
+    0.056,
+    0.496,
+    0.05
+   ],
+   "bone": "wheel_3.R",
+   "color": "#c63a2c",
+   "material": "paint",
+   "pattern": {
+    "count": 8,
+    "axis": "x",
+    "center": [
+     -0.82,
+     0.62,
+     0.8
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_3.R_crankpin",
+   "kind": "cylinder",
+   "from": [
+    -0.88,
+    0.9,
+    0.8
+   ],
+   "to": [
+    -1.02,
+    0.9,
+    0.8
+   ],
+   "radius": 0.045,
+   "bone": "wheel_3.R",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 8
+  },
+  {
+   "op": "add_bone",
+   "name": "pony_1.R",
+   "head": [
+    -0.82,
+    0.36,
+    2.4
+   ],
+   "tail": [
+    -0.97,
+    0.36,
+    2.4
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "pony_1.R",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_1.L",
+    "ratio": 1.7222
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_1.R_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.885,
+    0.36,
+    2.4
+   ],
+   "to": [
+    -0.755,
+    0.36,
+    2.4
+   ],
+   "profile": [
+    [
+     0.288,
+     0
+    ],
+    [
+     0.3456,
+     0
+    ],
+    [
+     0.36,
+     0.0325
+    ],
+    [
+     0.36,
+     0.0975
+    ],
+    [
+     0.3456,
+     0.13
+    ],
+    [
+     0.288,
+     0.13
+    ]
+   ],
+   "bone": "pony_1.R",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_1.R_rim",
+   "kind": "revolve",
+   "from": [
+    -0.8655,
+    0.36,
+    2.4
+   ],
+   "to": [
+    -0.7745,
+    0.36,
+    2.4
+   ],
+   "profile": [
+    [
+     0.2664,
+     0
+    ],
+    [
+     0.2952,
+     0
+    ],
+    [
+     0.2952,
+     0.091
+    ],
+    [
+     0.2664,
+     0.091
+    ]
+   ],
+   "bone": "pony_1.R",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_1.R_hub",
+   "kind": "cylinder",
+   "from": [
+    -0.895,
+    0.36,
+    2.4
+   ],
+   "to": [
+    -0.745,
+    0.36,
+    2.4
+   ],
+   "radius": 0.0576,
+   "bone": "pony_1.R",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_1.R_spoke",
+   "kind": "box",
+   "center": [
+    -0.82,
+    0.504,
+    2.4
+   ],
+   "size": [
+    0.0455,
+    0.288,
+    0.05
+   ],
+   "bone": "pony_1.R",
+   "color": "#c63a2c",
+   "material": "paint",
+   "pattern": {
+    "count": 8,
+    "axis": "x",
+    "center": [
+     -0.82,
+     0.36,
+     2.4
+    ]
+   }
+  },
+  {
+   "op": "add_bone",
+   "name": "pony_2.R",
+   "head": [
+    -0.82,
+    0.36,
+    3.2
+   ],
+   "tail": [
+    -0.97,
+    0.36,
+    3.2
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "pony_2.R",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel_1.L",
+    "ratio": 1.7222
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_2.R_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.885,
+    0.36,
+    3.2
+   ],
+   "to": [
+    -0.755,
+    0.36,
+    3.2
+   ],
+   "profile": [
+    [
+     0.288,
+     0
+    ],
+    [
+     0.3456,
+     0
+    ],
+    [
+     0.36,
+     0.0325
+    ],
+    [
+     0.36,
+     0.0975
+    ],
+    [
+     0.3456,
+     0.13
+    ],
+    [
+     0.288,
+     0.13
+    ]
+   ],
+   "bone": "pony_2.R",
+   "color": "#26272b",
+   "material": "iron",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_2.R_rim",
+   "kind": "revolve",
+   "from": [
+    -0.8655,
+    0.36,
+    3.2
+   ],
+   "to": [
+    -0.7745,
+    0.36,
+    3.2
+   ],
+   "profile": [
+    [
+     0.2664,
+     0
+    ],
+    [
+     0.2952,
+     0
+    ],
+    [
+     0.2952,
+     0.091
+    ],
+    [
+     0.2664,
+     0.091
+    ]
+   ],
+   "bone": "pony_2.R",
+   "color": "#c63a2c",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_2.R_hub",
+   "kind": "cylinder",
+   "from": [
+    -0.895,
+    0.36,
+    3.2
+   ],
+   "to": [
+    -0.745,
+    0.36,
+    3.2
+   ],
+   "radius": 0.0576,
+   "bone": "pony_2.R",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "pony_2.R_spoke",
+   "kind": "box",
+   "center": [
+    -0.82,
+    0.504,
+    3.2
+   ],
+   "size": [
+    0.0455,
+    0.288,
+    0.05
+   ],
+   "bone": "pony_2.R",
+   "color": "#c63a2c",
+   "material": "paint",
+   "pattern": {
+    "count": 8,
+    "axis": "x",
+    "center": [
+     -0.82,
+     0.36,
+     3.2
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "rod.L_bar",
+   "kind": "box",
+   "center": [
+    1,
+    0.9,
+    -0.6
+   ],
+   "size": [
+    0.07,
+    0.11,
+    2.96
+   ],
+   "bone": "rod.L",
+   "color": "#b9c0c8",
+   "material": "steel",
+   "chamfer": 0.015
+  },
+  {
+   "op": "add_solid",
+   "name": "rod.R_bar",
+   "kind": "box",
+   "center": [
+    -1,
+    0.9,
+    -0.6
+   ],
+   "size": [
+    0.07,
+    0.11,
+    2.96
+   ],
+   "bone": "rod.R",
+   "color": "#b9c0c8",
+   "material": "steel",
+   "chamfer": 0.015
+  },
+  {
+   "op": "allow_overlap",
+   "a": "rod.*",
+   "b": "wheel_*_crankpin",
+   "why": "the coupling rod rides on the crank pins"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_*",
+   "b": "frame",
+   "why": "the axles run in the frame"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "pony_*",
+   "b": "frame",
+   "why": "the axles run in the frame"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "pony_*",
+   "b": "steam_cylinder_*",
+   "why": "the pony wheel turns under the steam cylinder"
+  },
+  {
+   "op": "add_clip",
+   "name": "chug",
+   "duration": 1.2,
+   "keys": {
+    "wheel_1.L": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      30
+     ],
+     [
+      0.2,
+      60
+     ],
+     [
+      0.3,
+      90
+     ],
+     [
+      0.4,
+      120
+     ],
+     [
+      0.5,
+      150
+     ],
+     [
+      0.6,
+      180
+     ],
+     [
+      0.7,
+      210
+     ],
+     [
+      0.8,
+      240
+     ],
+     [
+      0.9,
+      270
+     ],
+     [
+      1,
+      300
+     ],
+     [
+      1.1,
+      330
+     ],
+     [
+      1.2,
+      360
+     ]
+    ]
+   },
+   "moves": {
+    "rod.L": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.1,
+      [
+       0,
+       -0.0375,
+       0.14
+      ]
+     ],
+     [
+      0.2,
+      [
+       0,
+       -0.14,
+       0.2425
+      ]
+     ],
+     [
+      0.3,
+      [
+       0,
+       -0.28,
+       0.28
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       -0.42,
+       0.2425
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       -0.5225,
+       0.14
+      ]
+     ],
+     [
+      0.6,
+      [
+       0,
+       -0.56,
+       0
+      ]
+     ],
+     [
+      0.7,
+      [
+       0,
+       -0.5225,
+       -0.14
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       -0.42,
+       -0.2425
+      ]
+     ],
+     [
+      0.9,
+      [
+       0,
+       -0.28,
+       -0.28
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       -0.14,
+       -0.2425
+      ]
+     ],
+     [
+      1.1,
+      [
+       0,
+       -0.0375,
+       -0.14
+      ]
+     ],
+     [
+      1.2,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "rod.R": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.1,
+      [
+       0,
+       -0.0375,
+       0.14
+      ]
+     ],
+     [
+      0.2,
+      [
+       0,
+       -0.14,
+       0.2425
+      ]
+     ],
+     [
+      0.3,
+      [
+       0,
+       -0.28,
+       0.28
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       -0.42,
+       0.2425
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       -0.5225,
+       0.14
+      ]
+     ],
+     [
+      0.6,
+      [
+       0,
+       -0.56,
+       0
+      ]
+     ],
+     [
+      0.7,
+      [
+       0,
+       -0.5225,
+       -0.14
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       -0.42,
+       -0.2425
+      ]
+     ],
+     [
+      0.9,
+      [
+       0,
+       -0.28,
+       -0.28
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       -0.14,
+       -0.2425
+      ]
+     ],
+     [
+      1.1,
+      [
+       0,
+       -0.0375,
+       -0.14
+      ]
+     ],
+     [
+      1.2,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "op": "gesture",
+   "kind": "smoke",
+   "into": "chug",
+   "from": "chimney.tail",
+   "every": 0.3,
+   "color": "#4a4a50"
+  }
+ ]
+}

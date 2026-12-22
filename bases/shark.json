@@ -1,0 +1,1391 @@
+{
+ "type": "shark",
+ "aliases": [
+  "great_white",
+  "great_white_shark",
+  "reef_shark",
+  "mako"
+ ],
+ "description": "a shark (3 m long, 1.1 m from belly to fin tip; it swims with its belly about 0.25 m above y = 0): slate-grey torpedo with a white belly, pointed snout, a toothy grin (lower teeth on bone jaw), gill slits, a tall dorsal fin on fin_dorsal, swept pectorals on fin_pectoral.L/.R, a crescent tail on tailfin; fish-template bones spine_1..5 + head; clips swim (loop) and bite (jaw gapes and snaps shut with a lunge, one-shot)",
+ "next": "make it act: gestures gulp (jaw opens, snaps, a lump goes down), bubbles (from the mouth), splash {at:'tailfin.tail'}, look_around, nod, e.g. {op:'gesture', kind:'bubbles', into:'swim'}. render clip 'bite' at t 0.4 to see the teeth.",
+ "height": 1.37,
+ "saved": "2026-11-26T18:47:49.222Z",
+ "from": "tools/bases/small.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "spine_1",
+   "head": [
+    0,
+    0.62,
+    0.75
+   ],
+   "tail": [
+    0,
+    0.62,
+    0.38
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "spine_2",
+   "parent": "spine_1",
+   "head": [
+    0,
+    0.62,
+    0.38
+   ],
+   "tail": [
+    0,
+    0.62,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "spine_3",
+   "parent": "spine_2",
+   "head": [
+    0,
+    0.62,
+    0
+   ],
+   "tail": [
+    0,
+    0.62,
+    -0.38
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "spine_4",
+   "parent": "spine_3",
+   "head": [
+    0,
+    0.62,
+    -0.38
+   ],
+   "tail": [
+    0,
+    0.62,
+    -0.76
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "spine_5",
+   "parent": "spine_4",
+   "head": [
+    0,
+    0.62,
+    -0.76
+   ],
+   "tail": [
+    0,
+    0.62,
+    -1.12
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "head",
+   "parent": "spine_1",
+   "head": [
+    0,
+    0.62,
+    0.75
+   ],
+   "tail": [
+    0,
+    0.62,
+    1.5
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "jaw",
+   "parent": "head",
+   "head": [
+    0,
+    0.46,
+    0.92
+   ],
+   "tail": [
+    0,
+    0.455,
+    1.26
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "tailfin",
+   "parent": "spine_5",
+   "head": [
+    0,
+    0.62,
+    -1.12
+   ],
+   "tail": [
+    0,
+    0.72,
+    -1.5
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "fin_pectoral.L",
+   "parent": "spine_1",
+   "head": [
+    0.17,
+    0.49,
+    0.62
+   ],
+   "tail": [
+    0.6,
+    0.26,
+    0.34
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "fin_dorsal",
+   "parent": "spine_2",
+   "head": [
+    0,
+    0.89,
+    0.38
+   ],
+   "tail": [
+    0,
+    1.34,
+    -0.1
+   ]
+  },
+  {
+   "op": "settings",
+   "ownership": 5,
+   "detail": 0.014,
+   "groupDetail": {
+    "eyes": 0.006
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "body",
+   "kind": "loft",
+   "from": [
+    0,
+    0.62,
+    -1.16
+   ],
+   "to": [
+    0,
+    0.62,
+    1.5
+   ],
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "sections": [
+    [
+     0,
+     0.045,
+     0.06,
+     2,
+     0,
+     0
+    ],
+    [
+     0.13534,
+     0.12,
+     0.15,
+     2,
+     0,
+     0
+    ],
+    [
+     0.28571,
+     0.2,
+     0.24,
+     2,
+     0,
+     0
+    ],
+    [
+     0.49248,
+     0.25,
+     0.3,
+     2,
+     0,
+     0
+    ],
+    [
+     0.69925,
+     0.24,
+     0.27,
+     2,
+     0,
+     0
+    ],
+    [
+     0.86842,
+     0.165,
+     0.17,
+     2,
+     0,
+     0.01
+    ],
+    [
+     0.95489,
+     0.08,
+     0.085,
+     2,
+     0,
+     0.02
+    ],
+    [
+     1,
+     0.02,
+     0.03,
+     2,
+     0,
+     0.025
+    ]
+   ],
+   "bones": [
+    "spine_1",
+    "spine_2",
+    "spine_3",
+    "spine_4",
+    "spine_5",
+    "head"
+   ],
+   "color": "#667788",
+   "material": "skin",
+   "blend": 0.04
+  },
+  {
+   "op": "add_shape",
+   "id": "chin",
+   "kind": "ellipsoid",
+   "bone": "jaw",
+   "center": [
+    0,
+    0.45499999999999996,
+    1.08
+   ],
+   "radii": [
+    0.13,
+    0.05,
+    0.2
+   ],
+   "color": "#eef0ee",
+   "material": "skin",
+   "blend": 0.05
+  },
+  {
+   "op": "add_shape",
+   "id": "belly",
+   "kind": "ellipsoid",
+   "bone": "spine_2",
+   "mode": "paint",
+   "color": "#eef0ee",
+   "center": [
+    0,
+    0.35,
+    0.1
+   ],
+   "radii": [
+    0.3,
+    0.17,
+    1.35
+   ],
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "mouth",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "mode": "subtract",
+   "center": [
+    0,
+    0.498,
+    1.08
+   ],
+   "radii": [
+    0.32,
+    0.024,
+    0.24
+   ],
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "mouth_in",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#2a2f36",
+   "center": [
+    0,
+    0.498,
+    1.06
+   ],
+   "radii": [
+    0.34,
+    0.045,
+    0.27
+   ],
+   "blend": 0.006
+  },
+  {
+   "op": "add_shape",
+   "id": "gill0.L",
+   "kind": "ellipsoid",
+   "bone": "spine_1",
+   "mode": "paint",
+   "color": "#2a2f36",
+   "center": [
+    0.20082,
+    0.6,
+    0.93
+   ],
+   "radii": [
+    0.03,
+    0.085,
+    0.007
+   ],
+   "rotation": [
+    0,
+    0,
+    -8
+   ],
+   "blend": 0.004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "gill1.L",
+   "kind": "ellipsoid",
+   "bone": "spine_1",
+   "mode": "paint",
+   "color": "#2a2f36",
+   "center": [
+    0.21004,
+    0.6,
+    0.875
+   ],
+   "radii": [
+    0.03,
+    0.08,
+    0.007
+   ],
+   "rotation": [
+    0,
+    0,
+    -8
+   ],
+   "blend": 0.004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "gill2.L",
+   "kind": "ellipsoid",
+   "bone": "spine_1",
+   "mode": "paint",
+   "color": "#2a2f36",
+   "center": [
+    0.21926,
+    0.6,
+    0.82
+   ],
+   "radii": [
+    0.03,
+    0.07500000000000001,
+    0.007
+   ],
+   "rotation": [
+    0,
+    0,
+    -8
+   ],
+   "blend": 0.004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "gill3.L",
+   "kind": "ellipsoid",
+   "bone": "spine_1",
+   "mode": "paint",
+   "color": "#2a2f36",
+   "center": [
+    0.22846,
+    0.6,
+    0.765
+   ],
+   "radii": [
+    0.03,
+    0.07,
+    0.007
+   ],
+   "rotation": [
+    0,
+    0,
+    -8
+   ],
+   "blend": 0.004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "gill4.L",
+   "kind": "ellipsoid",
+   "bone": "spine_1",
+   "mode": "paint",
+   "color": "#2a2f36",
+   "center": [
+    0.23767,
+    0.6,
+    0.71
+   ],
+   "radii": [
+    0.03,
+    0.065,
+    0.007
+   ],
+   "rotation": [
+    0,
+    0,
+    -8
+   ],
+   "blend": 0.004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "eye.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": [
+    0.13732,
+    0.66,
+    1.2
+   ],
+   "radius": 0.026,
+   "color": "#0b0c0e",
+   "material": "gloss",
+   "group": "eyes",
+   "blend": 0.003,
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "dorsal",
+   "kind": "hull",
+   "bone": "fin_dorsal",
+   "points": [
+    [
+     0,
+     0.8200000000000001,
+     0.48
+    ],
+    [
+     0,
+     0.8200000000000001,
+     -0.08
+    ],
+    [
+     0,
+     1.35,
+     -0.13
+    ],
+    [
+     0,
+     1.22,
+     0.1
+    ]
+   ],
+   "radius": 0.022,
+   "segments": 6,
+   "color": "#667788",
+   "material": "skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "dorsal2",
+   "kind": "hull",
+   "bone": "spine_4",
+   "points": [
+    [
+     0,
+     0.72,
+     -0.68
+    ],
+    [
+     0,
+     0.7,
+     -0.84
+    ],
+    [
+     0,
+     0.8200000000000001,
+     -0.86
+    ]
+   ],
+   "radius": 0.012,
+   "segments": 6,
+   "color": "#667788",
+   "material": "skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "anal",
+   "kind": "hull",
+   "bone": "spine_4",
+   "points": [
+    [
+     0,
+     0.52,
+     -0.72
+    ],
+    [
+     0,
+     0.55,
+     -0.88
+    ],
+    [
+     0,
+     0.43,
+     -0.88
+    ]
+   ],
+   "radius": 0.012,
+   "segments": 6,
+   "color": "#667788",
+   "material": "skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "pectoral.L",
+   "kind": "hull",
+   "bone": "fin_pectoral.L",
+   "points": [
+    [
+     0.15,
+     0.5,
+     0.72
+    ],
+    [
+     0.15,
+     0.45999999999999996,
+     0.46
+    ],
+    [
+     0.62,
+     0.24,
+     0.3
+    ],
+    [
+     0.5,
+     0.31,
+     0.42
+    ]
+   ],
+   "radius": 0.018,
+   "segments": 6,
+   "color": "#667788",
+   "material": "skin",
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "pelvic.L",
+   "kind": "hull",
+   "bone": "spine_3",
+   "points": [
+    [
+     0.08,
+     0.42,
+     -0.2
+    ],
+    [
+     0.07,
+     0.44,
+     -0.36
+    ],
+    [
+     0.2,
+     0.35,
+     -0.4
+    ]
+   ],
+   "radius": 0.012,
+   "segments": 6,
+   "color": "#667788",
+   "material": "skin",
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "tail_upper",
+   "kind": "hull",
+   "bone": "tailfin",
+   "points": [
+    [
+     0,
+     0.64,
+     -1.06
+    ],
+    [
+     0,
+     0.58,
+     -1.2
+    ],
+    [
+     0,
+     1.28,
+     -1.52
+    ],
+    [
+     0,
+     1.22,
+     -1.42
+    ]
+   ],
+   "radius": 0.018,
+   "segments": 6,
+   "color": "#667788",
+   "material": "skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "tail_lower",
+   "kind": "hull",
+   "bone": "tailfin",
+   "points": [
+    [
+     0,
+     0.61,
+     -1.1
+    ],
+    [
+     0,
+     0.6799999999999999,
+     -1.24
+    ],
+    [
+     0,
+     0.26,
+     -1.36
+    ]
+   ],
+   "radius": 0.016,
+   "segments": 6,
+   "color": "#667788",
+   "material": "skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up0L",
+   "kind": "cone",
+   "bone": "head",
+   "from": [
+    0.15437,
+    0.53,
+    1
+   ],
+   "to": [
+    0.15437,
+    0.484,
+    1.004
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up0R",
+   "kind": "cone",
+   "bone": "head",
+   "from": [
+    -0.15437,
+    0.53,
+    1
+   ],
+   "to": [
+    -0.15437,
+    0.484,
+    1.004
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up1L",
+   "kind": "cone",
+   "bone": "head",
+   "from": [
+    0.14253,
+    0.53,
+    1.06
+   ],
+   "to": [
+    0.14253,
+    0.484,
+    1.064
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up1R",
+   "kind": "cone",
+   "bone": "head",
+   "from": [
+    -0.14253,
+    0.53,
+    1.06
+   ],
+   "to": [
+    -0.14253,
+    0.484,
+    1.064
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up2L",
+   "kind": "cone",
+   "bone": "head",
+   "from": [
+    0.13029,
+    0.53,
+    1.12
+   ],
+   "to": [
+    0.13029,
+    0.484,
+    1.124
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up2R",
+   "kind": "cone",
+   "bone": "head",
+   "from": [
+    -0.13029,
+    0.53,
+    1.12
+   ],
+   "to": [
+    -0.13029,
+    0.484,
+    1.124
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up3L",
+   "kind": "cone",
+   "bone": "head",
+   "from": [
+    0.11085,
+    0.53,
+    1.18
+   ],
+   "to": [
+    0.11085,
+    0.484,
+    1.184
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up3R",
+   "kind": "cone",
+   "bone": "head",
+   "from": [
+    -0.11085,
+    0.53,
+    1.18
+   ],
+   "to": [
+    -0.11085,
+    0.484,
+    1.184
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up4L",
+   "kind": "cone",
+   "bone": "head",
+   "from": [
+    0.08558,
+    0.53,
+    1.235
+   ],
+   "to": [
+    0.08558,
+    0.484,
+    1.239
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up4R",
+   "kind": "cone",
+   "bone": "head",
+   "from": [
+    -0.08558,
+    0.53,
+    1.235
+   ],
+   "to": [
+    -0.08558,
+    0.484,
+    1.239
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up5L",
+   "kind": "cone",
+   "bone": "head",
+   "from": [
+    0,
+    0.53,
+    1.28
+   ],
+   "to": [
+    0,
+    0.484,
+    1.284
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_lo0L",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": [
+    0.10586,
+    0.46399999999999997,
+    1
+   ],
+   "to": [
+    0.10586,
+    0.508,
+    1.004
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_lo0R",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": [
+    -0.10586,
+    0.46399999999999997,
+    1
+   ],
+   "to": [
+    -0.10586,
+    0.508,
+    1.004
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_lo1L",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": [
+    0.08675,
+    0.46399999999999997,
+    1.06
+   ],
+   "to": [
+    0.08675,
+    0.508,
+    1.064
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_lo1R",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": [
+    -0.08675,
+    0.46399999999999997,
+    1.06
+   ],
+   "to": [
+    -0.08675,
+    0.508,
+    1.064
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_lo2L",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": [
+    0.06379,
+    0.46399999999999997,
+    1.12
+   ],
+   "to": [
+    0.06379,
+    0.508,
+    1.124
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_lo2R",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": [
+    -0.06379,
+    0.46399999999999997,
+    1.12
+   ],
+   "to": [
+    -0.06379,
+    0.508,
+    1.124
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_lo3L",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": [
+    0.01333,
+    0.46399999999999997,
+    1.18
+   ],
+   "to": [
+    0.01333,
+    0.508,
+    1.184
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_lo3R",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": [
+    -0.01333,
+    0.46399999999999997,
+    1.18
+   ],
+   "to": [
+    -0.01333,
+    0.508,
+    1.184
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_lo4L",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": [
+    -0.016,
+    0.46399999999999997,
+    1.235
+   ],
+   "to": [
+    -0.016,
+    0.508,
+    1.239
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_lo4R",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": [
+    0.016,
+    0.46399999999999997,
+    1.235
+   ],
+   "to": [
+    0.016,
+    0.508,
+    1.239
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_lo5L",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": [
+    0,
+    0.46399999999999997,
+    1.28
+   ],
+   "to": [
+    0,
+    0.508,
+    1.284
+   ],
+   "radius": 0.017,
+   "tipRadius": 0.001,
+   "segments": 6,
+   "color": "#fbfbf4",
+   "material": "bone"
+  },
+  {
+   "op": "procedural_clip",
+   "kind": "swim",
+   "speed": 0.8
+  },
+  {
+   "op": "add_clip",
+   "name": "bite",
+   "duration": 1.1,
+   "loop": false,
+   "interp": "smooth",
+   "fps": 60,
+   "keys": {
+    "jaw": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.3,
+      [
+       32,
+       0,
+       0
+      ]
+     ],
+     [
+      0.45,
+      [
+       34,
+       0,
+       0
+      ]
+     ],
+     [
+      0.55,
+      [
+       -2,
+       0,
+       0
+      ]
+     ],
+     [
+      0.62,
+      [
+       3,
+       0,
+       0
+      ]
+     ],
+     [
+      1.1,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "head": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.3,
+      [
+       -10,
+       0,
+       0
+      ]
+     ],
+     [
+      0.55,
+      [
+       4,
+       0,
+       0
+      ]
+     ],
+     [
+      0.7,
+      [
+       0,
+       6,
+       0
+      ]
+     ],
+     [
+      0.82,
+      [
+       0,
+       -6,
+       0
+      ]
+     ],
+     [
+      1.1,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "spine_2": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.3,
+      [
+       -3,
+       0,
+       0
+      ]
+     ],
+     [
+      0.55,
+      [
+       2,
+       0,
+       0
+      ]
+     ],
+     [
+      0.7,
+      [
+       0,
+       -4,
+       0
+      ]
+     ],
+     [
+      0.82,
+      [
+       0,
+       4,
+       0
+      ]
+     ],
+     [
+      1.1,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "tailfin": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.45,
+      [
+       0,
+       18,
+       0
+      ]
+     ],
+     [
+      0.6,
+      [
+       0,
+       -22,
+       0
+      ]
+     ],
+     [
+      1.1,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "moves": {
+    "spine_1": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.3,
+      [
+       0,
+       0,
+       -0.08
+      ]
+     ],
+     [
+      0.55,
+      [
+       0,
+       0,
+       0.22
+      ]
+     ],
+     [
+      1.1,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

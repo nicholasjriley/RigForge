@@ -1,0 +1,514 @@
+{
+ "type": "lantern",
+ "aliases": [
+  "hurricane_lantern",
+  "storm_lantern",
+  "hand_lantern"
+ ],
+ "description": "an iron lantern (0.35 m): base, four corner posts, amber glass, pyramid roof and a candle inside (flame on bone wick); the bail handle is on bone handle (hinge x, -40..40); clip idle (the handle sways, the flame flickers)",
+ "next": "make it act: gestures smoke {from:[0,0.316,0], color:'#e8e8ee'}, flame {style:'gas', color:'#6aa8ff', into:'idle'} (a blue ghost light), fireflies {at:'body.mid', radius:0.3}, dust_motes {beam:true}. render clip 'idle' to see it.",
+ "height": 0.35,
+ "saved": "2026-11-26T17:32:53.176Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.03,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "body",
+   "head": [
+    0,
+    0.03,
+    0
+   ],
+   "tail": [
+    0,
+    0.235,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "wick",
+   "head": [
+    0,
+    0.098,
+    0
+   ],
+   "tail": [
+    0,
+    0.11,
+    0
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_bone",
+   "name": "handle",
+   "head": [
+    0,
+    0.292,
+    0
+   ],
+   "tail": [
+    0,
+    0.345,
+    0
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "handle",
+   "type": "hinge",
+   "axis": "x",
+   "min": -40,
+   "max": 40
+  },
+  {
+   "op": "add_solid",
+   "name": "base_plate",
+   "kind": "box",
+   "center": [
+    0,
+    0.015,
+    0
+   ],
+   "size": [
+    0.17,
+    0.03,
+    0.17
+   ],
+   "bone": "root",
+   "color": "#36383e",
+   "material": "iron",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "post_LB",
+   "kind": "cylinder",
+   "from": [
+    -0.07,
+    0.03,
+    -0.07
+   ],
+   "to": [
+    -0.07,
+    0.245,
+    -0.07
+   ],
+   "radius": 0.009,
+   "bone": "body",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "post_LF",
+   "kind": "cylinder",
+   "from": [
+    -0.07,
+    0.03,
+    0.07
+   ],
+   "to": [
+    -0.07,
+    0.245,
+    0.07
+   ],
+   "radius": 0.009,
+   "bone": "body",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "post_RB",
+   "kind": "cylinder",
+   "from": [
+    0.07,
+    0.03,
+    -0.07
+   ],
+   "to": [
+    0.07,
+    0.245,
+    -0.07
+   ],
+   "radius": 0.009,
+   "bone": "body",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "post_RF",
+   "kind": "cylinder",
+   "from": [
+    0.07,
+    0.03,
+    0.07
+   ],
+   "to": [
+    0.07,
+    0.245,
+    0.07
+   ],
+   "radius": 0.009,
+   "bone": "body",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "glass",
+   "kind": "box",
+   "center": [
+    0,
+    0.1375,
+    0
+   ],
+   "size": [
+    0.13,
+    0.195,
+    0.13
+   ],
+   "bone": "body",
+   "color": "#ffd88a",
+   "material": "gloss",
+   "opacity": 0.35,
+   "emissive": "#ffb347",
+   "glow": 0.35
+  },
+  {
+   "op": "add_solid",
+   "name": "glass_in",
+   "kind": "box",
+   "center": [
+    0,
+    0.1375,
+    0
+   ],
+   "size": [
+    0.122,
+    0.205,
+    0.122
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "glass",
+   "tool": "glass_in",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "top_plate",
+   "kind": "box",
+   "center": [
+    0,
+    0.245,
+    0
+   ],
+   "size": [
+    0.17,
+    0.02,
+    0.17
+   ],
+   "bone": "body",
+   "color": "#36383e",
+   "material": "iron",
+   "chamfer": 0.005
+  },
+  {
+   "op": "add_solid",
+   "name": "roof",
+   "kind": "hull",
+   "points": [
+    [
+     -0.075,
+     0.255,
+     -0.075
+    ],
+    [
+     -0.018,
+     0.3,
+     -0.018
+    ],
+    [
+     -0.075,
+     0.255,
+     0.075
+    ],
+    [
+     -0.018,
+     0.3,
+     0.018
+    ],
+    [
+     0.075,
+     0.255,
+     -0.075
+    ],
+    [
+     0.018,
+     0.3,
+     -0.018
+    ],
+    [
+     0.075,
+     0.255,
+     0.075
+    ],
+    [
+     0.018,
+     0.3,
+     0.018
+    ]
+   ],
+   "bone": "body",
+   "color": "#4a4d55",
+   "material": "iron"
+  },
+  {
+   "op": "add_solid",
+   "name": "chimney_cap",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.3,
+    0
+   ],
+   "to": [
+    0,
+    0.316,
+    0
+   ],
+   "radius": 0.026,
+   "bone": "body",
+   "color": "#c08a3e",
+   "material": "gold",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "lug_L",
+   "kind": "cylinder",
+   "from": [
+    -0.025,
+    0.292,
+    0
+   ],
+   "to": [
+    -0.058,
+    0.292,
+    0
+   ],
+   "radius": 0.006,
+   "bone": "body",
+   "color": "#36383e",
+   "material": "iron",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "lug_R",
+   "kind": "cylinder",
+   "from": [
+    0.025,
+    0.292,
+    0
+   ],
+   "to": [
+    0.058,
+    0.292,
+    0
+   ],
+   "radius": 0.006,
+   "bone": "body",
+   "color": "#36383e",
+   "material": "iron",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "bail",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.292,
+    0
+   ],
+   "to": [
+    0,
+    0.292,
+    0.1
+   ],
+   "profile": [
+    [
+     0.058,
+     0
+    ],
+    [
+     0.057,
+     0.0029
+    ],
+    [
+     0.0545,
+     0.0048
+    ],
+    [
+     0.0515,
+     0.0048
+    ],
+    [
+     0.049,
+     0.0029
+    ],
+    [
+     0.048,
+     0
+    ],
+    [
+     0.049,
+     -0.0029
+    ],
+    [
+     0.0515,
+     -0.0048
+    ],
+    [
+     0.0545,
+     -0.0048
+    ],
+    [
+     0.057,
+     -0.0029
+    ]
+   ],
+   "bone": "handle",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "bail_cut",
+   "kind": "box",
+   "center": [
+    0,
+    0.2224,
+    0
+   ],
+   "size": [
+    0.1392,
+    0.1392,
+    0.1392
+   ],
+   "bone": "handle"
+  },
+  {
+   "op": "boolean",
+   "target": "bail",
+   "tool": "bail_cut",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "candle_stub",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.03,
+    0
+   ],
+   "to": [
+    0,
+    0.1,
+    0
+   ],
+   "radius": 0.017,
+   "bone": "body",
+   "color": "#f2e4c4",
+   "material": "matte",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "lantern_wick",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.098,
+    0
+   ],
+   "to": [
+    0,
+    0.109,
+    0
+   ],
+   "radius": 0.0022,
+   "bone": "wick",
+   "color": "#2a2320",
+   "material": "matte",
+   "segments": 6
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 4,
+   "interp": "smooth",
+   "keys": {
+    "handle": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      16
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      -12
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "gesture",
+   "kind": "flame",
+   "into": "idle",
+   "style": "calm",
+   "size": 0.008,
+   "height": 0.03
+  }
+ ]
+}

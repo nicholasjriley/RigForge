@@ -1,0 +1,476 @@
+{
+ "type": "shield",
+ "aliases": [
+  "round_shield",
+  "buckler",
+  "targe"
+ ],
+ "description": "a round plank shield (0.7 m) standing on its rim: five planks painted red and cream, an iron rim and twelve studs, a domed steel boss (bone boss at its centre), a grip bar at the back; clip idle (rocks gently on its rim)",
+ "next": "make it act: gestures sparks {from:'boss.tail', mode:'burst', dir:[0,0.3,1]} (a blow glances off), sparkle {at:'boss.tail'}, hover, poof. Recolour planks: edit_solid {name:'plank_1', set:{color}} (plank_1..plank_5). To carry it: attach the doc to an arm socket. render clip 'idle' to see it.",
+ "height": 0.7,
+ "saved": "2026-11-26T17:33:16.252Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.05,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "shield",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.36,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "boss",
+   "head": [
+    0,
+    0.36,
+    0.011
+   ],
+   "tail": [
+    0,
+    0.36,
+    0.071
+   ],
+   "parent": "shield"
+  },
+  {
+   "op": "add_solid",
+   "name": "plank_1",
+   "kind": "box",
+   "center": [
+    -0.272,
+    0.36,
+    0
+   ],
+   "size": [
+    0.135,
+    0.68,
+    0.022
+   ],
+   "bone": "shield",
+   "color": "#b0392c",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "plank_disc_1",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.36,
+    -0.022
+   ],
+   "to": [
+    0,
+    0.36,
+    0.022
+   ],
+   "radius": 0.34,
+   "bone": "shield",
+   "segments": 28
+  },
+  {
+   "op": "boolean",
+   "target": "plank_1",
+   "tool": "plank_disc_1",
+   "mode": "intersect"
+  },
+  {
+   "op": "add_solid",
+   "name": "plank_2",
+   "kind": "box",
+   "center": [
+    -0.136,
+    0.36,
+    0
+   ],
+   "size": [
+    0.135,
+    0.68,
+    0.022
+   ],
+   "bone": "shield",
+   "color": "#e9dcc0",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "plank_disc_2",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.36,
+    -0.022
+   ],
+   "to": [
+    0,
+    0.36,
+    0.022
+   ],
+   "radius": 0.34,
+   "bone": "shield",
+   "segments": 28
+  },
+  {
+   "op": "boolean",
+   "target": "plank_2",
+   "tool": "plank_disc_2",
+   "mode": "intersect"
+  },
+  {
+   "op": "add_solid",
+   "name": "plank_3",
+   "kind": "box",
+   "center": [
+    0,
+    0.36,
+    0
+   ],
+   "size": [
+    0.135,
+    0.68,
+    0.022
+   ],
+   "bone": "shield",
+   "color": "#b0392c",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "plank_disc_3",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.36,
+    -0.022
+   ],
+   "to": [
+    0,
+    0.36,
+    0.022
+   ],
+   "radius": 0.34,
+   "bone": "shield",
+   "segments": 28
+  },
+  {
+   "op": "boolean",
+   "target": "plank_3",
+   "tool": "plank_disc_3",
+   "mode": "intersect"
+  },
+  {
+   "op": "add_solid",
+   "name": "plank_4",
+   "kind": "box",
+   "center": [
+    0.136,
+    0.36,
+    0
+   ],
+   "size": [
+    0.135,
+    0.68,
+    0.022
+   ],
+   "bone": "shield",
+   "color": "#e9dcc0",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "plank_disc_4",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.36,
+    -0.022
+   ],
+   "to": [
+    0,
+    0.36,
+    0.022
+   ],
+   "radius": 0.34,
+   "bone": "shield",
+   "segments": 28
+  },
+  {
+   "op": "boolean",
+   "target": "plank_4",
+   "tool": "plank_disc_4",
+   "mode": "intersect"
+  },
+  {
+   "op": "add_solid",
+   "name": "plank_5",
+   "kind": "box",
+   "center": [
+    0.272,
+    0.36,
+    0
+   ],
+   "size": [
+    0.135,
+    0.68,
+    0.022
+   ],
+   "bone": "shield",
+   "color": "#b0392c",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "plank_disc_5",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.36,
+    -0.022
+   ],
+   "to": [
+    0,
+    0.36,
+    0.022
+   ],
+   "radius": 0.34,
+   "bone": "shield",
+   "segments": 28
+  },
+  {
+   "op": "boolean",
+   "target": "plank_5",
+   "tool": "plank_disc_5",
+   "mode": "intersect"
+  },
+  {
+   "op": "add_solid",
+   "name": "rim",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.36,
+    0
+   ],
+   "to": [
+    0,
+    0.36,
+    0.1
+   ],
+   "profile": [
+    [
+     0.358,
+     0
+    ],
+    [
+     0.3546,
+     0.0106
+    ],
+    [
+     0.3456,
+     0.0171
+    ],
+    [
+     0.3344,
+     0.0171
+    ],
+    [
+     0.3254,
+     0.0106
+    ],
+    [
+     0.322,
+     0
+    ],
+    [
+     0.3254,
+     -0.0106
+    ],
+    [
+     0.3344,
+     -0.0171
+    ],
+    [
+     0.3456,
+     -0.0171
+    ],
+    [
+     0.3546,
+     -0.0106
+    ]
+   ],
+   "bone": "shield",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "stud",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.66,
+    0.011
+   ],
+   "radius": 0.011,
+   "bone": "shield",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 8,
+   "pattern": {
+    "count": 12,
+    "axis": "z",
+    "center": [
+     0,
+     0.36,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "boss_dome",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.36,
+    0.011
+   ],
+   "to": [
+    0,
+    0.36,
+    1
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.095,
+     0
+    ],
+    [
+     0.095,
+     0.01
+    ],
+    [
+     0.075,
+     0.016
+    ],
+    [
+     0.07,
+     0.035
+    ],
+    [
+     0.05,
+     0.055
+    ],
+    [
+     0.02,
+     0.064
+    ],
+    [
+     0,
+     0.065
+    ]
+   ],
+   "bone": "shield",
+   "color": "#b9c0c8",
+   "material": "steel",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "grip_bar",
+   "kind": "box",
+   "center": [
+    0,
+    0.36,
+    -0.026
+   ],
+   "size": [
+    0.3,
+    0.035,
+    0.03
+   ],
+   "bone": "shield",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 3,
+   "interp": "smooth",
+   "keys": {
+    "shield": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.75,
+      [
+       0,
+       0,
+       2.2
+      ]
+     ],
+     [
+      1.5,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      2.25,
+      [
+       0,
+       0,
+       -2.2
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

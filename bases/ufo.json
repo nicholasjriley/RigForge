@@ -1,0 +1,1118 @@
+{
+ "type": "ufo",
+ "aliases": [
+  "flying_saucer",
+  "saucer",
+  "spaceship_saucer"
+ ],
+ "description": "a silver flying saucer (5 m across, 2.95 m tall) on three folding legs (bones leg_1..3, hinges about their tangents, + swings the foot out and up, 0..60): a ring of yellow and cyan lights on bone ring (hinge y), a glass dome with a little green alien inside (bone alien), a glowing engine underneath and a green see-through tractor beam cone on bone beam (a leaf: scale it to stretch it); everything rides bone body; clip hover (it hangs 1.4 m up and bobs, legs folded, the light ring spins, the beam stretches to the ground; loops)",
+ "next": "make it act: gestures spin {bone:'ring', axis:'y', period:0.8} (lights whirl fast), orbit {count:4, shape:'orb', glow:0.8}, sparkle {at:'alien.tail'}, blinker {at:{at:'body.tail', offset:[0,0.9,0]}, pattern:'beacon', color:'#5cff8a'}, hover {height:2}. render clip 'hover'.",
+ "height": 2.95,
+ "saved": "2026-11-26T18:17:30.155Z",
+ "from": "tools/bases/vehicles.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "body",
+   "head": [
+    0,
+    1.05,
+    0
+   ],
+   "tail": [
+    0,
+    2.1,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "ring",
+   "head": [
+    0,
+    1.62,
+    0
+   ],
+   "tail": [
+    0,
+    1.9,
+    0
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "ring",
+   "type": "hinge",
+   "axis": "y"
+  },
+  {
+   "op": "add_bone",
+   "name": "alien",
+   "head": [
+    0,
+    2.08,
+    0
+   ],
+   "tail": [
+    0,
+    2.75,
+    0
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_bone",
+   "name": "beam",
+   "head": [
+    0,
+    1,
+    0
+   ],
+   "tail": [
+    0,
+    0.05,
+    0
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_solid",
+   "name": "saucer",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     1.05
+    ],
+    [
+     0.9,
+     1.08
+    ],
+    [
+     1.6,
+     1.25
+    ],
+    [
+     2.3,
+     1.5
+    ],
+    [
+     2.5,
+     1.62
+    ],
+    [
+     2.45,
+     1.76
+    ],
+    [
+     1.9,
+     1.92
+    ],
+    [
+     1.15,
+     2.05
+    ],
+    [
+     0,
+     2.08
+    ]
+   ],
+   "bone": "body",
+   "color": "#c8ccd4",
+   "material": "metal",
+   "segments": 32
+  },
+  {
+   "op": "add_solid",
+   "name": "saucer_seam",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.92,
+    0
+   ],
+   "to": [
+    0,
+    2.02,
+    0
+   ],
+   "profile": [
+    [
+     1.935,
+     0
+    ],
+    [
+     1.9283,
+     0.0206
+    ],
+    [
+     1.9108,
+     0.0333
+    ],
+    [
+     1.8892,
+     0.0333
+    ],
+    [
+     1.8717,
+     0.0206
+    ],
+    [
+     1.865,
+     0
+    ],
+    [
+     1.8717,
+     -0.0206
+    ],
+    [
+     1.8892,
+     -0.0333
+    ],
+    [
+     1.9108,
+     -0.0333
+    ],
+    [
+     1.9283,
+     -0.0206
+    ]
+   ],
+   "bone": "body",
+   "color": "#4a4e58",
+   "material": "metal",
+   "segments": 32
+  },
+  {
+   "op": "add_solid",
+   "name": "engine_glow",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.99,
+    0
+   ],
+   "to": [
+    0,
+    1.07,
+    0
+   ],
+   "radius": 0.75,
+   "bone": "body",
+   "color": "#5cff8a",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 1.2,
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "engine_ring",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.03,
+    0
+   ],
+   "to": [
+    0,
+    1.13,
+    0
+   ],
+   "profile": [
+    [
+     0.84,
+     0
+    ],
+    [
+     0.8285,
+     0.0353
+    ],
+    [
+     0.7985,
+     0.0571
+    ],
+    [
+     0.7615,
+     0.0571
+    ],
+    [
+     0.7315,
+     0.0353
+    ],
+    [
+     0.72,
+     0
+    ],
+    [
+     0.7315,
+     -0.0353
+    ],
+    [
+     0.7615,
+     -0.0571
+    ],
+    [
+     0.7985,
+     -0.0571
+    ],
+    [
+     0.8285,
+     -0.0353
+    ]
+   ],
+   "bone": "body",
+   "color": "#4a4e58",
+   "material": "metal",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "ring_band",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.62,
+    0
+   ],
+   "to": [
+    0,
+    1.72,
+    0
+   ],
+   "profile": [
+    [
+     2.515,
+     0
+    ],
+    [
+     2.5007,
+     0.0441
+    ],
+    [
+     2.4632,
+     0.0713
+    ],
+    [
+     2.4168,
+     0.0713
+    ],
+    [
+     2.3793,
+     0.0441
+    ],
+    [
+     2.365,
+     0
+    ],
+    [
+     2.3793,
+     -0.0441
+    ],
+    [
+     2.4168,
+     -0.0713
+    ],
+    [
+     2.4632,
+     -0.0713
+    ],
+    [
+     2.5007,
+     -0.0441
+    ]
+   ],
+   "bone": "ring",
+   "color": "#4a4e58",
+   "material": "metal",
+   "segments": 36
+  },
+  {
+   "op": "add_solid",
+   "name": "ring_light_a",
+   "kind": "sphere",
+   "center": [
+    2.5,
+    1.62,
+    0
+   ],
+   "radius": 0.13,
+   "bone": "ring",
+   "color": "#ffd23a",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 1.3,
+   "segments": 8,
+   "pattern": {
+    "count": 6,
+    "axis": "y",
+    "center": [
+     0,
+     1.62,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "ring_light_b",
+   "kind": "sphere",
+   "center": [
+    2.1651,
+    1.62,
+    1.25
+   ],
+   "radius": 0.13,
+   "bone": "ring",
+   "color": "#3ae0ff",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 1.3,
+   "segments": 8,
+   "pattern": {
+    "count": 6,
+    "axis": "y",
+    "center": [
+     0,
+     1.62,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "dome",
+   "kind": "sphere",
+   "center": [
+    0,
+    2,
+    0
+   ],
+   "radius": 1,
+   "bone": "body",
+   "color": "#bfe8ff",
+   "material": "gloss",
+   "opacity": 0.35,
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "dome_keep",
+   "kind": "box",
+   "center": [
+    0,
+    2.75,
+    0
+   ],
+   "size": [
+    2.2,
+    1.5,
+    2.2
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "dome",
+   "tool": "dome_keep",
+   "mode": "intersect"
+  },
+  {
+   "op": "add_solid",
+   "name": "dome_in",
+   "kind": "sphere",
+   "center": [
+    0,
+    2,
+    0
+   ],
+   "radius": 0.95,
+   "bone": "body",
+   "segments": 24
+  },
+  {
+   "op": "boolean",
+   "target": "dome",
+   "tool": "dome_in",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "alien_body",
+   "kind": "cone",
+   "from": [
+    0,
+    2.06,
+    0
+   ],
+   "to": [
+    0,
+    2.35,
+    0
+   ],
+   "radius": 0.26,
+   "tipRadius": 0.12,
+   "bone": "alien",
+   "color": "#7ad65a",
+   "material": "skin",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "alien_head",
+   "kind": "sphere",
+   "center": [
+    0,
+    2.45,
+    0
+   ],
+   "radius": 0.27,
+   "bone": "alien",
+   "color": "#7ad65a",
+   "material": "skin",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "alien_eye_R",
+   "kind": "sphere",
+   "center": [
+    -0.11,
+    2.49,
+    0.21
+   ],
+   "radius": 0.085,
+   "bone": "alien",
+   "color": "#15151a",
+   "material": "gloss",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "alien_eye_L",
+   "kind": "sphere",
+   "center": [
+    0.11,
+    2.49,
+    0.21
+   ],
+   "radius": 0.085,
+   "bone": "alien",
+   "color": "#15151a",
+   "material": "gloss",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "alien_antenna_R",
+   "kind": "cylinder",
+   "from": [
+    -0.08,
+    2.65,
+    0
+   ],
+   "to": [
+    -0.14,
+    2.76,
+    0
+   ],
+   "radius": 0.015,
+   "bone": "alien",
+   "color": "#7ad65a",
+   "material": "skin",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "alien_antenna_L",
+   "kind": "cylinder",
+   "from": [
+    0.08,
+    2.65,
+    0
+   ],
+   "to": [
+    0.14,
+    2.76,
+    0
+   ],
+   "radius": 0.015,
+   "bone": "alien",
+   "color": "#7ad65a",
+   "material": "skin",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "alien_bobble_R",
+   "kind": "sphere",
+   "center": [
+    -0.145,
+    2.78,
+    0
+   ],
+   "radius": 0.035,
+   "bone": "alien",
+   "color": "#ff5ab4",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 0.8,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "alien_bobble_L",
+   "kind": "sphere",
+   "center": [
+    0.145,
+    2.78,
+    0
+   ],
+   "radius": 0.035,
+   "bone": "alien",
+   "color": "#ff5ab4",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 0.8,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "beam_cone",
+   "kind": "cone",
+   "from": [
+    0,
+    0.99,
+    0
+   ],
+   "to": [
+    0,
+    0.05,
+    0
+   ],
+   "radius": 0.6,
+   "tipRadius": 1,
+   "bone": "beam",
+   "color": "#7dff9a",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 0.9,
+   "opacity": 0.28,
+   "segments": 20
+  },
+  {
+   "op": "add_bone",
+   "name": "leg_1",
+   "head": [
+    0,
+    1.16,
+    0.95
+   ],
+   "tail": [
+    0,
+    0.08,
+    1.6
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "leg_1",
+   "type": "hinge",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "min": -10,
+   "max": 60
+  },
+  {
+   "op": "add_solid",
+   "name": "leg_1_strut",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.16,
+    0.95
+   ],
+   "to": [
+    0,
+    0.08,
+    1.6
+   ],
+   "radius": 0.075,
+   "bone": "leg_1",
+   "color": "#4a4e58",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "leg_1_knuckle",
+   "kind": "sphere",
+   "center": [
+    0,
+    1.16,
+    0.95
+   ],
+   "radius": 0.11,
+   "bone": "leg_1",
+   "color": "#c8ccd4",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "leg_1_pad",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0,
+    1.6
+   ],
+   "to": [
+    0,
+    0.08,
+    1.6
+   ],
+   "radius": 0.22,
+   "bone": "leg_1",
+   "color": "#4a4e58",
+   "material": "metal",
+   "segments": 12
+  },
+  {
+   "op": "add_bone",
+   "name": "leg_2",
+   "head": [
+    -0.8227,
+    1.16,
+    -0.475
+   ],
+   "tail": [
+    -1.3856,
+    0.08,
+    -0.8
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "leg_2",
+   "type": "hinge",
+   "axis": [
+    0.5,
+    0,
+    -0.866
+   ],
+   "min": -10,
+   "max": 60
+  },
+  {
+   "op": "add_solid",
+   "name": "leg_2_strut",
+   "kind": "cylinder",
+   "from": [
+    -0.8227,
+    1.16,
+    -0.475
+   ],
+   "to": [
+    -1.3856,
+    0.08,
+    -0.8
+   ],
+   "radius": 0.075,
+   "bone": "leg_2",
+   "color": "#4a4e58",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "leg_2_knuckle",
+   "kind": "sphere",
+   "center": [
+    -0.8227,
+    1.16,
+    -0.475
+   ],
+   "radius": 0.11,
+   "bone": "leg_2",
+   "color": "#c8ccd4",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "leg_2_pad",
+   "kind": "cylinder",
+   "from": [
+    -1.3856,
+    0,
+    -0.8
+   ],
+   "to": [
+    -1.3856,
+    0.08,
+    -0.8
+   ],
+   "radius": 0.22,
+   "bone": "leg_2",
+   "color": "#4a4e58",
+   "material": "metal",
+   "segments": 12
+  },
+  {
+   "op": "add_bone",
+   "name": "leg_3",
+   "head": [
+    0.8227,
+    1.16,
+    -0.475
+   ],
+   "tail": [
+    1.3856,
+    0.08,
+    -0.8
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "leg_3",
+   "type": "hinge",
+   "axis": [
+    0.5,
+    0,
+    0.866
+   ],
+   "min": -10,
+   "max": 60
+  },
+  {
+   "op": "add_solid",
+   "name": "leg_3_strut",
+   "kind": "cylinder",
+   "from": [
+    0.8227,
+    1.16,
+    -0.475
+   ],
+   "to": [
+    1.3856,
+    0.08,
+    -0.8
+   ],
+   "radius": 0.075,
+   "bone": "leg_3",
+   "color": "#4a4e58",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "leg_3_knuckle",
+   "kind": "sphere",
+   "center": [
+    0.8227,
+    1.16,
+    -0.475
+   ],
+   "radius": 0.11,
+   "bone": "leg_3",
+   "color": "#c8ccd4",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "leg_3_pad",
+   "kind": "cylinder",
+   "from": [
+    1.3856,
+    0,
+    -0.8
+   ],
+   "to": [
+    1.3856,
+    0.08,
+    -0.8
+   ],
+   "radius": 0.22,
+   "bone": "leg_3",
+   "color": "#4a4e58",
+   "material": "metal",
+   "segments": 12
+  },
+  {
+   "op": "allow_overlap",
+   "a": "ring_*",
+   "b": "saucer",
+   "why": "the light ring runs in a groove round the rim"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "leg_*",
+   "b": "saucer",
+   "why": "the legs hinge in the hull"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "beam_cone",
+   "b": "engine_*",
+   "why": "the beam shines out of the engine"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "beam_cone",
+   "b": "saucer",
+   "why": "the beam shines out of the hull"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "alien_*",
+   "b": "saucer",
+   "why": "the alien stands on the deck"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "alien_*",
+   "b": "dome",
+   "why": "the alien stands under the dome"
+  },
+  {
+   "op": "add_clip",
+   "name": "hover",
+   "duration": 4,
+   "interp": "smooth",
+   "moves": {
+    "body": [
+     [
+      0,
+      [
+       0,
+       1.4,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       1.5499999999999998,
+       0
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       1.4,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       1.25,
+       0
+      ]
+     ],
+     [
+      4,
+      [
+       0,
+       1.4,
+       0
+      ]
+     ]
+    ]
+   },
+   "keys": {
+    "ring": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      45
+     ],
+     [
+      1,
+      90
+     ],
+     [
+      1.5,
+      135
+     ],
+     [
+      2,
+      180
+     ],
+     [
+      2.5,
+      225
+     ],
+     [
+      3,
+      270
+     ],
+     [
+      3.5,
+      315
+     ],
+     [
+      4,
+      360
+     ]
+    ],
+    "leg_1": [
+     [
+      0,
+      55
+     ],
+     [
+      4,
+      55
+     ]
+    ],
+    "leg_2": [
+     [
+      0,
+      55
+     ],
+     [
+      4,
+      55
+     ]
+    ],
+    "leg_3": [
+     [
+      0,
+      55
+     ],
+     [
+      4,
+      55
+     ]
+    ],
+    "body": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       1.5,
+       0,
+       1
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       -1.5,
+       0,
+       -1
+      ]
+     ],
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "scales": {
+    "beam": [
+     [
+      0,
+      [
+       1,
+       2.4736842105263155,
+       1
+      ]
+     ],
+     [
+      1,
+      [
+       1,
+       2.631578947368421,
+       1
+      ]
+     ],
+     [
+      2,
+      [
+       1,
+       2.4736842105263155,
+       1
+      ]
+     ],
+     [
+      3,
+      [
+       1,
+       2.31578947368421,
+       1
+      ]
+     ],
+     [
+      4,
+      [
+       1,
+       2.4736842105263155,
+       1
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

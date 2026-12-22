@@ -1,0 +1,608 @@
+{
+ "type": "bush",
+ "aliases": [
+  "shrub",
+  "berry_bush",
+  "shrubbery"
+ ],
+ "description": "a round leafy bush (0.8 m tall, 1.1 m across) with red berries: seven leaf clumps, six on bones leaf_1..leaf_6 (they flutter) and the top one on bone foliage, on a two-bone stem (stem_1, stem_2) with twigs; clip idle (the bush rustles in the wind)",
+ "next": "make it act: gestures falling_leaves (leaves drop off it), fireflies {at:'foliage.tail', radius:0.8}, sway {amount:1.5} (a gust shakes it, something hiding inside), poof, sparkle {at:'foliage.tail'}. Recolour: edit_solid {name:'clump_1', set:{color}} (clump_1..7), berries berry_*. render clip 'idle' to see it.",
+ "height": 0.8,
+ "saved": "2026-11-26T18:07:23.702Z",
+ "from": "tools/bases/scenery.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.08,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "stem_1",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.25,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "stem_2",
+   "head": [
+    0,
+    0.25,
+    0
+   ],
+   "tail": [
+    0,
+    0.45,
+    0
+   ],
+   "parent": "stem_1"
+  },
+  {
+   "op": "add_bone",
+   "name": "foliage",
+   "head": [
+    0,
+    0.45,
+    0
+   ],
+   "tail": [
+    0,
+    0.52,
+    0
+   ],
+   "parent": "stem_2"
+  },
+  {
+   "op": "add_bone",
+   "name": "leaf_1",
+   "head": [
+    0,
+    0.3,
+    0
+   ],
+   "tail": [
+    0.3,
+    0.34,
+    0.08
+   ],
+   "parent": "stem_2"
+  },
+  {
+   "op": "add_bone",
+   "name": "leaf_2",
+   "head": [
+    0,
+    0.3,
+    0
+   ],
+   "tail": [
+    -0.3,
+    0.35,
+    0.02
+   ],
+   "parent": "stem_2"
+  },
+  {
+   "op": "add_bone",
+   "name": "leaf_3",
+   "head": [
+    0,
+    0.3,
+    0
+   ],
+   "tail": [
+    0.04,
+    0.32,
+    0.3
+   ],
+   "parent": "stem_2"
+  },
+  {
+   "op": "add_bone",
+   "name": "leaf_4",
+   "head": [
+    0,
+    0.3,
+    0
+   ],
+   "tail": [
+    -0.05,
+    0.36,
+    -0.28
+   ],
+   "parent": "stem_2"
+  },
+  {
+   "op": "add_bone",
+   "name": "leaf_5",
+   "head": [
+    0,
+    0.12,
+    0
+   ],
+   "tail": [
+    0.27,
+    0.21,
+    -0.24
+   ],
+   "parent": "stem_1"
+  },
+  {
+   "op": "add_bone",
+   "name": "leaf_6",
+   "head": [
+    0,
+    0.12,
+    0
+   ],
+   "tail": [
+    -0.26,
+    0.21,
+    0.26
+   ],
+   "parent": "stem_1"
+  },
+  {
+   "op": "add_solid",
+   "name": "twig_1",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.26,
+    0
+   ],
+   "radius": 0.035,
+   "bone": "stem_1",
+   "color": "#5e3d22",
+   "material": "wood",
+   "segments": 7
+  },
+  {
+   "op": "add_solid",
+   "name": "twig_2",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.25,
+    0
+   ],
+   "to": [
+    0,
+    0.46,
+    0
+   ],
+   "radius": 0.03,
+   "bone": "stem_2",
+   "color": "#5e3d22",
+   "material": "wood",
+   "segments": 7
+  },
+  {
+   "op": "add_solid",
+   "name": "twig_3",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.02,
+    0
+   ],
+   "to": [
+    0.14,
+    0.13,
+    0.1
+   ],
+   "radius": 0.022,
+   "bone": "stem_1",
+   "color": "#5e3d22",
+   "material": "wood",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "twig_4",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.02,
+    0
+   ],
+   "to": [
+    -0.13,
+    0.12,
+    -0.12
+   ],
+   "radius": 0.022,
+   "bone": "stem_1",
+   "color": "#5e3d22",
+   "material": "wood",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "twig_5",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.02,
+    0
+   ],
+   "to": [
+    0.05,
+    0.12,
+    -0.16
+   ],
+   "radius": 0.022,
+   "bone": "stem_1",
+   "color": "#5e3d22",
+   "material": "wood",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "clump_1",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.52,
+    0
+   ],
+   "radius": 0.28,
+   "bone": "foliage",
+   "color": "#5b9a3c",
+   "material": "matte",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "clump_2",
+   "kind": "sphere",
+   "center": [
+    0.3,
+    0.34,
+    0.08
+   ],
+   "radius": 0.25,
+   "bone": "leaf_1",
+   "color": "#4a8532",
+   "material": "matte",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "clump_3",
+   "kind": "sphere",
+   "center": [
+    -0.3,
+    0.35,
+    0.02
+   ],
+   "radius": 0.26,
+   "bone": "leaf_2",
+   "color": "#72b04a",
+   "material": "matte",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "clump_4",
+   "kind": "sphere",
+   "center": [
+    0.04,
+    0.32,
+    0.3
+   ],
+   "radius": 0.24,
+   "bone": "leaf_3",
+   "color": "#5b9a3c",
+   "material": "matte",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "clump_5",
+   "kind": "sphere",
+   "center": [
+    -0.05,
+    0.36,
+    -0.28
+   ],
+   "radius": 0.25,
+   "bone": "leaf_4",
+   "color": "#4a8532",
+   "material": "matte",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "clump_6",
+   "kind": "sphere",
+   "center": [
+    0.27,
+    0.21,
+    -0.24
+   ],
+   "radius": 0.2,
+   "bone": "leaf_5",
+   "color": "#72b04a",
+   "material": "matte",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "clump_7",
+   "kind": "sphere",
+   "center": [
+    -0.26,
+    0.21,
+    0.26
+   ],
+   "radius": 0.2,
+   "bone": "leaf_6",
+   "color": "#4a8532",
+   "material": "matte",
+   "segments": 9
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_1_1",
+   "kind": "sphere",
+   "center": [
+    0.0162,
+    0.5787,
+    0.2672
+   ],
+   "radius": 0.03,
+   "bone": "foliage",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_1_2",
+   "kind": "sphere",
+   "center": [
+    -0.1622,
+    0.546,
+    0.2193
+   ],
+   "radius": 0.03,
+   "bone": "foliage",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_2_1",
+   "kind": "sphere",
+   "center": [
+    0.4943,
+    0.4454,
+    -0.0233
+   ],
+   "radius": 0.03,
+   "bone": "leaf_1",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_2_2",
+   "kind": "sphere",
+   "center": [
+    0.5214,
+    0.3932,
+    0.1677
+   ],
+   "radius": 0.03,
+   "bone": "leaf_1",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_3_1",
+   "kind": "sphere",
+   "center": [
+    -0.4295,
+    0.4054,
+    0.2313
+   ],
+   "radius": 0.03,
+   "bone": "leaf_2",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_3_2",
+   "kind": "sphere",
+   "center": [
+    -0.4864,
+    0.3906,
+    -0.1477
+   ],
+   "radius": 0.03,
+   "bone": "leaf_2",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_4_1",
+   "kind": "sphere",
+   "center": [
+    -0.0129,
+    0.3503,
+    0.5259
+   ],
+   "radius": 0.03,
+   "bone": "leaf_3",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_4_2",
+   "kind": "sphere",
+   "center": [
+    -0.0858,
+    0.3914,
+    0.4839
+   ],
+   "radius": 0.03,
+   "bone": "leaf_3",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_5_1",
+   "kind": "sphere",
+   "center": [
+    -0.2485,
+    0.4294,
+    -0.4038
+   ],
+   "radius": 0.03,
+   "bone": "leaf_4",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_5_2",
+   "kind": "sphere",
+   "center": [
+    -0.1274,
+    0.3924,
+    -0.5091
+   ],
+   "radius": 0.03,
+   "bone": "leaf_4",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_6_1",
+   "kind": "sphere",
+   "center": [
+    0.4543,
+    0.2673,
+    -0.2602
+   ],
+   "radius": 0.03,
+   "bone": "leaf_5",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_6_2",
+   "kind": "sphere",
+   "center": [
+    0.3676,
+    0.2167,
+    -0.4075
+   ],
+   "radius": 0.03,
+   "bone": "leaf_5",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_7_1",
+   "kind": "sphere",
+   "center": [
+    -0.3667,
+    0.2213,
+    0.4217
+   ],
+   "radius": 0.03,
+   "bone": "leaf_6",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "berry_7_2",
+   "kind": "sphere",
+   "center": [
+    -0.4491,
+    0.2187,
+    0.3025
+   ],
+   "radius": 0.03,
+   "bone": "leaf_6",
+   "color": "#d0283a",
+   "material": "gloss",
+   "segments": 8
+  },
+  {
+   "op": "allow_overlap",
+   "a": "clump_*",
+   "b": "*",
+   "why": "leafy clumps grow into one another"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "berry_*",
+   "b": "*",
+   "why": "berries sit in the leaves"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "twig_*",
+   "b": "*",
+   "why": "twigs run up into the leaves"
+  },
+  {
+   "op": "gesture",
+   "kind": "sway",
+   "name": "idle",
+   "wind": [
+    1,
+    0,
+    0.3
+   ],
+   "amount": 0.6
+  }
+ ]
+}

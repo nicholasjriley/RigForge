@@ -1,0 +1,51 @@
+# Proves the package works on all three systems: install the packed tarball like a user would, then drive it.
+name: ci
+on: [push, pull_request, workflow_dispatch]
+jobs:
+  pack-test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        node: [20, 22]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      # GitHub's runners have Chrome; this makes the render path independent of it
+      - run: node cli.js install-browser --force
+        if: matrix.node == 22
+      - run: node tools/pack-test.mjs
+      - run: node tools/pack-test.mjs --lite --no-render
+
+  # Build this runner's portable package, unzip it, and drive it with only its own Node (macos-latest = Apple silicon)
+  portable:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: linux-x64 }
+          - { os: macos-latest, target: macos-arm64 }
+          - { os: windows-latest, target: windows-x64 }
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: node tools/make-portable.mjs ${{ matrix.target }}
+      - name: unzip (keeps Unix modes)
+        shell: bash
+        run: |
+          mkdir try
+          if [ "$RUNNER_OS" = Windows ]; then tar -xf dist/share/*-${{ matrix.target }}.zip -C try; else unzip -q dist/share/*-${{ matrix.target }}.zip -d try; fi
+      - name: test with the package's own node
+        shell: bash
+        run: |
+          D=$(ls -d "$PWD"/try/rig-forge-*)
+          N="$D/node/node"; [ "$RUNNER_OS" = Windows ] && N="$D/node/node.exe"
+          "$N" tools/portable-test.mjs "$D"

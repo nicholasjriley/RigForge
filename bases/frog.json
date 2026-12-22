@@ -1,0 +1,636 @@
+{
+ "type": "frog",
+ "aliases": [
+  "toad",
+  "bullfrog",
+  "tree_frog",
+  "froggy"
+ ],
+ "description": "a sitting green frog (0.12 m tall): plump body tipped up at the front, big gold eyes on top of a wide flat head, a cheek-to-cheek mouth line, pale belly and throat (jaw bone), dark back spots, folded back legs on webbed feet; root bone body; clips idle (breathing) and hop",
+ "next": "make it act: gestures croak (the throat sac balloons), hop, tongue_flick (catches a fly), blink, look_around, e.g. {op:'gesture', kind:'croak', into:'idle'}. render to see it.",
+ "height": 0.12,
+ "saved": "2026-11-26T18:44:07.864Z",
+ "from": "tools/bases/small.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "body",
+   "head": [
+    0,
+    0.045,
+    -0.055
+   ],
+   "tail": [
+    0,
+    0.075,
+    0.028
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "head",
+   "parent": "body",
+   "head": [
+    0,
+    0.075,
+    0.028
+   ],
+   "tail": [
+    0,
+    0.083,
+    0.108
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "jaw",
+   "parent": "head",
+   "head": [
+    0,
+    0.07,
+    0.04
+   ],
+   "tail": [
+    0,
+    0.066,
+    0.1
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "upperLeg.L",
+   "parent": "body",
+   "head": [
+    0.036,
+    0.04,
+    -0.044
+   ],
+   "tail": [
+    0.076,
+    0.03,
+    0
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "lowerLeg.L",
+   "parent": "upperLeg.L",
+   "head": [
+    0.076,
+    0.03,
+    0
+   ],
+   "tail": [
+    0.052,
+    0.016,
+    -0.06
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "foot.L",
+   "parent": "lowerLeg.L",
+   "head": [
+    0.052,
+    0.016,
+    -0.06
+   ],
+   "tail": [
+    0.082,
+    0.004,
+    0.012
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "upperArm.L",
+   "parent": "body",
+   "head": [
+    0.032,
+    0.056,
+    0.036
+   ],
+   "tail": [
+    0.046,
+    0.028,
+    0.06
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "hand.L",
+   "parent": "upperArm.L",
+   "head": [
+    0.046,
+    0.028,
+    0.06
+   ],
+   "tail": [
+    0.056,
+    0.004,
+    0.082
+   ],
+   "mirror": true
+  },
+  {
+   "op": "settings",
+   "groupDetail": {
+    "eyes": 0.0009
+   }
+  },
+  {
+   "op": "set_joint",
+   "bone": "lowerLeg.L",
+   "type": "hinge",
+   "axis": [
+    0.6,
+    0.66,
+    -0.4
+   ],
+   "min": -50,
+   "max": 50,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "body",
+   "kind": "ellipsoid",
+   "bone": "body",
+   "center": [
+    0,
+    0.058,
+    -0.012
+   ],
+   "radii": [
+    0.058,
+    0.04,
+    0.064
+   ],
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.016
+  },
+  {
+   "op": "add_shape",
+   "id": "belly",
+   "kind": "ellipsoid",
+   "bone": "body",
+   "center": [
+    0,
+    0.046,
+    0.002
+   ],
+   "radii": [
+    0.047,
+    0.032,
+    0.055
+   ],
+   "color": "#d9e39a",
+   "material": "skin",
+   "blend": 0.012
+  },
+  {
+   "op": "add_shape",
+   "id": "head",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "center": [
+    0,
+    0.08,
+    0.066
+   ],
+   "radii": [
+    0.058,
+    0.03,
+    0.05
+   ],
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.016
+  },
+  {
+   "op": "add_shape",
+   "id": "chin",
+   "kind": "ellipsoid",
+   "bone": "jaw",
+   "center": [
+    0,
+    0.069,
+    0.07
+   ],
+   "radii": [
+    0.048,
+    0.016,
+    0.038
+   ],
+   "color": "#d9e39a",
+   "material": "skin",
+   "blend": 0.012
+  },
+  {
+   "op": "add_shape",
+   "id": "lid.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": [
+    0.03,
+    0.097,
+    0.066
+   ],
+   "radius": 0.019,
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.008,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "eye.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": [
+    0.032,
+    0.108,
+    0.075
+   ],
+   "radius": 0.02,
+   "color": "#e8c63a",
+   "material": "gloss",
+   "group": "eyes",
+   "blend": 0.001,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "pupil.L",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "center": [
+    0.0368,
+    0.1118,
+    0.0935
+   ],
+   "radii": [
+    0.0105,
+    0.006,
+    0.0045
+   ],
+   "color": "#101010",
+   "material": "gloss",
+   "group": "eyes",
+   "blend": 0.001,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "mouth",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#1d3a17",
+   "center": [
+    0,
+    0.0735,
+    0.07
+   ],
+   "radii": [
+    0.06,
+    0.0028,
+    0.048
+   ],
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "nostril.L",
+   "kind": "sphere",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#1d3a17",
+   "center": [
+    0.008,
+    0.089,
+    0.114
+   ],
+   "radius": 0.0022,
+   "blend": 0.001,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "spot0",
+   "kind": "sphere",
+   "bone": "body",
+   "mode": "paint",
+   "color": "#2f6b26",
+   "center": [
+    0.02,
+    0.095,
+    -0.01
+   ],
+   "radius": 0.011,
+   "blend": 0.002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot1",
+   "kind": "sphere",
+   "bone": "body",
+   "mode": "paint",
+   "color": "#2f6b26",
+   "center": [
+    -0.026,
+    0.09,
+    -0.03
+   ],
+   "radius": 0.01,
+   "blend": 0.002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot2",
+   "kind": "sphere",
+   "bone": "body",
+   "mode": "paint",
+   "color": "#2f6b26",
+   "center": [
+    0.006,
+    0.092,
+    -0.045
+   ],
+   "radius": 0.009,
+   "blend": 0.002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot3",
+   "kind": "sphere",
+   "bone": "body",
+   "mode": "paint",
+   "color": "#2f6b26",
+   "center": [
+    -0.012,
+    0.098,
+    0.006
+   ],
+   "radius": 0.008,
+   "blend": 0.002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot4",
+   "kind": "sphere",
+   "bone": "body",
+   "mode": "paint",
+   "color": "#2f6b26",
+   "center": [
+    0.034,
+    0.08,
+    -0.04
+   ],
+   "radius": 0.009,
+   "blend": 0.002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot5",
+   "kind": "sphere",
+   "bone": "body",
+   "mode": "paint",
+   "color": "#2f6b26",
+   "center": [
+    -0.04,
+    0.078,
+    -0.008
+   ],
+   "radius": 0.008,
+   "blend": 0.002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot6",
+   "kind": "sphere",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#2f6b26",
+   "center": [
+    0,
+    0.11,
+    0.04
+   ],
+   "radius": 0.0065,
+   "blend": 0.002
+  },
+  {
+   "op": "add_shape",
+   "id": "upperLeg.L",
+   "kind": "capsule",
+   "bone": "upperLeg.L",
+   "from": [
+    0.036,
+    0.04,
+    -0.044
+   ],
+   "to": [
+    0.076,
+    0.03,
+    0
+   ],
+   "radius": [
+    0.022,
+    0.015
+   ],
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.01,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "lowerLeg.L",
+   "kind": "capsule",
+   "bone": "lowerLeg.L",
+   "from": [
+    0.076,
+    0.03,
+    0
+   ],
+   "to": [
+    0.054,
+    0.016,
+    -0.058
+   ],
+   "radius": [
+    0.013,
+    0.009
+   ],
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.004,
+   "group": "shins",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "foot.L",
+   "kind": "ellipsoid",
+   "bone": "foot.L",
+   "center": [
+    0.07,
+    0.006,
+    -0.018
+   ],
+   "radii": [
+    0.016,
+    0.0055,
+    0.04
+   ],
+   "rotation": [
+    0,
+    22,
+    0
+   ],
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.006,
+   "group": "shins",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "web.L",
+   "kind": "ellipsoid",
+   "bone": "foot.L",
+   "center": [
+    0.084,
+    0.004,
+    0.012
+   ],
+   "radii": [
+    0.021,
+    0.004,
+    0.014
+   ],
+   "rotation": [
+    0,
+    22,
+    0
+   ],
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.004,
+   "group": "shins",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "upperArm.L",
+   "kind": "capsule",
+   "bone": "upperArm.L",
+   "from": [
+    0.032,
+    0.056,
+    0.036
+   ],
+   "to": [
+    0.046,
+    0.028,
+    0.06
+   ],
+   "radius": [
+    0.013,
+    0.01
+   ],
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.008,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "hand.L",
+   "kind": "capsule",
+   "bone": "hand.L",
+   "from": [
+    0.046,
+    0.028,
+    0.06
+   ],
+   "to": [
+    0.055,
+    0.008,
+    0.078
+   ],
+   "radius": [
+    0.0095,
+    0.0075
+   ],
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.005,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "finger0.L",
+   "kind": "sphere",
+   "bone": "hand.L",
+   "center": [
+    0.05084,
+    0.0045,
+    0.08937
+   ],
+   "radius": 0.0045,
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "finger1.L",
+   "kind": "sphere",
+   "bone": "hand.L",
+   "center": [
+    0.056,
+    0.0045,
+    0.091
+   ],
+   "radius": 0.0045,
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "finger2.L",
+   "kind": "sphere",
+   "bone": "hand.L",
+   "center": [
+    0.06116,
+    0.0045,
+    0.08937
+   ],
+   "radius": 0.0045,
+   "color": "#4f9e3c",
+   "material": "gloss",
+   "blend": 0.004,
+   "mirror": true
+  },
+  {
+   "op": "gesture",
+   "kind": "breathe",
+   "name": "idle"
+  },
+  {
+   "op": "gesture",
+   "kind": "hop",
+   "name": "hop"
+  }
+ ]
+}

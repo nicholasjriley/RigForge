@@ -1,0 +1,1466 @@
+{
+ "type": "airplane",
+ "aliases": [
+  "aeroplane",
+  "plane",
+  "prop_plane",
+  "light_aircraft"
+ ],
+ "description": "a chunky little prop plane (8 m long, 9 m span, 3.3 m tall) on tricycle gear: yellow rounded fuselage with a red cheat line and cowling, low wing with red tips, a bubble canopy, tail fin and tailplane; a two-blade propeller on bone propeller (hinge z), wheels on bones wheel.L / wheel.R / wheel_nose (hinge x, the others follow wheel.L), wingtip lamps lamp.L (green) / lamp.R (red), an exhaust stub on bone exhaust; clips idle (the prop spins as a blur, the airframe buzzes) and taxi (prop and wheels turn)",
+ "next": "make it act: gestures rotor_spin {mode:'spinup'} (engine start), rotor_spin {mode:'winddown'}, blinker {lights:['lamp.L','lamp.R'], pattern:'double'}, exhaust {backfire:4}, hover {height:2} (it flies). render clip 'idle' or 'taxi'.",
+ "height": 3.3,
+ "saved": "2026-11-26T18:17:19.071Z",
+ "from": "tools/bases/vehicles.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "body",
+   "head": [
+    0,
+    1.5,
+    0.4
+   ],
+   "tail": [
+    0,
+    1.5,
+    2.4
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "propeller",
+   "head": [
+    0,
+    1.5,
+    3.4
+   ],
+   "tail": [
+    0,
+    1.5,
+    3.85
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "propeller",
+   "type": "hinge",
+   "axis": "z"
+  },
+  {
+   "op": "add_bone",
+   "name": "lamp.L",
+   "head": [
+    4.42,
+    1,
+    1.25
+   ],
+   "tail": [
+    4.42,
+    1,
+    1.45
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_bone",
+   "name": "lamp.R",
+   "head": [
+    -4.42,
+    1,
+    1.25
+   ],
+   "tail": [
+    -4.42,
+    1,
+    1.45
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_bone",
+   "name": "exhaust",
+   "head": [
+    0.52,
+    1.12,
+    2.45
+   ],
+   "tail": [
+    0.66,
+    0.98,
+    2.15
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_solid",
+   "name": "fuselage",
+   "kind": "hull",
+   "points": [
+    [
+     0.55,
+     1.05,
+     2.6
+    ],
+    [
+     -0.55,
+     1.05,
+     2.6
+    ],
+    [
+     0.55,
+     1.95,
+     2.6
+    ],
+    [
+     -0.55,
+     1.95,
+     2.6
+    ],
+    [
+     0.62,
+     0.85,
+     0.8
+    ],
+    [
+     -0.62,
+     0.85,
+     0.8
+    ],
+    [
+     0.62,
+     2,
+     0.8
+    ],
+    [
+     -0.62,
+     2,
+     0.8
+    ],
+    [
+     0.55,
+     0.95,
+     -0.6
+    ],
+    [
+     -0.55,
+     0.95,
+     -0.6
+    ],
+    [
+     0.5,
+     2,
+     -0.6
+    ],
+    [
+     -0.5,
+     2,
+     -0.6
+    ],
+    [
+     0.12,
+     1.65,
+     -4
+    ],
+    [
+     -0.12,
+     1.65,
+     -4
+    ],
+    [
+     0.12,
+     2.05,
+     -4
+    ],
+    [
+     -0.12,
+     2.05,
+     -4
+    ]
+   ],
+   "bone": "body",
+   "color": "#f2c230",
+   "material": "paint",
+   "radius": 0.12,
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "cheat_line",
+   "kind": "hull",
+   "points": [
+    [
+     0.6901,
+     1.05,
+     2.639
+    ],
+    [
+     -0.6901,
+     1.05,
+     2.639
+    ],
+    [
+     0.6901,
+     1.95,
+     2.639
+    ],
+    [
+     -0.6901,
+     1.95,
+     2.639
+    ],
+    [
+     0.7622,
+     0.85,
+     0.812
+    ],
+    [
+     -0.7622,
+     0.85,
+     0.812
+    ],
+    [
+     0.7622,
+     2,
+     0.812
+    ],
+    [
+     -0.7622,
+     2,
+     0.812
+    ],
+    [
+     0.6901,
+     0.95,
+     -0.609
+    ],
+    [
+     -0.6901,
+     0.95,
+     -0.609
+    ],
+    [
+     0.6386,
+     2,
+     -0.609
+    ],
+    [
+     -0.6386,
+     2,
+     -0.609
+    ],
+    [
+     0.2472,
+     1.65,
+     -4.06
+    ],
+    [
+     -0.2472,
+     1.65,
+     -4.06
+    ],
+    [
+     0.2472,
+     2.05,
+     -4.06
+    ],
+    [
+     -0.2472,
+     2.05,
+     -4.06
+    ]
+   ],
+   "bone": "body",
+   "color": "#d0402e",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "cheat_line_slab",
+   "kind": "box",
+   "center": [
+    0,
+    1.525,
+    0
+   ],
+   "size": [
+    20,
+    0.15,
+    40
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "cheat_line",
+   "tool": "cheat_line_slab",
+   "mode": "intersect"
+  },
+  {
+   "op": "add_solid",
+   "name": "cheat_line_in",
+   "kind": "hull",
+   "points": [
+    [
+     0.6499,
+     1.05,
+     2.561
+    ],
+    [
+     -0.6499,
+     1.05,
+     2.561
+    ],
+    [
+     0.6499,
+     1.95,
+     2.561
+    ],
+    [
+     -0.6499,
+     1.95,
+     2.561
+    ],
+    [
+     0.7178,
+     0.85,
+     0.788
+    ],
+    [
+     -0.7178,
+     0.85,
+     0.788
+    ],
+    [
+     0.7178,
+     2,
+     0.788
+    ],
+    [
+     -0.7178,
+     2,
+     0.788
+    ],
+    [
+     0.6499,
+     0.95,
+     -0.591
+    ],
+    [
+     -0.6499,
+     0.95,
+     -0.591
+    ],
+    [
+     0.6014,
+     2,
+     -0.591
+    ],
+    [
+     -0.6014,
+     2,
+     -0.591
+    ],
+    [
+     0.2328,
+     1.65,
+     -3.94
+    ],
+    [
+     -0.2328,
+     1.65,
+     -3.94
+    ],
+    [
+     0.2328,
+     2.05,
+     -3.94
+    ],
+    [
+     -0.2328,
+     2.05,
+     -3.94
+    ]
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "cheat_line",
+   "tool": "cheat_line_in",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "cowling",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.5,
+    2.45
+   ],
+   "to": [
+    0,
+    1.5,
+    3.45
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.66,
+     0
+    ],
+    [
+     0.68,
+     0.6
+    ],
+    [
+     0.6,
+     0.95
+    ],
+    [
+     0.5,
+     1
+    ],
+    [
+     0,
+     1
+    ]
+   ],
+   "bone": "body",
+   "color": "#d0402e",
+   "material": "paint",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "intake",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.5,
+    3.4
+   ],
+   "to": [
+    0,
+    1.5,
+    3.46
+   ],
+   "radius": 0.4,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "canopy",
+   "kind": "hull",
+   "points": [
+    [
+     0,
+     2,
+     1.55
+    ],
+    [
+     0,
+     2,
+     -0.6
+    ],
+    [
+     0,
+     2.62,
+     0.55
+    ],
+    [
+     0,
+     2.55,
+     -0.1
+    ],
+    [
+     0.45,
+     2,
+     1
+    ],
+    [
+     -0.45,
+     2,
+     1
+    ],
+    [
+     0.42,
+     2,
+     -0.2
+    ],
+    [
+     -0.42,
+     2,
+     -0.2
+    ],
+    [
+     0.3,
+     2.45,
+     0.5
+    ],
+    [
+     -0.3,
+     2.45,
+     0.5
+    ]
+   ],
+   "bone": "body",
+   "color": "#9fd4ee",
+   "material": "gloss",
+   "opacity": 0.45,
+   "radius": 0.05,
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "canopy_frame",
+   "kind": "box",
+   "center": [
+    0,
+    2.38,
+    0.95
+   ],
+   "size": [
+    0.08,
+    0.6,
+    0.08
+   ],
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "rotation": [
+    -35,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "wing",
+   "kind": "box",
+   "center": [
+    0,
+    1,
+    0.7
+   ],
+   "size": [
+    9,
+    0.22,
+    1.5
+   ],
+   "bone": "body",
+   "color": "#f2c230",
+   "material": "paint",
+   "round": 0.09
+  },
+  {
+   "op": "add_solid",
+   "name": "wingtip_R",
+   "kind": "box",
+   "center": [
+    -4.27,
+    1,
+    0.7
+   ],
+   "size": [
+    0.5,
+    0.24,
+    1.52
+   ],
+   "bone": "body",
+   "color": "#d0402e",
+   "material": "paint",
+   "round": 0.09
+  },
+  {
+   "op": "add_solid",
+   "name": "wingtip_L",
+   "kind": "box",
+   "center": [
+    4.27,
+    1,
+    0.7
+   ],
+   "size": [
+    0.5,
+    0.24,
+    1.52
+   ],
+   "bone": "body",
+   "color": "#d0402e",
+   "material": "paint",
+   "round": 0.09
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_R_glass",
+   "kind": "sphere",
+   "center": [
+    -4.42,
+    1,
+    1.42
+   ],
+   "radius": 0.1,
+   "bone": "lamp.R",
+   "color": "#ff3a3a",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 1,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_L_glass",
+   "kind": "sphere",
+   "center": [
+    4.42,
+    1,
+    1.42
+   ],
+   "radius": 0.1,
+   "bone": "lamp.L",
+   "color": "#3cff6a",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 1,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tail_fin",
+   "kind": "hull",
+   "points": [
+    [
+     0,
+     1.95,
+     -2.7
+    ],
+    [
+     0,
+     1.95,
+     -4.15
+    ],
+    [
+     0,
+     3.25,
+     -4.05
+    ],
+    [
+     0,
+     3.25,
+     -3.45
+    ]
+   ],
+   "bone": "body",
+   "color": "#d0402e",
+   "material": "paint",
+   "radius": 0.07,
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tailplane",
+   "kind": "box",
+   "center": [
+    0,
+    1.92,
+    -3.65
+   ],
+   "size": [
+    3.2,
+    0.13,
+    0.85
+   ],
+   "bone": "body",
+   "color": "#f2c230",
+   "material": "paint",
+   "round": 0.05
+  },
+  {
+   "op": "add_solid",
+   "name": "exhaust_pipe",
+   "kind": "cylinder",
+   "from": [
+    0.5,
+    1.14,
+    2.5
+   ],
+   "to": [
+    0.66,
+    0.98,
+    2.15
+   ],
+   "radius": 0.06,
+   "bone": "exhaust",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "spinner",
+   "kind": "cone",
+   "from": [
+    0,
+    1.5,
+    3.44
+   ],
+   "to": [
+    0,
+    1.5,
+    3.95
+   ],
+   "radius": 0.26,
+   "tipRadius": 0.04,
+   "bone": "propeller",
+   "color": "#f1eee6",
+   "material": "paint",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "prop_blade",
+   "kind": "box",
+   "center": [
+    0,
+    1.5,
+    3.52
+   ],
+   "size": [
+    0.18,
+    2.25,
+    0.06
+   ],
+   "bone": "propeller",
+   "color": "#3b2a20",
+   "material": "wood",
+   "round": 0.025
+  },
+  {
+   "op": "add_solid",
+   "name": "prop_tip_D",
+   "kind": "box",
+   "center": [
+    0,
+    0.5,
+    3.52
+   ],
+   "size": [
+    0.185,
+    0.24,
+    0.065
+   ],
+   "bone": "propeller",
+   "color": "#f2c230",
+   "material": "paint",
+   "round": 0.025
+  },
+  {
+   "op": "add_solid",
+   "name": "prop_tip_U",
+   "kind": "box",
+   "center": [
+    0,
+    2.5,
+    3.52
+   ],
+   "size": [
+    0.185,
+    0.24,
+    0.065
+   ],
+   "bone": "propeller",
+   "color": "#f2c230",
+   "material": "paint",
+   "round": 0.025
+  },
+  {
+   "op": "add_solid",
+   "name": "main_strut_R",
+   "kind": "cylinder",
+   "from": [
+    -1.2,
+    0.95,
+    0.55
+   ],
+   "to": [
+    -1.33,
+    0.38,
+    0.3
+   ],
+   "radius": 0.06,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "main_strut_L",
+   "kind": "cylinder",
+   "from": [
+    1.2,
+    0.95,
+    0.55
+   ],
+   "to": [
+    1.33,
+    0.38,
+    0.3
+   ],
+   "radius": 0.06,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_strut",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1,
+    2.55
+   ],
+   "to": [
+    0,
+    0.3,
+    2.45
+   ],
+   "radius": 0.055,
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_fork",
+   "kind": "box",
+   "center": [
+    0,
+    0.3,
+    2.45
+   ],
+   "size": [
+    0.2,
+    0.08,
+    0.1
+   ],
+   "bone": "body",
+   "color": "#2d3038",
+   "material": "metal"
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel.L",
+   "head": [
+    1.45,
+    0.38,
+    0.3
+   ],
+   "tail": [
+    1.6,
+    0.38,
+    0.3
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel.L",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel.L_tyre",
+   "kind": "revolve",
+   "from": [
+    1.35,
+    0.38,
+    0.3
+   ],
+   "to": [
+    1.55,
+    0.38,
+    0.3
+   ],
+   "profile": [
+    [
+     0.2584,
+     0
+    ],
+    [
+     0.3557,
+     0
+    ],
+    [
+     0.38,
+     0.05
+    ],
+    [
+     0.38,
+     0.15
+    ],
+    [
+     0.3557,
+     0.2
+    ],
+    [
+     0.2584,
+     0.2
+    ]
+   ],
+   "bone": "wheel.L",
+   "color": "#26272b",
+   "material": "rubber",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel.L_rim",
+   "kind": "revolve",
+   "from": [
+    1.38,
+    0.38,
+    0.3
+   ],
+   "to": [
+    1.52,
+    0.38,
+    0.3
+   ],
+   "profile": [
+    [
+     0.2219,
+     0
+    ],
+    [
+     0.2706,
+     0
+    ],
+    [
+     0.2706,
+     0.14
+    ],
+    [
+     0.2219,
+     0.14
+    ]
+   ],
+   "bone": "wheel.L",
+   "color": "#f1eee6",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel.L_hub",
+   "kind": "cylinder",
+   "from": [
+    1.34,
+    0.38,
+    0.3
+   ],
+   "to": [
+    1.56,
+    0.38,
+    0.3
+   ],
+   "radius": 0.0608,
+   "bone": "wheel.L",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel.L_spoke",
+   "kind": "box",
+   "center": [
+    1.45,
+    0.5092,
+    0.3
+   ],
+   "size": [
+    0.07,
+    0.2584,
+    0.0266
+   ],
+   "bone": "wheel.L",
+   "color": "#f1eee6",
+   "material": "paint",
+   "pattern": {
+    "count": 5,
+    "axis": "x",
+    "center": [
+     1.45,
+     0.38,
+     0.3
+    ]
+   }
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel.R",
+   "head": [
+    -1.45,
+    0.38,
+    0.3
+   ],
+   "tail": [
+    -1.6,
+    0.38,
+    0.3
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel.R",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel.R_tyre",
+   "kind": "revolve",
+   "from": [
+    -1.55,
+    0.38,
+    0.3
+   ],
+   "to": [
+    -1.35,
+    0.38,
+    0.3
+   ],
+   "profile": [
+    [
+     0.2584,
+     0
+    ],
+    [
+     0.3557,
+     0
+    ],
+    [
+     0.38,
+     0.05
+    ],
+    [
+     0.38,
+     0.15
+    ],
+    [
+     0.3557,
+     0.2
+    ],
+    [
+     0.2584,
+     0.2
+    ]
+   ],
+   "bone": "wheel.R",
+   "color": "#26272b",
+   "material": "rubber",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel.R_rim",
+   "kind": "revolve",
+   "from": [
+    -1.52,
+    0.38,
+    0.3
+   ],
+   "to": [
+    -1.38,
+    0.38,
+    0.3
+   ],
+   "profile": [
+    [
+     0.2219,
+     0
+    ],
+    [
+     0.2706,
+     0
+    ],
+    [
+     0.2706,
+     0.14
+    ],
+    [
+     0.2219,
+     0.14
+    ]
+   ],
+   "bone": "wheel.R",
+   "color": "#f1eee6",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel.R_hub",
+   "kind": "cylinder",
+   "from": [
+    -1.56,
+    0.38,
+    0.3
+   ],
+   "to": [
+    -1.34,
+    0.38,
+    0.3
+   ],
+   "radius": 0.0608,
+   "bone": "wheel.R",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel.R_spoke",
+   "kind": "box",
+   "center": [
+    -1.45,
+    0.5092,
+    0.3
+   ],
+   "size": [
+    0.07,
+    0.2584,
+    0.0266
+   ],
+   "bone": "wheel.R",
+   "color": "#f1eee6",
+   "material": "paint",
+   "pattern": {
+    "count": 5,
+    "axis": "x",
+    "center": [
+     -1.45,
+     0.38,
+     0.3
+    ]
+   }
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_nose",
+   "head": [
+    0,
+    0.27,
+    2.45
+   ],
+   "tail": [
+    0.15,
+    0.27,
+    2.45
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_nose",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_nose_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.07,
+    0.27,
+    2.45
+   ],
+   "to": [
+    0.07,
+    0.27,
+    2.45
+   ],
+   "profile": [
+    [
+     0.1836,
+     0
+    ],
+    [
+     0.2527,
+     0
+    ],
+    [
+     0.27,
+     0.035
+    ],
+    [
+     0.27,
+     0.105
+    ],
+    [
+     0.2527,
+     0.14
+    ],
+    [
+     0.1836,
+     0.14
+    ]
+   ],
+   "bone": "wheel_nose",
+   "color": "#26272b",
+   "material": "rubber",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_nose_rim",
+   "kind": "revolve",
+   "from": [
+    -0.049,
+    0.27,
+    2.45
+   ],
+   "to": [
+    0.049,
+    0.27,
+    2.45
+   ],
+   "profile": [
+    [
+     0.1577,
+     0
+    ],
+    [
+     0.1922,
+     0
+    ],
+    [
+     0.1922,
+     0.098
+    ],
+    [
+     0.1577,
+     0.098
+    ]
+   ],
+   "bone": "wheel_nose",
+   "color": "#f1eee6",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_nose_hub",
+   "kind": "cylinder",
+   "from": [
+    -0.08,
+    0.27,
+    2.45
+   ],
+   "to": [
+    0.08,
+    0.27,
+    2.45
+   ],
+   "radius": 0.0432,
+   "bone": "wheel_nose",
+   "color": "#2d3038",
+   "material": "metal",
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_nose_spoke",
+   "kind": "box",
+   "center": [
+    0,
+    0.3618,
+    2.45
+   ],
+   "size": [
+    0.049,
+    0.1836,
+    0.0189
+   ],
+   "bone": "wheel_nose",
+   "color": "#f1eee6",
+   "material": "paint",
+   "pattern": {
+    "count": 5,
+    "axis": "x",
+    "center": [
+     0,
+     0.27,
+     2.45
+    ]
+   }
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel.R",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel.L"
+   }
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_nose",
+   "type": "hinge",
+   "axis": "x",
+   "follow": {
+    "bone": "wheel.L",
+    "ratio": 1.41
+   }
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel*",
+   "b": "*_strut*",
+   "why": "the wheel turns on its axle at the strut foot"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_nose*",
+   "b": "nose_fork",
+   "why": "the nose wheel turns in its fork"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "spinner",
+   "b": "intake",
+   "why": "the spinner sits in the cowling mouth"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "spinner",
+   "b": "cowling",
+   "why": "the spinner sits in the cowling mouth"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "prop_*",
+   "b": "intake",
+   "why": "the prop root sits at the cowling mouth"
+  },
+  {
+   "op": "gesture",
+   "kind": "rotor_spin",
+   "mode": "run",
+   "name": "idle"
+  },
+  {
+   "op": "add_clip",
+   "name": "taxi",
+   "duration": 2,
+   "keys": {
+    "propeller": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      -450
+     ],
+     [
+      0.5,
+      -900
+     ],
+     [
+      0.75,
+      -1350
+     ],
+     [
+      1,
+      -1800
+     ],
+     [
+      1.25,
+      -2250
+     ],
+     [
+      1.5,
+      -2700
+     ],
+     [
+      1.75,
+      -3150
+     ],
+     [
+      2,
+      -3600
+     ]
+    ],
+    "wheel.L": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      45
+     ],
+     [
+      0.5,
+      90
+     ],
+     [
+      0.75,
+      135
+     ],
+     [
+      1,
+      180
+     ],
+     [
+      1.25,
+      225
+     ],
+     [
+      1.5,
+      270
+     ],
+     [
+      1.75,
+      315
+     ],
+     [
+      2,
+      360
+     ]
+    ]
+   }
+  }
+ ]
+}

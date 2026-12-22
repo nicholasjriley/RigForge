@@ -1,0 +1,14 @@
+[
+ {"name": "understudy", "title": "The Understudy", "tag": "character", "view": "3/4", "clip": "wave", "t": 0.9, "zoom": 1.15},
+ {"name": "kitten", "title": "Mitten", "tag": "creature", "view": "3/4", "clip": "walk", "t": 0.2, "zoom": 1.2},
+ {"name": "penny_farthing", "title": "Penny farthing", "tag": "mechanism + rider", "view": "3/4", "clip": "tip_hat", "t": 0.9},
+ {"name": "pogo_drone", "title": "Pogo drone", "tag": "springs + stunts", "view": "3/4", "clip": "backflip", "t": 0.45},
+ {"name": "strider", "title": "Strider", "tag": "IK walker", "view": "3/4", "clip": "walk", "t": 0.3},
+ {"name": "rover", "title": "Rover", "tag": "vehicle", "view": "3/4", "clip": "deploy_mast", "t": 2.5},
+ {"name": "telescope", "title": "Telescope", "tag": "hard surface + bake", "view": "3/4", "clip": "focus", "t": 1.5},
+ {"name": "corner_shop", "title": "Corner shop", "tag": "building + destruction", "view": "3/4", "clip": "explode", "t": 0.5, "zoom": 1.3},
+ {"name": "teddy", "title": "Teddy", "tag": "deconstructed STL", "view": "3/4", "clip": "wave", "t": 0.6, "zoom": 1.2},
+ {"name": "robot_arm", "title": "Robot arm", "tag": "6-axis IK", "view": "3/4", "clip": "pick_place", "t": 1.0},
+ {"name": "lowpoly_person", "title": "Low-poly person", "tag": "532 tris", "view": "3/4", "clip": "walk", "t": 0.3, "zoom": 1.1},
+ {"name": "lowpoly_dog", "title": "Low-poly dog", "tag": "598 tris", "view": "3/4", "clip": "trot", "t": 0.2, "zoom": 1.2}
+]

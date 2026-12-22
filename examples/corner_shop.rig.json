@@ -1,0 +1,62 @@
+{
+ "format": "rig-forge/1",
+ "name": "corner_shop",
+ "ops": [
+  {
+   "op": "add_building",
+   "name": "shop",
+   "style": "brick",
+   "footprint": [
+    12,
+    9
+   ],
+   "floors": 4,
+   "seed": 7,
+   "signs": 0.8,
+   "awnings": 0.8,
+   "balconies": 0.3,
+   "fireEscape": 1,
+   "roofItems": 0.7,
+   "lit": 0.25,
+   "fronts": [
+    "z",
+    "x"
+   ],
+   "maxChunks": 16
+  },
+  {
+   "op": "destruction_clip",
+   "name": "explode",
+   "mode": "explode",
+   "origin": [
+    3,
+    2,
+    5
+   ],
+   "strength": 0.6,
+   "seed": 2
+  },
+  {
+   "op": "destruction_clip",
+   "name": "topple",
+   "mode": "topple",
+   "dir": [
+    1,
+    0
+   ],
+   "seed": 3
+  },
+  {
+   "op": "destruction_clip",
+   "name": "pancake",
+   "mode": "pancake",
+   "seed": 4
+  },
+  {
+   "op": "add_lods",
+   "levels": [
+    "proxy"
+   ]
+  }
+ ]
+}

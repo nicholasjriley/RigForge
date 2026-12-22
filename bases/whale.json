@@ -1,0 +1,1161 @@
+{
+ "type": "whale",
+ "aliases": [
+  "blue_whale",
+  "humpback",
+  "humpback_whale",
+  "grey_whale"
+ ],
+ "description": "a whale (15 m long, life size; 4 m deep; it swims with its belly about 0.4 m above y = 0): huge dark blue body with a big rounded head, a pale grooved throat on the lower jaw (bone jaw), a long mouth line, small eyes, long flippers on fin_pectoral.L/.R, a small dorsal fin, broad horizontal flukes on tailfin; bone spout on top of the head is the blowhole (fountain and steam find it); fish-template bones spine_1..4 + head; clip swim (slow up-and-down, loops)",
+ "next": "make it act: gestures fountain {floor:3.65, ripples:false} (the blow: a water spout from the blowhole, falling back on its back), steam {from:'spout.tail', dir:[0,1,0]} (a misty blow), bubbles, nod, gulp, e.g. {op:'gesture', kind:'fountain', into:'swim', floor:3.65, ripples:false}. render clip 'swim' to see it.",
+ "height": 4.4,
+ "saved": "2026-11-26T18:47:13.663Z",
+ "from": "tools/bases/small.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "spine_1",
+   "head": [
+    0,
+    2.35,
+    3.9
+   ],
+   "tail": [
+    0,
+    2.35,
+    1.6
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "spine_2",
+   "parent": "spine_1",
+   "head": [
+    0,
+    2.35,
+    1.6
+   ],
+   "tail": [
+    0,
+    2.35,
+    -0.7
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "spine_3",
+   "parent": "spine_2",
+   "head": [
+    0,
+    2.35,
+    -0.7
+   ],
+   "tail": [
+    0,
+    2.35,
+    -3
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "spine_4",
+   "parent": "spine_3",
+   "head": [
+    0,
+    2.35,
+    -3
+   ],
+   "tail": [
+    0,
+    2.35,
+    -5.6
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "head",
+   "parent": "spine_1",
+   "head": [
+    0,
+    2.35,
+    3.9
+   ],
+   "tail": [
+    0,
+    2.35,
+    7.5
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "jaw",
+   "parent": "head",
+   "head": [
+    0,
+    1.4,
+    3.9
+   ],
+   "tail": [
+    0,
+    1.4,
+    7.2
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "spout",
+   "parent": "head",
+   "head": [
+    0,
+    4.05,
+    4.6
+   ],
+   "tail": [
+    0,
+    4.5,
+    4.65
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "tailfin",
+   "parent": "spine_4",
+   "head": [
+    0,
+    2.35,
+    -5.6
+   ],
+   "tail": [
+    0,
+    2.35,
+    -7
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "fin_pectoral.L",
+   "parent": "spine_1",
+   "head": [
+    1.7,
+    1.5,
+    3.1
+   ],
+   "tail": [
+    3.9,
+    0.45,
+    1.5
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "fin_dorsal",
+   "parent": "spine_3",
+   "head": [
+    0,
+    3.65,
+    -1.9
+   ],
+   "tail": [
+    0,
+    4.25,
+    -2.9
+   ]
+  },
+  {
+   "op": "settings",
+   "ownership": 9
+  },
+  {
+   "op": "settings",
+   "detail": 0.07,
+   "groupDetail": {
+    "eyes": 0.025
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "body",
+   "kind": "loft",
+   "from": [
+    0,
+    2.35,
+    -5.9
+   ],
+   "to": [
+    0,
+    2.35,
+    7.5
+   ],
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "sections": [
+    [
+     0,
+     0.3,
+     0.4,
+     2,
+     0,
+     0
+    ],
+    [
+     0.12687,
+     0.85,
+     0.95,
+     2,
+     0,
+     0
+    ],
+    [
+     0.32836,
+     1.6,
+     1.7,
+     2,
+     0,
+     0
+    ],
+    [
+     0.55224,
+     1.95,
+     1.95,
+     2,
+     0,
+     0
+    ],
+    [
+     0.76119,
+     1.85,
+     1.8,
+     2,
+     0,
+     0
+    ],
+    [
+     0.91791,
+     1.35,
+     1.3,
+     2,
+     0,
+     0.05
+    ],
+    [
+     0.98507,
+     0.6,
+     0.6,
+     2,
+     0,
+     0.05
+    ],
+    [
+     1,
+     0.15,
+     0.2,
+     2,
+     0,
+     0
+    ]
+   ],
+   "bones": [
+    "spine_1",
+    "spine_2",
+    "spine_3",
+    "spine_4",
+    "head"
+   ],
+   "color": "#3e5874",
+   "material": "skin",
+   "blend": 0.3
+  },
+  {
+   "op": "add_shape",
+   "id": "chin",
+   "kind": "ellipsoid",
+   "bone": "jaw",
+   "center": [
+    0,
+    1.3,
+    5
+   ],
+   "radii": [
+    1.55,
+    0.8,
+    2.4
+   ],
+   "color": "#c9d5df",
+   "material": "skin",
+   "blend": 0.4
+  },
+  {
+   "op": "add_shape",
+   "id": "throat",
+   "kind": "ellipsoid",
+   "bone": "jaw",
+   "mode": "paint",
+   "color": "#c9d5df",
+   "center": [
+    0,
+    0.75,
+    3.8
+   ],
+   "radii": [
+    1.75,
+    0.75,
+    3.6
+   ],
+   "blend": 0.15
+  },
+  {
+   "op": "add_shape",
+   "id": "groove0",
+   "kind": "ellipsoid",
+   "bone": "jaw",
+   "mode": "paint",
+   "color": "#8197aa",
+   "center": [
+    -1.05,
+    0.4500000000000002,
+    4.2
+   ],
+   "radii": [
+    0.045,
+    0.5,
+    2.6
+   ],
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "groove1",
+   "kind": "ellipsoid",
+   "bone": "jaw",
+   "mode": "paint",
+   "color": "#8197aa",
+   "center": [
+    -0.7,
+    0.4500000000000002,
+    4.2
+   ],
+   "radii": [
+    0.045,
+    0.5,
+    2.6
+   ],
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "groove2",
+   "kind": "ellipsoid",
+   "bone": "jaw",
+   "mode": "paint",
+   "color": "#8197aa",
+   "center": [
+    -0.35,
+    0.4500000000000002,
+    4.2
+   ],
+   "radii": [
+    0.045,
+    0.5,
+    2.6
+   ],
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "groove3",
+   "kind": "ellipsoid",
+   "bone": "jaw",
+   "mode": "paint",
+   "color": "#8197aa",
+   "center": [
+    0,
+    0.4500000000000002,
+    4.2
+   ],
+   "radii": [
+    0.045,
+    0.5,
+    2.6
+   ],
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "groove4",
+   "kind": "ellipsoid",
+   "bone": "jaw",
+   "mode": "paint",
+   "color": "#8197aa",
+   "center": [
+    0.35,
+    0.4500000000000002,
+    4.2
+   ],
+   "radii": [
+    0.045,
+    0.5,
+    2.6
+   ],
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "groove5",
+   "kind": "ellipsoid",
+   "bone": "jaw",
+   "mode": "paint",
+   "color": "#8197aa",
+   "center": [
+    0.7,
+    0.4500000000000002,
+    4.2
+   ],
+   "radii": [
+    0.045,
+    0.5,
+    2.6
+   ],
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "groove6",
+   "kind": "ellipsoid",
+   "bone": "jaw",
+   "mode": "paint",
+   "color": "#8197aa",
+   "center": [
+    1.05,
+    0.4500000000000002,
+    4.2
+   ],
+   "radii": [
+    0.045,
+    0.5,
+    2.6
+   ],
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "mouth",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#1d2733",
+   "center": [
+    0,
+    1.8,
+    5
+   ],
+   "radii": [
+    2.6,
+    0.075,
+    2.75
+   ],
+   "rotation": [
+    -7,
+    0,
+    0
+   ],
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "eye.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": [
+    1.77882,
+    2.0500000000000003,
+    3.9
+   ],
+   "radius": 0.17,
+   "color": "#0b0c0e",
+   "material": "gloss",
+   "group": "eyes",
+   "blend": 0.02,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "glint.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": [
+    1.89882,
+    2.1100000000000003,
+    3.98
+   ],
+   "radius": 0.05,
+   "color": "#ffffff",
+   "material": "gloss",
+   "group": "eyes",
+   "blend": 0.01,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "blowhole.L",
+   "kind": "ellipsoid",
+   "bone": "spout",
+   "mode": "paint",
+   "color": "#1d2733",
+   "center": [
+    0.12,
+    4.08,
+    4.62
+   ],
+   "radii": [
+    0.07,
+    0.1,
+    0.22
+   ],
+   "blend": 0.02,
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "flipper.L",
+   "kind": "hull",
+   "bone": "fin_pectoral.L",
+   "points": [
+    [
+     1.6,
+     1.55,
+     3.4
+    ],
+    [
+     1.55,
+     1.4000000000000001,
+     2.7
+    ],
+    [
+     4,
+     0.3500000000000001,
+     1.45
+    ],
+    [
+     3.7,
+     0.55,
+     1.9
+    ]
+   ],
+   "radius": 0.13,
+   "segments": 8,
+   "color": "#3e5874",
+   "material": "skin",
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "dorsal",
+   "kind": "hull",
+   "bone": "fin_dorsal",
+   "points": [
+    [
+     0,
+     3.6,
+     -1.6
+    ],
+    [
+     0,
+     3.55,
+     -2.9
+    ],
+    [
+     0,
+     4.2,
+     -2.95
+    ]
+   ],
+   "radius": 0.09,
+   "segments": 6,
+   "color": "#3e5874",
+   "material": "skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "fluke.L",
+   "kind": "hull",
+   "bone": "tailfin",
+   "points": [
+    [
+     0,
+     2.35,
+     -5.5
+    ],
+    [
+     0.5,
+     2.35,
+     -5.65
+    ],
+    [
+     2.7,
+     2.35,
+     -6.85
+    ],
+    [
+     2.5,
+     2.35,
+     -7.3
+    ],
+    [
+     0.9,
+     2.35,
+     -6.9
+    ],
+    [
+     0,
+     2.35,
+     -6.6
+    ]
+   ],
+   "radius": 0.14,
+   "segments": 8,
+   "color": "#3e5874",
+   "material": "skin",
+   "mirror": true
+  },
+  {
+   "op": "add_clip",
+   "name": "swim",
+   "duration": 4,
+   "interp": "smooth",
+   "keys": {
+    "head": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.5,
+      [
+       -1.41421,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       -2,
+       0,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       -1.41421,
+       0,
+       0
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      2.5,
+      [
+       1.41421,
+       0,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       2,
+       0,
+       0
+      ]
+     ],
+     [
+      3.5,
+      [
+       1.41421,
+       0,
+       0
+      ]
+     ],
+     [
+      4,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "spine_1": [
+     [
+      0,
+      [
+       -1.12928,
+       0,
+       0
+      ]
+     ],
+     [
+      0.5,
+      [
+       0.36868,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       1.65067,
+       0,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       1.96573,
+       0,
+       0
+      ]
+     ],
+     [
+      2,
+      [
+       1.12928,
+       0,
+       0
+      ]
+     ],
+     [
+      2.5,
+      [
+       -0.36868,
+       0,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       -1.65067,
+       0,
+       0
+      ]
+     ],
+     [
+      3.5,
+      [
+       -1.96573,
+       0,
+       0
+      ]
+     ],
+     [
+      4,
+      [
+       -1.12928,
+       0,
+       0
+      ]
+     ]
+    ],
+    "spine_2": [
+     [
+      0,
+      [
+       -3.72816,
+       0,
+       0
+      ]
+     ],
+     [
+      0.5,
+      [
+       -1.6113,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       1.44943,
+       0,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       3.66111,
+       0,
+       0
+      ]
+     ],
+     [
+      2,
+      [
+       3.72816,
+       0,
+       0
+      ]
+     ],
+     [
+      2.5,
+      [
+       1.6113,
+       0,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       -1.44943,
+       0,
+       0
+      ]
+     ],
+     [
+      3.5,
+      [
+       -3.66111,
+       0,
+       0
+      ]
+     ],
+     [
+      4,
+      [
+       -3.72816,
+       0,
+       0
+      ]
+     ]
+    ],
+    "spine_3": [
+     [
+      0,
+      [
+       -6.81693,
+       0,
+       0
+      ]
+     ],
+     [
+      0.5,
+      [
+       -5.94489,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       -1.59041,
+       0,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       3.69571,
+       0,
+       0
+      ]
+     ],
+     [
+      2,
+      [
+       6.81693,
+       0,
+       0
+      ]
+     ],
+     [
+      2.5,
+      [
+       5.94489,
+       0,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       1.59041,
+       0,
+       0
+      ]
+     ],
+     [
+      3.5,
+      [
+       -3.69571,
+       0,
+       0
+      ]
+     ],
+     [
+      4,
+      [
+       -6.81693,
+       0,
+       0
+      ]
+     ]
+    ],
+    "spine_4": [
+     [
+      0,
+      [
+       -6.75463,
+       0,
+       0
+      ]
+     ],
+     [
+      0.5,
+      [
+       -9.99041,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       -7.37394,
+       0,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       -0.43792,
+       0,
+       0
+      ]
+     ],
+     [
+      2,
+      [
+       6.75463,
+       0,
+       0
+      ]
+     ],
+     [
+      2.5,
+      [
+       9.99041,
+       0,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       7.37394,
+       0,
+       0
+      ]
+     ],
+     [
+      3.5,
+      [
+       0.43792,
+       0,
+       0
+      ]
+     ],
+     [
+      4,
+      [
+       -6.75463,
+       0,
+       0
+      ]
+     ]
+    ],
+    "tailfin": [
+     [
+      0,
+      [
+       -2.25792,
+       0,
+       0
+      ]
+     ],
+     [
+      0.5,
+      [
+       -12.79708,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       -15.83988,
+       0,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       -9.6039,
+       0,
+       0
+      ]
+     ],
+     [
+      2,
+      [
+       2.25792,
+       0,
+       0
+      ]
+     ],
+     [
+      2.5,
+      [
+       12.79708,
+       0,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       15.83988,
+       0,
+       0
+      ]
+     ],
+     [
+      3.5,
+      [
+       9.6039,
+       0,
+       0
+      ]
+     ],
+     [
+      4,
+      [
+       -2.25792,
+       0,
+       0
+      ]
+     ]
+    ],
+    "fin_pectoral.L": [
+     [
+      0,
+      [
+       0,
+       0,
+       6.73177
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       4.32242
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       -6.73177
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       -4.32242
+      ]
+     ],
+     [
+      4,
+      [
+       0,
+       0,
+       6.73177
+      ]
+     ]
+    ],
+    "fin_pectoral.R": [
+     [
+      0,
+      [
+       0,
+       0,
+       -6.73177
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       -4.32242
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       6.73177
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       4.32242
+      ]
+     ],
+     [
+      4,
+      [
+       0,
+       0,
+       -6.73177
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

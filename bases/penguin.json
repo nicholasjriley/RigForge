@@ -1,0 +1,899 @@
+{
+ "type": "penguin",
+ "aliases": [
+  "emperor_penguin",
+  "king_penguin"
+ ],
+ "description": "an emperor-style penguin (0.7 m): upright black egg body with a white front, white cheek patches, yellow throat, short beak, flat flippers (wing_1..3), wide orange feet; clips idle and waddle",
+ "next": "make it act: gestures (footprints, look_around, blink, shake_off, hop, head_tilt), e.g. {op:'gesture', kind:'footprints', into:'waddle'} or {op:'gesture', kind:'shake_off'}; flippers are wing_1..3.L/.R. render to see it.",
+ "height": 0.7,
+ "saved": "2026-11-26T17:43:09.015Z",
+ "from": "tools/bases/wild.mjs",
+ "ops": [
+  {
+   "op": "new_skeleton",
+   "template": "bird",
+   "params": {
+    "height": 0.7,
+    "wingSpan": 0.9,
+    "neckBones": 2,
+    "legLength": 0.5,
+    "tailBones": 1
+   }
+  },
+  {
+   "op": "move_joint",
+   "bone": "hips",
+   "end": "head",
+   "to": [
+    0,
+    0.17,
+    -0.02
+   ]
+  },
+  {
+   "op": "move_joint",
+   "bone": "hips",
+   "end": "tail",
+   "to": [
+    0,
+    0.32,
+    -0.01
+   ]
+  },
+  {
+   "op": "move_joint",
+   "bone": "chest",
+   "end": "tail",
+   "to": [
+    0,
+    0.47,
+    0
+   ]
+  },
+  {
+   "op": "move_joint",
+   "bone": "neck_1",
+   "end": "tail",
+   "to": [
+    0,
+    0.51,
+    0.005
+   ]
+  },
+  {
+   "op": "move_joint",
+   "bone": "neck_2",
+   "end": "tail",
+   "to": [
+    0,
+    0.55,
+    0.01
+   ]
+  },
+  {
+   "op": "move_joint",
+   "bone": "head",
+   "end": "tail",
+   "to": [
+    0,
+    0.6,
+    0.1
+   ]
+  },
+  {
+   "op": "move_joint",
+   "bone": "jaw",
+   "end": "head",
+   "to": [
+    0,
+    0.565,
+    0.09
+   ]
+  },
+  {
+   "op": "move_joint",
+   "bone": "jaw",
+   "end": "tail",
+   "to": [
+    0,
+    0.56,
+    0.2
+   ]
+  },
+  {
+   "op": "move_joint",
+   "bone": "wing_1.L",
+   "end": "head",
+   "to": [
+    0.12,
+    0.45,
+    0
+   ],
+   "mirror": true
+  },
+  {
+   "op": "move_joint",
+   "bone": "wing_1.L",
+   "end": "tail",
+   "to": [
+    0.155,
+    0.37,
+    0
+   ],
+   "mirror": true
+  },
+  {
+   "op": "move_joint",
+   "bone": "wing_2.L",
+   "end": "tail",
+   "to": [
+    0.18,
+    0.29,
+    0
+   ],
+   "mirror": true
+  },
+  {
+   "op": "move_joint",
+   "bone": "wing_3.L",
+   "end": "tail",
+   "to": [
+    0.195,
+    0.22,
+    0
+   ],
+   "mirror": true
+  },
+  {
+   "op": "move_joint",
+   "bone": "upperLeg.L",
+   "end": "head",
+   "to": [
+    0.065,
+    0.16,
+    0
+   ],
+   "mirror": true
+  },
+  {
+   "op": "move_joint",
+   "bone": "upperLeg.L",
+   "end": "tail",
+   "to": [
+    0.07,
+    0.1,
+    0.02
+   ],
+   "mirror": true
+  },
+  {
+   "op": "move_joint",
+   "bone": "lowerLeg.L",
+   "end": "tail",
+   "to": [
+    0.07,
+    0.045,
+    0
+   ],
+   "mirror": true
+  },
+  {
+   "op": "move_joint",
+   "bone": "foot.L",
+   "end": "tail",
+   "to": [
+    0.07,
+    0.012,
+    0.02
+   ],
+   "mirror": true
+  },
+  {
+   "op": "move_joint",
+   "bone": "toes.L",
+   "end": "tail",
+   "to": [
+    0.075,
+    0.008,
+    0.09
+   ],
+   "mirror": true
+  },
+  {
+   "op": "move_joint",
+   "bone": "tail_1",
+   "end": "head",
+   "to": [
+    0,
+    0.17,
+    -0.12
+   ]
+  },
+  {
+   "op": "move_joint",
+   "bone": "tail_1",
+   "end": "tail",
+   "to": [
+    0,
+    0.08,
+    -0.2
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "belly",
+   "kind": "ellipsoid",
+   "bone": "hips",
+   "center": {
+    "at": "hips.mid",
+    "offset": [
+     0,
+     0.02,
+     0
+    ]
+   },
+   "radii": [
+    0.17,
+    0.19,
+    0.155
+   ],
+   "color": "#1c1f27",
+   "material": "gloss",
+   "rough": 0.45,
+   "blend": 0.08
+  },
+  {
+   "op": "add_shape",
+   "id": "chest",
+   "kind": "ellipsoid",
+   "bone": "chest",
+   "center": "chest.mid",
+   "radii": [
+    0.135,
+    0.15,
+    0.125
+   ],
+   "color": "#1c1f27",
+   "material": "gloss",
+   "rough": 0.45,
+   "blend": 0.08
+  },
+  {
+   "op": "add_shape",
+   "id": "head",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "center": {
+    "at": "head.head",
+    "offset": [
+     0,
+     0.035,
+     0.015
+    ]
+   },
+   "radii": [
+    0.1,
+    0.095,
+    0.1
+   ],
+   "color": "#1c1f27",
+   "material": "gloss",
+   "rough": 0.45,
+   "blend": 0.05
+  },
+  {
+   "op": "add_shape",
+   "id": "neck",
+   "kind": "capsule",
+   "bone": "neck_1",
+   "from": "neck_1.head",
+   "to": "neck_2.tail",
+   "radius": 0.1,
+   "color": "#1c1f27",
+   "material": "gloss",
+   "rough": 0.45,
+   "blend": 0.05
+  },
+  {
+   "op": "add_shape",
+   "id": "front",
+   "kind": "ellipsoid",
+   "bone": "hips",
+   "mode": "paint",
+   "color": "#f4f3ee",
+   "center": {
+    "at": "hips.mid",
+    "offset": [
+     0,
+     0.03,
+     0.1
+    ]
+   },
+   "radii": [
+    0.13,
+    0.25,
+    0.1
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "frontup",
+   "kind": "ellipsoid",
+   "bone": "chest",
+   "mode": "paint",
+   "color": "#f4f3ee",
+   "center": {
+    "at": "chest.mid",
+    "offset": [
+     0,
+     0.02,
+     0.09
+    ]
+   },
+   "radii": [
+    0.09,
+    0.14,
+    0.08
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "throat",
+   "kind": "ellipsoid",
+   "bone": "neck_2",
+   "mode": "paint",
+   "color": "#f6c443",
+   "center": {
+    "at": "neck_2.head",
+    "offset": [
+     0,
+     -0.02,
+     0.09
+    ]
+   },
+   "radii": [
+    0.06,
+    0.035,
+    0.04
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "cheek.L",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#f6c443",
+   "center": {
+    "at": "head.head",
+    "offset": [
+     0.09,
+     0.015,
+     0
+    ]
+   },
+   "radii": [
+    0.04,
+    0.05,
+    0.045
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "eyering.L",
+   "kind": "sphere",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#f4f3ee",
+   "center": {
+    "at": "head.head",
+    "offset": [
+     0.066,
+     0.059,
+     0.087
+    ]
+   },
+   "radius": 0.022,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "eye.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": {
+    "at": "head.head",
+    "offset": [
+     0.066,
+     0.059,
+     0.087
+    ]
+   },
+   "radius": 0.015,
+   "color": "#0c0d10",
+   "material": "gloss",
+   "group": "eyes",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "beak",
+   "kind": "cone",
+   "bone": "head",
+   "from": {
+    "at": "head.head",
+    "offset": [
+     0,
+     0.03,
+     0.08
+    ]
+   },
+   "to": {
+    "at": "head.head",
+    "offset": [
+     0,
+     0.012,
+     0.2
+    ]
+   },
+   "radius": 0.028,
+   "tipRadius": 0.006,
+   "color": "#1c1f27",
+   "material": "gloss",
+   "blend": 0.015
+  },
+  {
+   "op": "add_shape",
+   "id": "lowerbeak",
+   "kind": "cone",
+   "bone": "jaw",
+   "from": "jaw.head",
+   "to": "jaw.tail",
+   "radius": 0.024,
+   "tipRadius": 0.005,
+   "color": "#f08a24",
+   "material": "gloss",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "tail",
+   "kind": "cone",
+   "bone": "tail_1",
+   "from": "tail_1.head",
+   "to": "tail_1.tail",
+   "radius": 0.05,
+   "tipRadius": 0.012,
+   "color": "#1c1f27",
+   "material": "gloss",
+   "blend": 0.04
+  },
+  {
+   "op": "add_shape",
+   "id": "leg.L",
+   "kind": "capsule",
+   "bone": "upperLeg.L",
+   "from": "upperLeg.L.head",
+   "to": "lowerLeg.L.tail",
+   "radius": [
+    0.035,
+    0.022
+   ],
+   "color": "#1c1f27",
+   "material": "gloss",
+   "blend": 0.03,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "shin.L",
+   "kind": "capsule",
+   "bone": "lowerLeg.L",
+   "from": "lowerLeg.L.head",
+   "to": {
+    "at": "foot.L.tail",
+    "offset": [
+     0,
+     0.01,
+     0
+    ]
+   },
+   "radius": [
+    0.02,
+    0.018
+   ],
+   "color": "#f08a24",
+   "material": "rubber",
+   "blend": 0.01,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "foot.L",
+   "kind": "ellipsoid",
+   "bone": "toes.L",
+   "center": {
+    "at": "toes.L.mid",
+    "offset": [
+     0,
+     0.008,
+     0
+    ]
+   },
+   "radii": [
+    0.045,
+    0.016,
+    0.06
+   ],
+   "color": "#f08a24",
+   "material": "rubber",
+   "blend": 0.012,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "wing_1.L",
+   "kind": "ellipsoid",
+   "bone": "wing_1.L",
+   "center": "wing_1.L.mid",
+   "radii": [
+    0.024,
+    0.06,
+    0.05
+   ],
+   "rotation": [
+    0,
+    0,
+    17
+   ],
+   "color": "#1c1f27",
+   "material": "gloss",
+   "rough": 0.45,
+   "blend": 0.025,
+   "group": "flippers",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "wing_2.L",
+   "kind": "ellipsoid",
+   "bone": "wing_2.L",
+   "center": "wing_2.L.mid",
+   "radii": [
+    0.022,
+    0.055,
+    0.045
+   ],
+   "rotation": [
+    0,
+    0,
+    17
+   ],
+   "color": "#1c1f27",
+   "material": "gloss",
+   "rough": 0.45,
+   "blend": 0.025,
+   "group": "flippers",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "wing_3.L",
+   "kind": "ellipsoid",
+   "bone": "wing_3.L",
+   "center": "wing_3.L.mid",
+   "radii": [
+    0.018,
+    0.045,
+    0.032
+   ],
+   "rotation": [
+    0,
+    0,
+    17
+   ],
+   "color": "#1c1f27",
+   "material": "gloss",
+   "rough": 0.45,
+   "blend": 0.025,
+   "group": "flippers",
+   "mirror": true
+  },
+  {
+   "op": "procedural_clip",
+   "kind": "idle"
+  },
+  {
+   "op": "add_clip",
+   "name": "waddle",
+   "duration": 0.8,
+   "interp": "smooth",
+   "keys": {
+    "hips": [
+     [
+      0,
+      [
+       0,
+       0,
+       9
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       0,
+       -9
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       0,
+       9
+      ]
+     ]
+    ],
+    "chest": [
+     [
+      0,
+      [
+       0,
+       0,
+       -3
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       0,
+       3
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       0,
+       -3
+      ]
+     ]
+    ],
+    "head": [
+     [
+      0,
+      [
+       0,
+       0,
+       -4
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       0,
+       4
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       0,
+       -4
+      ]
+     ]
+    ],
+    "upperLeg.L": [
+     [
+      0,
+      [
+       -22,
+       0,
+       0
+      ]
+     ],
+     [
+      0.2,
+      [
+       -10,
+       0,
+       0
+      ]
+     ],
+     [
+      0.4,
+      [
+       12,
+       0,
+       0
+      ]
+     ],
+     [
+      0.6,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.8,
+      [
+       -22,
+       0,
+       0
+      ]
+     ]
+    ],
+    "upperLeg.R": [
+     [
+      0,
+      [
+       12,
+       0,
+       0
+      ]
+     ],
+     [
+      0.2,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.4,
+      [
+       -22,
+       0,
+       0
+      ]
+     ],
+     [
+      0.6,
+      [
+       -10,
+       0,
+       0
+      ]
+     ],
+     [
+      0.8,
+      [
+       12,
+       0,
+       0
+      ]
+     ]
+    ],
+    "wing_1.L": [
+     [
+      0,
+      [
+       0,
+       0,
+       22
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       0,
+       8
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       0,
+       22
+      ]
+     ]
+    ],
+    "wing_1.R": [
+     [
+      0,
+      [
+       0,
+       0,
+       -8
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       0,
+       -22
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       0,
+       -8
+      ]
+     ]
+    ],
+    "tail_1": [
+     [
+      0,
+      [
+       0,
+       0,
+       -10
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       0,
+       10
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       0,
+       -10
+      ]
+     ]
+    ]
+   },
+   "root": [
+    [
+     0,
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     0.2,
+     [
+      0,
+      0.018,
+      0
+     ]
+    ],
+    [
+     0.4,
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     0.6,
+     [
+      0,
+      0.018,
+      0
+     ]
+    ],
+    [
+     0.8,
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   ]
+  }
+ ]
+}

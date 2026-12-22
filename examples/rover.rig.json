@@ -1,0 +1,9031 @@
+{
+ "format": "rig-forge/1",
+ "name": "rover",
+ "ops": [
+  {
+   "op": "add_material",
+   "name": "rv_armour",
+   "base": "paint",
+   "rough": 0.62,
+   "metal": 0.05
+  },
+  {
+   "op": "add_material",
+   "name": "rv_graphite",
+   "base": "paint",
+   "rough": 0.55,
+   "metal": 0.25
+  },
+  {
+   "op": "add_material",
+   "name": "rv_gunmetal",
+   "base": "steel",
+   "rough": 0.48,
+   "metal": 0.75
+  },
+  {
+   "op": "add_material",
+   "name": "rv_steel",
+   "base": "brushed",
+   "rough": 0.35,
+   "metal": 0.9
+  },
+  {
+   "op": "add_material",
+   "name": "rv_signal",
+   "base": "paint",
+   "rough": 0.5,
+   "metal": 0.05
+  },
+  {
+   "op": "add_material",
+   "name": "rv_rubber",
+   "base": "rubber",
+   "rough": 0.92,
+   "metal": 0
+  },
+  {
+   "op": "add_material",
+   "name": "rv_glow",
+   "base": "glow",
+   "emissive": "#3fe0ff",
+   "glow": 2.2
+  },
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "body",
+   "parent": "root",
+   "head": [
+    0,
+    1,
+    0
+   ],
+   "tail": [
+    0,
+    1,
+    0.5
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "rocker.L",
+   "parent": "body",
+   "head": [
+    0.86,
+    0.98,
+    0.35
+   ],
+   "tail": [
+    0.86,
+    0.98,
+    0.75
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "bogie.L",
+   "parent": "rocker.L",
+   "head": [
+    0.86,
+    0.97,
+    -0.72
+   ],
+   "tail": [
+    0.86,
+    0.97,
+    -1.12
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "steer_f.L",
+   "parent": "rocker.L",
+   "head": [
+    0.89,
+    1,
+    1.55
+   ],
+   "tail": [
+    0.89,
+    0.7,
+    1.55
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_f.L",
+   "parent": "steer_f.L",
+   "head": [
+    1.12,
+    0.38,
+    1.55
+   ],
+   "tail": [
+    1.32,
+    0.38,
+    1.55
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "steer_r.L",
+   "parent": "bogie.L",
+   "head": [
+    0.89,
+    0.97,
+    -1.45
+   ],
+   "tail": [
+    0.89,
+    0.67,
+    -1.45
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_r.L",
+   "parent": "steer_r.L",
+   "head": [
+    1.12,
+    0.38,
+    -1.45
+   ],
+   "tail": [
+    1.32,
+    0.38,
+    -1.45
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_m.L",
+   "parent": "bogie.L",
+   "head": [
+    1.12,
+    0.38,
+    0
+   ],
+   "tail": [
+    1.32,
+    0.38,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "rocker.R",
+   "parent": "body",
+   "head": [
+    -0.86,
+    0.98,
+    0.35
+   ],
+   "tail": [
+    -0.86,
+    0.98,
+    0.75
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "bogie.R",
+   "parent": "rocker.R",
+   "head": [
+    -0.86,
+    0.97,
+    -0.72
+   ],
+   "tail": [
+    -0.86,
+    0.97,
+    -1.12
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "steer_f.R",
+   "parent": "rocker.R",
+   "head": [
+    -0.89,
+    1,
+    1.55
+   ],
+   "tail": [
+    -0.89,
+    0.7,
+    1.55
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_f.R",
+   "parent": "steer_f.R",
+   "head": [
+    -1.12,
+    0.38,
+    1.55
+   ],
+   "tail": [
+    -1.32,
+    0.38,
+    1.55
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "steer_r.R",
+   "parent": "bogie.R",
+   "head": [
+    -0.89,
+    0.97,
+    -1.45
+   ],
+   "tail": [
+    -0.89,
+    0.67,
+    -1.45
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_r.R",
+   "parent": "steer_r.R",
+   "head": [
+    -1.12,
+    0.38,
+    -1.45
+   ],
+   "tail": [
+    -1.32,
+    0.38,
+    -1.45
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "wheel_m.R",
+   "parent": "bogie.R",
+   "head": [
+    -1.12,
+    0.38,
+    0
+   ],
+   "tail": [
+    -1.32,
+    0.38,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "mast",
+   "parent": "body",
+   "head": [
+    0,
+    1.66,
+    -1.55
+   ],
+   "tail": [
+    0,
+    1.66,
+    -0.45
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "mast_ext",
+   "parent": "mast",
+   "head": [
+    0,
+    1.66,
+    -0.65
+   ],
+   "tail": [
+    0,
+    1.66,
+    -0.15
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "mast_head",
+   "parent": "mast_ext",
+   "head": [
+    0,
+    1.66,
+    -0.15
+   ],
+   "tail": [
+    0,
+    1.66,
+    0.05
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "ramp",
+   "parent": "body",
+   "head": [
+    0,
+    0.74,
+    -2
+   ],
+   "tail": [
+    0,
+    1.54,
+    -2
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "nose_hatch",
+   "parent": "body",
+   "head": [
+    0.22,
+    1.421,
+    1.12
+   ],
+   "tail": [
+    -0.22,
+    1.421,
+    1.12
+   ]
+  },
+  {
+   "op": "set_joint",
+   "bone": "root",
+   "type": "fixed"
+  },
+  {
+   "op": "set_joint",
+   "bone": "rocker.L",
+   "type": "hinge",
+   "axis": "x",
+   "min": -10,
+   "max": 10
+  },
+  {
+   "op": "set_joint",
+   "bone": "bogie.L",
+   "type": "hinge",
+   "axis": "x",
+   "min": -6,
+   "max": 6
+  },
+  {
+   "op": "set_joint",
+   "bone": "steer_f.L",
+   "type": "hinge",
+   "axis": "y",
+   "min": -25,
+   "max": 25
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_f.L",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "set_joint",
+   "bone": "steer_r.L",
+   "type": "hinge",
+   "axis": "y",
+   "min": -25,
+   "max": 25
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_r.L",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_m.L",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "set_joint",
+   "bone": "rocker.R",
+   "type": "hinge",
+   "axis": "x",
+   "min": -10,
+   "max": 10
+  },
+  {
+   "op": "set_joint",
+   "bone": "bogie.R",
+   "type": "hinge",
+   "axis": "x",
+   "min": -6,
+   "max": 6
+  },
+  {
+   "op": "set_joint",
+   "bone": "steer_f.R",
+   "type": "hinge",
+   "axis": "y",
+   "min": -25,
+   "max": 25
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_f.R",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "set_joint",
+   "bone": "steer_r.R",
+   "type": "hinge",
+   "axis": "y",
+   "min": -25,
+   "max": 25
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_r.R",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "set_joint",
+   "bone": "wheel_m.R",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "set_joint",
+   "bone": "mast",
+   "type": "hinge",
+   "axis": "x",
+   "min": -90,
+   "max": 0
+  },
+  {
+   "op": "set_joint",
+   "bone": "mast_ext",
+   "type": "slide",
+   "axis": "roll",
+   "min": 0,
+   "max": 0.75
+  },
+  {
+   "op": "set_joint",
+   "bone": "mast_head",
+   "type": "hinge",
+   "axis": "roll"
+  },
+  {
+   "op": "set_joint",
+   "bone": "ramp",
+   "type": "hinge",
+   "axis": "x",
+   "min": -151,
+   "max": 0
+  },
+  {
+   "op": "set_joint",
+   "bone": "nose_hatch",
+   "type": "hinge",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "min": 0,
+   "max": 80
+  },
+  {
+   "op": "add_solid",
+   "name": "body",
+   "kind": "hull",
+   "points": [
+    [
+     0.78,
+     1.32,
+     1.8
+    ],
+    [
+     -0.78,
+     1.32,
+     1.8
+    ],
+    [
+     0.78,
+     1.32,
+     -2
+    ],
+    [
+     -0.78,
+     1.32,
+     -2
+    ],
+    [
+     0.78,
+     0.84,
+     2.15
+    ],
+    [
+     -0.78,
+     0.84,
+     2.15
+    ],
+    [
+     0.78,
+     0.72,
+     1.85
+    ],
+    [
+     -0.78,
+     0.72,
+     1.85
+    ],
+    [
+     0.78,
+     0.72,
+     -2
+    ],
+    [
+     -0.78,
+     0.72,
+     -2
+    ],
+    [
+     0.6708,
+     1.4,
+     1.6
+    ],
+    [
+     -0.6708,
+     1.4,
+     1.6
+    ],
+    [
+     0.6708,
+     1.4,
+     -1.9
+    ],
+    [
+     -0.6708,
+     1.4,
+     -1.9
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "deck",
+   "kind": "box",
+   "center": [
+    0,
+    1.415,
+    -0.2
+   ],
+   "size": [
+    1.2,
+    0.04,
+    2.6
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite",
+   "chamfer": 0.01
+  },
+  {
+   "op": "add_solid",
+   "name": "belly",
+   "kind": "box",
+   "center": [
+    0,
+    0.69,
+    0
+   ],
+   "size": [
+    1.2,
+    0.08,
+    3.6
+   ],
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal",
+   "chamfer": 0.015
+  },
+  {
+   "op": "add_solid",
+   "name": "vent_frame",
+   "kind": "hull",
+   "points": [
+    [
+     0.12,
+     1.431,
+     0.13
+    ],
+    [
+     0.12,
+     1.431,
+     0.97
+    ],
+    [
+     0.52,
+     1.431,
+     0.97
+    ],
+    [
+     0.52,
+     1.431,
+     0.13
+    ],
+    [
+     0.13,
+     1.441,
+     0.14
+    ],
+    [
+     0.13,
+     1.441,
+     0.96
+    ],
+    [
+     0.51,
+     1.441,
+     0.96
+    ],
+    [
+     0.51,
+     1.441,
+     0.14
+    ]
+   ],
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "vent_slats",
+   "kind": "hull",
+   "points": [
+    [
+     0.14,
+     1.439,
+     0.17286
+    ],
+    [
+     0.14,
+     1.439,
+     0.18086
+    ],
+    [
+     0.5,
+     1.439,
+     0.17286
+    ],
+    [
+     0.5,
+     1.439,
+     0.18086
+    ],
+    [
+     0.14,
+     1.455,
+     0.24143
+    ],
+    [
+     0.14,
+     1.455,
+     0.24943
+    ],
+    [
+     0.5,
+     1.455,
+     0.24143
+    ],
+    [
+     0.5,
+     1.455,
+     0.24943
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite",
+   "pattern": {
+    "count": 7,
+    "step": [
+     0,
+     0,
+     0.11429
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "vent2_frame",
+   "kind": "hull",
+   "points": [
+    [
+     -0.52,
+     1.431,
+     0.13
+    ],
+    [
+     -0.52,
+     1.431,
+     0.97
+    ],
+    [
+     -0.12,
+     1.431,
+     0.97
+    ],
+    [
+     -0.12,
+     1.431,
+     0.13
+    ],
+    [
+     -0.51,
+     1.441,
+     0.14
+    ],
+    [
+     -0.51,
+     1.441,
+     0.96
+    ],
+    [
+     -0.13,
+     1.441,
+     0.96
+    ],
+    [
+     -0.13,
+     1.441,
+     0.14
+    ]
+   ],
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "vent2_slats",
+   "kind": "hull",
+   "points": [
+    [
+     -0.5,
+     1.439,
+     0.17286
+    ],
+    [
+     -0.5,
+     1.439,
+     0.18086
+    ],
+    [
+     -0.14,
+     1.439,
+     0.17286
+    ],
+    [
+     -0.14,
+     1.439,
+     0.18086
+    ],
+    [
+     -0.5,
+     1.455,
+     0.24143
+    ],
+    [
+     -0.5,
+     1.455,
+     0.24943
+    ],
+    [
+     -0.14,
+     1.455,
+     0.24143
+    ],
+    [
+     -0.14,
+     1.455,
+     0.24943
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite",
+   "pattern": {
+    "count": 7,
+    "step": [
+     0,
+     0,
+     0.11429
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_band",
+   "kind": "hull",
+   "points": [
+    [
+     0.7176,
+     0.98164,
+     2.04177
+    ],
+    [
+     -0.7176,
+     0.98164,
+     2.04177
+    ],
+    [
+     -0.7176,
+     1.05844,
+     1.98577
+    ],
+    [
+     0.7176,
+     1.05844,
+     1.98577
+    ],
+    [
+     0.66019,
+     0.99886,
+     2.05892
+    ],
+    [
+     -0.66019,
+     0.99886,
+     2.05892
+    ],
+    [
+     -0.66019,
+     1.06951,
+     2.0074
+    ],
+    [
+     0.66019,
+     1.06951,
+     2.0074
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_hazard",
+   "kind": "hull",
+   "points": [
+    [
+     -0.5,
+     0.99202,
+     2.06019
+    ],
+    [
+     -0.41667,
+     0.99202,
+     2.06019
+    ],
+    [
+     -0.45,
+     1.07282,
+     2.00128
+    ],
+    [
+     -0.36667,
+     1.07282,
+     2.00128
+    ],
+    [
+     -0.5,
+     0.99614,
+     2.06585
+    ],
+    [
+     -0.41667,
+     0.99614,
+     2.06585
+    ],
+    [
+     -0.45,
+     1.07694,
+     2.00693
+    ],
+    [
+     -0.36667,
+     1.07694,
+     2.00693
+    ]
+   ],
+   "bone": "body",
+   "color": "#e8622a",
+   "material": "rv_signal",
+   "pattern": {
+    "count": 6,
+    "step": [
+     0.16667,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "headlamp.L_housing",
+   "kind": "cylinder",
+   "from": [
+    0.4992,
+    1.18206,
+    1.89315
+   ],
+   "to": [
+    0.4992,
+    1.20917,
+    1.93032
+   ],
+   "radius": 0.06,
+   "segments": 18,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "headlamp.L_lens",
+   "kind": "cylinder",
+   "from": [
+    0.4992,
+    1.20681,
+    1.92709
+   ],
+   "to": [
+    0.4992,
+    1.2127,
+    1.93517
+   ],
+   "radius": 0.0468,
+   "segments": 18,
+   "bone": "body",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "deck_bolts.L",
+   "kind": "cylinder",
+   "from": [
+    0.56,
+    1.431,
+    -1.4
+   ],
+   "to": [
+    0.56,
+    1.449,
+    -1.4
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "pattern": {
+    "count": 10,
+    "step": [
+     0,
+     0,
+     0.25
+    ]
+   },
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_00",
+   "kind": "hull",
+   "points": [
+    [
+     0.776,
+     0.78,
+     -1.94008
+    ],
+    [
+     0.776,
+     0.78,
+     -1.21502
+    ],
+    [
+     0.776,
+     1.0075,
+     -1.21889
+    ],
+    [
+     0.776,
+     1.0075,
+     -1.94037
+    ],
+    [
+     0.794,
+     0.7891,
+     -1.91109
+    ],
+    [
+     0.794,
+     0.7891,
+     -1.24417
+    ],
+    [
+     0.794,
+     0.9984,
+     -1.2476
+    ],
+    [
+     0.794,
+     0.9984,
+     -1.9115
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_00_b_0",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.8073,
+    -1.88214
+   ],
+   "to": [
+    0.794,
+    0.8073,
+    -1.88214
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_00_b_1",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.8073,
+    -1.27346
+   ],
+   "to": [
+    0.794,
+    0.8073,
+    -1.27346
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_00_b_2",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.9802,
+    -1.88259
+   ],
+   "to": [
+    0.794,
+    0.9802,
+    -1.88259
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_00_b_3",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.9802,
+    -1.27618
+   ],
+   "to": [
+    0.794,
+    0.9802,
+    -1.27618
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_01",
+   "kind": "hull",
+   "points": [
+    [
+     0.776,
+     1.0325,
+     -1.94041
+    ],
+    [
+     0.776,
+     1.0325,
+     -1.21932
+    ],
+    [
+     0.776,
+     1.26,
+     -1.22319
+    ],
+    [
+     0.776,
+     1.26,
+     -1.9407
+    ],
+    [
+     0.794,
+     1.0416,
+     -1.91158
+    ],
+    [
+     0.794,
+     1.0416,
+     -1.24831
+    ],
+    [
+     0.794,
+     1.2509,
+     -1.25174
+    ],
+    [
+     0.794,
+     1.2509,
+     -1.91198
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_01_b_0",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.0598,
+    -1.88279
+   ],
+   "to": [
+    0.794,
+    1.0598,
+    -1.88279
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_01_b_1",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.0598,
+    -1.27743
+   ],
+   "to": [
+    0.794,
+    1.0598,
+    -1.27743
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_01_b_2",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.2327,
+    -1.88323
+   ],
+   "to": [
+    0.794,
+    1.2327,
+    -1.88323
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_01_b_3",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.2327,
+    -1.28016
+   ],
+   "to": [
+    0.794,
+    1.2327,
+    -1.28016
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_10",
+   "kind": "hull",
+   "points": [
+    [
+     0.776,
+     0.78,
+     -1.19005
+    ],
+    [
+     0.776,
+     0.78,
+     -0.465
+    ],
+    [
+     0.776,
+     1.0075,
+     -0.47256
+    ],
+    [
+     0.776,
+     1.0075,
+     -1.19405
+    ],
+    [
+     0.794,
+     0.7891,
+     -1.16122
+    ],
+    [
+     0.794,
+     0.7891,
+     -0.4943
+    ],
+    [
+     0.794,
+     0.9984,
+     -0.50113
+    ],
+    [
+     0.794,
+     0.9984,
+     -1.16502
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_10_b_0",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.8073,
+    -1.13256
+   ],
+   "to": [
+    0.794,
+    0.8073,
+    -1.13256
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_10_b_1",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.8073,
+    -0.52387
+   ],
+   "to": [
+    0.794,
+    0.8073,
+    -0.52387
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_10_b_2",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.9802,
+    -1.13581
+   ],
+   "to": [
+    0.794,
+    0.9802,
+    -1.13581
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_10_b_3",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.9802,
+    -0.52941
+   ],
+   "to": [
+    0.794,
+    0.9802,
+    -0.52941
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_11",
+   "kind": "hull",
+   "points": [
+    [
+     0.776,
+     1.0325,
+     -1.19449
+    ],
+    [
+     0.776,
+     1.0325,
+     -0.4734
+    ],
+    [
+     0.776,
+     1.26,
+     -0.48096
+    ],
+    [
+     0.776,
+     1.26,
+     -1.19848
+    ],
+    [
+     0.794,
+     1.0416,
+     -1.16581
+    ],
+    [
+     0.794,
+     1.0416,
+     -0.50254
+    ],
+    [
+     0.794,
+     1.2509,
+     -0.50937
+    ],
+    [
+     0.794,
+     1.2509,
+     -1.16961
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_11_b_0",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.0598,
+    -1.13731
+   ],
+   "to": [
+    0.794,
+    1.0598,
+    -1.13731
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_11_b_1",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.0598,
+    -0.53196
+   ],
+   "to": [
+    0.794,
+    1.0598,
+    -0.53196
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_11_b_2",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.2327,
+    -1.14056
+   ],
+   "to": [
+    0.794,
+    1.2327,
+    -1.14056
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_11_b_3",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.2327,
+    -0.53749
+   ],
+   "to": [
+    0.794,
+    1.2327,
+    -0.53749
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_20",
+   "kind": "hull",
+   "points": [
+    [
+     0.776,
+     0.78,
+     -0.44003
+    ],
+    [
+     0.776,
+     0.78,
+     0.28503
+    ],
+    [
+     0.776,
+     1.0075,
+     0.27376
+    ],
+    [
+     0.776,
+     1.0075,
+     -0.44772
+    ],
+    [
+     0.794,
+     0.7891,
+     -0.41134
+    ],
+    [
+     0.794,
+     0.7891,
+     0.25558
+    ],
+    [
+     0.794,
+     0.9984,
+     0.24535
+    ],
+    [
+     0.794,
+     0.9984,
+     -0.41855
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_20_b_0",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.8073,
+    -0.38298
+   ],
+   "to": [
+    0.794,
+    0.8073,
+    -0.38298
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_20_b_1",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.8073,
+    0.22571
+   ],
+   "to": [
+    0.794,
+    0.8073,
+    0.22571
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_20_b_2",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.9802,
+    -0.38904
+   ],
+   "to": [
+    0.794,
+    0.9802,
+    -0.38904
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_20_b_3",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.9802,
+    0.21736
+   ],
+   "to": [
+    0.794,
+    0.9802,
+    0.21736
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_21",
+   "kind": "hull",
+   "points": [
+    [
+     0.776,
+     1.0325,
+     -0.44857
+    ],
+    [
+     0.776,
+     1.0325,
+     0.27252
+    ],
+    [
+     0.776,
+     1.26,
+     0.26126
+    ],
+    [
+     0.776,
+     1.26,
+     -0.45626
+    ],
+    [
+     0.794,
+     1.0416,
+     -0.42004
+    ],
+    [
+     0.794,
+     1.0416,
+     0.24324
+    ],
+    [
+     0.794,
+     1.2509,
+     0.233
+    ],
+    [
+     0.794,
+     1.2509,
+     -0.42724
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_21_b_0",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.0598,
+    -0.39184
+   ],
+   "to": [
+    0.794,
+    1.0598,
+    -0.39184
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_21_b_1",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.0598,
+    0.21352
+   ],
+   "to": [
+    0.794,
+    1.0598,
+    0.21352
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_21_b_2",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.2327,
+    -0.3979
+   ],
+   "to": [
+    0.794,
+    1.2327,
+    -0.3979
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_21_b_3",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.2327,
+    0.20517
+   ],
+   "to": [
+    0.794,
+    1.2327,
+    0.20517
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_30",
+   "kind": "hull",
+   "points": [
+    [
+     0.776,
+     0.78,
+     0.31
+    ],
+    [
+     0.776,
+     0.78,
+     1.03505
+    ],
+    [
+     0.776,
+     1.0075,
+     1.02009
+    ],
+    [
+     0.776,
+     1.0075,
+     0.29861
+    ],
+    [
+     0.794,
+     0.7891,
+     0.33854
+    ],
+    [
+     0.794,
+     0.7891,
+     1.00546
+    ],
+    [
+     0.794,
+     0.9984,
+     0.99182
+    ],
+    [
+     0.794,
+     0.9984,
+     0.32793
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_30_b_0",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.8073,
+    0.3666
+   ],
+   "to": [
+    0.794,
+    0.8073,
+    0.3666
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_30_b_1",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.8073,
+    0.97529
+   ],
+   "to": [
+    0.794,
+    0.8073,
+    0.97529
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_30_b_2",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.9802,
+    0.35773
+   ],
+   "to": [
+    0.794,
+    0.9802,
+    0.35773
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_30_b_3",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.9802,
+    0.96413
+   ],
+   "to": [
+    0.794,
+    0.9802,
+    0.96413
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_31",
+   "kind": "hull",
+   "points": [
+    [
+     0.776,
+     1.0325,
+     0.29735
+    ],
+    [
+     0.776,
+     1.0325,
+     1.01844
+    ],
+    [
+     0.776,
+     1.26,
+     1.00348
+    ],
+    [
+     0.776,
+     1.26,
+     0.28596
+    ],
+    [
+     0.794,
+     1.0416,
+     0.32574
+    ],
+    [
+     0.794,
+     1.0416,
+     0.98901
+    ],
+    [
+     0.794,
+     1.2509,
+     0.97537
+    ],
+    [
+     0.794,
+     1.2509,
+     0.31513
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_31_b_0",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.0598,
+    0.35364
+   ],
+   "to": [
+    0.794,
+    1.0598,
+    0.35364
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_31_b_1",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.0598,
+    0.959
+   ],
+   "to": [
+    0.794,
+    1.0598,
+    0.959
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_31_b_2",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.2327,
+    0.34477
+   ],
+   "to": [
+    0.794,
+    1.2327,
+    0.34477
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_31_b_3",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.2327,
+    0.94784
+   ],
+   "to": [
+    0.794,
+    1.2327,
+    0.94784
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_40",
+   "kind": "hull",
+   "points": [
+    [
+     0.776,
+     0.78,
+     1.06002
+    ],
+    [
+     0.776,
+     0.78,
+     1.78508
+    ],
+    [
+     0.776,
+     1.0075,
+     1.76642
+    ],
+    [
+     0.776,
+     1.0075,
+     1.04493
+    ],
+    [
+     0.794,
+     0.7891,
+     1.08841
+    ],
+    [
+     0.794,
+     0.7891,
+     1.75533
+    ],
+    [
+     0.794,
+     0.9984,
+     1.7383
+    ],
+    [
+     0.794,
+     0.9984,
+     1.0744
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_40_b_0",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.8073,
+    1.11618
+   ],
+   "to": [
+    0.794,
+    0.8073,
+    1.11618
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_40_b_1",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.8073,
+    1.72487
+   ],
+   "to": [
+    0.794,
+    0.8073,
+    1.72487
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_40_b_2",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.9802,
+    1.1045
+   ],
+   "to": [
+    0.794,
+    0.9802,
+    1.1045
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_40_b_3",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    0.9802,
+    1.7109
+   ],
+   "to": [
+    0.794,
+    0.9802,
+    1.7109
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_41",
+   "kind": "hull",
+   "points": [
+    [
+     0.776,
+     1.0325,
+     1.04327
+    ],
+    [
+     0.776,
+     1.0325,
+     1.76436
+    ],
+    [
+     0.776,
+     1.26,
+     1.7457
+    ],
+    [
+     0.776,
+     1.26,
+     1.02819
+    ],
+    [
+     0.794,
+     1.0416,
+     1.07151
+    ],
+    [
+     0.794,
+     1.0416,
+     1.73478
+    ],
+    [
+     0.794,
+     1.2509,
+     1.71774
+    ],
+    [
+     0.794,
+     1.2509,
+     1.0575
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_41_b_0",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.0598,
+    1.09912
+   ],
+   "to": [
+    0.794,
+    1.0598,
+    1.09912
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_41_b_1",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.0598,
+    1.70447
+   ],
+   "to": [
+    0.794,
+    1.0598,
+    1.70447
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_41_b_2",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.2327,
+    1.08743
+   ],
+   "to": [
+    0.794,
+    1.2327,
+    1.08743
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.L_41_b_3",
+   "kind": "cylinder",
+   "from": [
+    0.776,
+    1.2327,
+    1.69051
+   ],
+   "to": [
+    0.794,
+    1.2327,
+    1.69051
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.L_00",
+   "kind": "hull",
+   "points": [
+    [
+     0.75817,
+     1.33103,
+     -1.9526
+    ],
+    [
+     0.75817,
+     1.33103,
+     -1.36268
+    ],
+    [
+     0.6879,
+     1.38251,
+     -1.33025
+    ],
+    [
+     0.6879,
+     1.38251,
+     -1.88977
+    ],
+    [
+     0.76363,
+     1.34439,
+     -1.92654
+    ],
+    [
+     0.76363,
+     1.34439,
+     -1.38493
+    ],
+    [
+     0.69899,
+     1.39175,
+     -1.35398
+    ],
+    [
+     0.69899,
+     1.39175,
+     -1.86986
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.L_10",
+   "kind": "hull",
+   "points": [
+    [
+     0.75817,
+     1.33103,
+     -1.33311
+    ],
+    [
+     0.75817,
+     1.33103,
+     -0.74319
+    ],
+    [
+     0.6879,
+     1.38251,
+     -0.74268
+    ],
+    [
+     0.6879,
+     1.38251,
+     -1.3022
+    ],
+    [
+     0.76363,
+     1.34439,
+     -1.30832
+    ],
+    [
+     0.76363,
+     1.34439,
+     -0.76672
+    ],
+    [
+     0.69899,
+     1.39175,
+     -0.76513
+    ],
+    [
+     0.69899,
+     1.39175,
+     -1.28101
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.L_20",
+   "kind": "hull",
+   "points": [
+    [
+     0.75817,
+     1.33103,
+     -0.71361
+    ],
+    [
+     0.75817,
+     1.33103,
+     -0.1237
+    ],
+    [
+     0.6879,
+     1.38251,
+     -0.15511
+    ],
+    [
+     0.6879,
+     1.38251,
+     -0.71463
+    ],
+    [
+     0.76363,
+     1.34439,
+     -0.69011
+    ],
+    [
+     0.76363,
+     1.34439,
+     -0.14851
+    ],
+    [
+     0.69899,
+     1.39175,
+     -0.17629
+    ],
+    [
+     0.69899,
+     1.39175,
+     -0.69216
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.L_30",
+   "kind": "hull",
+   "points": [
+    [
+     0.75817,
+     1.33103,
+     -0.09412
+    ],
+    [
+     0.75817,
+     1.33103,
+     0.49579
+    ],
+    [
+     0.6879,
+     1.38251,
+     0.43246
+    ],
+    [
+     0.6879,
+     1.38251,
+     -0.12706
+    ],
+    [
+     0.76363,
+     1.34439,
+     -0.07189
+    ],
+    [
+     0.76363,
+     1.34439,
+     0.46971
+    ],
+    [
+     0.69899,
+     1.39175,
+     0.41256
+    ],
+    [
+     0.69899,
+     1.39175,
+     -0.10331
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.L_40",
+   "kind": "hull",
+   "points": [
+    [
+     0.75817,
+     1.33103,
+     0.52537
+    ],
+    [
+     0.75817,
+     1.33103,
+     1.11528
+    ],
+    [
+     0.6879,
+     1.38251,
+     1.02003
+    ],
+    [
+     0.6879,
+     1.38251,
+     0.46051
+    ],
+    [
+     0.76363,
+     1.34439,
+     0.54632
+    ],
+    [
+     0.76363,
+     1.34439,
+     1.08792
+    ],
+    [
+     0.69899,
+     1.39175,
+     1.00141
+    ],
+    [
+     0.69899,
+     1.39175,
+     0.48553
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.L_50",
+   "kind": "hull",
+   "points": [
+    [
+     0.75817,
+     1.33103,
+     1.14486
+    ],
+    [
+     0.75817,
+     1.33103,
+     1.73477
+    ],
+    [
+     0.6879,
+     1.38251,
+     1.6076
+    ],
+    [
+     0.6879,
+     1.38251,
+     1.04808
+    ],
+    [
+     0.76363,
+     1.34439,
+     1.16453
+    ],
+    [
+     0.76363,
+     1.34439,
+     1.70614
+    ],
+    [
+     0.69899,
+     1.39175,
+     1.59025
+    ],
+    [
+     0.69899,
+     1.39175,
+     1.07438
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_r.L_housing",
+   "kind": "cylinder",
+   "from": [
+    0.775,
+    1.29,
+    -1.85
+   ],
+   "to": [
+    0.796,
+    1.29,
+    -1.85
+   ],
+   "radius": 0.022,
+   "segments": 18,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_r.L_lens",
+   "kind": "cylinder",
+   "from": [
+    0.792,
+    1.29,
+    -1.85
+   ],
+   "to": [
+    0.802,
+    1.29,
+    -1.85
+   ],
+   "radius": 0.017159999999999998,
+   "segments": 18,
+   "bone": "body",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "grab.L_a",
+   "kind": "cylinder",
+   "from": [
+    0.7,
+    0.92,
+    -1.995
+   ],
+   "to": [
+    0.7,
+    0.92,
+    -2.051
+   ],
+   "radius": 0.012,
+   "segments": 8,
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "grab.L_b",
+   "kind": "cylinder",
+   "from": [
+    0.7,
+    1.22,
+    -1.995
+   ],
+   "to": [
+    0.7,
+    1.22,
+    -2.051
+   ],
+   "radius": 0.012,
+   "segments": 8,
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "grab.L_bar",
+   "kind": "cylinder",
+   "from": [
+    0.7,
+    0.908,
+    -2.051
+   ],
+   "to": [
+    0.7,
+    1.232,
+    -2.051
+   ],
+   "radius": 0.012,
+   "segments": 8,
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "fender.L",
+   "kind": "hull",
+   "points": [
+    [
+     0.72,
+     1.335,
+     1.17
+    ],
+    [
+     0.7,
+     1.39,
+     1.21
+    ],
+    [
+     0.99,
+     1.39,
+     1.21
+    ],
+    [
+     0.99,
+     1.335,
+     1.17
+    ],
+    [
+     0.72,
+     1.335,
+     1.95
+    ],
+    [
+     0.7,
+     1.39,
+     1.91
+    ],
+    [
+     0.99,
+     1.39,
+     1.91
+    ],
+    [
+     0.99,
+     1.335,
+     1.95
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_slope.L",
+   "kind": "hull",
+   "points": [
+    [
+     0.97,
+     1.335,
+     1.17
+    ],
+    [
+     0.97,
+     1.39,
+     1.21
+    ],
+    [
+     1.31,
+     1.2,
+     1.21
+    ],
+    [
+     1.31,
+     1.14,
+     1.17
+    ],
+    [
+     0.97,
+     1.335,
+     1.95
+    ],
+    [
+     0.97,
+     1.39,
+     1.91
+    ],
+    [
+     1.31,
+     1.2,
+     1.91
+    ],
+    [
+     1.31,
+     1.14,
+     1.95
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_lip.L",
+   "kind": "hull",
+   "points": [
+    [
+     1.27,
+     1.04,
+     1.17
+    ],
+    [
+     1.31,
+     1.04,
+     1.17
+    ],
+    [
+     1.31,
+     1.2,
+     1.21
+    ],
+    [
+     1.27,
+     1.2,
+     1.17
+    ],
+    [
+     1.27,
+     1.04,
+     1.95
+    ],
+    [
+     1.31,
+     1.04,
+     1.95
+    ],
+    [
+     1.31,
+     1.2,
+     1.91
+    ],
+    [
+     1.27,
+     1.2,
+     1.95
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_bolts.L",
+   "kind": "cylinder",
+   "from": [
+    0.94,
+    1.386,
+    1.25
+   ],
+   "to": [
+    0.94,
+    1.404,
+    1.25
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "pattern": {
+    "count": 7,
+    "step": [
+     0,
+     0,
+     0.105
+    ]
+   },
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_f.L_housing",
+   "kind": "cylinder",
+   "from": [
+    1.305,
+    1.12,
+    1.85
+   ],
+   "to": [
+    1.326,
+    1.12,
+    1.85
+   ],
+   "radius": 0.022,
+   "segments": 18,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_f.L_lens",
+   "kind": "cylinder",
+   "from": [
+    1.322,
+    1.12,
+    1.85
+   ],
+   "to": [
+    1.332,
+    1.12,
+    1.85
+   ],
+   "radius": 0.017159999999999998,
+   "segments": 18,
+   "bone": "body",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "deck_box.L_body",
+   "kind": "hull",
+   "points": [
+    [
+     0.27,
+     1.431,
+     -1.2
+    ],
+    [
+     0.27,
+     1.5502,
+     -1.2
+    ],
+    [
+     0.53,
+     1.431,
+     -1.2
+    ],
+    [
+     0.53,
+     1.5502,
+     -1.2
+    ],
+    [
+     0.27,
+     1.431,
+     -0.7
+    ],
+    [
+     0.27,
+     1.5502,
+     -0.7
+    ],
+    [
+     0.53,
+     1.431,
+     -0.7
+    ],
+    [
+     0.53,
+     1.5502,
+     -0.7
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "deck_box.L_lid",
+   "kind": "hull",
+   "points": [
+    [
+     0.276,
+     1.5522,
+     -1.194
+    ],
+    [
+     0.276,
+     1.595,
+     -1.194
+    ],
+    [
+     0.524,
+     1.5522,
+     -1.194
+    ],
+    [
+     0.524,
+     1.595,
+     -1.194
+    ],
+    [
+     0.276,
+     1.5522,
+     -0.706
+    ],
+    [
+     0.276,
+     1.595,
+     -0.706
+    ],
+    [
+     0.524,
+     1.5522,
+     -0.706
+    ],
+    [
+     0.524,
+     1.595,
+     -0.706
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "deck_box.L_latchb",
+   "kind": "hull",
+   "points": [
+    [
+     0.3022,
+     1.523,
+     -0.704
+    ],
+    [
+     0.3022,
+     1.5726,
+     -0.704
+    ],
+    [
+     0.3522,
+     1.523,
+     -0.704
+    ],
+    [
+     0.3522,
+     1.5726,
+     -0.704
+    ],
+    [
+     0.3022,
+     1.523,
+     -0.688
+    ],
+    [
+     0.3022,
+     1.5726,
+     -0.688
+    ],
+    [
+     0.3522,
+     1.523,
+     -0.688
+    ],
+    [
+     0.3522,
+     1.5726,
+     -0.688
+    ]
+   ],
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "deck_box.L_latcha",
+   "kind": "hull",
+   "points": [
+    [
+     0.4478,
+     1.523,
+     -0.704
+    ],
+    [
+     0.4478,
+     1.5726,
+     -0.704
+    ],
+    [
+     0.4978,
+     1.523,
+     -0.704
+    ],
+    [
+     0.4978,
+     1.5726,
+     -0.704
+    ],
+    [
+     0.4478,
+     1.523,
+     -0.688
+    ],
+    [
+     0.4478,
+     1.5726,
+     -0.688
+    ],
+    [
+     0.4978,
+     1.523,
+     -0.688
+    ],
+    [
+     0.4978,
+     1.5726,
+     -0.688
+    ]
+   ],
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "ant.L_base",
+   "kind": "revolve",
+   "from": [
+    0.5,
+    1.396,
+    -1.75
+   ],
+   "to": [
+    0.5,
+    1.45,
+    -1.75
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.036,
+     0
+    ],
+    [
+     0.0288,
+     0.03
+    ],
+    [
+     0.0128,
+     0.054
+    ],
+    [
+     0,
+     0.054
+    ]
+   ],
+   "segments": 12,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "ant.L_mast",
+   "kind": "cylinder",
+   "from": [
+    0.5,
+    1.445,
+    -1.75
+   ],
+   "to": [
+    0.5,
+    2.3,
+    -1.75
+   ],
+   "radius": 0.008,
+   "segments": 6,
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "ant.L_tip",
+   "kind": "sphere",
+   "center": [
+    0.5,
+    2.3,
+    -1.75
+   ],
+   "radius": 0.014400000000000001,
+   "segments": 8,
+   "bone": "body",
+   "color": "#e8622a",
+   "material": "rv_signal"
+  },
+  {
+   "op": "add_solid",
+   "name": "headlamp.R_housing",
+   "kind": "cylinder",
+   "from": [
+    -0.4992,
+    1.18206,
+    1.89315
+   ],
+   "to": [
+    -0.4992,
+    1.20917,
+    1.93032
+   ],
+   "radius": 0.06,
+   "segments": 18,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "headlamp.R_lens",
+   "kind": "cylinder",
+   "from": [
+    -0.4992,
+    1.20681,
+    1.92709
+   ],
+   "to": [
+    -0.4992,
+    1.2127,
+    1.93517
+   ],
+   "radius": 0.0468,
+   "segments": 18,
+   "bone": "body",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "deck_bolts.R",
+   "kind": "cylinder",
+   "from": [
+    -0.56,
+    1.431,
+    -1.4
+   ],
+   "to": [
+    -0.56,
+    1.449,
+    -1.4
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "pattern": {
+    "count": 10,
+    "step": [
+     0,
+     0,
+     0.25
+    ]
+   },
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_00",
+   "kind": "hull",
+   "points": [
+    [
+     -0.776,
+     0.78,
+     -1.94008
+    ],
+    [
+     -0.776,
+     0.78,
+     -1.21502
+    ],
+    [
+     -0.776,
+     1.0075,
+     -1.21889
+    ],
+    [
+     -0.776,
+     1.0075,
+     -1.94037
+    ],
+    [
+     -0.794,
+     0.7891,
+     -1.91109
+    ],
+    [
+     -0.794,
+     0.7891,
+     -1.24417
+    ],
+    [
+     -0.794,
+     0.9984,
+     -1.2476
+    ],
+    [
+     -0.794,
+     0.9984,
+     -1.9115
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_00_b_0",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.8073,
+    -1.88214
+   ],
+   "to": [
+    -0.794,
+    0.8073,
+    -1.88214
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_00_b_1",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.8073,
+    -1.27346
+   ],
+   "to": [
+    -0.794,
+    0.8073,
+    -1.27346
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_00_b_2",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.9802,
+    -1.88259
+   ],
+   "to": [
+    -0.794,
+    0.9802,
+    -1.88259
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_00_b_3",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.9802,
+    -1.27618
+   ],
+   "to": [
+    -0.794,
+    0.9802,
+    -1.27618
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_01",
+   "kind": "hull",
+   "points": [
+    [
+     -0.776,
+     1.0325,
+     -1.94041
+    ],
+    [
+     -0.776,
+     1.0325,
+     -1.21932
+    ],
+    [
+     -0.776,
+     1.26,
+     -1.22319
+    ],
+    [
+     -0.776,
+     1.26,
+     -1.9407
+    ],
+    [
+     -0.794,
+     1.0416,
+     -1.91158
+    ],
+    [
+     -0.794,
+     1.0416,
+     -1.24831
+    ],
+    [
+     -0.794,
+     1.2509,
+     -1.25174
+    ],
+    [
+     -0.794,
+     1.2509,
+     -1.91198
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_01_b_0",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.0598,
+    -1.88279
+   ],
+   "to": [
+    -0.794,
+    1.0598,
+    -1.88279
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_01_b_1",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.0598,
+    -1.27743
+   ],
+   "to": [
+    -0.794,
+    1.0598,
+    -1.27743
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_01_b_2",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.2327,
+    -1.88323
+   ],
+   "to": [
+    -0.794,
+    1.2327,
+    -1.88323
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_01_b_3",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.2327,
+    -1.28016
+   ],
+   "to": [
+    -0.794,
+    1.2327,
+    -1.28016
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_10",
+   "kind": "hull",
+   "points": [
+    [
+     -0.776,
+     0.78,
+     -1.19005
+    ],
+    [
+     -0.776,
+     0.78,
+     -0.465
+    ],
+    [
+     -0.776,
+     1.0075,
+     -0.47256
+    ],
+    [
+     -0.776,
+     1.0075,
+     -1.19405
+    ],
+    [
+     -0.794,
+     0.7891,
+     -1.16122
+    ],
+    [
+     -0.794,
+     0.7891,
+     -0.4943
+    ],
+    [
+     -0.794,
+     0.9984,
+     -0.50113
+    ],
+    [
+     -0.794,
+     0.9984,
+     -1.16502
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_10_b_0",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.8073,
+    -1.13256
+   ],
+   "to": [
+    -0.794,
+    0.8073,
+    -1.13256
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_10_b_1",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.8073,
+    -0.52387
+   ],
+   "to": [
+    -0.794,
+    0.8073,
+    -0.52387
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_10_b_2",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.9802,
+    -1.13581
+   ],
+   "to": [
+    -0.794,
+    0.9802,
+    -1.13581
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_10_b_3",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.9802,
+    -0.52941
+   ],
+   "to": [
+    -0.794,
+    0.9802,
+    -0.52941
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_11",
+   "kind": "hull",
+   "points": [
+    [
+     -0.776,
+     1.0325,
+     -1.19449
+    ],
+    [
+     -0.776,
+     1.0325,
+     -0.4734
+    ],
+    [
+     -0.776,
+     1.26,
+     -0.48096
+    ],
+    [
+     -0.776,
+     1.26,
+     -1.19848
+    ],
+    [
+     -0.794,
+     1.0416,
+     -1.16581
+    ],
+    [
+     -0.794,
+     1.0416,
+     -0.50254
+    ],
+    [
+     -0.794,
+     1.2509,
+     -0.50937
+    ],
+    [
+     -0.794,
+     1.2509,
+     -1.16961
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_11_b_0",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.0598,
+    -1.13731
+   ],
+   "to": [
+    -0.794,
+    1.0598,
+    -1.13731
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_11_b_1",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.0598,
+    -0.53196
+   ],
+   "to": [
+    -0.794,
+    1.0598,
+    -0.53196
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_11_b_2",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.2327,
+    -1.14056
+   ],
+   "to": [
+    -0.794,
+    1.2327,
+    -1.14056
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_11_b_3",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.2327,
+    -0.53749
+   ],
+   "to": [
+    -0.794,
+    1.2327,
+    -0.53749
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_20",
+   "kind": "hull",
+   "points": [
+    [
+     -0.776,
+     0.78,
+     -0.44003
+    ],
+    [
+     -0.776,
+     0.78,
+     0.28503
+    ],
+    [
+     -0.776,
+     1.0075,
+     0.27376
+    ],
+    [
+     -0.776,
+     1.0075,
+     -0.44772
+    ],
+    [
+     -0.794,
+     0.7891,
+     -0.41134
+    ],
+    [
+     -0.794,
+     0.7891,
+     0.25558
+    ],
+    [
+     -0.794,
+     0.9984,
+     0.24535
+    ],
+    [
+     -0.794,
+     0.9984,
+     -0.41855
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_20_b_0",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.8073,
+    -0.38298
+   ],
+   "to": [
+    -0.794,
+    0.8073,
+    -0.38298
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_20_b_1",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.8073,
+    0.22571
+   ],
+   "to": [
+    -0.794,
+    0.8073,
+    0.22571
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_20_b_2",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.9802,
+    -0.38904
+   ],
+   "to": [
+    -0.794,
+    0.9802,
+    -0.38904
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_20_b_3",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.9802,
+    0.21736
+   ],
+   "to": [
+    -0.794,
+    0.9802,
+    0.21736
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_21",
+   "kind": "hull",
+   "points": [
+    [
+     -0.776,
+     1.0325,
+     -0.44857
+    ],
+    [
+     -0.776,
+     1.0325,
+     0.27252
+    ],
+    [
+     -0.776,
+     1.26,
+     0.26126
+    ],
+    [
+     -0.776,
+     1.26,
+     -0.45626
+    ],
+    [
+     -0.794,
+     1.0416,
+     -0.42004
+    ],
+    [
+     -0.794,
+     1.0416,
+     0.24324
+    ],
+    [
+     -0.794,
+     1.2509,
+     0.233
+    ],
+    [
+     -0.794,
+     1.2509,
+     -0.42724
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_21_b_0",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.0598,
+    -0.39184
+   ],
+   "to": [
+    -0.794,
+    1.0598,
+    -0.39184
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_21_b_1",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.0598,
+    0.21352
+   ],
+   "to": [
+    -0.794,
+    1.0598,
+    0.21352
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_21_b_2",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.2327,
+    -0.3979
+   ],
+   "to": [
+    -0.794,
+    1.2327,
+    -0.3979
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_21_b_3",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.2327,
+    0.20517
+   ],
+   "to": [
+    -0.794,
+    1.2327,
+    0.20517
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_30",
+   "kind": "hull",
+   "points": [
+    [
+     -0.776,
+     0.78,
+     0.31
+    ],
+    [
+     -0.776,
+     0.78,
+     1.03505
+    ],
+    [
+     -0.776,
+     1.0075,
+     1.02009
+    ],
+    [
+     -0.776,
+     1.0075,
+     0.29861
+    ],
+    [
+     -0.794,
+     0.7891,
+     0.33854
+    ],
+    [
+     -0.794,
+     0.7891,
+     1.00546
+    ],
+    [
+     -0.794,
+     0.9984,
+     0.99182
+    ],
+    [
+     -0.794,
+     0.9984,
+     0.32793
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_30_b_0",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.8073,
+    0.3666
+   ],
+   "to": [
+    -0.794,
+    0.8073,
+    0.3666
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_30_b_1",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.8073,
+    0.97529
+   ],
+   "to": [
+    -0.794,
+    0.8073,
+    0.97529
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_30_b_2",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.9802,
+    0.35773
+   ],
+   "to": [
+    -0.794,
+    0.9802,
+    0.35773
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_30_b_3",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.9802,
+    0.96413
+   ],
+   "to": [
+    -0.794,
+    0.9802,
+    0.96413
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_31",
+   "kind": "hull",
+   "points": [
+    [
+     -0.776,
+     1.0325,
+     0.29735
+    ],
+    [
+     -0.776,
+     1.0325,
+     1.01844
+    ],
+    [
+     -0.776,
+     1.26,
+     1.00348
+    ],
+    [
+     -0.776,
+     1.26,
+     0.28596
+    ],
+    [
+     -0.794,
+     1.0416,
+     0.32574
+    ],
+    [
+     -0.794,
+     1.0416,
+     0.98901
+    ],
+    [
+     -0.794,
+     1.2509,
+     0.97537
+    ],
+    [
+     -0.794,
+     1.2509,
+     0.31513
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_31_b_0",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.0598,
+    0.35364
+   ],
+   "to": [
+    -0.794,
+    1.0598,
+    0.35364
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_31_b_1",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.0598,
+    0.959
+   ],
+   "to": [
+    -0.794,
+    1.0598,
+    0.959
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_31_b_2",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.2327,
+    0.34477
+   ],
+   "to": [
+    -0.794,
+    1.2327,
+    0.34477
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_31_b_3",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.2327,
+    0.94784
+   ],
+   "to": [
+    -0.794,
+    1.2327,
+    0.94784
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_40",
+   "kind": "hull",
+   "points": [
+    [
+     -0.776,
+     0.78,
+     1.06002
+    ],
+    [
+     -0.776,
+     0.78,
+     1.78508
+    ],
+    [
+     -0.776,
+     1.0075,
+     1.76642
+    ],
+    [
+     -0.776,
+     1.0075,
+     1.04493
+    ],
+    [
+     -0.794,
+     0.7891,
+     1.08841
+    ],
+    [
+     -0.794,
+     0.7891,
+     1.75533
+    ],
+    [
+     -0.794,
+     0.9984,
+     1.7383
+    ],
+    [
+     -0.794,
+     0.9984,
+     1.0744
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_40_b_0",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.8073,
+    1.11618
+   ],
+   "to": [
+    -0.794,
+    0.8073,
+    1.11618
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_40_b_1",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.8073,
+    1.72487
+   ],
+   "to": [
+    -0.794,
+    0.8073,
+    1.72487
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_40_b_2",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.9802,
+    1.1045
+   ],
+   "to": [
+    -0.794,
+    0.9802,
+    1.1045
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_40_b_3",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    0.9802,
+    1.7109
+   ],
+   "to": [
+    -0.794,
+    0.9802,
+    1.7109
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_41",
+   "kind": "hull",
+   "points": [
+    [
+     -0.776,
+     1.0325,
+     1.04327
+    ],
+    [
+     -0.776,
+     1.0325,
+     1.76436
+    ],
+    [
+     -0.776,
+     1.26,
+     1.7457
+    ],
+    [
+     -0.776,
+     1.26,
+     1.02819
+    ],
+    [
+     -0.794,
+     1.0416,
+     1.07151
+    ],
+    [
+     -0.794,
+     1.0416,
+     1.73478
+    ],
+    [
+     -0.794,
+     1.2509,
+     1.71774
+    ],
+    [
+     -0.794,
+     1.2509,
+     1.0575
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_41_b_0",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.0598,
+    1.09912
+   ],
+   "to": [
+    -0.794,
+    1.0598,
+    1.09912
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_41_b_1",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.0598,
+    1.70447
+   ],
+   "to": [
+    -0.794,
+    1.0598,
+    1.70447
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_41_b_2",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.2327,
+    1.08743
+   ],
+   "to": [
+    -0.794,
+    1.2327,
+    1.08743
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "flank.R_41_b_3",
+   "kind": "cylinder",
+   "from": [
+    -0.776,
+    1.2327,
+    1.69051
+   ],
+   "to": [
+    -0.794,
+    1.2327,
+    1.69051
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.R_00",
+   "kind": "hull",
+   "points": [
+    [
+     -0.75817,
+     1.33103,
+     -1.9526
+    ],
+    [
+     -0.75817,
+     1.33103,
+     -1.36268
+    ],
+    [
+     -0.6879,
+     1.38251,
+     -1.33025
+    ],
+    [
+     -0.6879,
+     1.38251,
+     -1.88977
+    ],
+    [
+     -0.76363,
+     1.34439,
+     -1.92654
+    ],
+    [
+     -0.76363,
+     1.34439,
+     -1.38493
+    ],
+    [
+     -0.69899,
+     1.39175,
+     -1.35398
+    ],
+    [
+     -0.69899,
+     1.39175,
+     -1.86986
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.R_10",
+   "kind": "hull",
+   "points": [
+    [
+     -0.75817,
+     1.33103,
+     -1.33311
+    ],
+    [
+     -0.75817,
+     1.33103,
+     -0.74319
+    ],
+    [
+     -0.6879,
+     1.38251,
+     -0.74268
+    ],
+    [
+     -0.6879,
+     1.38251,
+     -1.3022
+    ],
+    [
+     -0.76363,
+     1.34439,
+     -1.30832
+    ],
+    [
+     -0.76363,
+     1.34439,
+     -0.76672
+    ],
+    [
+     -0.69899,
+     1.39175,
+     -0.76513
+    ],
+    [
+     -0.69899,
+     1.39175,
+     -1.28101
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.R_20",
+   "kind": "hull",
+   "points": [
+    [
+     -0.75817,
+     1.33103,
+     -0.71361
+    ],
+    [
+     -0.75817,
+     1.33103,
+     -0.1237
+    ],
+    [
+     -0.6879,
+     1.38251,
+     -0.15511
+    ],
+    [
+     -0.6879,
+     1.38251,
+     -0.71463
+    ],
+    [
+     -0.76363,
+     1.34439,
+     -0.69011
+    ],
+    [
+     -0.76363,
+     1.34439,
+     -0.14851
+    ],
+    [
+     -0.69899,
+     1.39175,
+     -0.17629
+    ],
+    [
+     -0.69899,
+     1.39175,
+     -0.69216
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.R_30",
+   "kind": "hull",
+   "points": [
+    [
+     -0.75817,
+     1.33103,
+     -0.09412
+    ],
+    [
+     -0.75817,
+     1.33103,
+     0.49579
+    ],
+    [
+     -0.6879,
+     1.38251,
+     0.43246
+    ],
+    [
+     -0.6879,
+     1.38251,
+     -0.12706
+    ],
+    [
+     -0.76363,
+     1.34439,
+     -0.07189
+    ],
+    [
+     -0.76363,
+     1.34439,
+     0.46971
+    ],
+    [
+     -0.69899,
+     1.39175,
+     0.41256
+    ],
+    [
+     -0.69899,
+     1.39175,
+     -0.10331
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.R_40",
+   "kind": "hull",
+   "points": [
+    [
+     -0.75817,
+     1.33103,
+     0.52537
+    ],
+    [
+     -0.75817,
+     1.33103,
+     1.11528
+    ],
+    [
+     -0.6879,
+     1.38251,
+     1.02003
+    ],
+    [
+     -0.6879,
+     1.38251,
+     0.46051
+    ],
+    [
+     -0.76363,
+     1.34439,
+     0.54632
+    ],
+    [
+     -0.76363,
+     1.34439,
+     1.08792
+    ],
+    [
+     -0.69899,
+     1.39175,
+     1.00141
+    ],
+    [
+     -0.69899,
+     1.39175,
+     0.48553
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "chamfer.R_50",
+   "kind": "hull",
+   "points": [
+    [
+     -0.75817,
+     1.33103,
+     1.14486
+    ],
+    [
+     -0.75817,
+     1.33103,
+     1.73477
+    ],
+    [
+     -0.6879,
+     1.38251,
+     1.6076
+    ],
+    [
+     -0.6879,
+     1.38251,
+     1.04808
+    ],
+    [
+     -0.76363,
+     1.34439,
+     1.16453
+    ],
+    [
+     -0.76363,
+     1.34439,
+     1.70614
+    ],
+    [
+     -0.69899,
+     1.39175,
+     1.59025
+    ],
+    [
+     -0.69899,
+     1.39175,
+     1.07438
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_r.R_housing",
+   "kind": "cylinder",
+   "from": [
+    -0.775,
+    1.29,
+    -1.85
+   ],
+   "to": [
+    -0.796,
+    1.29,
+    -1.85
+   ],
+   "radius": 0.022,
+   "segments": 18,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_r.R_lens",
+   "kind": "cylinder",
+   "from": [
+    -0.792,
+    1.29,
+    -1.85
+   ],
+   "to": [
+    -0.802,
+    1.29,
+    -1.85
+   ],
+   "radius": 0.017159999999999998,
+   "segments": 18,
+   "bone": "body",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "grab.R_a",
+   "kind": "cylinder",
+   "from": [
+    -0.7,
+    0.92,
+    -1.995
+   ],
+   "to": [
+    -0.7,
+    0.92,
+    -2.051
+   ],
+   "radius": 0.012,
+   "segments": 8,
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "grab.R_b",
+   "kind": "cylinder",
+   "from": [
+    -0.7,
+    1.22,
+    -1.995
+   ],
+   "to": [
+    -0.7,
+    1.22,
+    -2.051
+   ],
+   "radius": 0.012,
+   "segments": 8,
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "grab.R_bar",
+   "kind": "cylinder",
+   "from": [
+    -0.7,
+    0.908,
+    -2.051
+   ],
+   "to": [
+    -0.7,
+    1.232,
+    -2.051
+   ],
+   "radius": 0.012,
+   "segments": 8,
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "fender.R",
+   "kind": "hull",
+   "points": [
+    [
+     -0.72,
+     1.335,
+     1.17
+    ],
+    [
+     -0.7,
+     1.39,
+     1.21
+    ],
+    [
+     -0.99,
+     1.39,
+     1.21
+    ],
+    [
+     -0.99,
+     1.335,
+     1.17
+    ],
+    [
+     -0.72,
+     1.335,
+     1.95
+    ],
+    [
+     -0.7,
+     1.39,
+     1.91
+    ],
+    [
+     -0.99,
+     1.39,
+     1.91
+    ],
+    [
+     -0.99,
+     1.335,
+     1.95
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_slope.R",
+   "kind": "hull",
+   "points": [
+    [
+     -0.97,
+     1.335,
+     1.17
+    ],
+    [
+     -0.97,
+     1.39,
+     1.21
+    ],
+    [
+     -1.31,
+     1.2,
+     1.21
+    ],
+    [
+     -1.31,
+     1.14,
+     1.17
+    ],
+    [
+     -0.97,
+     1.335,
+     1.95
+    ],
+    [
+     -0.97,
+     1.39,
+     1.91
+    ],
+    [
+     -1.31,
+     1.2,
+     1.91
+    ],
+    [
+     -1.31,
+     1.14,
+     1.95
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_lip.R",
+   "kind": "hull",
+   "points": [
+    [
+     -1.27,
+     1.04,
+     1.17
+    ],
+    [
+     -1.31,
+     1.04,
+     1.17
+    ],
+    [
+     -1.31,
+     1.2,
+     1.21
+    ],
+    [
+     -1.27,
+     1.2,
+     1.17
+    ],
+    [
+     -1.27,
+     1.04,
+     1.95
+    ],
+    [
+     -1.31,
+     1.04,
+     1.95
+    ],
+    [
+     -1.31,
+     1.2,
+     1.91
+    ],
+    [
+     -1.27,
+     1.2,
+     1.95
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "fender_bolts.R",
+   "kind": "cylinder",
+   "from": [
+    -0.94,
+    1.386,
+    1.25
+   ],
+   "to": [
+    -0.94,
+    1.404,
+    1.25
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "pattern": {
+    "count": 7,
+    "step": [
+     0,
+     0,
+     0.105
+    ]
+   },
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_f.R_housing",
+   "kind": "cylinder",
+   "from": [
+    -1.305,
+    1.12,
+    1.85
+   ],
+   "to": [
+    -1.326,
+    1.12,
+    1.85
+   ],
+   "radius": 0.022,
+   "segments": 18,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_f.R_lens",
+   "kind": "cylinder",
+   "from": [
+    -1.322,
+    1.12,
+    1.85
+   ],
+   "to": [
+    -1.332,
+    1.12,
+    1.85
+   ],
+   "radius": 0.017159999999999998,
+   "segments": 18,
+   "bone": "body",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "deck_box.R_body",
+   "kind": "hull",
+   "points": [
+    [
+     -0.53,
+     1.431,
+     -1.2
+    ],
+    [
+     -0.53,
+     1.5502,
+     -1.2
+    ],
+    [
+     -0.27,
+     1.431,
+     -1.2
+    ],
+    [
+     -0.27,
+     1.5502,
+     -1.2
+    ],
+    [
+     -0.53,
+     1.431,
+     -0.7
+    ],
+    [
+     -0.53,
+     1.5502,
+     -0.7
+    ],
+    [
+     -0.27,
+     1.431,
+     -0.7
+    ],
+    [
+     -0.27,
+     1.5502,
+     -0.7
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "deck_box.R_lid",
+   "kind": "hull",
+   "points": [
+    [
+     -0.524,
+     1.5522,
+     -1.194
+    ],
+    [
+     -0.524,
+     1.595,
+     -1.194
+    ],
+    [
+     -0.276,
+     1.5522,
+     -1.194
+    ],
+    [
+     -0.276,
+     1.595,
+     -1.194
+    ],
+    [
+     -0.524,
+     1.5522,
+     -0.706
+    ],
+    [
+     -0.524,
+     1.595,
+     -0.706
+    ],
+    [
+     -0.276,
+     1.5522,
+     -0.706
+    ],
+    [
+     -0.276,
+     1.595,
+     -0.706
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "deck_box.R_latchb",
+   "kind": "hull",
+   "points": [
+    [
+     -0.4978,
+     1.523,
+     -0.704
+    ],
+    [
+     -0.4978,
+     1.5726,
+     -0.704
+    ],
+    [
+     -0.4478,
+     1.523,
+     -0.704
+    ],
+    [
+     -0.4478,
+     1.5726,
+     -0.704
+    ],
+    [
+     -0.4978,
+     1.523,
+     -0.688
+    ],
+    [
+     -0.4978,
+     1.5726,
+     -0.688
+    ],
+    [
+     -0.4478,
+     1.523,
+     -0.688
+    ],
+    [
+     -0.4478,
+     1.5726,
+     -0.688
+    ]
+   ],
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "deck_box.R_latcha",
+   "kind": "hull",
+   "points": [
+    [
+     -0.3522,
+     1.523,
+     -0.704
+    ],
+    [
+     -0.3522,
+     1.5726,
+     -0.704
+    ],
+    [
+     -0.3022,
+     1.523,
+     -0.704
+    ],
+    [
+     -0.3022,
+     1.5726,
+     -0.704
+    ],
+    [
+     -0.3522,
+     1.523,
+     -0.688
+    ],
+    [
+     -0.3522,
+     1.5726,
+     -0.688
+    ],
+    [
+     -0.3022,
+     1.523,
+     -0.688
+    ],
+    [
+     -0.3022,
+     1.5726,
+     -0.688
+    ]
+   ],
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "ant.R_base",
+   "kind": "revolve",
+   "from": [
+    -0.5,
+    1.396,
+    -1.75
+   ],
+   "to": [
+    -0.5,
+    1.45,
+    -1.75
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.036,
+     0
+    ],
+    [
+     0.0288,
+     0.03
+    ],
+    [
+     0.0128,
+     0.054
+    ],
+    [
+     0,
+     0.054
+    ]
+   ],
+   "segments": 12,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "ant.R_mast",
+   "kind": "cylinder",
+   "from": [
+    -0.5,
+    1.445,
+    -1.75
+   ],
+   "to": [
+    -0.5,
+    2,
+    -1.75
+   ],
+   "radius": 0.008,
+   "segments": 6,
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "ant.R_tip",
+   "kind": "sphere",
+   "center": [
+    -0.5,
+    2,
+    -1.75
+   ],
+   "radius": 0.014400000000000001,
+   "segments": 8,
+   "bone": "body",
+   "color": "#e8622a",
+   "material": "rv_signal"
+  },
+  {
+   "op": "add_solid",
+   "name": "bumper",
+   "kind": "box",
+   "center": [
+    0,
+    0.78,
+    2.19
+   ],
+   "size": [
+    1.3,
+    0.12,
+    0.1
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "bumper_armL",
+   "kind": "box",
+   "center": [
+    0.3,
+    0.77,
+    2.06
+   ],
+   "size": [
+    0.08,
+    0.06,
+    0.2
+   ],
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "bumper_armR",
+   "kind": "box",
+   "center": [
+    -0.3,
+    0.77,
+    2.06
+   ],
+   "size": [
+    0.08,
+    0.06,
+    0.2
+   ],
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "tow_L",
+   "kind": "box",
+   "center": [
+    0.42,
+    0.74,
+    2.27
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.08
+   ],
+   "bone": "body",
+   "color": "#e8622a",
+   "material": "rv_signal",
+   "chamfer": 0.01
+  },
+  {
+   "op": "add_solid",
+   "name": "tow_R",
+   "kind": "box",
+   "center": [
+    -0.42,
+    0.74,
+    2.27
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.08
+   ],
+   "bone": "body",
+   "color": "#e8622a",
+   "material": "rv_signal",
+   "chamfer": 0.01
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_lights_housing",
+   "kind": "hull",
+   "points": [
+    [
+     -0.45,
+     1.24531,
+     1.84951
+    ],
+    [
+     -0.4365,
+     1.27549,
+     1.88072
+    ],
+    [
+     -0.45,
+     1.31318,
+     1.80002
+    ],
+    [
+     -0.4365,
+     1.33367,
+     1.8383
+    ],
+    [
+     0.45,
+     1.24531,
+     1.84951
+    ],
+    [
+     0.4365,
+     1.27549,
+     1.88072
+    ],
+    [
+     0.45,
+     1.31318,
+     1.80002
+    ],
+    [
+     0.4365,
+     1.33367,
+     1.8383
+    ]
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_lights_l0_housing",
+   "kind": "cylinder",
+   "from": [
+    -0.36,
+    1.29869,
+    1.85143
+   ],
+   "to": [
+    -0.36,
+    1.30929,
+    1.86598
+   ],
+   "radius": 0.03,
+   "segments": 18,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_lights_l0_lens",
+   "kind": "cylinder",
+   "from": [
+    -0.36,
+    1.30693,
+    1.86274
+   ],
+   "to": [
+    -0.36,
+    1.31283,
+    1.87082
+   ],
+   "radius": 0.0234,
+   "segments": 18,
+   "bone": "body",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_lights_l1_housing",
+   "kind": "cylinder",
+   "from": [
+    -0.18,
+    1.29869,
+    1.85143
+   ],
+   "to": [
+    -0.18,
+    1.30929,
+    1.86598
+   ],
+   "radius": 0.03,
+   "segments": 18,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_lights_l1_lens",
+   "kind": "cylinder",
+   "from": [
+    -0.18,
+    1.30693,
+    1.86274
+   ],
+   "to": [
+    -0.18,
+    1.31283,
+    1.87082
+   ],
+   "radius": 0.0234,
+   "segments": 18,
+   "bone": "body",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_lights_l2_housing",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.29869,
+    1.85143
+   ],
+   "to": [
+    0,
+    1.30929,
+    1.86598
+   ],
+   "radius": 0.03,
+   "segments": 18,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_lights_l2_lens",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.30693,
+    1.86274
+   ],
+   "to": [
+    0,
+    1.31283,
+    1.87082
+   ],
+   "radius": 0.0234,
+   "segments": 18,
+   "bone": "body",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_lights_l3_housing",
+   "kind": "cylinder",
+   "from": [
+    0.18,
+    1.29869,
+    1.85143
+   ],
+   "to": [
+    0.18,
+    1.30929,
+    1.86598
+   ],
+   "radius": 0.03,
+   "segments": 18,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_lights_l3_lens",
+   "kind": "cylinder",
+   "from": [
+    0.18,
+    1.30693,
+    1.86274
+   ],
+   "to": [
+    0.18,
+    1.31283,
+    1.87082
+   ],
+   "radius": 0.0234,
+   "segments": 18,
+   "bone": "body",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_lights_l4_housing",
+   "kind": "cylinder",
+   "from": [
+    0.36,
+    1.29869,
+    1.85143
+   ],
+   "to": [
+    0.36,
+    1.30929,
+    1.86598
+   ],
+   "radius": 0.03,
+   "segments": 18,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_lights_l4_lens",
+   "kind": "cylinder",
+   "from": [
+    0.36,
+    1.30693,
+    1.86274
+   ],
+   "to": [
+    0.36,
+    1.31283,
+    1.87082
+   ],
+   "radius": 0.0234,
+   "segments": 18,
+   "bone": "body",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "rocker.L_drum",
+   "kind": "cylinder",
+   "from": [
+    0.77,
+    0.98,
+    0.35
+   ],
+   "to": [
+    0.82,
+    0.98,
+    0.35
+   ],
+   "radius": 0.09,
+   "segments": 16,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rocker.L_hub",
+   "kind": "cylinder",
+   "from": [
+    0.81,
+    0.98,
+    0.35
+   ],
+   "to": [
+    0.93,
+    0.98,
+    0.35
+   ],
+   "radius": 0.11,
+   "segments": 16,
+   "bone": "rocker.L",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "rocker.L_beam",
+   "kind": "hull",
+   "points": [
+    [
+     0.86,
+     0.98,
+     0.42
+    ],
+    [
+     0.86,
+     0.9305,
+     0.3995
+    ],
+    [
+     0.86,
+     0.91,
+     0.35
+    ],
+    [
+     0.86,
+     0.9305,
+     0.3005
+    ],
+    [
+     0.86,
+     0.98,
+     0.28
+    ],
+    [
+     0.86,
+     1.0295,
+     0.3005
+    ],
+    [
+     0.86,
+     1.05,
+     0.35
+    ],
+    [
+     0.86,
+     1.0295,
+     0.3995
+    ],
+    [
+     0.89,
+     1,
+     1.505
+    ],
+    [
+     0.89,
+     0.96111,
+     1.48889
+    ],
+    [
+     0.89,
+     0.945,
+     1.45
+    ],
+    [
+     0.89,
+     0.96111,
+     1.41111
+    ],
+    [
+     0.89,
+     1,
+     1.395
+    ],
+    [
+     0.89,
+     1.03889,
+     1.41111
+    ],
+    [
+     0.89,
+     1.055,
+     1.45
+    ],
+    [
+     0.89,
+     1.03889,
+     1.48889
+    ],
+    [
+     0.86,
+     0.97,
+     -0.66
+    ],
+    [
+     0.86,
+     0.92757,
+     -0.67757
+    ],
+    [
+     0.86,
+     0.91,
+     -0.72
+    ],
+    [
+     0.86,
+     0.92757,
+     -0.76243
+    ],
+    [
+     0.86,
+     0.97,
+     -0.78
+    ],
+    [
+     0.86,
+     1.01243,
+     -0.76243
+    ],
+    [
+     0.86,
+     1.03,
+     -0.72
+    ],
+    [
+     0.86,
+     1.01243,
+     -0.67757
+    ]
+   ],
+   "bone": "rocker.L",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "bogie.L_boss",
+   "kind": "cylinder",
+   "from": [
+    0.796,
+    0.97,
+    -0.72
+   ],
+   "to": [
+    0.94,
+    0.97,
+    -0.72
+   ],
+   "radius": 0.085,
+   "segments": 16,
+   "bone": "bogie.L",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "bogie.L_beam",
+   "kind": "hull",
+   "points": [
+    [
+     0.86,
+     0.97,
+     -0.655
+    ],
+    [
+     0.86,
+     0.92404,
+     -0.67404
+    ],
+    [
+     0.86,
+     0.905,
+     -0.72
+    ],
+    [
+     0.86,
+     0.92404,
+     -0.76596
+    ],
+    [
+     0.86,
+     0.97,
+     -0.785
+    ],
+    [
+     0.86,
+     1.01596,
+     -0.76596
+    ],
+    [
+     0.86,
+     1.035,
+     -0.72
+    ],
+    [
+     0.86,
+     1.01596,
+     -0.67404
+    ],
+    [
+     0.89,
+     0.41,
+     0.06
+    ],
+    [
+     0.89,
+     0.36757,
+     0.04243
+    ],
+    [
+     0.89,
+     0.35,
+     0
+    ],
+    [
+     0.89,
+     0.36757,
+     -0.04243
+    ],
+    [
+     0.89,
+     0.41,
+     -0.06
+    ],
+    [
+     0.89,
+     0.45243,
+     -0.04243
+    ],
+    [
+     0.89,
+     0.47,
+     0
+    ],
+    [
+     0.89,
+     0.45243,
+     0.04243
+    ],
+    [
+     0.89,
+     0.97,
+     -1.295
+    ],
+    [
+     0.89,
+     0.93111,
+     -1.31111
+    ],
+    [
+     0.89,
+     0.915,
+     -1.35
+    ],
+    [
+     0.89,
+     0.93111,
+     -1.38889
+    ],
+    [
+     0.89,
+     0.97,
+     -1.405
+    ],
+    [
+     0.89,
+     1.00889,
+     -1.38889
+    ],
+    [
+     0.89,
+     1.025,
+     -1.35
+    ],
+    [
+     0.89,
+     1.00889,
+     -1.31111
+    ]
+   ],
+   "bone": "bogie.L",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "steer_f.L_kingpin",
+   "kind": "cylinder",
+   "from": [
+    0.89,
+    1.1,
+    1.55
+   ],
+   "to": [
+    0.89,
+    0.94,
+    1.55
+   ],
+   "radius": 0.05,
+   "segments": 16,
+   "bone": "rocker.L",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "steer_f.L_knuckle",
+   "kind": "hull",
+   "points": [
+    [
+     0.89,
+     0.96,
+     1.48
+    ],
+    [
+     0.8405,
+     0.96,
+     1.5005
+    ],
+    [
+     0.82,
+     0.96,
+     1.55
+    ],
+    [
+     0.8405,
+     0.96,
+     1.5995
+    ],
+    [
+     0.89,
+     0.96,
+     1.62
+    ],
+    [
+     0.9395,
+     0.96,
+     1.5995
+    ],
+    [
+     0.96,
+     0.96,
+     1.55
+    ],
+    [
+     0.9395,
+     0.96,
+     1.5005
+    ],
+    [
+     0.89,
+     0.38,
+     1.625
+    ],
+    [
+     0.89,
+     0.32697,
+     1.60303
+    ],
+    [
+     0.89,
+     0.305,
+     1.55
+    ],
+    [
+     0.89,
+     0.32697,
+     1.49697
+    ],
+    [
+     0.89,
+     0.38,
+     1.475
+    ],
+    [
+     0.89,
+     0.43303,
+     1.49697
+    ],
+    [
+     0.89,
+     0.455,
+     1.55
+    ],
+    [
+     0.89,
+     0.43303,
+     1.60303
+    ]
+   ],
+   "bone": "steer_f.L",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_f.L_tyre",
+   "kind": "revolve",
+   "from": [
+    0.97,
+    0.38,
+    1.55
+   ],
+   "to": [
+    1.27,
+    0.38,
+    1.55
+   ],
+   "profile": [
+    [
+     0.32,
+     0
+    ],
+    [
+     0.374,
+     0
+    ],
+    [
+     0.38,
+     0.01
+    ],
+    [
+     0.38,
+     0.29
+    ],
+    [
+     0.374,
+     0.3
+    ],
+    [
+     0.32,
+     0.3
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_f.L",
+   "color": "#1d1f22",
+   "material": "rv_rubber"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_f.L_dish",
+   "kind": "revolve",
+   "from": [
+    0.97,
+    0.38,
+    1.55
+   ],
+   "to": [
+    1.27,
+    0.38,
+    1.55
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.322,
+     0.01
+    ],
+    [
+     0.322,
+     0.288
+    ],
+    [
+     0.172,
+     0.288
+    ],
+    [
+     0.152,
+     0.27
+    ],
+    [
+     0,
+     0.27
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_f.L",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_f.L_cap",
+   "kind": "cylinder",
+   "from": [
+    1.238,
+    0.38,
+    1.55
+   ],
+   "to": [
+    1.258,
+    0.38,
+    1.55
+   ],
+   "radius": 0.06840000000000002,
+   "segments": 16,
+   "bone": "wheel_f.L",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_f.L_bolts",
+   "kind": "cylinder",
+   "from": [
+    1.236,
+    0.38,
+    1.65944
+   ],
+   "to": [
+    1.255,
+    0.38,
+    1.65944
+   ],
+   "radius": 0.010640000000000002,
+   "segments": 6,
+   "pattern": {
+    "count": 6,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "center": [
+     1.24,
+     0.38,
+     1.55
+    ]
+   },
+   "bone": "wheel_f.L",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_f.L_axle",
+   "kind": "cylinder",
+   "from": [
+    1.12,
+    0.38,
+    1.55
+   ],
+   "to": [
+    0.87,
+    0.38,
+    1.55
+   ],
+   "radius": 0.053200000000000004,
+   "segments": 14,
+   "bone": "steer_f.L",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "steer_r.L_kingpin",
+   "kind": "cylinder",
+   "from": [
+    0.89,
+    1.07,
+    -1.45
+   ],
+   "to": [
+    0.89,
+    0.91,
+    -1.45
+   ],
+   "radius": 0.05,
+   "segments": 16,
+   "bone": "bogie.L",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "steer_r.L_knuckle",
+   "kind": "hull",
+   "points": [
+    [
+     0.89,
+     0.93,
+     -1.52
+    ],
+    [
+     0.8405,
+     0.93,
+     -1.4995
+    ],
+    [
+     0.82,
+     0.93,
+     -1.45
+    ],
+    [
+     0.8405,
+     0.93,
+     -1.4005
+    ],
+    [
+     0.89,
+     0.93,
+     -1.38
+    ],
+    [
+     0.9395,
+     0.93,
+     -1.4005
+    ],
+    [
+     0.96,
+     0.93,
+     -1.45
+    ],
+    [
+     0.9395,
+     0.93,
+     -1.4995
+    ],
+    [
+     0.89,
+     0.38,
+     -1.375
+    ],
+    [
+     0.89,
+     0.32697,
+     -1.39697
+    ],
+    [
+     0.89,
+     0.305,
+     -1.45
+    ],
+    [
+     0.89,
+     0.32697,
+     -1.50303
+    ],
+    [
+     0.89,
+     0.38,
+     -1.525
+    ],
+    [
+     0.89,
+     0.43303,
+     -1.50303
+    ],
+    [
+     0.89,
+     0.455,
+     -1.45
+    ],
+    [
+     0.89,
+     0.43303,
+     -1.39697
+    ]
+   ],
+   "bone": "steer_r.L",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_r.L_tyre",
+   "kind": "revolve",
+   "from": [
+    0.97,
+    0.38,
+    -1.45
+   ],
+   "to": [
+    1.27,
+    0.38,
+    -1.45
+   ],
+   "profile": [
+    [
+     0.32,
+     0
+    ],
+    [
+     0.374,
+     0
+    ],
+    [
+     0.38,
+     0.01
+    ],
+    [
+     0.38,
+     0.29
+    ],
+    [
+     0.374,
+     0.3
+    ],
+    [
+     0.32,
+     0.3
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_r.L",
+   "color": "#1d1f22",
+   "material": "rv_rubber"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_r.L_dish",
+   "kind": "revolve",
+   "from": [
+    0.97,
+    0.38,
+    -1.45
+   ],
+   "to": [
+    1.27,
+    0.38,
+    -1.45
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.322,
+     0.01
+    ],
+    [
+     0.322,
+     0.288
+    ],
+    [
+     0.172,
+     0.288
+    ],
+    [
+     0.152,
+     0.27
+    ],
+    [
+     0,
+     0.27
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_r.L",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_r.L_cap",
+   "kind": "cylinder",
+   "from": [
+    1.238,
+    0.38,
+    -1.45
+   ],
+   "to": [
+    1.258,
+    0.38,
+    -1.45
+   ],
+   "radius": 0.06840000000000002,
+   "segments": 16,
+   "bone": "wheel_r.L",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_r.L_bolts",
+   "kind": "cylinder",
+   "from": [
+    1.236,
+    0.38,
+    -1.34056
+   ],
+   "to": [
+    1.255,
+    0.38,
+    -1.34056
+   ],
+   "radius": 0.010640000000000002,
+   "segments": 6,
+   "pattern": {
+    "count": 6,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "center": [
+     1.24,
+     0.38,
+     -1.45
+    ]
+   },
+   "bone": "wheel_r.L",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_r.L_axle",
+   "kind": "cylinder",
+   "from": [
+    1.12,
+    0.38,
+    -1.45
+   ],
+   "to": [
+    0.87,
+    0.38,
+    -1.45
+   ],
+   "radius": 0.053200000000000004,
+   "segments": 14,
+   "bone": "steer_r.L",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_m.L_tyre",
+   "kind": "revolve",
+   "from": [
+    0.97,
+    0.38,
+    0
+   ],
+   "to": [
+    1.27,
+    0.38,
+    0
+   ],
+   "profile": [
+    [
+     0.32,
+     0
+    ],
+    [
+     0.374,
+     0
+    ],
+    [
+     0.38,
+     0.01
+    ],
+    [
+     0.38,
+     0.29
+    ],
+    [
+     0.374,
+     0.3
+    ],
+    [
+     0.32,
+     0.3
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_m.L",
+   "color": "#1d1f22",
+   "material": "rv_rubber"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_m.L_dish",
+   "kind": "revolve",
+   "from": [
+    0.97,
+    0.38,
+    0
+   ],
+   "to": [
+    1.27,
+    0.38,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.322,
+     0.01
+    ],
+    [
+     0.322,
+     0.288
+    ],
+    [
+     0.172,
+     0.288
+    ],
+    [
+     0.152,
+     0.27
+    ],
+    [
+     0,
+     0.27
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_m.L",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_m.L_cap",
+   "kind": "cylinder",
+   "from": [
+    1.238,
+    0.38,
+    0
+   ],
+   "to": [
+    1.258,
+    0.38,
+    0
+   ],
+   "radius": 0.06840000000000002,
+   "segments": 16,
+   "bone": "wheel_m.L",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_m.L_bolts",
+   "kind": "cylinder",
+   "from": [
+    1.236,
+    0.38,
+    0.10944
+   ],
+   "to": [
+    1.255,
+    0.38,
+    0.10944
+   ],
+   "radius": 0.010640000000000002,
+   "segments": 6,
+   "pattern": {
+    "count": 6,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "center": [
+     1.24,
+     0.38,
+     0
+    ]
+   },
+   "bone": "wheel_m.L",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_m.L_axle",
+   "kind": "cylinder",
+   "from": [
+    1.12,
+    0.38,
+    0
+   ],
+   "to": [
+    0.87,
+    0.38,
+    0
+   ],
+   "radius": 0.053200000000000004,
+   "segments": 14,
+   "bone": "bogie.L",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "rocker.R_drum",
+   "kind": "cylinder",
+   "from": [
+    -0.77,
+    0.98,
+    0.35
+   ],
+   "to": [
+    -0.82,
+    0.98,
+    0.35
+   ],
+   "radius": 0.09,
+   "segments": 16,
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rocker.R_hub",
+   "kind": "cylinder",
+   "from": [
+    -0.81,
+    0.98,
+    0.35
+   ],
+   "to": [
+    -0.93,
+    0.98,
+    0.35
+   ],
+   "radius": 0.11,
+   "segments": 16,
+   "bone": "rocker.R",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "rocker.R_beam",
+   "kind": "hull",
+   "points": [
+    [
+     -0.86,
+     0.98,
+     0.42
+    ],
+    [
+     -0.86,
+     0.9305,
+     0.3995
+    ],
+    [
+     -0.86,
+     0.91,
+     0.35
+    ],
+    [
+     -0.86,
+     0.9305,
+     0.3005
+    ],
+    [
+     -0.86,
+     0.98,
+     0.28
+    ],
+    [
+     -0.86,
+     1.0295,
+     0.3005
+    ],
+    [
+     -0.86,
+     1.05,
+     0.35
+    ],
+    [
+     -0.86,
+     1.0295,
+     0.3995
+    ],
+    [
+     -0.89,
+     1,
+     1.505
+    ],
+    [
+     -0.89,
+     0.96111,
+     1.48889
+    ],
+    [
+     -0.89,
+     0.945,
+     1.45
+    ],
+    [
+     -0.89,
+     0.96111,
+     1.41111
+    ],
+    [
+     -0.89,
+     1,
+     1.395
+    ],
+    [
+     -0.89,
+     1.03889,
+     1.41111
+    ],
+    [
+     -0.89,
+     1.055,
+     1.45
+    ],
+    [
+     -0.89,
+     1.03889,
+     1.48889
+    ],
+    [
+     -0.86,
+     0.97,
+     -0.66
+    ],
+    [
+     -0.86,
+     0.92757,
+     -0.67757
+    ],
+    [
+     -0.86,
+     0.91,
+     -0.72
+    ],
+    [
+     -0.86,
+     0.92757,
+     -0.76243
+    ],
+    [
+     -0.86,
+     0.97,
+     -0.78
+    ],
+    [
+     -0.86,
+     1.01243,
+     -0.76243
+    ],
+    [
+     -0.86,
+     1.03,
+     -0.72
+    ],
+    [
+     -0.86,
+     1.01243,
+     -0.67757
+    ]
+   ],
+   "bone": "rocker.R",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "bogie.R_boss",
+   "kind": "cylinder",
+   "from": [
+    -0.796,
+    0.97,
+    -0.72
+   ],
+   "to": [
+    -0.94,
+    0.97,
+    -0.72
+   ],
+   "radius": 0.085,
+   "segments": 16,
+   "bone": "bogie.R",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "bogie.R_beam",
+   "kind": "hull",
+   "points": [
+    [
+     -0.86,
+     0.97,
+     -0.655
+    ],
+    [
+     -0.86,
+     0.92404,
+     -0.67404
+    ],
+    [
+     -0.86,
+     0.905,
+     -0.72
+    ],
+    [
+     -0.86,
+     0.92404,
+     -0.76596
+    ],
+    [
+     -0.86,
+     0.97,
+     -0.785
+    ],
+    [
+     -0.86,
+     1.01596,
+     -0.76596
+    ],
+    [
+     -0.86,
+     1.035,
+     -0.72
+    ],
+    [
+     -0.86,
+     1.01596,
+     -0.67404
+    ],
+    [
+     -0.89,
+     0.41,
+     0.06
+    ],
+    [
+     -0.89,
+     0.36757,
+     0.04243
+    ],
+    [
+     -0.89,
+     0.35,
+     0
+    ],
+    [
+     -0.89,
+     0.36757,
+     -0.04243
+    ],
+    [
+     -0.89,
+     0.41,
+     -0.06
+    ],
+    [
+     -0.89,
+     0.45243,
+     -0.04243
+    ],
+    [
+     -0.89,
+     0.47,
+     0
+    ],
+    [
+     -0.89,
+     0.45243,
+     0.04243
+    ],
+    [
+     -0.89,
+     0.97,
+     -1.295
+    ],
+    [
+     -0.89,
+     0.93111,
+     -1.31111
+    ],
+    [
+     -0.89,
+     0.915,
+     -1.35
+    ],
+    [
+     -0.89,
+     0.93111,
+     -1.38889
+    ],
+    [
+     -0.89,
+     0.97,
+     -1.405
+    ],
+    [
+     -0.89,
+     1.00889,
+     -1.38889
+    ],
+    [
+     -0.89,
+     1.025,
+     -1.35
+    ],
+    [
+     -0.89,
+     1.00889,
+     -1.31111
+    ]
+   ],
+   "bone": "bogie.R",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "steer_f.R_kingpin",
+   "kind": "cylinder",
+   "from": [
+    -0.89,
+    1.1,
+    1.55
+   ],
+   "to": [
+    -0.89,
+    0.94,
+    1.55
+   ],
+   "radius": 0.05,
+   "segments": 16,
+   "bone": "rocker.R",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "steer_f.R_knuckle",
+   "kind": "hull",
+   "points": [
+    [
+     -0.89,
+     0.96,
+     1.48
+    ],
+    [
+     -0.9395,
+     0.96,
+     1.5005
+    ],
+    [
+     -0.96,
+     0.96,
+     1.55
+    ],
+    [
+     -0.9395,
+     0.96,
+     1.5995
+    ],
+    [
+     -0.89,
+     0.96,
+     1.62
+    ],
+    [
+     -0.8405,
+     0.96,
+     1.5995
+    ],
+    [
+     -0.82,
+     0.96,
+     1.55
+    ],
+    [
+     -0.8405,
+     0.96,
+     1.5005
+    ],
+    [
+     -0.89,
+     0.38,
+     1.625
+    ],
+    [
+     -0.89,
+     0.32697,
+     1.60303
+    ],
+    [
+     -0.89,
+     0.305,
+     1.55
+    ],
+    [
+     -0.89,
+     0.32697,
+     1.49697
+    ],
+    [
+     -0.89,
+     0.38,
+     1.475
+    ],
+    [
+     -0.89,
+     0.43303,
+     1.49697
+    ],
+    [
+     -0.89,
+     0.455,
+     1.55
+    ],
+    [
+     -0.89,
+     0.43303,
+     1.60303
+    ]
+   ],
+   "bone": "steer_f.R",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_f.R_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.97,
+    0.38,
+    1.55
+   ],
+   "to": [
+    -1.27,
+    0.38,
+    1.55
+   ],
+   "profile": [
+    [
+     0.32,
+     0
+    ],
+    [
+     0.374,
+     0
+    ],
+    [
+     0.38,
+     0.01
+    ],
+    [
+     0.38,
+     0.29
+    ],
+    [
+     0.374,
+     0.3
+    ],
+    [
+     0.32,
+     0.3
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_f.R",
+   "color": "#1d1f22",
+   "material": "rv_rubber"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_f.R_dish",
+   "kind": "revolve",
+   "from": [
+    -0.97,
+    0.38,
+    1.55
+   ],
+   "to": [
+    -1.27,
+    0.38,
+    1.55
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.322,
+     0.01
+    ],
+    [
+     0.322,
+     0.288
+    ],
+    [
+     0.172,
+     0.288
+    ],
+    [
+     0.152,
+     0.27
+    ],
+    [
+     0,
+     0.27
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_f.R",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_f.R_cap",
+   "kind": "cylinder",
+   "from": [
+    -1.238,
+    0.38,
+    1.55
+   ],
+   "to": [
+    -1.258,
+    0.38,
+    1.55
+   ],
+   "radius": 0.06840000000000002,
+   "segments": 16,
+   "bone": "wheel_f.R",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_f.R_bolts",
+   "kind": "cylinder",
+   "from": [
+    -1.236,
+    0.38,
+    1.44056
+   ],
+   "to": [
+    -1.255,
+    0.38,
+    1.44056
+   ],
+   "radius": 0.010640000000000002,
+   "segments": 6,
+   "pattern": {
+    "count": 6,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "center": [
+     -1.24,
+     0.38,
+     1.55
+    ]
+   },
+   "bone": "wheel_f.R",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_f.R_axle",
+   "kind": "cylinder",
+   "from": [
+    -1.12,
+    0.38,
+    1.55
+   ],
+   "to": [
+    -0.87,
+    0.38,
+    1.55
+   ],
+   "radius": 0.053200000000000004,
+   "segments": 14,
+   "bone": "steer_f.R",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "steer_r.R_kingpin",
+   "kind": "cylinder",
+   "from": [
+    -0.89,
+    1.07,
+    -1.45
+   ],
+   "to": [
+    -0.89,
+    0.91,
+    -1.45
+   ],
+   "radius": 0.05,
+   "segments": 16,
+   "bone": "bogie.R",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "steer_r.R_knuckle",
+   "kind": "hull",
+   "points": [
+    [
+     -0.89,
+     0.93,
+     -1.52
+    ],
+    [
+     -0.9395,
+     0.93,
+     -1.4995
+    ],
+    [
+     -0.96,
+     0.93,
+     -1.45
+    ],
+    [
+     -0.9395,
+     0.93,
+     -1.4005
+    ],
+    [
+     -0.89,
+     0.93,
+     -1.38
+    ],
+    [
+     -0.8405,
+     0.93,
+     -1.4005
+    ],
+    [
+     -0.82,
+     0.93,
+     -1.45
+    ],
+    [
+     -0.8405,
+     0.93,
+     -1.4995
+    ],
+    [
+     -0.89,
+     0.38,
+     -1.375
+    ],
+    [
+     -0.89,
+     0.32697,
+     -1.39697
+    ],
+    [
+     -0.89,
+     0.305,
+     -1.45
+    ],
+    [
+     -0.89,
+     0.32697,
+     -1.50303
+    ],
+    [
+     -0.89,
+     0.38,
+     -1.525
+    ],
+    [
+     -0.89,
+     0.43303,
+     -1.50303
+    ],
+    [
+     -0.89,
+     0.455,
+     -1.45
+    ],
+    [
+     -0.89,
+     0.43303,
+     -1.39697
+    ]
+   ],
+   "bone": "steer_r.R",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_r.R_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.97,
+    0.38,
+    -1.45
+   ],
+   "to": [
+    -1.27,
+    0.38,
+    -1.45
+   ],
+   "profile": [
+    [
+     0.32,
+     0
+    ],
+    [
+     0.374,
+     0
+    ],
+    [
+     0.38,
+     0.01
+    ],
+    [
+     0.38,
+     0.29
+    ],
+    [
+     0.374,
+     0.3
+    ],
+    [
+     0.32,
+     0.3
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_r.R",
+   "color": "#1d1f22",
+   "material": "rv_rubber"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_r.R_dish",
+   "kind": "revolve",
+   "from": [
+    -0.97,
+    0.38,
+    -1.45
+   ],
+   "to": [
+    -1.27,
+    0.38,
+    -1.45
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.322,
+     0.01
+    ],
+    [
+     0.322,
+     0.288
+    ],
+    [
+     0.172,
+     0.288
+    ],
+    [
+     0.152,
+     0.27
+    ],
+    [
+     0,
+     0.27
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_r.R",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_r.R_cap",
+   "kind": "cylinder",
+   "from": [
+    -1.238,
+    0.38,
+    -1.45
+   ],
+   "to": [
+    -1.258,
+    0.38,
+    -1.45
+   ],
+   "radius": 0.06840000000000002,
+   "segments": 16,
+   "bone": "wheel_r.R",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_r.R_bolts",
+   "kind": "cylinder",
+   "from": [
+    -1.236,
+    0.38,
+    -1.55944
+   ],
+   "to": [
+    -1.255,
+    0.38,
+    -1.55944
+   ],
+   "radius": 0.010640000000000002,
+   "segments": 6,
+   "pattern": {
+    "count": 6,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "center": [
+     -1.24,
+     0.38,
+     -1.45
+    ]
+   },
+   "bone": "wheel_r.R",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_r.R_axle",
+   "kind": "cylinder",
+   "from": [
+    -1.12,
+    0.38,
+    -1.45
+   ],
+   "to": [
+    -0.87,
+    0.38,
+    -1.45
+   ],
+   "radius": 0.053200000000000004,
+   "segments": 14,
+   "bone": "steer_r.R",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_m.R_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.97,
+    0.38,
+    0
+   ],
+   "to": [
+    -1.27,
+    0.38,
+    0
+   ],
+   "profile": [
+    [
+     0.32,
+     0
+    ],
+    [
+     0.374,
+     0
+    ],
+    [
+     0.38,
+     0.01
+    ],
+    [
+     0.38,
+     0.29
+    ],
+    [
+     0.374,
+     0.3
+    ],
+    [
+     0.32,
+     0.3
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_m.R",
+   "color": "#1d1f22",
+   "material": "rv_rubber"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_m.R_dish",
+   "kind": "revolve",
+   "from": [
+    -0.97,
+    0.38,
+    0
+   ],
+   "to": [
+    -1.27,
+    0.38,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.322,
+     0.01
+    ],
+    [
+     0.322,
+     0.288
+    ],
+    [
+     0.172,
+     0.288
+    ],
+    [
+     0.152,
+     0.27
+    ],
+    [
+     0,
+     0.27
+    ]
+   ],
+   "segments": 28,
+   "bone": "wheel_m.R",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_m.R_cap",
+   "kind": "cylinder",
+   "from": [
+    -1.238,
+    0.38,
+    0
+   ],
+   "to": [
+    -1.258,
+    0.38,
+    0
+   ],
+   "radius": 0.06840000000000002,
+   "segments": 16,
+   "bone": "wheel_m.R",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_m.R_bolts",
+   "kind": "cylinder",
+   "from": [
+    -1.236,
+    0.38,
+    -0.10944
+   ],
+   "to": [
+    -1.255,
+    0.38,
+    -0.10944
+   ],
+   "radius": 0.010640000000000002,
+   "segments": 6,
+   "pattern": {
+    "count": 6,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "center": [
+     -1.24,
+     0.38,
+     0
+    ]
+   },
+   "bone": "wheel_m.R",
+   "color": "#4a5058",
+   "material": "rv_gunmetal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wheel_m.R_axle",
+   "kind": "cylinder",
+   "from": [
+    -1.12,
+    0.38,
+    0
+   ],
+   "to": [
+    -0.87,
+    0.38,
+    0
+   ],
+   "radius": 0.053200000000000004,
+   "segments": 14,
+   "bone": "bogie.R",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "mast_cheekL",
+   "kind": "box",
+   "center": [
+    0.19,
+    1.5685,
+    -1.55
+   ],
+   "size": [
+    0.06,
+    0.275,
+    0.2
+   ],
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal",
+   "chamfer": 0.01
+  },
+  {
+   "op": "add_solid",
+   "name": "mast_cheekR",
+   "kind": "box",
+   "center": [
+    -0.19,
+    1.5685,
+    -1.55
+   ],
+   "size": [
+    0.06,
+    0.275,
+    0.2
+   ],
+   "bone": "body",
+   "color": "#4a5058",
+   "material": "rv_gunmetal",
+   "chamfer": 0.01
+  },
+  {
+   "op": "add_solid",
+   "name": "mast_hinge",
+   "kind": "cylinder",
+   "from": [
+    -0.17,
+    1.66,
+    -1.55
+   ],
+   "to": [
+    0.17,
+    1.66,
+    -1.55
+   ],
+   "radius": 0.07,
+   "segments": 16,
+   "bone": "mast",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "mast_motor",
+   "kind": "cylinder",
+   "from": [
+    0.218,
+    1.66,
+    -1.55
+   ],
+   "to": [
+    0.34,
+    1.66,
+    -1.55
+   ],
+   "radius": 0.075,
+   "segments": 16,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "mast_tube",
+   "kind": "box",
+   "center": [
+    0,
+    1.66,
+    -1
+   ],
+   "size": [
+    0.16,
+    0.16,
+    1.1
+   ],
+   "bone": "mast",
+   "color": "#c9c6bb",
+   "material": "rv_armour",
+   "chamfer": 0.015
+  },
+  {
+   "op": "add_solid",
+   "name": "mast_inner",
+   "kind": "box",
+   "center": [
+    0,
+    1.66,
+    -0.725
+   ],
+   "size": [
+    0.11,
+    0.11,
+    1.15
+   ],
+   "bone": "mast_ext",
+   "color": "#8b929b",
+   "material": "rv_steel",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "mast_dome",
+   "kind": "hull",
+   "points": [
+    [
+     -0.2,
+     1.66,
+     -0.17
+    ],
+    [
+     -0.17321,
+     1.56,
+     -0.17
+    ],
+    [
+     -0.1,
+     1.48679,
+     -0.17
+    ],
+    [
+     0,
+     1.46,
+     -0.17
+    ],
+    [
+     0.1,
+     1.48679,
+     -0.17
+    ],
+    [
+     0.17321,
+     1.56,
+     -0.17
+    ],
+    [
+     0.2,
+     1.66,
+     -0.17
+    ],
+    [
+     0.17321,
+     1.76,
+     -0.17
+    ],
+    [
+     0.1,
+     1.83321,
+     -0.17
+    ],
+    [
+     0,
+     1.86,
+     -0.17
+    ],
+    [
+     -0.1,
+     1.83321,
+     -0.17
+    ],
+    [
+     -0.17321,
+     1.76,
+     -0.17
+    ],
+    [
+     -0.14,
+     1.66,
+     -0.03
+    ],
+    [
+     -0.12124,
+     1.59,
+     -0.03
+    ],
+    [
+     -0.07,
+     1.53876,
+     -0.03
+    ],
+    [
+     0,
+     1.52,
+     -0.03
+    ],
+    [
+     0.07,
+     1.53876,
+     -0.03
+    ],
+    [
+     0.12124,
+     1.59,
+     -0.03
+    ],
+    [
+     0.14,
+     1.66,
+     -0.03
+    ],
+    [
+     0.12124,
+     1.73,
+     -0.03
+    ],
+    [
+     0.07,
+     1.78124,
+     -0.03
+    ],
+    [
+     0,
+     1.8,
+     -0.03
+    ],
+    [
+     -0.07,
+     1.78124,
+     -0.03
+    ],
+    [
+     -0.12124,
+     1.73,
+     -0.03
+    ]
+   ],
+   "bone": "mast_head",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "mast_eye_housing",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.824,
+    -0.09
+   ],
+   "to": [
+    0,
+    1.87,
+    -0.09
+   ],
+   "radius": 0.045,
+   "segments": 18,
+   "bone": "mast_head",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "mast_eye_lens",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.866,
+    -0.09
+   ],
+   "to": [
+    0,
+    1.876,
+    -0.09
+   ],
+   "radius": 0.0351,
+   "segments": 18,
+   "bone": "mast_head",
+   "color": "#3fe0ff",
+   "material": "rv_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "ramp_plate",
+   "kind": "box",
+   "center": [
+    0,
+    1.16,
+    -2.042
+   ],
+   "size": [
+    1.1,
+    0.76,
+    0.07
+   ],
+   "bone": "ramp",
+   "color": "#c9c6bb",
+   "material": "rv_armour",
+   "chamfer": 0.012
+  },
+  {
+   "op": "add_solid",
+   "name": "ramp_hinge",
+   "kind": "cylinder",
+   "from": [
+    -0.55,
+    0.74,
+    -2
+   ],
+   "to": [
+    0.55,
+    0.74,
+    -2
+   ],
+   "radius": 0.045,
+   "segments": 16,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "ramp_motorL",
+   "kind": "cylinder",
+   "from": [
+    0.552,
+    0.74,
+    -2
+   ],
+   "to": [
+    0.66,
+    0.74,
+    -2
+   ],
+   "radius": 0.07,
+   "segments": 16,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "ramp_motorR",
+   "kind": "cylinder",
+   "from": [
+    -0.552,
+    0.74,
+    -2
+   ],
+   "to": [
+    -0.66,
+    0.74,
+    -2
+   ],
+   "radius": 0.07,
+   "segments": 16,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "ramp_hazard",
+   "kind": "hull",
+   "points": [
+    [
+     -0.45,
+     1.48,
+     -2.074
+    ],
+    [
+     -0.36,
+     1.48,
+     -2.074
+    ],
+    [
+     -0.39,
+     1.36,
+     -2.074
+    ],
+    [
+     -0.3,
+     1.36,
+     -2.074
+    ],
+    [
+     -0.45,
+     1.48,
+     -2.081
+    ],
+    [
+     -0.36,
+     1.48,
+     -2.081
+    ],
+    [
+     -0.39,
+     1.36,
+     -2.081
+    ],
+    [
+     -0.3,
+     1.36,
+     -2.081
+    ]
+   ],
+   "bone": "ramp",
+   "color": "#e8622a",
+   "material": "rv_signal",
+   "pattern": {
+    "count": 5,
+    "step": [
+     0.18,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_hatch_lid",
+   "kind": "hull",
+   "points": [
+    [
+     0.22,
+     1.4015,
+     1.561
+    ],
+    [
+     0.22,
+     1.4365,
+     1.561
+    ],
+    [
+     0.22,
+     1.4015,
+     1.141
+    ],
+    [
+     0.22,
+     1.4365,
+     1.141
+    ],
+    [
+     -0.22,
+     1.4015,
+     1.561
+    ],
+    [
+     -0.22,
+     1.4365,
+     1.561
+    ],
+    [
+     -0.22,
+     1.4015,
+     1.141
+    ],
+    [
+     -0.22,
+     1.4365,
+     1.141
+    ]
+   ],
+   "bone": "nose_hatch",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_hatch_knuckle_0",
+   "kind": "cylinder",
+   "from": [
+    0.218,
+    1.421,
+    1.12
+   ],
+   "to": [
+    0.134,
+    1.421,
+    1.12
+   ],
+   "radius": 0.021,
+   "segments": 12,
+   "bone": "nose_hatch",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_hatch_knuckle_1",
+   "kind": "cylinder",
+   "from": [
+    0.13,
+    1.421,
+    1.12
+   ],
+   "to": [
+    0.046,
+    1.421,
+    1.12
+   ],
+   "radius": 0.021,
+   "segments": 12,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_hatch_knuckle_2",
+   "kind": "cylinder",
+   "from": [
+    0.042,
+    1.421,
+    1.12
+   ],
+   "to": [
+    -0.042,
+    1.421,
+    1.12
+   ],
+   "radius": 0.021,
+   "segments": 12,
+   "bone": "nose_hatch",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_hatch_knuckle_3",
+   "kind": "cylinder",
+   "from": [
+    -0.046,
+    1.421,
+    1.12
+   ],
+   "to": [
+    -0.13,
+    1.421,
+    1.12
+   ],
+   "radius": 0.021,
+   "segments": 12,
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_hatch_knuckle_4",
+   "kind": "cylinder",
+   "from": [
+    -0.134,
+    1.421,
+    1.12
+   ],
+   "to": [
+    -0.218,
+    1.421,
+    1.12
+   ],
+   "radius": 0.021,
+   "segments": 12,
+   "bone": "nose_hatch",
+   "color": "#c9c6bb",
+   "material": "rv_armour"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_hatch_pin",
+   "kind": "cylinder",
+   "from": [
+    0.23,
+    1.421,
+    1.12
+   ],
+   "to": [
+    -0.23,
+    1.421,
+    1.12
+   ],
+   "radius": 0.00945,
+   "segments": 10,
+   "bone": "body",
+   "color": "#8b929b",
+   "material": "rv_steel"
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_hatch_well",
+   "kind": "box",
+   "center": [
+    0,
+    1.3995,
+    1.35
+   ],
+   "size": [
+    0.38,
+    0.002,
+    0.36
+   ],
+   "bone": "body",
+   "color": "#2c3036",
+   "material": "rv_graphite"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "deck_box.L_lid",
+   "b": "deck_box.L_body",
+   "why": "stowage box lid on its body"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "deck_box.R_lid",
+   "b": "deck_box.R_body",
+   "why": "stowage box lid on its body"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "rocker.L_hub",
+   "b": "rocker.L_drum",
+   "why": "rocker hub on its pivot drum"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "bogie.L_boss",
+   "b": "rocker.L_beam",
+   "why": "bogie pivot boss in the rocker end"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "steer_f.L_kingpin",
+   "b": "steer_f.L_knuckle",
+   "why": "kingpin through the steering knuckle"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "steer_f.L_kingpin",
+   "b": "rocker.L_beam",
+   "why": "kingpin seated in the beam end"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_f.L_axle",
+   "b": "wheel_f.L_dish",
+   "why": "stub axle in its hub",
+   "max": 2800.81028
+  },
+  {
+   "op": "allow_overlap",
+   "a": "steer_r.L_kingpin",
+   "b": "steer_r.L_knuckle",
+   "why": "kingpin through the steering knuckle"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "steer_r.L_kingpin",
+   "b": "bogie.L_beam",
+   "why": "kingpin seated in the beam end"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_r.L_axle",
+   "b": "wheel_r.L_dish",
+   "why": "stub axle in its hub",
+   "max": 2800.81028
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_m.L_axle",
+   "b": "wheel_m.L_dish",
+   "why": "stub axle in its hub",
+   "max": 2800.81028
+  },
+  {
+   "op": "allow_overlap",
+   "a": "rocker.R_hub",
+   "b": "rocker.R_drum",
+   "why": "rocker hub on its pivot drum"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "bogie.R_boss",
+   "b": "rocker.R_beam",
+   "why": "bogie pivot boss in the rocker end"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "steer_f.R_kingpin",
+   "b": "steer_f.R_knuckle",
+   "why": "kingpin through the steering knuckle"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "steer_f.R_kingpin",
+   "b": "rocker.R_beam",
+   "why": "kingpin seated in the beam end"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_f.R_axle",
+   "b": "wheel_f.R_dish",
+   "why": "stub axle in its hub",
+   "max": 2800.81028
+  },
+  {
+   "op": "allow_overlap",
+   "a": "steer_r.R_kingpin",
+   "b": "steer_r.R_knuckle",
+   "why": "kingpin through the steering knuckle"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "steer_r.R_kingpin",
+   "b": "bogie.R_beam",
+   "why": "kingpin seated in the beam end"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_r.R_axle",
+   "b": "wheel_r.R_dish",
+   "why": "stub axle in its hub",
+   "max": 2800.81028
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wheel_m.R_axle",
+   "b": "wheel_m.R_dish",
+   "why": "stub axle in its hub",
+   "max": 2800.81028
+  },
+  {
+   "op": "allow_overlap",
+   "a": "mast_hinge",
+   "b": "mast_cheek*",
+   "why": "mast hinge drum through its cheeks"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "mast_inner",
+   "b": "mast_tube",
+   "why": "telescoping stage inside the mast tube"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "mast_inner",
+   "b": "mast_dome",
+   "why": "stage end in the sensor head bearing"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "ramp_hinge",
+   "b": "ramp_plate",
+   "why": "ramp hinge barrel"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "nose_hatch_pin",
+   "b": "nose_hatch_knuckle_*",
+   "why": "hinge pin through the knuckles"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "nose_hatch_knuckle_*",
+   "b": "nose_hatch_lid",
+   "why": "knuckles welded to the lid edge"
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 3,
+   "keys": {
+    "mast_head": [
+     [
+      0,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "drive",
+   "duration": 2.4,
+   "interp": "smooth",
+   "keys": {
+    "wheel_f.L": [
+     [
+      0,
+      0
+     ],
+     [
+      2.4,
+      360
+     ]
+    ],
+    "wheel_m.L": [
+     [
+      0,
+      0
+     ],
+     [
+      2.4,
+      360
+     ]
+    ],
+    "wheel_r.L": [
+     [
+      0,
+      0
+     ],
+     [
+      2.4,
+      360
+     ]
+    ],
+    "wheel_f.R": [
+     [
+      0,
+      0
+     ],
+     [
+      2.4,
+      360
+     ]
+    ],
+    "wheel_m.R": [
+     [
+      0,
+      0
+     ],
+     [
+      2.4,
+      360
+     ]
+    ],
+    "wheel_r.R": [
+     [
+      0,
+      0
+     ],
+     [
+      2.4,
+      360
+     ]
+    ],
+    "steer_f.L": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2,
+      6
+     ],
+     [
+      2.4,
+      0
+     ]
+    ],
+    "steer_f.R": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2,
+      6
+     ],
+     [
+      2.4,
+      0
+     ]
+    ],
+    "steer_r.L": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2,
+      -6
+     ],
+     [
+      2.4,
+      0
+     ]
+    ],
+    "steer_r.R": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2,
+      -6
+     ],
+     [
+      2.4,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "deploy_mast",
+   "duration": 3.2,
+   "loop": false,
+   "interp": "ease",
+   "keys": {
+    "mast": [
+     [
+      0,
+      0
+     ],
+     [
+      0.2,
+      0
+     ],
+     [
+      1.6,
+      -90
+     ],
+     [
+      3.2,
+      -90
+     ]
+    ],
+    "mast_ext": [
+     [
+      0,
+      0
+     ],
+     [
+      1.7,
+      0
+     ],
+     [
+      2.6,
+      0.75
+     ],
+     [
+      3.2,
+      0.75
+     ]
+    ],
+    "mast_head": [
+     [
+      0,
+      0
+     ],
+     [
+      2.6,
+      0
+     ],
+     [
+      3.2,
+      120
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "ramp_down",
+   "duration": 2.6,
+   "loop": false,
+   "interp": "ease",
+   "keys": {
+    "ramp": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      0
+     ],
+     [
+      2.4,
+      -151
+     ],
+     [
+      2.6,
+      -151
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "ramp_up",
+   "duration": 2.6,
+   "loop": false,
+   "interp": "ease",
+   "keys": {
+    "ramp": [
+     [
+      0,
+      -151
+     ],
+     [
+      0.2,
+      -151
+     ],
+     [
+      2.45,
+      0
+     ],
+     [
+      2.6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "mech_audit",
+   "root": [
+    "body"
+   ],
+   "chains": [
+    [
+     "idle",
+     "drive"
+    ],
+    [
+     "drive",
+     "idle"
+    ],
+    [
+     "idle",
+     "ramp_down"
+    ],
+    [
+     "ramp_down",
+     "ramp_up"
+    ],
+    [
+     "ramp_up",
+     "idle"
+    ],
+    [
+     "idle",
+     "deploy_mast"
+    ]
+   ],
+   "contacts": [
+    {
+     "name": "tyre_f.L",
+     "bone": "steer_f.L",
+     "at": [
+      1.12,
+      0,
+      1.55
+     ],
+     "clip": "drive",
+     "slide": 0.03,
+     "height": 0.01
+    },
+    {
+     "name": "tyre_m.L",
+     "bone": "bogie.L",
+     "at": [
+      1.12,
+      0,
+      0
+     ],
+     "clip": "drive",
+     "slide": 0.03,
+     "height": 0.01
+    },
+    {
+     "name": "tyre_r.L",
+     "bone": "steer_r.L",
+     "at": [
+      1.12,
+      0,
+      -1.45
+     ],
+     "clip": "drive",
+     "slide": 0.03,
+     "height": 0.01
+    },
+    {
+     "name": "tyre_f.R",
+     "bone": "steer_f.R",
+     "at": [
+      -1.12,
+      0,
+      1.55
+     ],
+     "clip": "drive",
+     "slide": 0.03,
+     "height": 0.01
+    },
+    {
+     "name": "tyre_m.R",
+     "bone": "bogie.R",
+     "at": [
+      -1.12,
+      0,
+      0
+     ],
+     "clip": "drive",
+     "slide": 0.03,
+     "height": 0.01
+    },
+    {
+     "name": "tyre_r.R",
+     "bone": "steer_r.R",
+     "at": [
+      -1.12,
+      0,
+      -1.45
+     ],
+     "clip": "drive",
+     "slide": 0.03,
+     "height": 0.01
+    },
+    {
+     "name": "ramp lip on the ground",
+     "bone": "ramp",
+     "at": [
+      0,
+      1.54,
+      -2.077
+     ],
+     "clip": "ramp_down",
+     "from": 2.4,
+     "slide": false,
+     "height": 0.02
+    }
+   ]
+  }
+ ]
+}

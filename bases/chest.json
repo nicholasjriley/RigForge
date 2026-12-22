@@ -1,0 +1,290 @@
+{
+ "type": "chest",
+ "aliases": [
+  "treasure_chest",
+  "trunk",
+  "coffer",
+  "strongbox"
+ ],
+ "description": "a hollow wooden treasure chest with iron bands and a gold lock; the lid hinges at the back (bone lid, hinge x, 0 to -105 deg); clip open (opens, holds, closes)",
+ "next": "change it: colours with edit_solid {name:'chest_box', set:{color}}; treasure INSIDE: the chest is hollow, its floor at y 0.03 and the inside x -0.32..0.32, z -0.19..0.19 (e.g. gold coins: add_solid {kind:'cylinder', from:[x,0.03,z], to:[x,0.05,z], radius:0.03, bone:'body', color:'#e8b923', material:'gold'}); a creak or bounce: gesture spring_boing. render clip 'open' to see it.",
+ "saved": "2026-11-26T03:44:34.736Z",
+ "from": "rig-forge-probe/gx/make_prop_bases.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.1,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "body",
+   "parent": "root",
+   "head": [
+    0,
+    0.1,
+    0
+   ],
+   "tail": [
+    0,
+    0.4,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "lid",
+   "parent": "body",
+   "head": [
+    0,
+    0.4,
+    -0.225
+   ],
+   "tail": [
+    0,
+    0.4,
+    0.225
+   ]
+  },
+  {
+   "op": "set_joint",
+   "bone": "lid",
+   "type": "hinge",
+   "axis": "x",
+   "min": -105,
+   "max": 0
+  },
+  {
+   "op": "add_solid",
+   "name": "chest_box",
+   "kind": "box",
+   "center": [
+    0,
+    0.2,
+    0
+   ],
+   "size": [
+    0.7,
+    0.4,
+    0.45
+   ],
+   "bone": "body",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "chamfer": 0.012
+  },
+  {
+   "op": "add_solid",
+   "name": "chest_cavity",
+   "kind": "box",
+   "center": [
+    0,
+    0.23,
+    0
+   ],
+   "size": [
+    0.6399999999999999,
+    0.4,
+    0.39
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "chest_box",
+   "tool": "chest_cavity",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "chest_lid",
+   "kind": "box",
+   "center": [
+    0,
+    0.48200000000000004,
+    0
+   ],
+   "size": [
+    0.7,
+    0.16,
+    0.45
+   ],
+   "bone": "lid",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.015
+  },
+  {
+   "op": "add_solid",
+   "name": "band_body_L",
+   "kind": "box",
+   "center": [
+    -0.22399999999999998,
+    0.2,
+    0
+   ],
+   "size": [
+    0.04,
+    0.404,
+    0.462
+   ],
+   "bone": "body",
+   "color": "#4a4d52",
+   "material": "iron"
+  },
+  {
+   "op": "add_solid",
+   "name": "band_cut_L",
+   "kind": "box",
+   "center": [
+    -0.22399999999999998,
+    0.23,
+    0
+   ],
+   "size": [
+    0.06,
+    0.4,
+    0.39
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "band_body_L",
+   "tool": "band_cut_L",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "band_lid_L",
+   "kind": "box",
+   "center": [
+    -0.22399999999999998,
+    0.48200000000000004,
+    0
+   ],
+   "size": [
+    0.04,
+    0.168,
+    0.462
+   ],
+   "bone": "lid",
+   "color": "#4a4d52",
+   "material": "iron"
+  },
+  {
+   "op": "add_solid",
+   "name": "band_body_R",
+   "kind": "box",
+   "center": [
+    0.22399999999999998,
+    0.2,
+    0
+   ],
+   "size": [
+    0.04,
+    0.404,
+    0.462
+   ],
+   "bone": "body",
+   "color": "#4a4d52",
+   "material": "iron"
+  },
+  {
+   "op": "add_solid",
+   "name": "band_cut_R",
+   "kind": "box",
+   "center": [
+    0.22399999999999998,
+    0.23,
+    0
+   ],
+   "size": [
+    0.06,
+    0.4,
+    0.39
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "band_body_R",
+   "tool": "band_cut_R",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "band_lid_R",
+   "kind": "box",
+   "center": [
+    0.22399999999999998,
+    0.48200000000000004,
+    0
+   ],
+   "size": [
+    0.04,
+    0.168,
+    0.462
+   ],
+   "bone": "lid",
+   "color": "#4a4d52",
+   "material": "iron"
+  },
+  {
+   "op": "add_solid",
+   "name": "lock",
+   "kind": "box",
+   "center": [
+    0,
+    0.38,
+    0.233
+   ],
+   "size": [
+    0.08,
+    0.09,
+    0.016
+   ],
+   "bone": "body",
+   "color": "#c9a227",
+   "material": "gold"
+  },
+  {
+   "op": "add_clip",
+   "name": "open",
+   "duration": 3,
+   "keys": {
+    "lid": [
+     [
+      0,
+      0
+     ],
+     [
+      0.9,
+      -100
+     ],
+     [
+      1.4,
+      -96
+     ],
+     [
+      2.2,
+      -96
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+Rig Forge
+Copyright 2026 The Rig Forge authors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+core/people/human.bin holds data from MakeHuman (www.makehumancommunity.org): its base mesh, targets and default skin
+weights, released by the MakeHuman team under CC0 1.0 (public domain). No MakeHuman program code is included.
+
+Third-party packages it uses keep their own licenses: three.js and three-mesh-bvh (MIT),
+manifold-3d (Apache-2.0), glTF-Transform (MIT), sharp (Apache-2.0; its libvips binaries are LGPL-3.0).

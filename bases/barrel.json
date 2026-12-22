@@ -1,0 +1,471 @@
+{
+ "type": "barrel",
+ "aliases": [
+  "cask",
+  "keg",
+  "hogshead"
+ ],
+ "description": "a bulging oak barrel (0.9 m) with stave seams, four iron hoops, a bung, a hollow inside, a lid on bone lid (hinge x at the back, 0 to -110 deg) and a brass tap on bone tap; clip idle (ale drips from the tap)",
+ "next": "make it act: gestures hatch {bone:'lid'} (the lid pops), leak {from:{at:'barrel@0.5', offset:[0,0,0.31]}} (a holed barrel squirts), slosh {container:'barrel'}, poof. Things go INSIDE: floor y 0.05, inner radius 0.21. render clip 'idle' to see it.",
+ "height": 0.9,
+ "saved": "2026-11-26T17:33:12.703Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.05,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "barrel",
+   "head": [
+    0,
+    0.05,
+    0
+   ],
+   "tail": [
+    0,
+    0.86,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "lid",
+   "head": [
+    0,
+    0.861,
+    -0.24
+   ],
+   "tail": [
+    0,
+    0.861,
+    0.24
+   ],
+   "parent": "barrel"
+  },
+  {
+   "op": "set_joint",
+   "bone": "lid",
+   "type": "hinge",
+   "axis": "x",
+   "min": -110,
+   "max": 0
+  },
+  {
+   "op": "add_bone",
+   "name": "tap",
+   "head": [
+    0,
+    0.16,
+    0.29
+   ],
+   "tail": [
+    0,
+    0.135,
+    0.36
+   ],
+   "parent": "barrel"
+  },
+  {
+   "op": "add_solid",
+   "name": "staves",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.25,
+     0
+    ],
+    [
+     0.29,
+     0.15
+    ],
+    [
+     0.31,
+     0.43
+    ],
+    [
+     0.29,
+     0.71
+    ],
+    [
+     0.25,
+     0.86
+    ],
+    [
+     0,
+     0.86
+    ]
+   ],
+   "bone": "barrel",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "cavity",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.05,
+    0
+   ],
+   "to": [
+    0,
+    0.9,
+    0
+   ],
+   "radius": 0.215,
+   "bone": "barrel",
+   "segments": 16
+  },
+  {
+   "op": "boolean",
+   "target": "staves",
+   "tool": "cavity",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "seams",
+   "kind": "box",
+   "center": [
+    0.3,
+    0.43,
+    0
+   ],
+   "size": [
+    0.04,
+    0.9,
+    0.007
+   ],
+   "bone": "barrel",
+   "pattern": {
+    "count": 16,
+    "axis": "y",
+    "center": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "boolean",
+   "target": "staves",
+   "tool": "seams",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "hoop_1",
+   "kind": "cone",
+   "from": [
+    0,
+    0.06,
+    0
+   ],
+   "to": [
+    0,
+    0.12,
+    0
+   ],
+   "radius": 0.275,
+   "tipRadius": 0.291,
+   "bone": "barrel",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "hoop_2",
+   "kind": "cone",
+   "from": [
+    0,
+    0.27,
+    0
+   ],
+   "to": [
+    0,
+    0.32,
+    0
+   ],
+   "radius": 0.3076,
+   "tipRadius": 0.3111,
+   "bone": "barrel",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "hoop_3",
+   "kind": "cone",
+   "from": [
+    0,
+    0.54,
+    0
+   ],
+   "to": [
+    0,
+    0.59,
+    0
+   ],
+   "radius": 0.3111,
+   "tipRadius": 0.3076,
+   "bone": "barrel",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "hoop_4",
+   "kind": "cone",
+   "from": [
+    0,
+    0.74,
+    0
+   ],
+   "to": [
+    0,
+    0.8,
+    0
+   ],
+   "radius": 0.291,
+   "tipRadius": 0.275,
+   "bone": "barrel",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_head",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.861,
+    0
+   ],
+   "to": [
+    0,
+    0.885,
+    0
+   ],
+   "radius": 0.245,
+   "bone": "lid",
+   "color": "#b07a43",
+   "material": "wood",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_seam_1",
+   "kind": "box",
+   "center": [
+    -0.08,
+    0.886,
+    0
+   ],
+   "size": [
+    0.008,
+    0.003,
+    0.44
+   ],
+   "bone": "lid",
+   "color": "#5e3b1a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_seam_2",
+   "kind": "box",
+   "center": [
+    0,
+    0.886,
+    0
+   ],
+   "size": [
+    0.008,
+    0.003,
+    0.44
+   ],
+   "bone": "lid",
+   "color": "#5e3b1a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_seam_3",
+   "kind": "box",
+   "center": [
+    0.08,
+    0.886,
+    0
+   ],
+   "size": [
+    0.008,
+    0.003,
+    0.44
+   ],
+   "bone": "lid",
+   "color": "#5e3b1a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_batten",
+   "kind": "box",
+   "center": [
+    0,
+    0.892,
+    0
+   ],
+   "size": [
+    0.4,
+    0.014,
+    0.05
+   ],
+   "bone": "lid",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.004
+  },
+  {
+   "op": "add_solid",
+   "name": "bung",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.43,
+    -0.3
+   ],
+   "to": [
+    0,
+    0.43,
+    -0.322
+   ],
+   "radius": 0.03,
+   "bone": "barrel",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "tap_pipe",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.16,
+    0.282
+   ],
+   "to": [
+    0,
+    0.16,
+    0.345
+   ],
+   "radius": 0.016,
+   "bone": "tap",
+   "color": "#c08a3e",
+   "material": "gold",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "tap_nozzle",
+   "kind": "cone",
+   "from": [
+    0,
+    0.16,
+    0.335
+   ],
+   "to": [
+    0,
+    0.128,
+    0.36
+   ],
+   "radius": 0.016,
+   "tipRadius": 0.011,
+   "bone": "tap",
+   "color": "#c08a3e",
+   "material": "gold",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "tap_key",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.172,
+    0.325
+   ],
+   "to": [
+    0,
+    0.205,
+    0.325
+   ],
+   "radius": 0.006,
+   "bone": "tap",
+   "color": "#c08a3e",
+   "material": "gold",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tap_handle",
+   "kind": "box",
+   "center": [
+    0,
+    0.208,
+    0.325
+   ],
+   "size": [
+    0.06,
+    0.012,
+    0.012
+   ],
+   "bone": "tap",
+   "color": "#c08a3e",
+   "material": "gold",
+   "chamfer": 0.003
+  },
+  {
+   "op": "gesture",
+   "kind": "drip",
+   "from": "tap.tail",
+   "name": "idle",
+   "every": 1.1,
+   "color": "#c8902a"
+  }
+ ]
+}

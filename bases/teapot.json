@@ -1,0 +1,444 @@
+{
+ "type": "teapot",
+ "aliases": [
+  "tea_pot"
+ ],
+ "description": "a round teal ceramic teapot (0.21 m tall, 0.33 m spout to handle) with a cream band and foot: body on bone pot, lid on bone lid (hinge x at the back, 0 to -100 deg), spout on bone spout, loop handle at the back; clip idle (steam from the spout, the lid rattles)",
+ "next": "make it act: gestures drip {from:'spout.tail', color:'#6b3f1f'} (tea drips off the spout), hatch {bone:'lid'} (lid pops open), steam {mode:'whoosh'}, boil {pot:'pot', heat:'boil'}. render clip 'idle' to see it.",
+ "height": 0.21,
+ "saved": "2026-11-26T17:35:17.084Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "pot",
+   "head": [
+    0,
+    0.02,
+    0
+   ],
+   "tail": [
+    0,
+    0.163,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "lid",
+   "head": [
+    0,
+    0.164,
+    -0.05
+   ],
+   "tail": [
+    0,
+    0.164,
+    0.05
+   ],
+   "parent": "pot"
+  },
+  {
+   "op": "set_joint",
+   "bone": "lid",
+   "type": "hinge",
+   "axis": "x",
+   "min": -100,
+   "max": 0
+  },
+  {
+   "op": "add_bone",
+   "name": "spout",
+   "head": [
+    0,
+    0.112,
+    0.145
+   ],
+   "tail": [
+    0,
+    0.17,
+    0.178
+   ],
+   "parent": "pot"
+  },
+  {
+   "op": "add_solid",
+   "name": "pot_body",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.055,
+     0
+    ],
+    [
+     0.058,
+     0.01
+    ],
+    [
+     0.07,
+     0.016
+    ],
+    [
+     0.095,
+     0.045
+    ],
+    [
+     0.106,
+     0.085
+    ],
+    [
+     0.099,
+     0.12
+    ],
+    [
+     0.077,
+     0.15
+    ],
+    [
+     0.052,
+     0.163
+    ],
+    [
+     0,
+     0.163
+    ]
+   ],
+   "bone": "pot",
+   "color": "#3f8f9a",
+   "material": "ceramic",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "band",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.078,
+    0
+   ],
+   "to": [
+    0,
+    0.094,
+    0
+   ],
+   "radius": 0.1065,
+   "bone": "pot",
+   "color": "#f3ead7",
+   "material": "ceramic",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "foot",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.06,
+     0
+    ],
+    [
+     0.06,
+     0.012
+    ],
+    [
+     0,
+     0.012
+    ]
+   ],
+   "bone": "pot",
+   "color": "#f3ead7",
+   "material": "ceramic",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "spout_root",
+   "kind": "cone",
+   "from": [
+    0,
+    0.055,
+    0.07
+   ],
+   "to": [
+    0,
+    0.112,
+    0.145
+   ],
+   "radius": 0.03,
+   "tipRadius": 0.02,
+   "bone": "pot",
+   "color": "#3f8f9a",
+   "material": "ceramic",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "spout_tip",
+   "kind": "cone",
+   "from": [
+    0,
+    0.112,
+    0.145
+   ],
+   "to": [
+    0,
+    0.17,
+    0.178
+   ],
+   "radius": 0.02,
+   "tipRadius": 0.014,
+   "bone": "spout",
+   "color": "#3f8f9a",
+   "material": "ceramic",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "handle",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.095,
+    -0.08
+   ],
+   "to": [
+    0.1,
+    0.095,
+    -0.08
+   ],
+   "profile": [
+    [
+     0.061,
+     0
+    ],
+    [
+     0.0589,
+     0.0065
+    ],
+    [
+     0.0534,
+     0.0105
+    ],
+    [
+     0.0466,
+     0.0105
+    ],
+    [
+     0.0411,
+     0.0065
+    ],
+    [
+     0.039,
+     0
+    ],
+    [
+     0.0411,
+     -0.0065
+    ],
+    [
+     0.0466,
+     -0.0105
+    ],
+    [
+     0.0534,
+     -0.0105
+    ],
+    [
+     0.0589,
+     -0.0065
+    ]
+   ],
+   "bone": "pot",
+   "color": "#3f8f9a",
+   "material": "ceramic",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "handle_cut",
+   "kind": "box",
+   "center": [
+    0,
+    0.095,
+    -0.0068
+   ],
+   "size": [
+    0.1464,
+    0.1464,
+    0.1464
+   ],
+   "bone": "pot"
+  },
+  {
+   "op": "boolean",
+   "target": "handle",
+   "tool": "handle_cut",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_cap",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0.1645
+    ],
+    [
+     0.054,
+     0.1645
+    ],
+    [
+     0.051,
+     0.172
+    ],
+    [
+     0.032,
+     0.186
+    ],
+    [
+     0,
+     0.189
+    ]
+   ],
+   "bone": "lid",
+   "color": "#f3ead7",
+   "material": "ceramic",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_knob",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.014,
+   "bone": "lid",
+   "color": "#3f8f9a",
+   "material": "ceramic",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "knob_stem",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.186,
+    0
+   ],
+   "to": [
+    0,
+    0.195,
+    0
+   ],
+   "radius": 0.007,
+   "bone": "lid",
+   "color": "#3f8f9a",
+   "material": "ceramic",
+   "segments": 8
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 3,
+   "keys": {
+    "lid": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2.08,
+      -7
+     ],
+     [
+      2.16,
+      0
+     ],
+     [
+      2.26,
+      -5
+     ],
+     [
+      2.34,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "gesture",
+   "kind": "steam",
+   "into": "idle",
+   "mode": "steady",
+   "size": 0.009,
+   "reach": 0.09
+  }
+ ]
+}

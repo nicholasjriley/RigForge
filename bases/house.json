@@ -1,0 +1,1567 @@
+{
+ "type": "house",
+ "aliases": [
+  "cottage",
+  "home",
+  "small_house"
+ ],
+ "description": "a storybook cottage (5 m to the ridge, 4.4 x 3.6 m): cream walls with dark corner beams on a stone footing, a steep red tiled roof, a brick chimney on bone chimney (its tail is the smoke point), a plank front door on bone door (hinge y on its left edge, 0 to -105 opens it outward), warm lit windows with green shutters and a flower box, a door step and hood; clips idle (smoke curls from the chimney) and open (the door swings open and shut)",
+ "next": "make it act: gestures smoke_ring {from:'chimney.tail'}, hatch {bone:'door', angle:95} (the door opens), falling_leaves {from:[0,7,0], style:'snow', radius:3} (snowing), fireflies {at:[0,1.5,3], radius:2}, blinker {at:{at:'house.tail', offset:[0.95,-1.15,1.9]}, facing:[0,0,1], pattern:'pulse', color:'#ffd27a'} (a lamp in the window). render clip 'idle' or 'open'.",
+ "height": 5,
+ "saved": "2026-11-26T18:07:44.177Z",
+ "from": "tools/bases/scenery.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "house",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    2.7,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "door",
+   "head": [
+    -1.4,
+    0.3,
+    1.805
+   ],
+   "tail": [
+    -1.4,
+    2.15,
+    1.805
+   ],
+   "parent": "house"
+  },
+  {
+   "op": "set_joint",
+   "bone": "door",
+   "type": "hinge",
+   "axis": "y",
+   "min": -105,
+   "max": 0
+  },
+  {
+   "op": "add_bone",
+   "name": "chimney",
+   "head": [
+    1.35,
+    4.6,
+    -0.7
+   ],
+   "tail": [
+    1.35,
+    5.75,
+    -0.7
+   ],
+   "parent": "house"
+  },
+  {
+   "op": "add_solid",
+   "name": "footing",
+   "kind": "box",
+   "center": [
+    0,
+    0.15,
+    0
+   ],
+   "size": [
+    4.6,
+    0.3,
+    3.8
+   ],
+   "bone": "house",
+   "color": "#7e7f7c",
+   "material": "stone",
+   "chamfer": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "walls",
+   "kind": "box",
+   "center": [
+    0,
+    1.5,
+    0
+   ],
+   "size": [
+    4.4,
+    2.4,
+    3.6
+   ],
+   "bone": "house",
+   "color": "#efe3c8",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_hole",
+   "kind": "box",
+   "center": [
+    -0.95,
+    1.23,
+    1.8
+   ],
+   "size": [
+    0.94,
+    1.86,
+    0.4
+   ],
+   "bone": "house"
+  },
+  {
+   "op": "boolean",
+   "target": "walls",
+   "tool": "door_hole",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "hall",
+   "kind": "box",
+   "center": [
+    -0.95,
+    1.225,
+    1.595
+   ],
+   "size": [
+    0.94,
+    1.85,
+    0.01
+   ],
+   "bone": "house",
+   "color": "#2a1d14",
+   "material": "matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "gables",
+   "kind": "extrude",
+   "center": [
+    0,
+    2.7,
+    0
+   ],
+   "profile": [
+    [
+     -1.8,
+     0
+    ],
+    [
+     1.8,
+     0
+    ],
+    [
+     0,
+     2.1
+    ]
+   ],
+   "depth": 4.4,
+   "bone": "house",
+   "color": "#efe3c8",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "corner_LB",
+   "kind": "box",
+   "center": [
+    -2.15,
+    1.5,
+    -1.75
+   ],
+   "size": [
+    0.16,
+    2.4,
+    0.16
+   ],
+   "bone": "house",
+   "color": "#5e3b1a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "corner_LF",
+   "kind": "box",
+   "center": [
+    -2.15,
+    1.5,
+    1.75
+   ],
+   "size": [
+    0.16,
+    2.4,
+    0.16
+   ],
+   "bone": "house",
+   "color": "#5e3b1a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "corner_RB",
+   "kind": "box",
+   "center": [
+    2.15,
+    1.5,
+    -1.75
+   ],
+   "size": [
+    0.16,
+    2.4,
+    0.16
+   ],
+   "bone": "house",
+   "color": "#5e3b1a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "corner_RF",
+   "kind": "box",
+   "center": [
+    2.15,
+    1.5,
+    1.75
+   ],
+   "size": [
+    0.16,
+    2.4,
+    0.16
+   ],
+   "bone": "house",
+   "color": "#5e3b1a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "beam_front",
+   "kind": "box",
+   "center": [
+    0,
+    2.64,
+    1.81
+   ],
+   "size": [
+    4.44,
+    0.14,
+    0.06
+   ],
+   "bone": "house",
+   "color": "#5e3b1a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "beam_back",
+   "kind": "box",
+   "center": [
+    0,
+    2.64,
+    -1.81
+   ],
+   "size": [
+    4.44,
+    0.14,
+    0.06
+   ],
+   "bone": "house",
+   "color": "#5e3b1a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_front",
+   "kind": "box",
+   "center": [
+    0,
+    3.6502,
+    1.0909
+   ],
+   "size": [
+    5,
+    0.16,
+    3.2659
+   ],
+   "bone": "house",
+   "color": "#b5523b",
+   "material": "ceramic",
+   "rotation": [
+    49.39870535499553,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_front_row_1",
+   "kind": "box",
+   "center": [
+    0,
+    4.4518,
+    0.5158
+   ],
+   "size": [
+    5,
+    0.03,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#9c4330",
+   "material": "ceramic",
+   "rotation": [
+    49.39870535499553,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_front_row_2",
+   "kind": "box",
+   "center": [
+    0,
+    3.9963,
+    0.9062
+   ],
+   "size": [
+    5,
+    0.03,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#9c4330",
+   "material": "ceramic",
+   "rotation": [
+    49.39870535499553,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_front_row_3",
+   "kind": "box",
+   "center": [
+    0,
+    3.5407,
+    1.2967
+   ],
+   "size": [
+    5,
+    0.03,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#9c4330",
+   "material": "ceramic",
+   "rotation": [
+    49.39870535499553,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_front_row_4",
+   "kind": "box",
+   "center": [
+    0,
+    3.0852,
+    1.6872
+   ],
+   "size": [
+    5,
+    0.03,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#9c4330",
+   "material": "ceramic",
+   "rotation": [
+    49.39870535499553,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_back",
+   "kind": "box",
+   "center": [
+    0,
+    3.6502,
+    -1.0909
+   ],
+   "size": [
+    5,
+    0.16,
+    3.2659
+   ],
+   "bone": "house",
+   "color": "#b5523b",
+   "material": "ceramic",
+   "rotation": [
+    -49.39870535499553,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_back_row_1",
+   "kind": "box",
+   "center": [
+    0,
+    4.4518,
+    -0.5158
+   ],
+   "size": [
+    5,
+    0.03,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#9c4330",
+   "material": "ceramic",
+   "rotation": [
+    -49.39870535499553,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_back_row_2",
+   "kind": "box",
+   "center": [
+    0,
+    3.9963,
+    -0.9062
+   ],
+   "size": [
+    5,
+    0.03,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#9c4330",
+   "material": "ceramic",
+   "rotation": [
+    -49.39870535499553,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_back_row_3",
+   "kind": "box",
+   "center": [
+    0,
+    3.5407,
+    -1.2967
+   ],
+   "size": [
+    5,
+    0.03,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#9c4330",
+   "material": "ceramic",
+   "rotation": [
+    -49.39870535499553,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_back_row_4",
+   "kind": "box",
+   "center": [
+    0,
+    3.0852,
+    -1.6872
+   ],
+   "size": [
+    5,
+    0.03,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#9c4330",
+   "material": "ceramic",
+   "rotation": [
+    -49.39870535499553,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "ridge",
+   "kind": "cylinder",
+   "from": [
+    -2.52,
+    4.95,
+    0
+   ],
+   "to": [
+    2.52,
+    4.95,
+    0
+   ],
+   "radius": 0.1,
+   "bone": "house",
+   "color": "#9c4330",
+   "material": "ceramic",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "door_hood",
+   "kind": "box",
+   "center": [
+    -0.95,
+    2.33,
+    1.95
+   ],
+   "size": [
+    1.3,
+    0.08,
+    0.34
+   ],
+   "bone": "house",
+   "color": "#9c4330",
+   "material": "ceramic",
+   "rotation": [
+    -12,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "door_step",
+   "kind": "box",
+   "center": [
+    -0.95,
+    0.07,
+    2.12
+   ],
+   "size": [
+    1.2,
+    0.14,
+    0.46
+   ],
+   "bone": "house",
+   "color": "#b4aea2",
+   "material": "stone",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "door_leaf",
+   "kind": "box",
+   "center": [
+    -0.95,
+    1.225,
+    1.765
+   ],
+   "size": [
+    0.9,
+    1.85,
+    0.07
+   ],
+   "bone": "door",
+   "color": "#7a3e22",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_plank_1",
+   "kind": "box",
+   "center": [
+    -1.075,
+    1.225,
+    1.8
+   ],
+   "size": [
+    0.02,
+    1.75,
+    0.012
+   ],
+   "bone": "door",
+   "color": "#5a2c16",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_plank_2",
+   "kind": "box",
+   "center": [
+    -0.825,
+    1.225,
+    1.8
+   ],
+   "size": [
+    0.02,
+    1.75,
+    0.012
+   ],
+   "bone": "door",
+   "color": "#5a2c16",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_plank_3",
+   "kind": "box",
+   "center": [
+    -0.575,
+    1.225,
+    1.8
+   ],
+   "size": [
+    0.02,
+    1.75,
+    0.012
+   ],
+   "bone": "door",
+   "color": "#5a2c16",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_brace",
+   "kind": "box",
+   "center": [
+    -0.95,
+    0.855,
+    1.804
+   ],
+   "size": [
+    0.78,
+    0.1,
+    0.02
+   ],
+   "bone": "door",
+   "color": "#5a2c16",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_knob",
+   "kind": "sphere",
+   "center": [
+    -0.62,
+    1.25,
+    1.83
+   ],
+   "radius": 0.04,
+   "bone": "door",
+   "color": "#d9a63c",
+   "material": "gold",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "win_front_frame",
+   "kind": "box",
+   "center": [
+    0.95,
+    1.55,
+    1.83
+   ],
+   "size": [
+    0.94,
+    1.04,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_front_glass",
+   "kind": "box",
+   "center": [
+    0.95,
+    1.55,
+    1.85
+   ],
+   "size": [
+    0.8,
+    0.9,
+    0.06
+   ],
+   "bone": "house",
+   "color": "#3a4a58",
+   "material": "gloss",
+   "emissive": "#ffd27a",
+   "glow": 0.45,
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_front_bar_v",
+   "kind": "box",
+   "center": [
+    0.95,
+    1.55,
+    1.885
+   ],
+   "size": [
+    0.05,
+    0.9,
+    0.04
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_front_bar_h",
+   "kind": "box",
+   "center": [
+    0.95,
+    1.55,
+    1.885
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.04
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_front_shutter_b",
+   "kind": "box",
+   "center": [
+    0.28,
+    1.55,
+    1.84
+   ],
+   "size": [
+    0.38,
+    1,
+    0.05
+   ],
+   "bone": "house",
+   "color": "#3f7a5a",
+   "material": "paint",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_front_shutter_a",
+   "kind": "box",
+   "center": [
+    1.62,
+    1.55,
+    1.84
+   ],
+   "size": [
+    0.38,
+    1,
+    0.05
+   ],
+   "bone": "house",
+   "color": "#3f7a5a",
+   "material": "paint",
+   "rotation": [
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_right_frame",
+   "kind": "box",
+   "center": [
+    2.23,
+    1.55,
+    0.2
+   ],
+   "size": [
+    0.84,
+    1.04,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_right_glass",
+   "kind": "box",
+   "center": [
+    2.25,
+    1.55,
+    0.2
+   ],
+   "size": [
+    0.7,
+    0.9,
+    0.06
+   ],
+   "bone": "house",
+   "color": "#3a4a58",
+   "material": "gloss",
+   "emissive": "#ffd27a",
+   "glow": 0.45,
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_right_bar_v",
+   "kind": "box",
+   "center": [
+    2.285,
+    1.55,
+    0.2
+   ],
+   "size": [
+    0.05,
+    0.9,
+    0.04
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_right_bar_h",
+   "kind": "box",
+   "center": [
+    2.285,
+    1.55,
+    0.2
+   ],
+   "size": [
+    0.7,
+    0.05,
+    0.04
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_right_shutter_b",
+   "kind": "box",
+   "center": [
+    2.24,
+    1.55,
+    0.82
+   ],
+   "size": [
+    0.38,
+    1,
+    0.05
+   ],
+   "bone": "house",
+   "color": "#3f7a5a",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_right_shutter_a",
+   "kind": "box",
+   "center": [
+    2.24,
+    1.55,
+    -0.42
+   ],
+   "size": [
+    0.38,
+    1,
+    0.05
+   ],
+   "bone": "house",
+   "color": "#3f7a5a",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_left_frame",
+   "kind": "box",
+   "center": [
+    -2.23,
+    1.55,
+    -0.2
+   ],
+   "size": [
+    0.84,
+    1.04,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_left_glass",
+   "kind": "box",
+   "center": [
+    -2.25,
+    1.55,
+    -0.2
+   ],
+   "size": [
+    0.7,
+    0.9,
+    0.06
+   ],
+   "bone": "house",
+   "color": "#3a4a58",
+   "material": "gloss",
+   "emissive": "#ffd27a",
+   "glow": 0.45,
+   "rotation": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_left_bar_v",
+   "kind": "box",
+   "center": [
+    -2.285,
+    1.55,
+    -0.2
+   ],
+   "size": [
+    0.05,
+    0.9,
+    0.04
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_left_bar_h",
+   "kind": "box",
+   "center": [
+    -2.285,
+    1.55,
+    -0.2
+   ],
+   "size": [
+    0.7,
+    0.05,
+    0.04
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_left_shutter_b",
+   "kind": "box",
+   "center": [
+    -2.24,
+    1.55,
+    -0.82
+   ],
+   "size": [
+    0.38,
+    1,
+    0.05
+   ],
+   "bone": "house",
+   "color": "#3f7a5a",
+   "material": "paint",
+   "rotation": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_left_shutter_a",
+   "kind": "box",
+   "center": [
+    -2.24,
+    1.55,
+    0.42
+   ],
+   "size": [
+    0.38,
+    1,
+    0.05
+   ],
+   "bone": "house",
+   "color": "#3f7a5a",
+   "material": "paint",
+   "rotation": [
+    0,
+    -90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_back_frame",
+   "kind": "box",
+   "center": [
+    0,
+    1.55,
+    -1.83
+   ],
+   "size": [
+    0.94,
+    1.04,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_back_glass",
+   "kind": "box",
+   "center": [
+    0,
+    1.55,
+    -1.85
+   ],
+   "size": [
+    0.8,
+    0.9,
+    0.06
+   ],
+   "bone": "house",
+   "color": "#3a4a58",
+   "material": "gloss",
+   "emissive": "#ffd27a",
+   "glow": 0.45,
+   "rotation": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_back_bar_v",
+   "kind": "box",
+   "center": [
+    0,
+    1.55,
+    -1.885
+   ],
+   "size": [
+    0.05,
+    0.9,
+    0.04
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_back_bar_h",
+   "kind": "box",
+   "center": [
+    0,
+    1.55,
+    -1.885
+   ],
+   "size": [
+    0.8,
+    0.05,
+    0.04
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_back_shutter_b",
+   "kind": "box",
+   "center": [
+    0.67,
+    1.55,
+    -1.84
+   ],
+   "size": [
+    0.38,
+    1,
+    0.05
+   ],
+   "bone": "house",
+   "color": "#3f7a5a",
+   "material": "paint",
+   "rotation": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_back_shutter_a",
+   "kind": "box",
+   "center": [
+    -0.67,
+    1.55,
+    -1.84
+   ],
+   "size": [
+    0.38,
+    1,
+    0.05
+   ],
+   "bone": "house",
+   "color": "#3f7a5a",
+   "material": "paint",
+   "rotation": [
+    0,
+    180,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_gable_frame",
+   "kind": "box",
+   "center": [
+    2.23,
+    3.4,
+    0
+   ],
+   "size": [
+    0.64,
+    0.69,
+    0.08
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_gable_glass",
+   "kind": "box",
+   "center": [
+    2.25,
+    3.4,
+    0
+   ],
+   "size": [
+    0.5,
+    0.55,
+    0.06
+   ],
+   "bone": "house",
+   "color": "#3a4a58",
+   "material": "gloss",
+   "emissive": "#ffd27a",
+   "glow": 0.45,
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_gable_bar_v",
+   "kind": "box",
+   "center": [
+    2.285,
+    3.4,
+    0
+   ],
+   "size": [
+    0.05,
+    0.55,
+    0.04
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_gable_bar_h",
+   "kind": "box",
+   "center": [
+    2.285,
+    3.4,
+    0
+   ],
+   "size": [
+    0.5,
+    0.05,
+    0.04
+   ],
+   "bone": "house",
+   "color": "#f7f2e6",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_gable_shutter_b",
+   "kind": "box",
+   "center": [
+    2.24,
+    3.4,
+    0.52
+   ],
+   "size": [
+    0.38,
+    0.65,
+    0.05
+   ],
+   "bone": "house",
+   "color": "#3f7a5a",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "win_gable_shutter_a",
+   "kind": "box",
+   "center": [
+    2.24,
+    3.4,
+    -0.52
+   ],
+   "size": [
+    0.38,
+    0.65,
+    0.05
+   ],
+   "bone": "house",
+   "color": "#3f7a5a",
+   "material": "paint",
+   "rotation": [
+    0,
+    90,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "flower_box",
+   "kind": "box",
+   "center": [
+    0.95,
+    1,
+    1.93
+   ],
+   "size": [
+    1,
+    0.18,
+    0.22
+   ],
+   "bone": "house",
+   "color": "#7a4a2a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "box_flower_1",
+   "kind": "sphere",
+   "center": [
+    0.59,
+    1.13,
+    1.94
+   ],
+   "radius": 0.075,
+   "bone": "house",
+   "color": "#f2c84a",
+   "material": "matte",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "box_flower_2",
+   "kind": "sphere",
+   "center": [
+    0.83,
+    1.13,
+    1.94
+   ],
+   "radius": 0.075,
+   "bone": "house",
+   "color": "#e8584a",
+   "material": "matte",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "box_flower_3",
+   "kind": "sphere",
+   "center": [
+    1.07,
+    1.13,
+    1.94
+   ],
+   "radius": 0.075,
+   "bone": "house",
+   "color": "#f2c84a",
+   "material": "matte",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "box_flower_4",
+   "kind": "sphere",
+   "center": [
+    1.31,
+    1.13,
+    1.94
+   ],
+   "radius": 0.075,
+   "bone": "house",
+   "color": "#e8584a",
+   "material": "matte",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "chimney_stack",
+   "kind": "box",
+   "center": [
+    1.35,
+    4.7,
+    -0.7
+   ],
+   "size": [
+    0.5,
+    2,
+    0.5
+   ],
+   "bone": "chimney",
+   "color": "#9c4a36",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "chimney_cap",
+   "kind": "box",
+   "center": [
+    1.35,
+    5.7,
+    -0.7
+   ],
+   "size": [
+    0.62,
+    0.1,
+    0.62
+   ],
+   "bone": "chimney",
+   "color": "#7a3828",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "chimney_pot",
+   "kind": "box",
+   "center": [
+    1.35,
+    5.75,
+    -0.7
+   ],
+   "size": [
+    0.2,
+    0.06,
+    0.2
+   ],
+   "bone": "chimney",
+   "color": "#2a2320",
+   "material": "stone"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "chimney_stack",
+   "b": "*",
+   "why": "the chimney stack goes down through the roof"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "door_*",
+   "b": "walls",
+   "why": "the door sits in its doorway"
+  },
+  {
+   "op": "gesture",
+   "kind": "smoke",
+   "name": "idle",
+   "from": "chimney.tail",
+   "duration": 4
+  },
+  {
+   "op": "add_clip",
+   "name": "open",
+   "duration": 4,
+   "interp": "smooth",
+   "keys": {
+    "door": [
+     [
+      0,
+      0
+     ],
+     [
+      0.4,
+      0
+     ],
+     [
+      1.2,
+      -95
+     ],
+     [
+      2.8,
+      -95
+     ],
+     [
+      3.6,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

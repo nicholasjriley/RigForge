@@ -1,0 +1,2258 @@
+{
+ "type": "viking",
+ "aliases": [
+  "norseman",
+  "viking_warrior",
+  "norse_warrior"
+ ],
+ "description": "a toy-like viking (1.7 m): steel helmet with two big horns and a nose guard (bone helmet), bushy ginger beard with braids, fur mantle, green tunic, bare forearms with leather bracers, a round painted shield on the left arm (bone shield); clips idle and walk",
+ "next": "make it act: gestures (cheer, fist_pump, fist_shake, stomp, laugh, point), e.g. {op:'gesture', kind:'cheer'} or {op:'gesture', kind:'stomp'}; recolour the tunic with edit_shape {id:'chest', set:{color}}. render to see it.",
+ "height": 1.7,
+ "saved": "2026-12-13T15:50:55.746Z",
+ "from": "tools/bases/characters.mjs",
+ "ops": [
+  {
+   "op": "new_skeleton",
+   "template": "humanoid",
+   "flesh": true,
+   "params": {
+    "hipWidth": 1.05,
+    "height": 1.7,
+    "headSize": 1.85,
+    "legLength": 0.8,
+    "armLength": 1,
+    "shoulderWidth": 1.15
+   },
+   "body": 2,
+   "clips": false
+  },
+  {
+   "op": "remove_shape",
+   "id": "belt"
+  },
+  {
+   "op": "settings",
+   "paintEdges": false
+  },
+  {
+   "op": "edit_shape",
+   "id": "pelvis",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.07654,
+      0.07189,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.08333,
+      0.10213,
+      0.07433,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.16667,
+      0.11484,
+      0.08257,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.14456,
+      0.10393,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.33333,
+      0.1642,
+      0.11776,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.41667,
+      0.17716,
+      0.1248,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.18484,
+      0.12779,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.58333,
+      0.18203,
+      0.12783,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.66667,
+      0.18654,
+      0.12912,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.75,
+      0.18222,
+      0.1302,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.83333,
+      0.18424,
+      0.13159,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.91667,
+      0.18645,
+      0.13422,
+      2.4,
+      0,
+      0
+     ],
+     [
+      1,
+      0.19466,
+      0.13663,
+      2.4,
+      0,
+      0
+     ]
+    ],
+    "color": "#5a3a22",
+    "material": "leather"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "belly",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.18579,
+      0.13359,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.08333,
+      0.19585,
+      0.13704,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.16667,
+      0.2024,
+      0.14012,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.19422,
+      0.14309,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.33333,
+      0.17533,
+      0.13952,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.41667,
+      0.1693,
+      0.13895,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.1728,
+      0.14095,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.58333,
+      0.18217,
+      0.14387,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.66667,
+      0.1938,
+      0.14624,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.75,
+      0.20859,
+      0.1483,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.83333,
+      0.22836,
+      0.1507,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.91667,
+      0.2484,
+      0.15199,
+      2.4,
+      0,
+      0
+     ],
+     [
+      1,
+      0.26268,
+      0.15088,
+      2.4,
+      0,
+      0
+     ]
+    ],
+    "color": "#3f6b3a",
+    "material": "cloth"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "chest",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.20044,
+      0.14716,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.08333,
+      0.2158,
+      0.14925,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.16667,
+      0.23361,
+      0.1512,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.25073,
+      0.15201,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.33333,
+      0.26268,
+      0.15088,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.41667,
+      0.26616,
+      0.14729,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.5,
+      0.26272,
+      0.14137,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.58333,
+      0.25331,
+      0.13382,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.66667,
+      0.23988,
+      0.12512,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.75,
+      0.22171,
+      0.11411,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.83333,
+      0.1968,
+      0.10012,
+      2.4,
+      0,
+      0
+     ],
+     [
+      0.91667,
+      0.13788,
+      0.08086,
+      2.4,
+      0,
+      0
+     ],
+     [
+      1,
+      0.06954,
+      0.0597,
+      2.4,
+      0,
+      0
+     ]
+    ],
+    "color": "#3f6b3a",
+    "material": "cloth"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperArm.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.07736,
+      0.08182,
+      2,
+      0,
+      0
+     ],
+     [
+      0.35,
+      0.07309,
+      0.07736,
+      2,
+      0,
+      0
+     ],
+     [
+      0.75,
+      0.06064,
+      0.0622,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.05442,
+      0.05442,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.04354,
+    "blend": 0.02833,
+    "color": "#3f6b3a",
+    "material": "cloth"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerArm.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.06141,
+      0.06325,
+      2,
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.06099,
+      0.06451,
+      2,
+      0,
+      0
+     ],
+     [
+      0.7,
+      0.04466,
+      0.05768,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.03442,
+      0.05024,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.02754,
+    "blend": 0.02361
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperLeg.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.06838,
+      0.08252,
+      2,
+      0,
+      0
+     ],
+     [
+      0.22,
+      0.08699,
+      0.092,
+      2,
+      0,
+      0
+     ],
+     [
+      0.65,
+      0.07191,
+      0.07664,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.05542,
+      0.06013,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.04434,
+    "blend": 0.03778,
+    "color": "#6b4f33",
+    "material": "cloth"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerLeg.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.06827,
+      0.07396,
+      2,
+      0,
+      0
+     ],
+     [
+      0.28,
+      0.06954,
+      0.07355,
+      2,
+      0,
+      -0.00889
+     ],
+     [
+      0.66,
+      0.05406,
+      0.05832,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.05121,
+      0.05406,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.04097,
+    "blend": 0.02833,
+    "color": "#7a5a3c",
+    "material": "fur"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:shoulder.L",
+   "set": {
+    "radius": [
+     0.0765,
+     0.07344
+    ],
+    "color": "#3f6b3a",
+    "material": "cloth"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:foot.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.03783,
+      0.0402,
+      3,
+      0,
+      0.04967
+     ],
+     [
+      0.08333,
+      0.055,
+      0.05869,
+      3,
+      0,
+      0.05896
+     ],
+     [
+      0.16667,
+      0.05872,
+      0.05903,
+      3,
+      0,
+      0.05807
+     ],
+     [
+      0.25,
+      0.05902,
+      0.05494,
+      3,
+      0,
+      0.0547
+     ],
+     [
+      0.33333,
+      0.05943,
+      0.0522,
+      3,
+      0,
+      0.0522
+     ],
+     [
+      0.41667,
+      0.06003,
+      0.0501,
+      3,
+      0,
+      0.0501
+     ],
+     [
+      0.5,
+      0.06055,
+      0.04809,
+      3,
+      0,
+      0.04809
+     ],
+     [
+      0.58333,
+      0.06096,
+      0.04607,
+      3,
+      0,
+      0.04607
+     ],
+     [
+      0.66667,
+      0.06126,
+      0.04404,
+      3,
+      0,
+      0.04404
+     ],
+     [
+      0.75,
+      0.06145,
+      0.04194,
+      3,
+      0,
+      0.04194
+     ],
+     [
+      0.83333,
+      0.0615,
+      0.03975,
+      3,
+      0,
+      0.03975
+     ],
+     [
+      0.91667,
+      0.06142,
+      0.03728,
+      3,
+      0,
+      0.03728
+     ],
+     [
+      1,
+      0.05912,
+      0.03429,
+      3,
+      0,
+      0.03429
+     ]
+    ],
+    "color": "#5a3a22",
+    "material": "leather"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:toes.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.06586,
+      0.04306,
+      3,
+      0,
+      0.04306
+     ],
+     [
+      0.08333,
+      0.06594,
+      0.04183,
+      3,
+      0,
+      0.04183
+     ],
+     [
+      0.16667,
+      0.06592,
+      0.0405,
+      3,
+      0,
+      0.0405
+     ],
+     [
+      0.25,
+      0.06543,
+      0.03904,
+      3,
+      0,
+      0.03904
+     ],
+     [
+      0.33333,
+      0.06413,
+      0.03742,
+      3,
+      0,
+      0.03742
+     ],
+     [
+      0.41667,
+      0.06181,
+      0.03562,
+      3,
+      0,
+      0.03562
+     ],
+     [
+      0.5,
+      0.05897,
+      0.03372,
+      3,
+      0,
+      0.03372
+     ],
+     [
+      0.58333,
+      0.05578,
+      0.03175,
+      3,
+      0,
+      0.03175
+     ],
+     [
+      0.66667,
+      0.05232,
+      0.02972,
+      3,
+      0,
+      0.02972
+     ],
+     [
+      0.75,
+      0.0487,
+      0.02767,
+      3,
+      0,
+      0.02767
+     ],
+     [
+      0.83333,
+      0.04505,
+      0.0256,
+      3,
+      0,
+      0.0256
+     ],
+     [
+      0.91667,
+      0.04144,
+      0.02355,
+      3,
+      0,
+      0.02355
+     ],
+     [
+      1,
+      0.03799,
+      0.02154,
+      3,
+      0,
+      0.02154
+     ]
+    ],
+    "color": "#5a3a22",
+    "material": "leather"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:hand.L",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.04277,
+      0.06077,
+      2,
+      0,
+      0
+     ],
+     [
+      0.45,
+      0.04052,
+      0.08329,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.03152,
+      0.08778,
+      2,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "finger1.L",
+   "set": {
+    "radius": [
+     0.0197,
+     0.01668
+    ],
+    "from": {
+     "at": "hand.L@0.45",
+     "offset": [
+      0,
+      0,
+      0.04463
+     ]
+    },
+    "to": {
+     "at": "hand.L@0.98",
+     "offset": [
+      0,
+      0,
+      0.04998
+     ]
+    }
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "finger2.L",
+   "set": {
+    "radius": [
+     0.0197,
+     0.01668
+    ],
+    "from": {
+     "at": "hand.L@0.45",
+     "offset": [
+      0,
+      0,
+      0.01488
+     ]
+    },
+    "to": {
+     "at": "hand.L@1.06",
+     "offset": [
+      0,
+      0,
+      0.01666
+     ]
+    }
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "finger3.L",
+   "set": {
+    "radius": [
+     0.0197,
+     0.01668
+    ],
+    "from": {
+     "at": "hand.L@0.45",
+     "offset": [
+      0,
+      0,
+      -0.01487
+     ]
+    },
+    "to": {
+     "at": "hand.L@1",
+     "offset": [
+      0,
+      0,
+      -0.01666
+     ]
+    }
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "finger4.L",
+   "set": {
+    "radius": [
+     0.0197,
+     0.01668
+    ],
+    "from": {
+     "at": "hand.L@0.45",
+     "offset": [
+      0,
+      0,
+      -0.04462
+     ]
+    },
+    "to": {
+     "at": "hand.L@0.88",
+     "offset": [
+      0,
+      0,
+      -0.04998
+     ]
+    }
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "thumb.L",
+   "set": {
+    "radius": [
+     0.02613,
+     0.01849
+    ],
+    "from": {
+     "at": "hand.L@0.08",
+     "offset": [
+      0,
+      0,
+      0.03306
+     ]
+    },
+    "to": {
+     "at": "hand.L@0.6",
+     "offset": [
+      0,
+      0,
+      0.10577
+     ]
+    }
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperArm.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.07736,
+      0.08182,
+      2,
+      0,
+      0
+     ],
+     [
+      0.35,
+      0.07309,
+      0.07736,
+      2,
+      0,
+      0
+     ],
+     [
+      0.75,
+      0.06064,
+      0.0622,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.05442,
+      0.05442,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.04354,
+    "blend": 0.02833,
+    "color": "#3f6b3a",
+    "material": "cloth"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerArm.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.06141,
+      0.06325,
+      2,
+      0,
+      0
+     ],
+     [
+      0.25,
+      0.06099,
+      0.06451,
+      2,
+      0,
+      0
+     ],
+     [
+      0.7,
+      0.04466,
+      0.05768,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.03442,
+      0.05024,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.02754,
+    "blend": 0.02361
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperLeg.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.06838,
+      0.08252,
+      2,
+      0,
+      0
+     ],
+     [
+      0.22,
+      0.08699,
+      0.092,
+      2,
+      0,
+      0
+     ],
+     [
+      0.65,
+      0.07191,
+      0.07664,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.05542,
+      0.06013,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.04434,
+    "blend": 0.03778,
+    "color": "#6b4f33",
+    "material": "cloth"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerLeg.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.06827,
+      0.07396,
+      2,
+      0,
+      0
+     ],
+     [
+      0.28,
+      0.06954,
+      0.07355,
+      2,
+      0,
+      -0.00889
+     ],
+     [
+      0.66,
+      0.05406,
+      0.05832,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.05121,
+      0.05406,
+      2,
+      0,
+      0
+     ]
+    ],
+    "rounding": 0.04097,
+    "blend": 0.02833,
+    "color": "#7a5a3c",
+    "material": "fur"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:shoulder.R",
+   "set": {
+    "radius": [
+     0.0765,
+     0.07344
+    ],
+    "color": "#3f6b3a",
+    "material": "cloth"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:foot.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.03783,
+      0.0402,
+      3,
+      0,
+      0.04967
+     ],
+     [
+      0.08333,
+      0.055,
+      0.05869,
+      3,
+      0,
+      0.05896
+     ],
+     [
+      0.16667,
+      0.05872,
+      0.05903,
+      3,
+      0,
+      0.05807
+     ],
+     [
+      0.25,
+      0.05902,
+      0.05494,
+      3,
+      0,
+      0.0547
+     ],
+     [
+      0.33333,
+      0.05943,
+      0.0522,
+      3,
+      0,
+      0.0522
+     ],
+     [
+      0.41667,
+      0.06003,
+      0.0501,
+      3,
+      0,
+      0.0501
+     ],
+     [
+      0.5,
+      0.06055,
+      0.04809,
+      3,
+      0,
+      0.04809
+     ],
+     [
+      0.58333,
+      0.06096,
+      0.04607,
+      3,
+      0,
+      0.04607
+     ],
+     [
+      0.66667,
+      0.06126,
+      0.04404,
+      3,
+      0,
+      0.04404
+     ],
+     [
+      0.75,
+      0.06145,
+      0.04194,
+      3,
+      0,
+      0.04194
+     ],
+     [
+      0.83333,
+      0.0615,
+      0.03975,
+      3,
+      0,
+      0.03975
+     ],
+     [
+      0.91667,
+      0.06142,
+      0.03728,
+      3,
+      0,
+      0.03728
+     ],
+     [
+      1,
+      0.05912,
+      0.03429,
+      3,
+      0,
+      0.03429
+     ]
+    ],
+    "color": "#5a3a22",
+    "material": "leather"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:toes.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.06586,
+      0.04306,
+      3,
+      0,
+      0.04306
+     ],
+     [
+      0.08333,
+      0.06594,
+      0.04183,
+      3,
+      0,
+      0.04183
+     ],
+     [
+      0.16667,
+      0.06592,
+      0.0405,
+      3,
+      0,
+      0.0405
+     ],
+     [
+      0.25,
+      0.06543,
+      0.03904,
+      3,
+      0,
+      0.03904
+     ],
+     [
+      0.33333,
+      0.06413,
+      0.03742,
+      3,
+      0,
+      0.03742
+     ],
+     [
+      0.41667,
+      0.06181,
+      0.03562,
+      3,
+      0,
+      0.03562
+     ],
+     [
+      0.5,
+      0.05897,
+      0.03372,
+      3,
+      0,
+      0.03372
+     ],
+     [
+      0.58333,
+      0.05578,
+      0.03175,
+      3,
+      0,
+      0.03175
+     ],
+     [
+      0.66667,
+      0.05232,
+      0.02972,
+      3,
+      0,
+      0.02972
+     ],
+     [
+      0.75,
+      0.0487,
+      0.02767,
+      3,
+      0,
+      0.02767
+     ],
+     [
+      0.83333,
+      0.04505,
+      0.0256,
+      3,
+      0,
+      0.0256
+     ],
+     [
+      0.91667,
+      0.04144,
+      0.02355,
+      3,
+      0,
+      0.02355
+     ],
+     [
+      1,
+      0.03799,
+      0.02154,
+      3,
+      0,
+      0.02154
+     ]
+    ],
+    "color": "#5a3a22",
+    "material": "leather"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:hand.R",
+   "set": {
+    "sections": [
+     [
+      0,
+      0.04277,
+      0.06077,
+      2,
+      0,
+      0
+     ],
+     [
+      0.45,
+      0.04052,
+      0.08329,
+      2,
+      0,
+      0
+     ],
+     [
+      1,
+      0.03152,
+      0.08778,
+      2,
+      0,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "finger1.R",
+   "set": {
+    "radius": [
+     0.0197,
+     0.01668
+    ],
+    "from": {
+     "at": "hand.R@0.45",
+     "offset": [
+      0,
+      0,
+      0.04463
+     ]
+    },
+    "to": {
+     "at": "hand.R@0.98",
+     "offset": [
+      0,
+      0,
+      0.04998
+     ]
+    }
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "finger2.R",
+   "set": {
+    "radius": [
+     0.0197,
+     0.01668
+    ],
+    "from": {
+     "at": "hand.R@0.45",
+     "offset": [
+      0,
+      0,
+      0.01488
+     ]
+    },
+    "to": {
+     "at": "hand.R@1.06",
+     "offset": [
+      0,
+      0,
+      0.01666
+     ]
+    }
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "finger3.R",
+   "set": {
+    "radius": [
+     0.0197,
+     0.01668
+    ],
+    "from": {
+     "at": "hand.R@0.45",
+     "offset": [
+      0,
+      0,
+      -0.01487
+     ]
+    },
+    "to": {
+     "at": "hand.R@1",
+     "offset": [
+      0,
+      0,
+      -0.01666
+     ]
+    }
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "finger4.R",
+   "set": {
+    "radius": [
+     0.0197,
+     0.01668
+    ],
+    "from": {
+     "at": "hand.R@0.45",
+     "offset": [
+      0,
+      0,
+      -0.04462
+     ]
+    },
+    "to": {
+     "at": "hand.R@0.88",
+     "offset": [
+      0,
+      0,
+      -0.04998
+     ]
+    }
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "thumb.R",
+   "set": {
+    "radius": [
+     0.02613,
+     0.01849
+    ],
+    "from": {
+     "at": "hand.R@0.08",
+     "offset": [
+      0,
+      0,
+      0.03306
+     ]
+    },
+    "to": {
+     "at": "hand.R@0.6",
+     "offset": [
+      0,
+      0,
+      0.10577
+     ]
+    }
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:neck",
+   "set": {
+    "radius": [
+     0.06375,
+     0.0595
+    ]
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "head",
+   "set": {
+    "radii": [
+     0.14851,
+     0.19219,
+     0.16599
+    ],
+    "center": "head@0.45",
+    "blend": 0.03844
+   }
+  },
+  {
+   "op": "remove_shape",
+   "id": "nose"
+  },
+  {
+   "op": "remove_shape",
+   "id": "mouth"
+  },
+  {
+   "op": "edit_shape",
+   "id": "chin",
+   "set": {
+    "color": "skin",
+    "material": "skin"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "ear.L",
+   "set": {
+    "color": "skin",
+    "material": "skin"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "ear.R",
+   "set": {
+    "color": "skin",
+    "material": "skin"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "hair",
+   "set": {
+    "color": "#d9792b"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "brow.L",
+   "set": {
+    "color": "#d9792b"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "eye.L",
+   "set": {
+    "radius": 0.03067,
+    "center": [
+     0.05416,
+     1.49494,
+     0.1531
+    ]
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "iris.L",
+   "set": {
+    "radius": 0.01635,
+    "center": [
+     0.05416,
+     1.49494,
+     0.185
+    ],
+    "color": "#3b2718"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "brow.R",
+   "set": {
+    "color": "#d9792b"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "eye.R",
+   "set": {
+    "radius": 0.03067,
+    "center": [
+     -0.05416,
+     1.49494,
+     0.1531
+    ]
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "iris.R",
+   "set": {
+    "radius": 0.01635,
+    "center": [
+     -0.05416,
+     1.49494,
+     0.185
+    ],
+    "color": "#3b2718"
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "mantle",
+   "kind": "torus",
+   "center": {
+    "at": "chest@0.88",
+    "offset": [
+     0,
+     0,
+     -0.01
+    ]
+   },
+   "radius": 0.19,
+   "thickness": 0.07,
+   "bone": "chest",
+   "color": "#7a5a3c",
+   "material": "fur",
+   "blend": 0.03,
+   "displace": {
+    "amp": 0.012,
+    "seed": 3
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "belt",
+   "kind": "torus",
+   "center": "hips.tail",
+   "radius": 0.2,
+   "thickness": 0.026,
+   "bone": "hips",
+   "color": "#5a3a22",
+   "material": "leather",
+   "blend": 0.005
+  },
+  {
+   "op": "add_shape",
+   "id": "tunic_hem",
+   "kind": "loft",
+   "from": {
+    "at": "hips.tail",
+    "offset": [
+     0,
+     0.02,
+     0
+    ]
+   },
+   "to": {
+    "at": "upperLeg.L@0.4",
+    "offset": [
+     -0.155,
+     0,
+     0
+    ]
+   },
+   "sections": [
+    [
+     0,
+     0.2,
+     0.16
+    ],
+    [
+     1,
+     0.25,
+     0.19
+    ]
+   ],
+   "folds": {
+    "count": 6,
+    "depth": 0.05,
+    "from": 0.3,
+    "to": 1
+   },
+   "bone": "hips",
+   "group": "tunic",
+   "color": "#3f6b3a",
+   "material": "cloth",
+   "blend": 0.02
+  },
+  {
+   "op": "add_shape",
+   "id": "buckle",
+   "kind": "box",
+   "center": {
+    "at": "hips.tail",
+    "offset": [
+     0,
+     0,
+     0.222
+    ]
+   },
+   "size": [
+    0.08,
+    0.06,
+    0.022
+   ],
+   "rounding": 0.008,
+   "bone": "hips",
+   "color": "#e2b43a",
+   "material": "gold",
+   "blend": 0.004
+  },
+  {
+   "op": "add_shape",
+   "id": "bracer.L",
+   "kind": "cylinder",
+   "from": "lowerArm.L@0.45",
+   "to": "lowerArm.L@0.92",
+   "radius": 0.06,
+   "rounding": 0.01,
+   "bone": "lowerArm.L",
+   "color": "#5a3a22",
+   "material": "leather",
+   "blend": 0.01,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "beard",
+   "kind": "ellipsoid",
+   "center": {
+    "at": "head@0.18",
+    "offset": [
+     0,
+     0,
+     0.1
+    ]
+   },
+   "radii": [
+    0.15,
+    0.13,
+    0.1
+   ],
+   "bone": "head",
+   "color": "#d9792b",
+   "material": "fur",
+   "blend": 0.04,
+   "group": "face"
+  },
+  {
+   "op": "add_shape",
+   "id": "braid.L",
+   "kind": "capsule",
+   "from": {
+    "at": "head@0.05",
+    "offset": [
+     0.06,
+     0,
+     0.14
+    ]
+   },
+   "to": {
+    "at": "chest@0.55",
+    "offset": [
+     0.06,
+     0,
+     0.21
+    ]
+   },
+   "radius": [
+    0.03,
+    0.02
+   ],
+   "bone": "head",
+   "color": "#d9792b",
+   "material": "fur",
+   "blend": 0.015,
+   "mirror": true,
+   "group": "face"
+  },
+  {
+   "op": "add_shape",
+   "id": "bead.L",
+   "kind": "sphere",
+   "center": {
+    "at": "chest@0.55",
+    "offset": [
+     0.06,
+     0,
+     0.21
+    ]
+   },
+   "radius": 0.024,
+   "bone": "head",
+   "color": "#e2b43a",
+   "material": "gold",
+   "blend": 0.004,
+   "mirror": true,
+   "group": "face"
+  },
+  {
+   "op": "add_shape",
+   "id": "moustache.L",
+   "kind": "ellipsoid",
+   "center": {
+    "at": "head@0.32",
+    "offset": [
+     0.055,
+     0,
+     0.165
+    ]
+   },
+   "radii": [
+    0.065,
+    0.024,
+    0.03
+   ],
+   "rotation": [
+    0,
+    0,
+    28
+   ],
+   "bone": "head",
+   "color": "#d9792b",
+   "material": "fur",
+   "blend": 0.01,
+   "mirror": true,
+   "group": "face"
+  },
+  {
+   "op": "add_shape",
+   "id": "nose",
+   "kind": "sphere",
+   "center": {
+    "at": "head@0.43",
+    "offset": [
+     0,
+     0,
+     0.172
+    ]
+   },
+   "radius": 0.032,
+   "bone": "head",
+   "color": "#e8a888",
+   "material": "skin",
+   "blend": 0.01,
+   "group": "face"
+  },
+  {
+   "op": "add_bone",
+   "name": "helmet",
+   "parent": "head",
+   "head": "head@0.72",
+   "tail": {
+    "at": "head.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "helm_dome",
+   "kind": "ellipsoid",
+   "center": {
+    "at": "head@0.62",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "radii": [
+    0.165,
+    0.15,
+    0.18
+   ],
+   "bone": "helmet",
+   "group": "helmet",
+   "color": "#9aa1ab",
+   "material": "steel",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "helm_cut",
+   "kind": "box",
+   "center": {
+    "at": "head@0.62",
+    "offset": [
+     0,
+     -0.1,
+     0
+    ]
+   },
+   "size": [
+    0.5,
+    0.2,
+    0.5
+   ],
+   "bone": "helmet",
+   "group": "helmet",
+   "mode": "subtract",
+   "blend": 0.004
+  },
+  {
+   "op": "add_shape",
+   "id": "helm_rim",
+   "kind": "torus",
+   "center": {
+    "at": "head@0.62",
+    "offset": [
+     0,
+     0.005,
+     0
+    ]
+   },
+   "radius": 0.168,
+   "thickness": 0.018,
+   "bone": "helmet",
+   "group": "helmet",
+   "color": "#6c7178",
+   "material": "iron",
+   "blend": 0.006
+  },
+  {
+   "op": "add_shape",
+   "id": "helm_ridge",
+   "kind": "capsule",
+   "from": {
+    "at": "head@0.62",
+    "offset": [
+     0,
+     0.02,
+     0.17
+    ]
+   },
+   "to": {
+    "at": "head@0.62",
+    "offset": [
+     0,
+     0.15,
+     0
+    ]
+   },
+   "radius": 0.016,
+   "bone": "helmet",
+   "group": "helmet",
+   "color": "#6c7178",
+   "material": "iron",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "nose_guard",
+   "kind": "box",
+   "center": {
+    "at": "head@0.53",
+    "offset": [
+     0,
+     0,
+     0.183
+    ]
+   },
+   "size": [
+    0.03,
+    0.09,
+    0.02
+   ],
+   "rounding": 0.006,
+   "bone": "helmet",
+   "group": "helmet",
+   "color": "#6c7178",
+   "material": "iron",
+   "blend": 0.006
+  },
+  {
+   "op": "add_shape",
+   "id": "horn.L",
+   "kind": "cone",
+   "from": {
+    "at": "head@0.7",
+    "offset": [
+     0.14,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "head@0.7",
+    "offset": [
+     0.3,
+     0.1,
+     0.02
+    ]
+   },
+   "radius": 0.045,
+   "tipRadius": 0.02,
+   "bone": "helmet",
+   "group": "helmet",
+   "color": "#efe3c4",
+   "material": "bone",
+   "blend": 0.015,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "horn_tip.L",
+   "kind": "cone",
+   "from": {
+    "at": "head@0.7",
+    "offset": [
+     0.29,
+     0.09,
+     0.02
+    ]
+   },
+   "to": {
+    "at": "head@0.7",
+    "offset": [
+     0.33,
+     0.24,
+     0.04
+    ]
+   },
+   "radius": 0.022,
+   "tipRadius": 0.004,
+   "bone": "helmet",
+   "group": "helmet",
+   "color": "#efe3c4",
+   "material": "bone",
+   "blend": 0.015,
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "shield",
+   "parent": "lowerArm.L",
+   "head": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.14,
+     0,
+     0
+    ]
+   },
+   "tail": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.2,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "shield_strap",
+   "kind": "box",
+   "center": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.06,
+     0,
+     0
+    ]
+   },
+   "size": [
+    0.06,
+    0.05,
+    0.05
+   ],
+   "color": "#5a3a22",
+   "material": "leather",
+   "bone": "shield"
+  },
+  {
+   "op": "add_solid",
+   "name": "shield_rim",
+   "kind": "cylinder",
+   "from": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.085,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.115,
+     0,
+     0
+    ]
+   },
+   "radius": 0.25,
+   "segments": 20,
+   "color": "#9aa1ab",
+   "material": "steel",
+   "bone": "shield"
+  },
+  {
+   "op": "add_solid",
+   "name": "shield_face",
+   "kind": "cylinder",
+   "from": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.082,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.12,
+     0,
+     0
+    ]
+   },
+   "radius": 0.23,
+   "segments": 20,
+   "color": "#8a5a30",
+   "material": "wood",
+   "bone": "shield"
+  },
+  {
+   "op": "add_solid",
+   "name": "shield_ring",
+   "kind": "cylinder",
+   "from": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.1,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.124,
+     0,
+     0
+    ]
+   },
+   "radius": 0.16,
+   "segments": 20,
+   "color": "#b3202a",
+   "material": "paint",
+   "bone": "shield"
+  },
+  {
+   "op": "add_solid",
+   "name": "shield_inner",
+   "kind": "cylinder",
+   "from": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.1,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.126,
+     0,
+     0
+    ]
+   },
+   "radius": 0.11,
+   "segments": 20,
+   "color": "#8a5a30",
+   "material": "wood",
+   "bone": "shield"
+  },
+  {
+   "op": "add_solid",
+   "name": "shield_boss",
+   "kind": "sphere",
+   "center": {
+    "at": "lowerArm.L.mid",
+    "offset": [
+     0.12,
+     0,
+     0
+    ]
+   },
+   "radius": 0.06,
+   "segments": 12,
+   "color": "#9aa1ab",
+   "material": "steel",
+   "bone": "shield"
+  },
+  {
+   "op": "procedural_clip",
+   "kind": "idle",
+   "planted": true
+  },
+  {
+   "op": "procedural_clip",
+   "kind": "walk",
+   "planted": true
+  }
+ ]
+}

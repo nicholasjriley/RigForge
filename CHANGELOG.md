@@ -1,0 +1,95 @@
+# Changelog
+
+Rig Forge's releases. Each version is the `version` in package.json; the portable packages, the Claude Desktop
+extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
+version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
+
+## 0.7.0 (2026-12-21)
+
+- `add_person`: believable people in one op (body, face, hands, hair, clothes, skeleton, clips, blend shapes), in natural,
+  stylised and lowpoly styles. `new_model {type: 'person'}` now starts from it (also human, man, woman, boy, girl, child);
+  `humanoid` is still the plain starter body for goblins, robots and toys. Saved docs are unchanged. Guide: docs/PEOPLE.md.
+- Layered clothes stay in order: a jacket, coat or vest is moved clear of what is under it, and a hood lies over the jacket.
+- The package grows by about 1.9 MB (the body data, `core/people/human.bin`, and the guide's picture), so the size limit in
+  `npm run test:pack` is now 10 MB.
+
+## 0.6.1 (2026-12-20)
+
+From the Estuary 2126 feedback (an outside AI's 300-model city pack):
+- New checks:
+  - `z-fight-faces` finds flush, same-facing faces across every rigid solid, including solids merged into one bone.
+    `settings.zfightFix: 'recess'` fixes them, and new building, prop, vehicle and rubble ops get it.
+  - `hidden-mover` flags a moving part buried in still geometry (`settings.internalParts` exempts parts meant to be
+    inside).
+  - `check {lodClash: true}` finds clashes that only a lower LOD level adds.
+  - `zero-scale` notes hiding by scale 0 (`settings.hideScale` bakes a tiny scale instead).
+- New clip features:
+  - `add_clip visible` shows and hides parts, with an optional `KHR_node_visibility`.
+  - `add_clip materials` animates glow and opacity through `KHR_animation_pointer` (the viewer plays them;
+    `materialSwap` is a fallback for engines that skip pointer tracks).
+  - `add_clip layer` tags animation layers, with a `layer-clash` check.
+- New settings ops get `glowStrength: true`.
+- Scores can drop a few points where real flush faces are found (rover 94, corner_shop and strider 96).
+
+## 0.6.0 (2026-12-19)
+
+**Install**
+- A git clone is the main install route: `git clone`, `npm ci`, `node cli.js setup` (see [INSTALL.md](INSTALL.md)).
+- Rig Forge is not on npm yet, so the docs mark every `npx -y rig-forge` line as "not published yet".
+- The portable packages and the Claude Desktop extension remain the routes that need no Node.js.
+- A fresh clone works without a `models/` folder: the first save creates it and copies in the examples.
+- The repo ships the tool, `examples/` and `bases/` only; work folders and game content are no longer tracked.
+
+**New in the tool**
+- A build is drawn in the viewer as it runs.
+- `deconstruct` turns a finished mesh file into Rig Forge ops.
+- Paint templates and paint import:
+  - paint from a scan or photo of a printed page;
+  - a coloring-book print page.
+- Baked surface looks.
+- Ultra-low-poly flesh and ring hulls, and crowd export.
+- Richer starter bodies, smooth necks and planted walks, and 16 low-poly bases.
+- Export is shaped for game engines.
+- The lite profile, for small local models, is driven by contracts.
+- From the 2026-12-19 feature batch:
+  - flame direction;
+  - helix solids;
+  - `edit_mark`;
+  - glob removal;
+  - bone patterns;
+  - wheel rims in contracts;
+  - `weight_edit` box and hard falloff;
+  - brief replies, with `verbose: true` for the full listing;
+  - and more.
+
+**Fixes**
+- About 170 issues from the pre-release triage are fixed or partly fixed, including
+  every silent wrong result found:
+  - wheels that read 0 turns;
+  - tri reservations that shipped short;
+  - Euler keys that crossed ±180;
+  - focus boxes;
+  - `set_ops` replacing ops without saying so;
+  - morphs lost to simplify.
+- New check lines (all cost 0 points): `glow-washed`, `tri-short`, `skin-fold`, `morph-weak`, `settle-drift`,
+  `blend-melts`, `tri-total`.
+- `skin-not-own-bone` is a warning.
+- `get_doc {what: 'ops'}` (full profile) returns pages of 40 ops.
+- A few scores can change on re-check:
+  - follower joints are no longer flexed on their own;
+  - a chain that wraps whole periods is no longer flagged;
+  - names like `wheel_R.L` no longer get a false symmetry warning.
+
+## 0.5.0 (2026-11-30)
+Mac portable packages and the Claude Desktop extension, rebuilt for testers.
+
+## 0.4.0 (2026-11-28)
+Packaging fixes: the bases ship, agent files go to the work folder, and every portable package has a Viewer launcher.
+
+## 0.3.0 (2026-11-19; portable packages 11-21)
+Mechanical rigs at scale, the parts kit, the lite profile for local models, portable per-OS packages and the feedback
+command.
+
+## 0.2 and 0.1 (2026-11-16 to 11-17)
+The first versions: op log, SDF flesh, heat weights, checks, GLB export, the viewer and the MCP server; then skinning
+through tailored garments.

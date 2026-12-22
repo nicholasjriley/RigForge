@@ -1,0 +1,375 @@
+{
+ "type": "potion",
+ "aliases": [
+  "potion_bottle",
+  "elixir",
+  "philter"
+ ],
+ "description": "a round glass potion flask (0.2 m) of glowing purple brew with a gold neck ring and a cork: glass and brew on bone bottle, bone neck at the mouth, cork on bone cork (slide y 0..0.08); clips idle (bubbles rise in the brew) and pop (the cork pops up and drops back)",
+ "next": "make it act: gestures sparkle {at:'neck.tail'}, smoke {from:'neck.tail', color:'#b06cff'} (fumes), slosh {container:'bottle', color:'#b347ff'}, poof. Recolour the brew: edit_solid {name:'brew', set:{color, emissive:'self'}}. render clip 'idle' or 'pop'.",
+ "height": 0.2,
+ "saved": "2026-11-26T17:35:50.937Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "bottle",
+   "head": [
+    0,
+    0.02,
+    0
+   ],
+   "tail": [
+    0,
+    0.14,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "neck",
+   "head": [
+    0,
+    0.14,
+    0
+   ],
+   "tail": [
+    0,
+    0.19,
+    0
+   ],
+   "parent": "bottle"
+  },
+  {
+   "op": "add_bone",
+   "name": "cork",
+   "head": [
+    0,
+    0.19,
+    0
+   ],
+   "tail": [
+    0,
+    0.215,
+    0
+   ],
+   "parent": "neck"
+  },
+  {
+   "op": "set_joint",
+   "bone": "cork",
+   "type": "slide",
+   "axis": "y",
+   "min": 0,
+   "max": 0.08
+  },
+  {
+   "op": "add_solid",
+   "name": "glass",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.045,
+     0
+    ],
+    [
+     0.07,
+     0.028
+    ],
+    [
+     0.079,
+     0.068
+    ],
+    [
+     0.071,
+     0.108
+    ],
+    [
+     0.04,
+     0.132
+    ],
+    [
+     0.022,
+     0.142
+    ],
+    [
+     0.022,
+     0.18
+    ],
+    [
+     0.028,
+     0.184
+    ],
+    [
+     0.028,
+     0.19
+    ],
+    [
+     0,
+     0.19
+    ]
+   ],
+   "bone": "bottle",
+   "color": "#d8f0f4",
+   "material": "gloss",
+   "opacity": 0.32,
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "glass_in",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0.006
+    ],
+    [
+     0.04,
+     0.006
+    ],
+    [
+     0.064,
+     0.03
+    ],
+    [
+     0.073,
+     0.068
+    ],
+    [
+     0.065,
+     0.105
+    ],
+    [
+     0.036,
+     0.128
+    ],
+    [
+     0.017,
+     0.14
+    ],
+    [
+     0.017,
+     0.2
+    ],
+    [
+     0,
+     0.2
+    ]
+   ],
+   "bone": "bottle",
+   "segments": 20
+  },
+  {
+   "op": "boolean",
+   "target": "glass",
+   "tool": "glass_in",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "brew",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0.007
+    ],
+    [
+     0.039,
+     0.007
+    ],
+    [
+     0.0625,
+     0.03
+    ],
+    [
+     0.072,
+     0.068
+    ],
+    [
+     0.07,
+     0.092
+    ],
+    [
+     0,
+     0.092
+    ]
+   ],
+   "bone": "bottle",
+   "color": "#b347ff",
+   "material": "gloss",
+   "emissive": "self",
+   "glow": 0.7,
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "neck_ring",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.17,
+    0
+   ],
+   "to": [
+    0,
+    0.176,
+    0
+   ],
+   "radius": 0.0245,
+   "bone": "bottle",
+   "color": "#e2b43c",
+   "material": "gold",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "cork_plug",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.165,
+    0
+   ],
+   "to": [
+    0,
+    0.1905,
+    0
+   ],
+   "radius": 0.0165,
+   "bone": "cork",
+   "color": "#b98a5a",
+   "material": "wood",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "cork_top",
+   "kind": "cone",
+   "from": [
+    0,
+    0.1905,
+    0
+   ],
+   "to": [
+    0,
+    0.208,
+    0
+   ],
+   "radius": 0.024,
+   "tipRadius": 0.02,
+   "bone": "cork",
+   "color": "#b98a5a",
+   "material": "wood",
+   "segments": 10
+  },
+  {
+   "op": "gesture",
+   "kind": "bubbles",
+   "name": "idle",
+   "from": [
+    0,
+    0.094,
+    0
+   ],
+   "rise": 0.13,
+   "every": 0.45,
+   "burst": 3,
+   "size": 0.005,
+   "color": "#f0c8ff",
+   "duration": 3,
+   "loop": true
+  },
+  {
+   "op": "add_clip",
+   "name": "pop",
+   "duration": 2,
+   "keys": {
+    "cork": [
+     [
+      0,
+      0
+     ],
+     [
+      0.35,
+      0
+     ],
+     [
+      0.42,
+      0.075
+     ],
+     [
+      0.6,
+      0.08
+     ],
+     [
+      0.85,
+      0
+     ],
+     [
+      0.9,
+      0.006
+     ],
+     [
+      0.95,
+      0
+     ],
+     [
+      2,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

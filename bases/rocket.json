@@ -1,0 +1,1143 @@
+{
+ "type": "rocket",
+ "aliases": [
+  "rocketship",
+  "rocket_ship",
+  "space_rocket"
+ ],
+ "description": "a retro toy rocket (6 m) standing on three red fins on a round launch pad (0.9 m deck on four legs, a hazard rim, a flame hole and a deflector cone; bone pad), 6.85 m in all: cream body with a red nose cone and band, a brass porthole (bone body), a bell nozzle on bone nozzle (points down; flames leave nozzle.tail); clips idle (engine test-fire on the pad: a rocket flame and a rumble; loops) and liftoff (one-shot: the rocket climbs off the pad on its flame, the pad stays)",
+ "next": "make it act: gestures thruster {from:'nozzle.tail', throttle:'ignite'} (sputter then roar), smoke {from:'nozzle.tail', color:'#e8e8ee'} (exhaust cloud), sparks {from:'nozzle.tail', mode:'stream', dir:[0,-1,0]}, blinker {at:{at:'body.tail', offset:[0,0.1,0]}, pattern:'beacon'}. render clip 'idle' or 'liftoff'.",
+ "height": 6.85,
+ "saved": "2026-11-26T18:17:18.554Z",
+ "from": "tools/bases/vehicles.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "pad",
+   "head": [
+    0,
+    0.3,
+    0
+   ],
+   "tail": [
+    0,
+    0.9,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "body",
+   "head": [
+    0,
+    1.85,
+    0
+   ],
+   "tail": [
+    0,
+    6.8,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "nozzle",
+   "head": [
+    0,
+    1.88,
+    0
+   ],
+   "tail": [
+    0,
+    1.45,
+    0
+   ],
+   "parent": "body"
+  },
+  {
+   "op": "add_solid",
+   "name": "pad_deck",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.72,
+    0
+   ],
+   "to": [
+    0,
+    0.9,
+    0
+   ],
+   "radius": 1.8,
+   "bone": "pad",
+   "color": "#8d929b",
+   "material": "metal",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "pad_hole",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.6,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "radius": 0.62,
+   "bone": "pad",
+   "segments": 20
+  },
+  {
+   "op": "boolean",
+   "target": "pad_deck",
+   "tool": "pad_hole",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "pad_rim",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.81,
+    0
+   ],
+   "to": [
+    0,
+    0.91,
+    0
+   ],
+   "profile": [
+    [
+     1.9,
+     0
+    ],
+    [
+     1.8809,
+     0.0588
+    ],
+    [
+     1.8309,
+     0.0951
+    ],
+    [
+     1.7691,
+     0.0951
+    ],
+    [
+     1.7191,
+     0.0588
+    ],
+    [
+     1.7,
+     0
+    ],
+    [
+     1.7191,
+     -0.0588
+    ],
+    [
+     1.7691,
+     -0.0951
+    ],
+    [
+     1.8309,
+     -0.0951
+    ],
+    [
+     1.8809,
+     -0.0588
+    ]
+   ],
+   "bone": "pad",
+   "color": "#f2c230",
+   "material": "paint",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "pad_leg_1",
+   "kind": "box",
+   "center": [
+    0.9192,
+    0.36,
+    0.9192
+   ],
+   "size": [
+    0.28,
+    0.72,
+    0.28
+   ],
+   "bone": "pad",
+   "color": "#5d626b",
+   "material": "metal",
+   "chamfer": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "pad_leg_2",
+   "kind": "box",
+   "center": [
+    -0.9192,
+    0.36,
+    0.9192
+   ],
+   "size": [
+    0.28,
+    0.72,
+    0.28
+   ],
+   "bone": "pad",
+   "color": "#5d626b",
+   "material": "metal",
+   "chamfer": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "pad_leg_3",
+   "kind": "box",
+   "center": [
+    -0.9192,
+    0.36,
+    -0.9192
+   ],
+   "size": [
+    0.28,
+    0.72,
+    0.28
+   ],
+   "bone": "pad",
+   "color": "#5d626b",
+   "material": "metal",
+   "chamfer": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "pad_leg_4",
+   "kind": "box",
+   "center": [
+    0.9192,
+    0.36,
+    -0.9192
+   ],
+   "size": [
+    0.28,
+    0.72,
+    0.28
+   ],
+   "bone": "pad",
+   "color": "#5d626b",
+   "material": "metal",
+   "chamfer": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "pad_foot_1",
+   "kind": "box",
+   "center": [
+    0.9192,
+    0.04,
+    0.9192
+   ],
+   "size": [
+    0.46,
+    0.08,
+    0.46
+   ],
+   "bone": "pad",
+   "color": "#5d626b",
+   "material": "metal",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "pad_foot_2",
+   "kind": "box",
+   "center": [
+    -0.9192,
+    0.04,
+    0.9192
+   ],
+   "size": [
+    0.46,
+    0.08,
+    0.46
+   ],
+   "bone": "pad",
+   "color": "#5d626b",
+   "material": "metal",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "pad_foot_3",
+   "kind": "box",
+   "center": [
+    -0.9192,
+    0.04,
+    -0.9192
+   ],
+   "size": [
+    0.46,
+    0.08,
+    0.46
+   ],
+   "bone": "pad",
+   "color": "#5d626b",
+   "material": "metal",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "pad_foot_4",
+   "kind": "box",
+   "center": [
+    0.9192,
+    0.04,
+    -0.9192
+   ],
+   "size": [
+    0.46,
+    0.08,
+    0.46
+   ],
+   "bone": "pad",
+   "color": "#5d626b",
+   "material": "metal",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "deflector",
+   "kind": "cone",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.3,
+    0
+   ],
+   "radius": 0.7,
+   "tipRadius": 0.05,
+   "bone": "pad",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "hull_body",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.8,
+    0
+   ],
+   "to": [
+    0,
+    2.8,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.6,
+     0
+    ],
+    [
+     0.7,
+     0.3
+    ],
+    [
+     0.73,
+     1.5
+    ],
+    [
+     0.72,
+     2.9
+    ],
+    [
+     0.66,
+     3.6
+    ],
+    [
+     0,
+     3.6
+    ]
+   ],
+   "bone": "body",
+   "color": "#f1e9d6",
+   "material": "paint",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_cone",
+   "kind": "revolve",
+   "from": [
+    0,
+    5.4,
+    0
+   ],
+   "to": [
+    0,
+    6.4,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.66,
+     0
+    ],
+    [
+     0.55,
+     0.55
+    ],
+    [
+     0.36,
+     1
+    ],
+    [
+     0.14,
+     1.35
+    ],
+    [
+     0,
+     1.45
+    ]
+   ],
+   "bone": "body",
+   "color": "#d23b2e",
+   "material": "paint",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "nose_ring",
+   "kind": "revolve",
+   "from": [
+    0,
+    5.4,
+    0
+   ],
+   "to": [
+    0,
+    5.5,
+    0
+   ],
+   "profile": [
+    [
+     0.715,
+     0
+    ],
+    [
+     0.7055,
+     0.0294
+    ],
+    [
+     0.6805,
+     0.0476
+    ],
+    [
+     0.6495,
+     0.0476
+    ],
+    [
+     0.6245,
+     0.0294
+    ],
+    [
+     0.615,
+     0
+    ],
+    [
+     0.6245,
+     -0.0294
+    ],
+    [
+     0.6495,
+     -0.0476
+    ],
+    [
+     0.6805,
+     -0.0476
+    ],
+    [
+     0.7055,
+     -0.0294
+    ]
+   ],
+   "bone": "body",
+   "color": "#c9ccd1",
+   "material": "metal",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "belly_band",
+   "kind": "revolve",
+   "from": [
+    0,
+    2.8,
+    0
+   ],
+   "to": [
+    0,
+    2.9,
+    0
+   ],
+   "profile": [
+    [
+     0.79,
+     0
+    ],
+    [
+     0.7785,
+     0.0353
+    ],
+    [
+     0.7485,
+     0.0571
+    ],
+    [
+     0.7115,
+     0.0571
+    ],
+    [
+     0.6815,
+     0.0353
+    ],
+    [
+     0.67,
+     0
+    ],
+    [
+     0.6815,
+     -0.0353
+    ],
+    [
+     0.7115,
+     -0.0571
+    ],
+    [
+     0.7485,
+     -0.0571
+    ],
+    [
+     0.7785,
+     -0.0353
+    ]
+   ],
+   "bone": "body",
+   "color": "#d23b2e",
+   "material": "paint",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "fin_1",
+   "kind": "hull",
+   "points": [
+    [
+     0.07,
+     3.3,
+     0.55
+    ],
+    [
+     -0.07,
+     3.3,
+     0.55
+    ],
+    [
+     0.07,
+     3.3,
+     0.68
+    ],
+    [
+     -0.07,
+     3.3,
+     0.68
+    ],
+    [
+     0.07,
+     1.45,
+     1.35
+    ],
+    [
+     -0.07,
+     1.45,
+     1.35
+    ],
+    [
+     0.07,
+     0.9,
+     1.38
+    ],
+    [
+     -0.07,
+     0.9,
+     1.38
+    ],
+    [
+     0.07,
+     0.9,
+     1.08
+    ],
+    [
+     -0.07,
+     0.9,
+     1.08
+    ],
+    [
+     0.07,
+     1.9,
+     0.62
+    ],
+    [
+     -0.07,
+     1.9,
+     0.62
+    ]
+   ],
+   "bone": "body",
+   "color": "#d23b2e",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "fin_2",
+   "kind": "hull",
+   "points": [
+    [
+     -0.5113,
+     3.3,
+     -0.2144
+    ],
+    [
+     -0.4413,
+     3.3,
+     -0.3356
+    ],
+    [
+     -0.6239,
+     3.3,
+     -0.2794
+    ],
+    [
+     -0.5539,
+     3.3,
+     -0.4006
+    ],
+    [
+     -1.2041,
+     1.45,
+     -0.6144
+    ],
+    [
+     -1.1341,
+     1.45,
+     -0.7356
+    ],
+    [
+     -1.2301,
+     0.9,
+     -0.6294
+    ],
+    [
+     -1.1601,
+     0.9,
+     -0.7506
+    ],
+    [
+     -0.9703,
+     0.9,
+     -0.4794
+    ],
+    [
+     -0.9003,
+     0.9,
+     -0.6006
+    ],
+    [
+     -0.5719,
+     1.9,
+     -0.2494
+    ],
+    [
+     -0.5019,
+     1.9,
+     -0.3706
+    ]
+   ],
+   "bone": "body",
+   "color": "#d23b2e",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "fin_3",
+   "kind": "hull",
+   "points": [
+    [
+     0.4413,
+     3.3,
+     -0.3356
+    ],
+    [
+     0.5113,
+     3.3,
+     -0.2144
+    ],
+    [
+     0.5539,
+     3.3,
+     -0.4006
+    ],
+    [
+     0.6239,
+     3.3,
+     -0.2794
+    ],
+    [
+     1.1341,
+     1.45,
+     -0.7356
+    ],
+    [
+     1.2041,
+     1.45,
+     -0.6144
+    ],
+    [
+     1.1601,
+     0.9,
+     -0.7506
+    ],
+    [
+     1.2301,
+     0.9,
+     -0.6294
+    ],
+    [
+     0.9003,
+     0.9,
+     -0.6006
+    ],
+    [
+     0.9703,
+     0.9,
+     -0.4794
+    ],
+    [
+     0.5019,
+     1.9,
+     -0.3706
+    ],
+    [
+     0.5719,
+     1.9,
+     -0.2494
+    ]
+   ],
+   "bone": "body",
+   "color": "#d23b2e",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "porthole_rim",
+   "kind": "cylinder",
+   "from": [
+    0,
+    4.4,
+    0.62
+   ],
+   "to": [
+    0,
+    4.4,
+    0.78
+   ],
+   "radius": 0.27,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 18
+  },
+  {
+   "op": "add_solid",
+   "name": "porthole_glass",
+   "kind": "cylinder",
+   "from": [
+    0,
+    4.4,
+    0.7
+   ],
+   "to": [
+    0,
+    4.4,
+    0.8
+   ],
+   "radius": 0.2,
+   "bone": "body",
+   "color": "#7fd0ff",
+   "material": "gloss",
+   "emissive": "#4fb6ff",
+   "glow": 0.35,
+   "segments": 18
+  },
+  {
+   "op": "add_solid",
+   "name": "rivet_1",
+   "kind": "sphere",
+   "center": [
+    0.235,
+    4.4,
+    0.79
+   ],
+   "radius": 0.022,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "rivet_2",
+   "kind": "sphere",
+   "center": [
+    0.1662,
+    4.5662,
+    0.79
+   ],
+   "radius": 0.022,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "rivet_3",
+   "kind": "sphere",
+   "center": [
+    0,
+    4.635,
+    0.79
+   ],
+   "radius": 0.022,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "rivet_4",
+   "kind": "sphere",
+   "center": [
+    -0.1662,
+    4.5662,
+    0.79
+   ],
+   "radius": 0.022,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "rivet_5",
+   "kind": "sphere",
+   "center": [
+    -0.235,
+    4.4,
+    0.79
+   ],
+   "radius": 0.022,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "rivet_6",
+   "kind": "sphere",
+   "center": [
+    -0.1662,
+    4.2338,
+    0.79
+   ],
+   "radius": 0.022,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "rivet_7",
+   "kind": "sphere",
+   "center": [
+    0,
+    4.165,
+    0.79
+   ],
+   "radius": 0.022,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "rivet_8",
+   "kind": "sphere",
+   "center": [
+    0.1662,
+    4.2338,
+    0.79
+   ],
+   "radius": 0.022,
+   "bone": "body",
+   "color": "#c99a3e",
+   "material": "gold",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "nozzle_bell",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.88,
+    0
+   ],
+   "to": [
+    0,
+    -0.1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.32,
+     0
+    ],
+    [
+     0.33,
+     0.1
+    ],
+    [
+     0.46,
+     0.43
+    ],
+    [
+     0.4,
+     0.43
+    ],
+    [
+     0.26,
+     0.12
+    ],
+    [
+     0,
+     0.12
+    ]
+   ],
+   "bone": "nozzle",
+   "color": "#55585f",
+   "material": "iron",
+   "segments": 18
+  },
+  {
+   "op": "allow_overlap",
+   "a": "fin_*",
+   "b": "pad_deck",
+   "why": "the fins stand on the pad"
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 2,
+   "keys": {
+    "body": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.25,
+      [
+       0.35,
+       0,
+       -0.25
+      ]
+     ],
+     [
+      0.5,
+      [
+       -0.2,
+       0,
+       0.3
+      ]
+     ],
+     [
+      0.75,
+      [
+       0.3,
+       0,
+       0.15
+      ]
+     ],
+     [
+      1,
+      [
+       -0.3,
+       0,
+       -0.2
+      ]
+     ],
+     [
+      1.25,
+      [
+       0.15,
+       0,
+       0.3
+      ]
+     ],
+     [
+      1.5,
+      [
+       -0.35,
+       0,
+       -0.1
+      ]
+     ],
+     [
+      1.75,
+      [
+       0.2,
+       0,
+       -0.3
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "op": "gesture",
+   "kind": "thruster",
+   "into": "idle",
+   "from": "nozzle.tail",
+   "size": 0.38,
+   "length": 1.05
+  },
+  {
+   "op": "add_clip",
+   "name": "liftoff",
+   "duration": 4,
+   "loop": false,
+   "interp": "smooth",
+   "moves": {
+    "body": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       0.02,
+       0
+      ]
+     ],
+     [
+      1.6,
+      [
+       0,
+       0.6,
+       0
+      ]
+     ],
+     [
+      2.6,
+      [
+       0,
+       3,
+       0
+      ]
+     ],
+     [
+      4,
+      [
+       0,
+       9,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "op": "gesture",
+   "kind": "thruster",
+   "into": "liftoff",
+   "from": "nozzle.tail",
+   "size": 0.38,
+   "length": 1.3
+  }
+ ]
+}

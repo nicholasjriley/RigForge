@@ -1,0 +1,812 @@
+{
+ "type": "rock",
+ "aliases": [
+  "boulder",
+  "stone",
+  "big_rock"
+ ],
+ "description": "a lumpy grey boulder (0.6 m tall, 1.2 m across) with a mossy cap and a pebble, all on bone rock; three grass tufts at its foot on bones stalk_1..stalk_3 (one with a daisy); clip idle (the grass sways in the breeze; the rock itself is still)",
+ "next": "make it act: gestures sparkle {at:'rock.tail'} (a magic stone), poof (it vanishes), fireflies {at:'rock.tail', radius:0.6}, poof {color:'#c8b89a'} (a cloud of dust), dust_motes {beam:true}, smoke {from:'rock.tail', color:'#d8d8d8'} (a hot rock steams). Recolour: edit_solid {name:'rock_main', set:{color}} (rock_lump, rock_pebble, moss). render clip 'idle' to see it.",
+ "height": 0.6,
+ "saved": "2026-11-26T18:07:24.324Z",
+ "from": "tools/bases/scenery.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "rock",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.6,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "stalk_1",
+   "head": [
+    -0.62,
+    0,
+    0.22
+   ],
+   "tail": [
+    -0.62,
+    0.14,
+    0.22
+   ],
+   "parent": "rock"
+  },
+  {
+   "op": "add_bone",
+   "name": "stalk_2",
+   "head": [
+    0.42,
+    0,
+    0.45
+   ],
+   "tail": [
+    0.42,
+    0.14,
+    0.45
+   ],
+   "parent": "rock"
+  },
+  {
+   "op": "add_bone",
+   "name": "stalk_3",
+   "head": [
+    -0.1,
+    0,
+    -0.52
+   ],
+   "tail": [
+    -0.1,
+    0.14,
+    -0.52
+   ],
+   "parent": "rock"
+  },
+  {
+   "op": "add_solid",
+   "name": "rock_main",
+   "kind": "hull",
+   "points": [
+    [
+     0.129,
+     0.5382,
+     0
+    ],
+    [
+     -0.1754,
+     0.5347,
+     0.1339
+    ],
+    [
+     0.0284,
+     0.5274,
+     -0.2699
+    ],
+    [
+     0.2227,
+     0.4932,
+     0.2421
+    ],
+    [
+     -0.3583,
+     0.4466,
+     -0.0528
+    ],
+    [
+     0.3735,
+     0.4397,
+     -0.198
+    ],
+    [
+     -0.1143,
+     0.4034,
+     0.3545
+    ],
+    [
+     -0.1974,
+     0.3698,
+     -0.3167
+    ],
+    [
+     0.3727,
+     0.3379,
+     0.1134
+    ],
+    [
+     -0.4554,
+     0.3224,
+     0.1567
+    ],
+    [
+     0.179,
+     0.292,
+     -0.3189
+    ],
+    [
+     0.1501,
+     0.2657,
+     0.3988
+    ],
+    [
+     -0.4038,
+     0.2398,
+     -0.195
+    ],
+    [
+     0.4714,
+     0.2096,
+     -0.0864
+    ],
+    [
+     -0.2669,
+     0.1827,
+     0.3164
+    ],
+    [
+     -0.0607,
+     0.1478,
+     -0.39
+    ],
+    [
+     0.2808,
+     0.1475,
+     0.1972
+    ],
+    [
+     -0.3609,
+     0.1146,
+     0.0125
+    ],
+    [
+     0.2272,
+     0.0933,
+     -0.1884
+    ],
+    [
+     -0.0129,
+     0.0669,
+     0.2332
+    ],
+    [
+     -0.1544,
+     0.0221,
+     -0.1541
+    ],
+    [
+     0.1276,
+     0.0223,
+     0.0143
+    ]
+   ],
+   "bone": "rock",
+   "color": "#7e7f7c",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "rock_lump",
+   "kind": "hull",
+   "points": [
+    [
+     0.4504,
+     0.3207,
+     0.2
+    ],
+    [
+     0.2331,
+     0.3157,
+     0.3033
+    ],
+    [
+     0.3763,
+     0.2745,
+     0.0346
+    ],
+    [
+     0.5111,
+     0.2656,
+     0.3751
+    ],
+    [
+     0.1051,
+     0.236,
+     0.1599
+    ],
+    [
+     0.5678,
+     0.206,
+     0.0825
+    ],
+    [
+     0.2922,
+     0.1825,
+     0.4242
+    ],
+    [
+     0.2486,
+     0.1585,
+     0.0094
+    ],
+    [
+     0.5714,
+     0.1371,
+     0.2686
+    ],
+    [
+     0.1115,
+     0.1015,
+     0.2912
+    ],
+    [
+     0.4449,
+     0.0929,
+     0.0387
+    ],
+    [
+     0.4146,
+     0.0679,
+     0.3547
+    ],
+    [
+     0.2199,
+     0.0329,
+     0.1278
+    ],
+    [
+     0.4586,
+     0.0016,
+     0.1807
+    ]
+   ],
+   "bone": "rock",
+   "color": "#6c6d6a",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "rock_pebble",
+   "kind": "hull",
+   "points": [
+    [
+     -0.7,
+     0,
+     0.05
+    ],
+    [
+     -0.58,
+     0,
+     0.1
+    ],
+    [
+     -0.62,
+     0,
+     -0.04
+    ],
+    [
+     -0.65,
+     0.07,
+     0.04
+    ],
+    [
+     -0.6,
+     0.05,
+     0.06
+    ]
+   ],
+   "bone": "rock",
+   "color": "#6c6d6a",
+   "material": "stone",
+   "radius": 0.02,
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "moss",
+   "kind": "hull",
+   "points": [
+    [
+     0.1342,
+     0.5485,
+     0
+    ],
+    [
+     -0.1824,
+     0.5449,
+     0.1393
+    ],
+    [
+     0.0296,
+     0.5373,
+     -0.2807
+    ],
+    [
+     0.2316,
+     0.5018,
+     0.2518
+    ],
+    [
+     -0.3727,
+     0.4532,
+     -0.0549
+    ],
+    [
+     0.3884,
+     0.4461,
+     -0.2059
+    ],
+    [
+     -0.1189,
+     0.4083,
+     0.3686
+    ],
+    [
+     -0.2053,
+     0.3734,
+     -0.3293
+    ],
+    [
+     0.3876,
+     0.3402,
+     0.118
+    ],
+    [
+     -0.4736,
+     0.3241,
+     0.1629
+    ],
+    [
+     0.1862,
+     0.2925,
+     -0.3316
+    ],
+    [
+     0.1561,
+     0.2652,
+     0.4147
+    ],
+    [
+     -0.42,
+     0.2382,
+     -0.2028
+    ],
+    [
+     0.4902,
+     0.2068,
+     -0.0898
+    ],
+    [
+     -0.2776,
+     0.1788,
+     0.329
+    ],
+    [
+     -0.0631,
+     0.1425,
+     -0.4056
+    ],
+    [
+     0.2921,
+     0.1422,
+     0.2051
+    ],
+    [
+     -0.3754,
+     0.108,
+     0.013
+    ],
+    [
+     0.2362,
+     0.0858,
+     -0.1959
+    ],
+    [
+     -0.0134,
+     0.0584,
+     0.2425
+    ],
+    [
+     -0.1605,
+     0.0118,
+     -0.1603
+    ],
+    [
+     0.1327,
+     0.012,
+     0.0149
+    ]
+   ],
+   "bone": "rock",
+   "color": "#5d8a33",
+   "material": "matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "moss_cap",
+   "kind": "sphere",
+   "center": [
+    -0.1,
+    0.8,
+    -0.08
+   ],
+   "radius": 0.42,
+   "bone": "rock",
+   "segments": 12
+  },
+  {
+   "op": "boolean",
+   "target": "moss",
+   "tool": "moss_cap",
+   "mode": "intersect"
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_1_1",
+   "kind": "cone",
+   "from": [
+    -0.605,
+    0,
+    0.22
+   ],
+   "to": [
+    -0.56,
+    0.1,
+    0.22
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_1",
+   "color": "#79b347",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_1_2",
+   "kind": "cone",
+   "from": [
+    -0.6154,
+    0,
+    0.2343
+   ],
+   "to": [
+    -0.6015,
+    0.124,
+    0.2771
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_1",
+   "color": "#5f9e38",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_1_3",
+   "kind": "cone",
+   "from": [
+    -0.6321,
+    0,
+    0.2288
+   ],
+   "to": [
+    -0.6685,
+    0.148,
+    0.2553
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_1",
+   "color": "#79b347",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_1_4",
+   "kind": "cone",
+   "from": [
+    -0.6321,
+    0,
+    0.2112
+   ],
+   "to": [
+    -0.6685,
+    0.112,
+    0.1847
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_1",
+   "color": "#5f9e38",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_1_5",
+   "kind": "cone",
+   "from": [
+    -0.6154,
+    0,
+    0.2057
+   ],
+   "to": [
+    -0.6015,
+    0.136,
+    0.1629
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_1",
+   "color": "#79b347",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_2_1",
+   "kind": "cone",
+   "from": [
+    0.4281,
+    0,
+    0.4626
+   ],
+   "to": [
+    0.4524,
+    0.112,
+    0.5005
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_2",
+   "color": "#79b347",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_2_2",
+   "kind": "cone",
+   "from": [
+    0.4105,
+    0,
+    0.4616
+   ],
+   "to": [
+    0.382,
+    0.136,
+    0.4964
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_2",
+   "color": "#5f9e38",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_2_3",
+   "kind": "cone",
+   "from": [
+    0.406,
+    0,
+    0.4446
+   ],
+   "to": [
+    0.3641,
+    0.1,
+    0.4282
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_2",
+   "color": "#79b347",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_2_4",
+   "kind": "cone",
+   "from": [
+    0.4209,
+    0,
+    0.435
+   ],
+   "to": [
+    0.4234,
+    0.124,
+    0.3901
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_2",
+   "color": "#5f9e38",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_2_5",
+   "kind": "cone",
+   "from": [
+    0.4345,
+    0,
+    0.4462
+   ],
+   "to": [
+    0.478,
+    0.148,
+    0.4348
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_2",
+   "color": "#79b347",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_3_1",
+   "kind": "cone",
+   "from": [
+    -0.1062,
+    0,
+    -0.5064
+   ],
+   "to": [
+    -0.125,
+    0.124,
+    -0.4654
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_3",
+   "color": "#79b347",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_3_2",
+   "kind": "cone",
+   "from": [
+    -0.1149,
+    0,
+    -0.5217
+   ],
+   "to": [
+    -0.1596,
+    0.148,
+    -0.5269
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_3",
+   "color": "#5f9e38",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_3_3",
+   "kind": "cone",
+   "from": [
+    -0.103,
+    0,
+    -0.5347
+   ],
+   "to": [
+    -0.1119,
+    0.112,
+    -0.5788
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_3",
+   "color": "#79b347",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_3_4",
+   "kind": "cone",
+   "from": [
+    -0.0869,
+    0,
+    -0.5274
+   ],
+   "to": [
+    -0.0477,
+    0.136,
+    -0.5495
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_3",
+   "color": "#5f9e38",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "blade_3_5",
+   "kind": "cone",
+   "from": [
+    -0.089,
+    0,
+    -0.5098
+   ],
+   "to": [
+    -0.0558,
+    0.1,
+    -0.4794
+   ],
+   "radius": 0.011,
+   "tipRadius": 0.001,
+   "bone": "stalk_3",
+   "color": "#79b347",
+   "material": "matte",
+   "segments": 5
+  },
+  {
+   "op": "add_solid",
+   "name": "daisy",
+   "kind": "sphere",
+   "center": [
+    0.45,
+    0.13,
+    0.45
+   ],
+   "radius": 0.018,
+   "bone": "stalk_2",
+   "color": "#ffffff",
+   "material": "matte",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "daisy_eye",
+   "kind": "sphere",
+   "center": [
+    0.45,
+    0.143,
+    0.45
+   ],
+   "radius": 0.009,
+   "bone": "stalk_2",
+   "color": "#f5c518",
+   "material": "matte",
+   "segments": 6
+  },
+  {
+   "op": "allow_overlap",
+   "a": "blade_*",
+   "b": "rock_*",
+   "why": "grass grows against the rock"
+  },
+  {
+   "op": "gesture",
+   "kind": "sway",
+   "name": "idle",
+   "wind": [
+    1,
+    0,
+    0.4
+   ],
+   "amount": 1.4
+  }
+ ]
+}

@@ -1,0 +1,387 @@
+{
+ "type": "fountain",
+ "aliases": [
+  "garden_fountain",
+  "water_fountain",
+  "stone_fountain"
+ ],
+ "description": "a round stone garden fountain (1.35 m, 1.76 m across): a hollow basin with a pool of water (solid water, surface y 0.38), a pedestal with an upper bowl and a finial on bone pedestal, a brass nozzle on bone spout (tail y 1.4); clip idle (eight arcs of water rise 0.15 m and fall from the spout into the basin, with ripples, loops)",
+ "next": "make it act: gestures fountain {mode:'jet', height:0.5} (a tall column with an umbrella of spray), fountain {mode:'ring', jets:12, height:0.15} (keep height 0.12-0.2 or the arcs overshoot the basin), fountain {mode:'arc', dir:[0,0.4,1], height:0.1} (one arc), splash {at:[0.3,0.38,0.3]}, sparkle {at:[0,0.4,0.4]} (coins glint), fireflies {at:[0,1,0], radius:1}. render clip 'idle' to see it.",
+ "height": 1.4,
+ "saved": "2026-11-26T18:07:55.275Z",
+ "from": "tools/bases/scenery.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "basin",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.45,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "pedestal",
+   "head": [
+    0,
+    0.38,
+    0
+   ],
+   "tail": [
+    0,
+    1.2,
+    0
+   ],
+   "parent": "basin"
+  },
+  {
+   "op": "add_bone",
+   "name": "spout",
+   "head": [
+    0,
+    1.3,
+    0
+   ],
+   "tail": [
+    0,
+    1.4,
+    0
+   ],
+   "parent": "pedestal"
+  },
+  {
+   "op": "add_solid",
+   "name": "basin_wall",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.84,
+     0
+    ],
+    [
+     0.88,
+     0.05
+    ],
+    [
+     0.84,
+     0.09
+    ],
+    [
+     0.82,
+     0.38
+    ],
+    [
+     0.88,
+     0.4
+    ],
+    [
+     0.88,
+     0.48
+    ],
+    [
+     0.7,
+     0.48
+    ],
+    [
+     0.7,
+     0.1
+    ],
+    [
+     0,
+     0.1
+    ]
+   ],
+   "bone": "basin",
+   "color": "#b4aea2",
+   "material": "stone",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "basin_trim",
+   "kind": "revolve",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0.83,
+     0.18
+    ],
+    [
+     0.855,
+     0.18
+    ],
+    [
+     0.855,
+     0.24
+    ],
+    [
+     0.83,
+     0.24
+    ]
+   ],
+   "bone": "basin",
+   "color": "#6c6d6a",
+   "material": "stone",
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "water",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.1,
+    0
+   ],
+   "to": [
+    0,
+    0.38,
+    0
+   ],
+   "radius": 0.705,
+   "bone": "basin",
+   "color": "#3d8fc4",
+   "material": "gloss",
+   "rough": 0.05,
+   "segments": 24
+  },
+  {
+   "op": "add_solid",
+   "name": "pedestal_col",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.36,
+    0
+   ],
+   "to": [
+    0,
+    1.36,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.2,
+     0
+    ],
+    [
+     0.18,
+     0.06
+    ],
+    [
+     0.1,
+     0.14
+    ],
+    [
+     0.08,
+     0.5
+    ],
+    [
+     0.12,
+     0.56
+    ],
+    [
+     0.1,
+     0.6
+    ],
+    [
+     0,
+     0.6
+    ]
+   ],
+   "bone": "pedestal",
+   "color": "#b4aea2",
+   "material": "stone",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "bowl",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.95,
+    0
+   ],
+   "to": [
+    0,
+    1.95,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.1,
+     0
+    ],
+    [
+     0.3,
+     0.1
+    ],
+    [
+     0.34,
+     0.15
+    ],
+    [
+     0.3,
+     0.15
+    ],
+    [
+     0.1,
+     0.06
+    ],
+    [
+     0,
+     0.06
+    ]
+   ],
+   "bone": "pedestal",
+   "color": "#b4aea2",
+   "material": "stone",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "bowl_fill",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1,
+    0
+   ],
+   "to": [
+    0,
+    1.085,
+    0
+   ],
+   "radius": 0.27,
+   "bone": "pedestal",
+   "color": "#3d8fc4",
+   "material": "gloss",
+   "rough": 0.05,
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "finial",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.06,
+    0
+   ],
+   "to": [
+    0,
+    2.06,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.07,
+     0
+    ],
+    [
+     0.05,
+     0.05
+    ],
+    [
+     0.065,
+     0.1
+    ],
+    [
+     0.03,
+     0.19
+    ],
+    [
+     0,
+     0.19
+    ]
+   ],
+   "bone": "pedestal",
+   "color": "#6c6d6a",
+   "material": "stone",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "nozzle",
+   "kind": "cone",
+   "from": [
+    0,
+    1.22,
+    0
+   ],
+   "to": [
+    0,
+    1.4,
+    0
+   ],
+   "radius": 0.03,
+   "tipRadius": 0.016,
+   "bone": "spout",
+   "color": "#d9a63c",
+   "material": "gold",
+   "segments": 10
+  },
+  {
+   "op": "allow_overlap",
+   "a": "water",
+   "b": "pedestal_col",
+   "why": "the pedestal stands in the pool"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "nozzle",
+   "b": "finial",
+   "why": "the nozzle sits in the finial"
+  },
+  {
+   "op": "gesture",
+   "kind": "fountain",
+   "name": "idle",
+   "mode": "ring",
+   "jets": 8,
+   "height": 0.15
+  }
+ ]
+}

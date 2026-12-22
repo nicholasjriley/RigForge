@@ -1,0 +1,446 @@
+{
+ "type": "anvil",
+ "aliases": [
+  "smithy_anvil",
+  "blacksmith_anvil"
+ ],
+ "description": "a blacksmith's anvil on a tree-stump block (0.4 m to the face): horn, heel and a polished face, a glowing hot bar on it and a hammer resting on the bar (bone hammer, hinge z at the handle end, 0 to -55: negative lifts it); clip strike (the hammer lifts and bangs down on the bar, sparks burst)",
+ "next": "make it act: gestures sparks {from:[-0.02,0.39,0], mode:'stream'} (grinding), steam {from:[-0.02,0.39,0], dir:[0,1,0], mode:'whoosh'} (quenching hiss), embers {from:[-0.02,0.39,0], area:0.05}, smoke {from:[-0.02,0.39,0], color:'#e8e8ee'}. render clip 'strike' to see it.",
+ "height": 0.44,
+ "saved": "2026-11-26T17:33:44.519Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.05,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "anvil",
+   "head": [
+    0,
+    0.143,
+    0
+   ],
+   "tail": [
+    0,
+    0.368,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "hammer",
+   "head": [
+    0.2,
+    0.38,
+    0
+   ],
+   "tail": [
+    -0.02,
+    0.4165,
+    0
+   ],
+   "parent": "anvil"
+  },
+  {
+   "op": "set_joint",
+   "bone": "hammer",
+   "type": "hinge",
+   "axis": "z",
+   "min": -55,
+   "max": 0
+  },
+  {
+   "op": "add_solid",
+   "name": "stump",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.14,
+    0
+   ],
+   "radius": 0.17,
+   "bone": "root",
+   "color": "#5a3a22",
+   "material": "wood",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "stump_top",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.139,
+    0
+   ],
+   "to": [
+    0,
+    0.143,
+    0
+   ],
+   "radius": 0.158,
+   "bone": "root",
+   "color": "#c49a6c",
+   "material": "wood",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "anvil_foot",
+   "kind": "hull",
+   "points": [
+    [
+     -0.15,
+     0.143,
+     -0.1
+    ],
+    [
+     -0.1,
+     0.195,
+     -0.066
+    ],
+    [
+     -0.15,
+     0.143,
+     0.1
+    ],
+    [
+     -0.1,
+     0.195,
+     0.066
+    ],
+    [
+     0.15,
+     0.143,
+     -0.1
+    ],
+    [
+     0.1,
+     0.195,
+     -0.066
+    ],
+    [
+     0.15,
+     0.143,
+     0.1
+    ],
+    [
+     0.1,
+     0.195,
+     0.066
+    ]
+   ],
+   "bone": "anvil",
+   "color": "#4a4e56",
+   "material": "iron"
+  },
+  {
+   "op": "add_solid",
+   "name": "anvil_waist",
+   "kind": "hull",
+   "points": [
+    [
+     -0.1,
+     0.19,
+     -0.066
+    ],
+    [
+     -0.07,
+     0.25,
+     -0.045
+    ],
+    [
+     -0.1,
+     0.19,
+     0.066
+    ],
+    [
+     -0.07,
+     0.25,
+     0.045
+    ],
+    [
+     0.1,
+     0.19,
+     -0.066
+    ],
+    [
+     0.07,
+     0.25,
+     -0.045
+    ],
+    [
+     0.1,
+     0.19,
+     0.066
+    ],
+    [
+     0.07,
+     0.25,
+     0.045
+    ]
+   ],
+   "bone": "anvil",
+   "color": "#4a4e56",
+   "material": "iron"
+  },
+  {
+   "op": "add_solid",
+   "name": "anvil_neck",
+   "kind": "hull",
+   "points": [
+    [
+     -0.07,
+     0.245,
+     -0.045
+    ],
+    [
+     -0.11,
+     0.295,
+     -0.065
+    ],
+    [
+     -0.07,
+     0.245,
+     0.045
+    ],
+    [
+     -0.11,
+     0.295,
+     0.065
+    ],
+    [
+     0.07,
+     0.245,
+     -0.045
+    ],
+    [
+     0.11,
+     0.295,
+     -0.065
+    ],
+    [
+     0.07,
+     0.245,
+     0.045
+    ],
+    [
+     0.11,
+     0.295,
+     0.065
+    ]
+   ],
+   "bone": "anvil",
+   "color": "#4a4e56",
+   "material": "iron"
+  },
+  {
+   "op": "add_solid",
+   "name": "anvil_body",
+   "kind": "box",
+   "center": [
+    0.01,
+    0.325,
+    0
+   ],
+   "size": [
+    0.32,
+    0.07,
+    0.13
+   ],
+   "bone": "anvil",
+   "color": "#4a4e56",
+   "material": "iron",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "anvil_horn",
+   "kind": "cone",
+   "from": [
+    -0.14,
+    0.322,
+    0
+   ],
+   "to": [
+    -0.31,
+    0.348,
+    0
+   ],
+   "radius": 0.04,
+   "tipRadius": 0.006,
+   "bone": "anvil",
+   "color": "#4a4e56",
+   "material": "iron",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "anvil_heel",
+   "kind": "box",
+   "center": [
+    0.19,
+    0.337,
+    0
+   ],
+   "size": [
+    0.06,
+    0.046,
+    0.1
+   ],
+   "bone": "anvil",
+   "color": "#4a4e56",
+   "material": "iron",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "anvil_face",
+   "kind": "box",
+   "center": [
+    0.04,
+    0.364,
+    0
+   ],
+   "size": [
+    0.36,
+    0.008,
+    0.12
+   ],
+   "bone": "anvil",
+   "color": "#9aa1aa",
+   "material": "brushed"
+  },
+  {
+   "op": "add_solid",
+   "name": "hot_bar",
+   "kind": "box",
+   "center": [
+    -0.02,
+    0.377,
+    0
+   ],
+   "size": [
+    0.12,
+    0.018,
+    0.03
+   ],
+   "bone": "anvil",
+   "color": "#ff7a22",
+   "material": "glow",
+   "emissive": "#ff5a14",
+   "glow": 1.3,
+   "chamfer": 0.003
+  },
+  {
+   "op": "add_solid",
+   "name": "hammer_handle",
+   "kind": "cylinder",
+   "from": [
+    0.2,
+    0.38,
+    0
+   ],
+   "to": [
+    -0.02,
+    0.4165,
+    0
+   ],
+   "radius": 0.012,
+   "bone": "hammer",
+   "color": "#b07a43",
+   "material": "wood",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "hammer_head",
+   "kind": "box",
+   "center": [
+    -0.02,
+    0.4165,
+    0
+   ],
+   "size": [
+    0.06,
+    0.06,
+    0.13
+   ],
+   "bone": "hammer",
+   "color": "#5b5f68",
+   "material": "steel",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_clip",
+   "name": "strike",
+   "duration": 1.2,
+   "keys": {
+    "hammer": [
+     [
+      0,
+      -10
+     ],
+     [
+      0.06,
+      0
+     ],
+     [
+      0.11,
+      -3
+     ],
+     [
+      0.17,
+      0
+     ],
+     [
+      0.45,
+      0
+     ],
+     [
+      0.85,
+      -42
+     ],
+     [
+      1,
+      -44
+     ],
+     [
+      1.2,
+      -10
+     ]
+    ]
+   }
+  },
+  {
+   "op": "gesture",
+   "kind": "sparks",
+   "into": "strike",
+   "from": [
+    -0.02,
+    0.39,
+    0
+   ],
+   "mode": "burst",
+   "spread": 55
+  }
+ ]
+}

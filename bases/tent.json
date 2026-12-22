@@ -1,0 +1,613 @@
+{
+ "type": "tent",
+ "aliases": [
+  "camping_tent",
+  "ridge_tent",
+  "pup_tent"
+ ],
+ "description": "an orange canvas ridge tent (1.45 m to the ridge, poles 1.6 m; 1.8 x 2.1 m) on a groundsheet: two roof panels and a back wall, two front door flaps on bones flap.L (hinge along its sloping edge, 0..-160 opens) and flap.R (0..160 opens), wooden poles inside (the front one on bone pole), guy ropes to pegs, a blue bedroll inside; clips idle (the flaps stir in the wind) and open (the flaps fold open, hold, and close)",
+ "next": "make it act: gestures campfire {at:[1.1,0,1.8]} (a fire outside), symbols {style:'zzz', at:[0.3,0.9,0]} (someone asleep inside), hatch {bone:'flap.L', angle:150}, fireflies {at:[0,1,1.5], radius:1.5}, flag {pole:'pole'}. render clip 'open' to see it.",
+ "height": 1.6,
+ "saved": "2026-11-26T18:07:46.867Z",
+ "from": "tools/bases/scenery.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "tent",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    1.45,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "pole",
+   "head": [
+    0,
+    0,
+    0.98
+   ],
+   "tail": [
+    0,
+    1.62,
+    0.98
+   ],
+   "parent": "tent"
+  },
+  {
+   "op": "add_bone",
+   "name": "flap.L",
+   "head": [
+    -0.9,
+    0.01,
+    1.065
+   ],
+   "tail": [
+    0,
+    1.45,
+    1.065
+   ],
+   "parent": "tent"
+  },
+  {
+   "op": "set_joint",
+   "bone": "flap.L",
+   "type": "hinge",
+   "axis": "roll",
+   "min": -160,
+   "max": 0
+  },
+  {
+   "op": "add_bone",
+   "name": "flap.R",
+   "head": [
+    0.9,
+    0.01,
+    1.065
+   ],
+   "tail": [
+    0,
+    1.45,
+    1.065
+   ],
+   "parent": "tent"
+  },
+  {
+   "op": "set_joint",
+   "bone": "flap.R",
+   "type": "hinge",
+   "axis": "roll",
+   "min": 0,
+   "max": 160
+  },
+  {
+   "op": "add_solid",
+   "name": "groundsheet",
+   "kind": "box",
+   "center": [
+    0,
+    0.01,
+    0
+   ],
+   "size": [
+    1.95,
+    0.02,
+    2.2
+   ],
+   "bone": "tent",
+   "color": "#5e6b4a",
+   "material": "rubber"
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_R",
+   "kind": "box",
+   "center": [
+    0.4649,
+    0.7342,
+    0
+   ],
+   "size": [
+    0.035,
+    1.7366,
+    2.1
+   ],
+   "bone": "tent",
+   "color": "#e0913f",
+   "material": "cloth",
+   "rotation": [
+    0,
+    0,
+    31.82744657667311
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "roof_L",
+   "kind": "box",
+   "center": [
+    -0.4649,
+    0.7342,
+    0
+   ],
+   "size": [
+    0.035,
+    1.7366,
+    2.1
+   ],
+   "bone": "tent",
+   "color": "#e0913f",
+   "material": "cloth",
+   "rotation": [
+    0,
+    0,
+    -31.82744657667311
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "ridge_seam",
+   "kind": "box",
+   "center": [
+    0,
+    1.455,
+    0
+   ],
+   "size": [
+    0.07,
+    0.04,
+    2.12
+   ],
+   "bone": "tent",
+   "color": "#c97a2c",
+   "material": "cloth"
+  },
+  {
+   "op": "add_solid",
+   "name": "back_wall",
+   "kind": "extrude",
+   "center": [
+    0,
+    0,
+    -1.02
+   ],
+   "profile": [
+    [
+     -0.9,
+     0.02
+    ],
+    [
+     0.9,
+     0.02
+    ],
+    [
+     0,
+     1.43
+    ]
+   ],
+   "depth": 0.03,
+   "bone": "tent",
+   "color": "#c97a2c",
+   "material": "cloth"
+  },
+  {
+   "op": "add_solid",
+   "name": "pole_front",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.02,
+    0.98
+   ],
+   "to": [
+    0,
+    1.62,
+    0.98
+   ],
+   "radius": 0.025,
+   "bone": "pole",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "pole_knob_F",
+   "kind": "sphere",
+   "center": [
+    0,
+    1.62,
+    0.98
+   ],
+   "radius": 0.035,
+   "bone": "pole",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "pole_back",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.02,
+    -0.98
+   ],
+   "to": [
+    0,
+    1.62,
+    -0.98
+   ],
+   "radius": 0.025,
+   "bone": "tent",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "pole_knob_B",
+   "kind": "sphere",
+   "center": [
+    0,
+    1.62,
+    -0.98
+   ],
+   "radius": 0.035,
+   "bone": "tent",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "bedroll",
+   "kind": "box",
+   "center": [
+    0.3,
+    0.09,
+    -0.1
+   ],
+   "size": [
+    0.55,
+    0.14,
+    1.5
+   ],
+   "bone": "tent",
+   "color": "#3f6fb0",
+   "material": "cloth",
+   "round": 0.06
+  },
+  {
+   "op": "add_solid",
+   "name": "pillow",
+   "kind": "cylinder",
+   "from": [
+    0.08,
+    0.13,
+    -0.72
+   ],
+   "to": [
+    0.52,
+    0.13,
+    -0.72
+   ],
+   "radius": 0.08,
+   "bone": "tent",
+   "color": "#f2ead8",
+   "material": "cloth",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "guy_F",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.62,
+    0.98
+   ],
+   "to": [
+    0,
+    0.03,
+    2.3
+   ],
+   "radius": 0.012,
+   "bone": "pole",
+   "color": "#d8c49a",
+   "material": "cloth",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "peg_F",
+   "kind": "cone",
+   "from": [
+    0,
+    0.1,
+    2.32
+   ],
+   "to": [
+    0,
+    0,
+    2.32
+   ],
+   "radius": 0.025,
+   "tipRadius": 0.006,
+   "bone": "tent",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "guy_B",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.62,
+    -0.98
+   ],
+   "to": [
+    0,
+    0.03,
+    -2.3
+   ],
+   "radius": 0.012,
+   "bone": "tent",
+   "color": "#d8c49a",
+   "material": "cloth",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "peg_B",
+   "kind": "cone",
+   "from": [
+    0,
+    0.1,
+    -2.32
+   ],
+   "to": [
+    0,
+    0,
+    -2.32
+   ],
+   "radius": 0.025,
+   "tipRadius": 0.006,
+   "bone": "tent",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "flap_L",
+   "kind": "extrude",
+   "center": [
+    0,
+    0,
+    1.065
+   ],
+   "profile": [
+    [
+     -0.88,
+     0.01
+    ],
+    [
+     -0.01,
+     0.01
+    ],
+    [
+     -0.01,
+     1.4
+    ]
+   ],
+   "depth": 0.025,
+   "bone": "flap.L",
+   "color": "#c97a2c",
+   "material": "cloth"
+  },
+  {
+   "op": "add_solid",
+   "name": "flap_L_tie",
+   "kind": "box",
+   "center": [
+    -0.2,
+    0.75,
+    1.08
+   ],
+   "size": [
+    0.03,
+    0.12,
+    0.012
+   ],
+   "bone": "flap.L",
+   "color": "#d8c49a",
+   "material": "cloth"
+  },
+  {
+   "op": "add_solid",
+   "name": "flap_R",
+   "kind": "extrude",
+   "center": [
+    0,
+    0,
+    1.065
+   ],
+   "profile": [
+    [
+     0.88,
+     0.01
+    ],
+    [
+     0.01,
+     0.01
+    ],
+    [
+     0.01,
+     1.4
+    ]
+   ],
+   "depth": 0.025,
+   "bone": "flap.R",
+   "color": "#c97a2c",
+   "material": "cloth"
+  },
+  {
+   "op": "add_solid",
+   "name": "flap_R_tie",
+   "kind": "box",
+   "center": [
+    0.2,
+    0.75,
+    1.08
+   ],
+   "size": [
+    0.03,
+    0.12,
+    0.012
+   ],
+   "bone": "flap.R",
+   "color": "#d8c49a",
+   "material": "cloth"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "pole_*",
+   "b": "*",
+   "why": "the poles hold up the canvas"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "guy_*",
+   "b": "*",
+   "why": "the guy ropes are tied to the pole tops and pegs"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "back_wall",
+   "b": "roof_*",
+   "why": "the back wall is sewn to the roof"
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 3,
+   "interp": "smooth",
+   "keys": {
+    "flap.L": [
+     [
+      0,
+      0
+     ],
+     [
+      0.8,
+      -7
+     ],
+     [
+      1.5,
+      -2
+     ],
+     [
+      2.2,
+      -9
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "flap.R": [
+     [
+      0,
+      0
+     ],
+     [
+      0.6,
+      4
+     ],
+     [
+      1.4,
+      9
+     ],
+     [
+      2.3,
+      3
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "open",
+   "duration": 5,
+   "interp": "smooth",
+   "keys": {
+    "flap.L": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0
+     ],
+     [
+      1.4,
+      -150
+     ],
+     [
+      3.6,
+      -150
+     ],
+     [
+      4.6,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "flap.R": [
+     [
+      0,
+      0
+     ],
+     [
+      0.5,
+      0
+     ],
+     [
+      1.6,
+      150
+     ],
+     [
+      3.4,
+      150
+     ],
+     [
+      4.4,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

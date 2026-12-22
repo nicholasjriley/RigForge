@@ -1,0 +1,529 @@
+{
+ "type": "mailbox",
+ "aliases": [
+  "postbox",
+  "letterbox",
+  "mail_box"
+ ],
+ "description": "a rural mailbox (1.21 m) on a wooden post: an arched blue tin box (hollow, open at the front) on bone mailbox, its door on bone door (hinge x along the bottom front edge, 0..100 opens it down), a red flag on bone flag (hinge x, 0..90 raises it); clip mail (the door drops open, the flag goes up, both go back)",
+ "next": "make it act: gestures hatch {bone:'door', angle:95} (the door flops open and shut), confetti {from:'door.head'} (a surprise inside), symbols {style:'hearts', at:'mailbox.tail'} (a love letter), poof. Letters go INSIDE: floor y 0.978, x -0.11..0.11, z -0.23..0.24. render clip 'mail' to see it.",
+ "height": 1.2,
+ "saved": "2026-11-26T17:33:35.438Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.1,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "post",
+   "head": [
+    0,
+    0.1,
+    0
+   ],
+   "tail": [
+    0,
+    0.9405,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "mailbox",
+   "head": [
+    0,
+    0.9705,
+    0
+   ],
+   "tail": [
+    0,
+    1.2105,
+    0
+   ],
+   "parent": "post"
+  },
+  {
+   "op": "add_bone",
+   "name": "door",
+   "head": [
+    0,
+    0.9705,
+    0.255
+   ],
+   "tail": [
+    0,
+    1.2105,
+    0.255
+   ],
+   "parent": "mailbox"
+  },
+  {
+   "op": "set_joint",
+   "bone": "door",
+   "type": "hinge",
+   "axis": "x",
+   "min": 0,
+   "max": 100
+  },
+  {
+   "op": "add_bone",
+   "name": "flag",
+   "head": [
+    0.132,
+    1.0405,
+    0.08
+   ],
+   "tail": [
+    0.132,
+    1.0405,
+    -0.17
+   ],
+   "parent": "mailbox"
+  },
+  {
+   "op": "set_joint",
+   "bone": "flag",
+   "type": "hinge",
+   "axis": "x",
+   "min": 0,
+   "max": 90
+  },
+  {
+   "op": "add_solid",
+   "name": "footing",
+   "kind": "box",
+   "center": [
+    0,
+    0.03,
+    0
+   ],
+   "size": [
+    0.2,
+    0.06,
+    0.2
+   ],
+   "bone": "root",
+   "color": "#8f8a80",
+   "material": "stone",
+   "chamfer": 0.01
+  },
+  {
+   "op": "add_solid",
+   "name": "post_beam",
+   "kind": "box",
+   "center": [
+    0,
+    0.5,
+    0
+   ],
+   "size": [
+    0.09,
+    0.88,
+    0.09
+   ],
+   "bone": "post",
+   "color": "#8a5a2b",
+   "material": "wood",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "shelf",
+   "kind": "box",
+   "center": [
+    0,
+    0.9555,
+    0
+   ],
+   "size": [
+    0.18,
+    0.03,
+    0.44
+   ],
+   "bone": "post",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.005
+  },
+  {
+   "op": "add_solid",
+   "name": "box_shell",
+   "kind": "extrude",
+   "center": [
+    0,
+    0.9705,
+    0
+   ],
+   "profile": [
+    [
+     -0.12,
+     0
+    ],
+    [
+     0.12,
+     0
+    ],
+    [
+     0.12,
+     0.12
+    ],
+    [
+     0.1159,
+     0.1511
+    ],
+    [
+     0.1039,
+     0.18
+    ],
+    [
+     0.0849,
+     0.2049
+    ],
+    [
+     0.06,
+     0.2239
+    ],
+    [
+     0.0311,
+     0.2359
+    ],
+    [
+     0,
+     0.24
+    ],
+    [
+     -0.0311,
+     0.2359
+    ],
+    [
+     -0.06,
+     0.2239
+    ],
+    [
+     -0.0849,
+     0.2049
+    ],
+    [
+     -0.1039,
+     0.18
+    ],
+    [
+     -0.1159,
+     0.1511
+    ],
+    [
+     -0.12,
+     0.12
+    ]
+   ],
+   "depth": 0.5,
+   "bone": "mailbox",
+   "color": "#3d6fb6",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "box_inside",
+   "kind": "extrude",
+   "center": [
+    0,
+    0.9705,
+    0.012
+   ],
+   "profile": [
+    [
+     -0.113,
+     0.007
+    ],
+    [
+     0.113,
+     0.007
+    ],
+    [
+     0.113,
+     0.127
+    ],
+    [
+     0.1091,
+     0.1562
+    ],
+    [
+     0.0979,
+     0.1835
+    ],
+    [
+     0.0799,
+     0.2069
+    ],
+    [
+     0.0565,
+     0.2249
+    ],
+    [
+     0.0292,
+     0.2361
+    ],
+    [
+     0,
+     0.24
+    ],
+    [
+     -0.0292,
+     0.2361
+    ],
+    [
+     -0.0565,
+     0.2249
+    ],
+    [
+     -0.0799,
+     0.2069
+    ],
+    [
+     -0.0979,
+     0.1835
+    ],
+    [
+     -0.1091,
+     0.1562
+    ],
+    [
+     -0.113,
+     0.127
+    ]
+   ],
+   "depth": 0.5,
+   "bone": "mailbox"
+  },
+  {
+   "op": "boolean",
+   "target": "box_shell",
+   "tool": "box_inside",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "flag_pin",
+   "kind": "cylinder",
+   "from": [
+    0.12,
+    1.0405,
+    0.08
+   ],
+   "to": [
+    0.128,
+    1.0405,
+    0.08
+   ],
+   "radius": 0.01,
+   "bone": "mailbox",
+   "color": "#4a4d55",
+   "material": "iron",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "door_panel",
+   "kind": "extrude",
+   "center": [
+    0,
+    0.9705,
+    0.255
+   ],
+   "profile": [
+    [
+     -0.12,
+     0
+    ],
+    [
+     0.12,
+     0
+    ],
+    [
+     0.12,
+     0.12
+    ],
+    [
+     0.1159,
+     0.1511
+    ],
+    [
+     0.1039,
+     0.18
+    ],
+    [
+     0.0849,
+     0.2049
+    ],
+    [
+     0.06,
+     0.2239
+    ],
+    [
+     0.0311,
+     0.2359
+    ],
+    [
+     0,
+     0.24
+    ],
+    [
+     -0.0311,
+     0.2359
+    ],
+    [
+     -0.06,
+     0.2239
+    ],
+    [
+     -0.0849,
+     0.2049
+    ],
+    [
+     -0.1039,
+     0.18
+    ],
+    [
+     -0.1159,
+     0.1511
+    ],
+    [
+     -0.12,
+     0.12
+    ]
+   ],
+   "depth": 0.01,
+   "bone": "door",
+   "color": "#3d6fb6",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_latch",
+   "kind": "box",
+   "center": [
+    0,
+    1.1305,
+    0.267
+   ],
+   "size": [
+    0.05,
+    0.018,
+    0.014
+   ],
+   "bone": "door",
+   "color": "#e0e0e0",
+   "material": "chrome",
+   "chamfer": 0.003
+  },
+  {
+   "op": "add_solid",
+   "name": "flag_arm",
+   "kind": "box",
+   "center": [
+    0.132,
+    1.0405,
+    -0.04
+   ],
+   "size": [
+    0.008,
+    0.025,
+    0.26
+   ],
+   "bone": "flag",
+   "color": "#d23a2c",
+   "material": "paint"
+  },
+  {
+   "op": "add_solid",
+   "name": "flag_plate",
+   "kind": "box",
+   "center": [
+    0.132,
+    1.0825,
+    -0.14
+   ],
+   "size": [
+    0.008,
+    0.085,
+    0.07
+   ],
+   "bone": "flag",
+   "color": "#d23a2c",
+   "material": "paint"
+  },
+  {
+   "op": "add_clip",
+   "name": "mail",
+   "duration": 4,
+   "interp": "smooth",
+   "keys": {
+    "door": [
+     [
+      0,
+      0
+     ],
+     [
+      0.4,
+      0
+     ],
+     [
+      0.9,
+      95
+     ],
+     [
+      2.6,
+      95
+     ],
+     [
+      3.1,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ],
+    "flag": [
+     [
+      0,
+      0
+     ],
+     [
+      1.1,
+      0
+     ],
+     [
+      1.5,
+      85
+     ],
+     [
+      3.3,
+      85
+     ],
+     [
+      3.7,
+      0
+     ],
+     [
+      4,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

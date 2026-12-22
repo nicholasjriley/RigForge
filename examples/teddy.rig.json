@@ -1,0 +1,1532 @@
+{
+ "format": "rig-forge/1",
+ "name": "teddy",
+ "deconstructed": {
+  "source": "teddy.stl (made from tools/showcase/teddy.scad with OpenSCAD)",
+  "at": "2026-12-19T18:07:47.718Z",
+  "options": {
+   "height": 0.4
+  },
+  "file": "teddy.stl",
+  "format": "stl",
+  "triangles": 14318,
+  "meshes": 1,
+  "shells": 1,
+  "openShells": 0,
+  "normalised": {
+   "notes": [
+    "Z-up file: turned so +Y is up (its -Y side now faces +Z, the front)",
+    "no units in the file and it is 246.926 units across: read as millimetres",
+    "scaled to 0.4 m tall"
+   ],
+   "scale": 0.0016,
+   "up": "z",
+   "size": [
+    0.262,
+    0.4,
+    0.225
+   ]
+  },
+  "symmetry": {
+   "iou": 1,
+   "used": true
+  },
+  "voxels": {
+   "res": 80,
+   "size": 0.005,
+   "inside": 56285
+  },
+  "plates": 0,
+  "rig": "parts",
+  "bones": 8,
+  "carves": 0,
+  "fidelity": {
+   "iou": 0.934,
+   "missing": 0.021,
+   "extra": 0.048,
+   "surface": {
+    "mean": 0.00175,
+    "p95": 0.00659,
+    "max": 0.0218,
+    "meshToOps": {
+     "mean": 0.00175,
+     "p95": 0.00612
+    },
+    "opsToMesh": {
+     "mean": 0.00176,
+     "p95": 0.00659
+    },
+    "far": 0,
+    "reach": 0.05,
+    "ofSize": 0.0033,
+    "hidden": 0
+   }
+  },
+  "steps": [
+   {
+    "what": "skeleton: 8 bones (one per main part, joined where the parts touch)",
+    "ops": 5
+   },
+   {
+    "what": "flesh group 'body': 22 shapes (loft, sphere, ellipsoid, cylinder), 19 mirrored",
+    "ops": 22
+   },
+   {
+    "what": "fine details: 1 shape (loft) in 1 groups, each meshed at its own voxel (settings.groupDetail), 1 mirrored",
+    "ops": 2
+   }
+  ],
+  "ms": 22887
+ },
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "body",
+   "head": [
+    0.0008,
+    0.0923,
+    -0.0266
+   ],
+   "tail": [
+    0.0008,
+    0.1923,
+    -0.0266
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "leg_2.L",
+   "parent": "body",
+   "head": [
+    0.0421,
+    0.061,
+    -0.0142
+   ],
+   "tail": [
+    0.0499,
+    0.0079,
+    0.0128
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "part.L",
+   "parent": "leg_2.L",
+   "head": [
+    0.0605,
+    0.0441,
+    0.0421
+   ],
+   "tail": [
+    0.0708,
+    0.0357,
+    0.1034
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "limb.L",
+   "parent": "body",
+   "head": [
+    0.0767,
+    0.1969,
+    -0.0119
+   ],
+   "tail": [
+    0.1191,
+    0.1459,
+    0.0244
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "head",
+   "parent": "body",
+   "head": [
+    0,
+    0.25,
+    -0.0285
+   ],
+   "tail": [
+    0,
+    0.3731,
+    -0.0239
+   ]
+  },
+  {
+   "op": "settings",
+   "groupDetail": {
+    "detail_6": 0.0013
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "body",
+   "kind": "loft",
+   "from": [
+    0,
+    0.0387,
+    -0.033
+   ],
+   "to": [
+    0,
+    0.2456,
+    -0.0211
+   ],
+   "front": [
+    0,
+    -0.0402,
+    0.9992
+   ],
+   "sections": [
+    [
+     0,
+     0.0873,
+     0.0351,
+     1.5,
+     0,
+     -0.0351
+    ],
+    [
+     0.1667,
+     0.0898,
+     0.0903,
+     1.5,
+     0,
+     0.0088
+    ],
+    [
+     0.3333,
+     0.0826,
+     0.0855,
+     1.8845,
+     0,
+     0.0027
+    ],
+    [
+     0.5,
+     0.0848,
+     0.085,
+     1.5,
+     0,
+     0.002
+    ],
+    [
+     0.6667,
+     0.0729,
+     0.0778,
+     1.5311,
+     0,
+     0.0029
+    ],
+    [
+     0.8333,
+     0.0753,
+     0.0651,
+     1.5,
+     0,
+     -0.0058
+    ],
+    [
+     1,
+     0.0753,
+     0.0525,
+     1.5,
+     0,
+     -0.0046
+    ]
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body"
+  },
+  {
+   "op": "add_shape",
+   "id": "head",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.3137,
+    -0.0285
+   ],
+   "radius": 0.0738,
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "head"
+  },
+  {
+   "op": "add_shape",
+   "id": "leg.L",
+   "kind": "loft",
+   "from": [
+    0.0356,
+    0.0609,
+    0.1128
+   ],
+   "to": [
+    0.0947,
+    0.0122,
+    0.1101
+   ],
+   "front": [
+    0.0267,
+    -0.022,
+    0.9994
+   ],
+   "sections": [
+    [
+     0,
+     0.0169,
+     0.0006,
+     1.5,
+     -0.0017,
+     -0.0002
+    ],
+    [
+     0.1667,
+     0.0295,
+     0.0012,
+     1.5,
+     -0.0004,
+     -0.0003
+    ],
+    [
+     0.3333,
+     0.0329,
+     0.0017,
+     1.5,
+     0.0011,
+     -0.0003
+    ],
+    [
+     0.5,
+     0.0326,
+     0.0021,
+     1.5614,
+     0.0026,
+     -0.0003
+    ],
+    [
+     0.6667,
+     0.0306,
+     0.0026,
+     1.653,
+     0.0034,
+     -0.0003
+    ],
+    [
+     0.8333,
+     0.027,
+     0.0028,
+     1.8353,
+     0.0025,
+     0
+    ],
+    [
+     1,
+     0.019,
+     0.0052,
+     1.5,
+     -0.0029,
+     -0.0021
+    ]
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0332,
+    0.1496,
+    0.0467
+   ],
+   "radii": [
+    0.0129,
+    0.0264,
+    0.0061
+   ],
+   "rotation": [
+    -15.11,
+    34.87,
+    40.65
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail_2.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0405,
+    0.1292,
+    0.0453
+   ],
+   "radii": [
+    0.0126,
+    0.0278,
+    0.0054
+   ],
+   "rotation": [
+    -5.92,
+    44.29,
+    0.47
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail_3.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0239,
+    0.1302,
+    0.0537
+   ],
+   "radii": [
+    0.0168,
+    0.0307,
+    0.004
+   ],
+   "rotation": [
+    -2.98,
+    17.27,
+    -3.21
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail_4.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0617,
+    0.0903,
+    -0.0794
+   ],
+   "radii": [
+    0.0032,
+    0.0204,
+    0.0201
+   ],
+   "rotation": [
+    18.06,
+    36.58,
+    -20.71
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail_5.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0425,
+    0.1619,
+    -0.0844
+   ],
+   "radii": [
+    0.0177,
+    0.0615,
+    0.0033
+   ],
+   "rotation": [
+    15.73,
+    -37.46,
+    17.23
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail_6.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0592,
+    0.164,
+    -0.0654
+   ],
+   "radii": [
+    0.0033,
+    0.0569,
+    0.0191
+   ],
+   "rotation": [
+    -3.64,
+    31.78,
+    15.01
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail_7.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.042,
+    0.0894,
+    -0.0966
+   ],
+   "radii": [
+    0.0198,
+    0.0186,
+    0.003
+   ],
+   "rotation": [
+    -12.8,
+    -32.89,
+    -21.75
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail_8.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0215,
+    0.1395,
+    0.0543
+   ],
+   "radii": [
+    0.0196,
+    0.0129,
+    0.0037
+   ],
+   "rotation": [
+    -4.48,
+    16.83,
+    -40.42
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg_2.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0413,
+    0.0551,
+    -0.0034
+   ],
+   "radii": [
+    0.0538,
+    0.0396,
+    0.0869
+   ],
+   "rotation": [
+    -0.9,
+    22.72,
+    -2.83
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "leg_2.L",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail_9.L",
+   "kind": "loft",
+   "from": [
+    0.1072,
+    0.032,
+    0.1094
+   ],
+   "to": [
+    0.0772,
+    0.0741,
+    0.1116
+   ],
+   "front": [
+    0.0246,
+    -0.0346,
+    0.9991
+   ],
+   "sections": [
+    [
+     0,
+     0.0028,
+     0.0052,
+     1.5,
+     -0.004,
+     -0.0014
+    ],
+    [
+     0.1667,
+     0.0065,
+     0.0053,
+     1.5,
+     -0.0009,
+     -0.0017
+    ],
+    [
+     0.3333,
+     0.0085,
+     0.0053,
+     1.5,
+     0.0004,
+     -0.002
+    ],
+    [
+     0.5,
+     0.0094,
+     0.0053,
+     1.5,
+     0.0007,
+     -0.0024
+    ],
+    [
+     0.6667,
+     0.0097,
+     0.0053,
+     1.5,
+     0.0002,
+     -0.0028
+    ],
+    [
+     0.8333,
+     0.0094,
+     0.0051,
+     1.5,
+     -0.001,
+     -0.0031
+    ],
+    [
+     1,
+     0.0037,
+     0.0016,
+     1.5,
+     -0.007,
+     0
+    ]
+   ],
+   "blend": 0.0025,
+   "color": "#bdb5ab",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "part.L",
+   "kind": "cylinder",
+   "from": [
+    0.0619,
+    0.0411,
+    0.02
+   ],
+   "to": [
+    0.0669,
+    0.0386,
+    0.11
+   ],
+   "radius": 0.0379,
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "part.L",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg_3.L",
+   "kind": "loft",
+   "from": [
+    0.0532,
+    0.0107,
+    0.0115
+   ],
+   "to": [
+    0.0533,
+    0.024,
+    0.0124
+   ],
+   "front": [
+    -0.0006,
+    -0.0727,
+    0.9974
+   ],
+   "sections": [
+    [
+     0,
+     0.0132,
+     0.0374,
+     1.5,
+     0.0017,
+     0.0239
+    ],
+    [
+     0.5,
+     0.023,
+     0.0538,
+     1.5,
+     0.0016,
+     0.0073
+    ],
+    [
+     1,
+     0.0223,
+     0.0516,
+     1.5,
+     -0.0033,
+     0.0091
+    ]
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail_10.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0631,
+    0.1115,
+    -0.08
+   ],
+   "radii": [
+    0.0025,
+    0.0105,
+    0.0195
+   ],
+   "rotation": [
+    2.24,
+    39.41,
+    3.68
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "limb.L",
+   "kind": "loft",
+   "from": [
+    0.1105,
+    0.1272,
+    0.0288
+   ],
+   "to": [
+    0.0678,
+    0.2407,
+    -0.0326
+   ],
+   "front": [
+    -0.1422,
+    0.4529,
+    0.8802
+   ],
+   "sections": [
+    [
+     0,
+     0.0203,
+     0.019,
+     1.5,
+     0.003,
+     0.0002
+    ],
+    [
+     0.1667,
+     0.0291,
+     0.0254,
+     1.5,
+     0.0009,
+     0.0004
+    ],
+    [
+     0.3333,
+     0.0291,
+     0.0265,
+     1.5,
+     -0.0011,
+     0.0009
+    ],
+    [
+     0.5,
+     0.0254,
+     0.0278,
+     1.5,
+     -0.0014,
+     0.0011
+    ],
+    [
+     0.6667,
+     0.0201,
+     0.0282,
+     1.5,
+     0,
+     0.0016
+    ],
+    [
+     0.8333,
+     0.014,
+     0.0268,
+     1.5,
+     0.0022,
+     0.0011
+    ],
+    [
+     1,
+     0.0097,
+     0.0194,
+     1.5,
+     0.0045,
+     -0.0018
+    ]
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "limb.L",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg_4.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0769,
+    0.0268,
+    -0.0073
+   ],
+   "radii": [
+    0.0157,
+    0.004,
+    0.0434
+   ],
+   "rotation": [
+    9.81,
+    6.62,
+    36.05
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg_5.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0277,
+    0.0288,
+    0.0561
+   ],
+   "radii": [
+    0.003,
+    0.0142,
+    0.0261
+   ],
+   "rotation": [
+    -12.88,
+    0.87,
+    21.31
+   ],
+   "blend": 0.0025,
+   "color": "#bdb5ab",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg_6.L",
+   "kind": "loft",
+   "from": [
+    0.0773,
+    0.0015,
+    0.0713
+   ],
+   "to": [
+    0.0773,
+    0.0435,
+    0.0713
+   ],
+   "front": [
+    0,
+    0,
+    1
+   ],
+   "sections": [
+    [
+     0,
+     0.0126,
+     0.0118,
+     1.5,
+     -0.0123,
+     -0.0018
+    ],
+    [
+     0.1667,
+     0.0222,
+     0.0126,
+     1.5,
+     -0.0086,
+     -0.0025
+    ],
+    [
+     0.3333,
+     0.0037,
+     0.0104,
+     1.5,
+     0.0158,
+     -0.0003
+    ],
+    [
+     0.5,
+     0.0022,
+     0.0089,
+     1.5,
+     0.0202,
+     -0.0003
+    ],
+    [
+     0.6667,
+     0.0022,
+     0.0096,
+     1.5,
+     0.0232,
+     0.0004
+    ],
+    [
+     0.8333,
+     0.0007,
+     0.0089,
+     1.5,
+     0.0247,
+     -0.0018
+    ],
+    [
+     1,
+     0.0007,
+     0.003,
+     1.8246,
+     0.0247,
+     -0.0077
+    ]
+   ],
+   "blend": 0.0025,
+   "color": "#bdb5ab",
+   "bone": "body",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail_12",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.2894,
+    0.0442
+   ],
+   "radius": 0.0271,
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "head"
+  },
+  {
+   "op": "add_shape",
+   "id": "head_2.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.0606,
+    0.3754,
+    -0.0349
+   ],
+   "radii": [
+    0.0314,
+    0.0271,
+    0.0122
+   ],
+   "rotation": [
+    -0.09,
+    0.62,
+    -32.35
+   ],
+   "blend": 0.0025,
+   "color": "#bdb6aa",
+   "bone": "head",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "detail_11.L",
+   "kind": "loft",
+   "from": [
+    0.0273,
+    0.1075,
+    -0.108
+   ],
+   "to": [
+    0.0537,
+    0.1107,
+    -0.0917
+   ],
+   "front": [
+    -0.5176,
+    -0.063,
+    0.8533
+   ],
+   "sections": [
+    [
+     0,
+     0.01,
+     0.0016,
+     1.5,
+     -0.0011,
+     0.0007
+    ],
+    [
+     0.1667,
+     0.0109,
+     0.0019,
+     1.5,
+     -0.0013,
+     0.0003
+    ],
+    [
+     0.3333,
+     0.0106,
+     0.0021,
+     1.5,
+     -0.001,
+     -0.0001
+    ],
+    [
+     0.5,
+     0.0103,
+     0.0021,
+     1.5,
+     -0.0006,
+     -0.0002
+    ],
+    [
+     0.6667,
+     0.0099,
+     0.0022,
+     1.5,
+     -0.0005,
+     -0.0001
+    ],
+    [
+     0.8333,
+     0.0096,
+     0.0025,
+     1.5,
+     0,
+     0.0002
+    ],
+    [
+     1,
+     0.0091,
+     0.002,
+     1.5,
+     0,
+     0.0006
+    ]
+   ],
+   "blend": 0.0008,
+   "color": "#bdb6aa",
+   "bone": "body",
+   "group": "detail_6",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "fur_colour",
+   "kind": "sphere",
+   "mode": "paint",
+   "group": "body",
+   "center": [
+    0,
+    0.2,
+    0
+   ],
+   "radius": 0.4,
+   "color": "#a8703c",
+   "material": "cloth"
+  },
+  {
+   "op": "add_shape",
+   "id": "muzzle_colour",
+   "kind": "sphere",
+   "mode": "paint",
+   "group": "body",
+   "center": [
+    0,
+    0.29,
+    0.07
+   ],
+   "radius": 0.042,
+   "color": "#e3c49a",
+   "material": "cloth"
+  },
+  {
+   "op": "add_shape",
+   "id": "tummy_colour",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "group": "body",
+   "center": [
+    0,
+    0.13,
+    0.06
+   ],
+   "radii": [
+    0.05,
+    0.065,
+    0.04
+   ],
+   "color": "#e3c49a",
+   "material": "cloth"
+  },
+  {
+   "op": "add_shape",
+   "id": "pad_colour.L",
+   "kind": "sphere",
+   "mode": "paint",
+   "group": "body",
+   "center": [
+    0.068,
+    0.035,
+    0.13
+   ],
+   "radius": 0.036,
+   "color": "#e3c49a",
+   "material": "cloth",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "ear_colour.L",
+   "kind": "sphere",
+   "mode": "paint",
+   "group": "body",
+   "center": [
+    0.062,
+    0.385,
+    -0.03
+   ],
+   "radius": 0.022,
+   "color": "#e3c49a",
+   "material": "cloth",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "eye.L",
+   "kind": "sphere",
+   "group": "face",
+   "center": [
+    0.028,
+    0.335,
+    0.038
+   ],
+   "radius": 0.011,
+   "color": "#16110d",
+   "material": "gloss",
+   "bone": "head",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "nose",
+   "kind": "ellipsoid",
+   "group": "face",
+   "center": [
+    0,
+    0.298,
+    0.071
+   ],
+   "radii": [
+    0.016,
+    0.011,
+    0.011
+   ],
+   "color": "#2a1b14",
+   "material": "gloss",
+   "bone": "head"
+  },
+  {
+   "op": "settings",
+   "groupDetail": {
+    "detail_6": 0.0013,
+    "face": 0.002
+   }
+  },
+  {
+   "op": "settings",
+   "groupTris": {
+    "detail_6": 550
+   }
+  },
+  {
+   "op": "weight_edit",
+   "mode": "remove",
+   "bone": "part.L",
+   "center": [
+    0.0247,
+    0.1008,
+    0.0547
+   ],
+   "radius": 0.0501,
+   "amount": 1
+  },
+  {
+   "op": "weight_edit",
+   "mode": "remove",
+   "bone": "part.R",
+   "center": [
+    -0.0231,
+    0.097,
+    0.0569
+   ],
+   "radius": 0.0442,
+   "amount": 1
+  },
+  {
+   "op": "add_clip",
+   "name": "wave",
+   "duration": 2,
+   "interp": "smooth",
+   "keys": {
+    "limb.R": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.45,
+      [
+       0,
+       0,
+       -105
+      ]
+     ],
+     [
+      0.75,
+      [
+       0,
+       25,
+       -95
+      ]
+     ],
+     [
+      1.05,
+      [
+       0,
+       -15,
+       -105
+      ]
+     ],
+     [
+      1.35,
+      [
+       0,
+       25,
+       -95
+      ]
+     ],
+     [
+      1.6,
+      [
+       0,
+       0,
+       -105
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "head": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.6,
+      [
+       0,
+       0,
+       -9
+      ]
+     ],
+     [
+      1.4,
+      [
+       0,
+       0,
+       -9
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "dropOrphans": true
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 3,
+   "interp": "smooth",
+   "keys": {
+    "head": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       5,
+       12,
+       0
+      ]
+     ],
+     [
+      2,
+      [
+       -3,
+       -10,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "limb.L": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       0,
+       0,
+       6
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "limb.R": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       0,
+       0,
+       -6
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "dropOrphans": true
+  },
+  {
+   "op": "remove_shape",
+   "id": "detail_11.L"
+  },
+  {
+   "op": "remove_shape",
+   "id": "detail_11.R"
+  },
+  {
+   "op": "settings",
+   "unfold": true,
+   "paintEdges": true,
+   "maxTris": 14000
+  },
+  {
+   "op": "add_clip",
+   "name": "wave",
+   "duration": 2,
+   "interp": "smooth",
+   "keys": {
+    "limb.R": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.45,
+      [
+       0,
+       0,
+       -130
+      ]
+     ],
+     [
+      0.75,
+      [
+       0,
+       25,
+       -118
+      ]
+     ],
+     [
+      1.05,
+      [
+       0,
+       -15,
+       -130
+      ]
+     ],
+     [
+      1.35,
+      [
+       0,
+       25,
+       -118
+      ]
+     ],
+     [
+      1.6,
+      [
+       0,
+       0,
+       -130
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "head": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.6,
+      [
+       0,
+       0,
+       -9
+      ]
+     ],
+     [
+      1.4,
+      [
+       0,
+       0,
+       -9
+      ]
+     ],
+     [
+      2,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   },
+   "dropOrphans": true
+  }
+ ]
+}

@@ -1,0 +1,2188 @@
+{
+ "type": "mimic",
+ "aliases": [
+  "mimic_chest",
+  "chest_monster",
+  "treasure_mimic"
+ ],
+ "description": "a mimic (0.6 m), a treasure-chest monster on four stubby clawed legs (bones leg_F/B.L/R): red-stained wood with gold bands and corners, rows of teeth on the box rim, a round barrel lid on bone lid (hinge x at the back, -50..26 deg, 26 = shut) with teeth, two glowing slit eyes and a red mouth inside, a lolling tongue on bones tongue_1..3; clips idle (breathes, tongue sways), chomp (snaps shut twice on its lolling tongue) and walk (scuttles)",
+ "next": "make it act: gestures hatch {bone:'lid'} (the lid flies open and slams), drool {from:'tongue_3.tail', into:'idle'}, sparkle {at:[0,0.3,0]} (treasure glints inside), tongue_flick {tongue:'tongue_3'}, poof, e.g. {op:'gesture', kind:'drool', from:'tongue_3.tail', into:'idle'}. render clip 'chomp' or 'walk'.",
+ "height": 0.6,
+ "saved": "2026-11-26T18:32:38.781Z",
+ "from": "tools/bases/fantasy.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.05,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "body",
+   "parent": "root",
+   "head": [
+    0,
+    0.11,
+    0
+   ],
+   "tail": [
+    0,
+    0.37,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "lid",
+   "parent": "body",
+   "head": [
+    0,
+    0.37,
+    -0.21
+   ],
+   "tail": [
+    0,
+    0.58,
+    0.1537
+   ]
+  },
+  {
+   "op": "set_joint",
+   "bone": "lid",
+   "type": "hinge",
+   "axis": "x",
+   "min": -50,
+   "max": 26
+  },
+  {
+   "op": "add_solid",
+   "name": "box",
+   "kind": "box",
+   "center": [
+    0,
+    0.24,
+    0
+   ],
+   "size": [
+    0.6,
+    0.26,
+    0.42
+   ],
+   "bone": "body",
+   "color": "#7a3424",
+   "material": "wood",
+   "chamfer": 0.01
+  },
+  {
+   "op": "add_solid",
+   "name": "box_cavity",
+   "kind": "box",
+   "center": [
+    0,
+    0.27999999999999997,
+    0
+   ],
+   "size": [
+    0.54,
+    0.26,
+    0.36
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "box",
+   "tool": "box_cavity",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "mouth_floor",
+   "kind": "box",
+   "center": [
+    0,
+    0.155,
+    0
+   ],
+   "size": [
+    0.538,
+    0.02,
+    0.358
+   ],
+   "bone": "body",
+   "color": "#5a0f1e",
+   "material": "flesh"
+  },
+  {
+   "op": "add_solid",
+   "name": "gullet",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.18,
+    -0.08
+   ],
+   "radius": 0.1,
+   "bone": "body",
+   "color": "#2a0610",
+   "material": "flesh",
+   "segments": 12
+  },
+  {
+   "op": "add_solid",
+   "name": "band1",
+   "kind": "box",
+   "center": [
+    -0.19,
+    0.24,
+    0
+   ],
+   "size": [
+    0.045,
+    0.268,
+    0.432
+   ],
+   "bone": "body",
+   "color": "#e2b43c",
+   "material": "gold"
+  },
+  {
+   "op": "add_solid",
+   "name": "band_cut1",
+   "kind": "box",
+   "center": [
+    -0.19,
+    0.27999999999999997,
+    0
+   ],
+   "size": [
+    0.06,
+    0.26,
+    0.36
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "band1",
+   "tool": "band_cut1",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "band2",
+   "kind": "box",
+   "center": [
+    0.19,
+    0.24,
+    0
+   ],
+   "size": [
+    0.045,
+    0.268,
+    0.432
+   ],
+   "bone": "body",
+   "color": "#e2b43c",
+   "material": "gold"
+  },
+  {
+   "op": "add_solid",
+   "name": "band_cut2",
+   "kind": "box",
+   "center": [
+    0.19,
+    0.27999999999999997,
+    0
+   ],
+   "size": [
+    0.06,
+    0.26,
+    0.36
+   ],
+   "bone": "body"
+  },
+  {
+   "op": "boolean",
+   "target": "band2",
+   "tool": "band_cut2",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "corner_RB",
+   "kind": "box",
+   "center": [
+    -0.27999999999999997,
+    0.14,
+    -0.19
+   ],
+   "size": [
+    0.055,
+    0.07,
+    0.055
+   ],
+   "bone": "body",
+   "color": "#e2b43c",
+   "material": "gold",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "corner_RF",
+   "kind": "box",
+   "center": [
+    -0.27999999999999997,
+    0.14,
+    0.19
+   ],
+   "size": [
+    0.055,
+    0.07,
+    0.055
+   ],
+   "bone": "body",
+   "color": "#e2b43c",
+   "material": "gold",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "corner_LB",
+   "kind": "box",
+   "center": [
+    0.27999999999999997,
+    0.14,
+    -0.19
+   ],
+   "size": [
+    0.055,
+    0.07,
+    0.055
+   ],
+   "bone": "body",
+   "color": "#e2b43c",
+   "material": "gold",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "corner_LF",
+   "kind": "box",
+   "center": [
+    0.27999999999999997,
+    0.14,
+    0.19
+   ],
+   "size": [
+    0.055,
+    0.07,
+    0.055
+   ],
+   "bone": "body",
+   "color": "#e2b43c",
+   "material": "gold",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_low1",
+   "kind": "cone",
+   "from": [
+    -0.24,
+    0.36,
+    0.175
+   ],
+   "to": [
+    -0.24,
+    0.425,
+    0.16999999999999998
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "body",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_low2",
+   "kind": "cone",
+   "from": [
+    -0.15999999999999998,
+    0.36,
+    0.175
+   ],
+   "to": [
+    -0.15999999999999998,
+    0.425,
+    0.16999999999999998
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "body",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_low3",
+   "kind": "cone",
+   "from": [
+    -0.07999999999999999,
+    0.36,
+    0.175
+   ],
+   "to": [
+    -0.07999999999999999,
+    0.425,
+    0.16999999999999998
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "body",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_low4",
+   "kind": "cone",
+   "from": [
+    0,
+    0.36,
+    0.175
+   ],
+   "to": [
+    0,
+    0.425,
+    0.16999999999999998
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "body",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_low5",
+   "kind": "cone",
+   "from": [
+    0.08000000000000002,
+    0.36,
+    0.175
+   ],
+   "to": [
+    0.08000000000000002,
+    0.425,
+    0.16999999999999998
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "body",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_low6",
+   "kind": "cone",
+   "from": [
+    0.16000000000000003,
+    0.36,
+    0.175
+   ],
+   "to": [
+    0.16000000000000003,
+    0.425,
+    0.16999999999999998
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "body",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_low7",
+   "kind": "cone",
+   "from": [
+    0.24,
+    0.36,
+    0.175
+   ],
+   "to": [
+    0.24,
+    0.425,
+    0.16999999999999998
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "body",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_sideR1",
+   "kind": "cone",
+   "from": [
+    -0.265,
+    0.36,
+    0.08
+   ],
+   "to": [
+    -0.26,
+    0.415,
+    0.08
+   ],
+   "radius": 0.02,
+   "tipRadius": 0.003,
+   "bone": "body",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_sideR2",
+   "kind": "cone",
+   "from": [
+    -0.265,
+    0.36,
+    -0.04
+   ],
+   "to": [
+    -0.26,
+    0.415,
+    -0.04
+   ],
+   "radius": 0.02,
+   "tipRadius": 0.003,
+   "bone": "body",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_sideL1",
+   "kind": "cone",
+   "from": [
+    0.265,
+    0.36,
+    0.08
+   ],
+   "to": [
+    0.26,
+    0.415,
+    0.08
+   ],
+   "radius": 0.02,
+   "tipRadius": 0.003,
+   "bone": "body",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_sideL2",
+   "kind": "cone",
+   "from": [
+    0.265,
+    0.36,
+    -0.04
+   ],
+   "to": [
+    0.26,
+    0.415,
+    -0.04
+   ],
+   "radius": 0.02,
+   "tipRadius": 0.003,
+   "bone": "body",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_slab",
+   "kind": "box",
+   "center": [
+    0,
+    0.488,
+    -0.0356
+   ],
+   "size": [
+    0.6,
+    0.03,
+    0.42
+   ],
+   "rotation": [
+    -30,
+    0,
+    0
+   ],
+   "bone": "lid",
+   "color": "#7a3424",
+   "material": "wood",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_top",
+   "kind": "cylinder",
+   "from": [
+    -0.3,
+    0.501,
+    -0.0431
+   ],
+   "to": [
+    0.3,
+    0.501,
+    -0.0431
+   ],
+   "radius": 0.21,
+   "bone": "lid",
+   "color": "#7a3424",
+   "material": "wood",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_top_cut",
+   "kind": "box",
+   "center": [
+    0,
+    0.41,
+    0.0094
+   ],
+   "size": [
+    0.62,
+    0.21,
+    0.44
+   ],
+   "rotation": [
+    -30,
+    0,
+    0
+   ],
+   "bone": "lid"
+  },
+  {
+   "op": "boolean",
+   "target": "lid_top",
+   "tool": "lid_top_cut",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_hollow",
+   "kind": "cylinder",
+   "from": [
+    -0.27,
+    0.4967,
+    -0.0406
+   ],
+   "to": [
+    0.27,
+    0.4967,
+    -0.0406
+   ],
+   "radius": 0.18,
+   "bone": "lid",
+   "segments": 20
+  },
+  {
+   "op": "boolean",
+   "target": "lid_top",
+   "tool": "lid_hollow",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_slab_cut",
+   "kind": "box",
+   "center": [
+    0,
+    0.488,
+    -0.0356
+   ],
+   "size": [
+    0.54,
+    0.05,
+    0.36
+   ],
+   "rotation": [
+    -30,
+    0,
+    0
+   ],
+   "bone": "lid"
+  },
+  {
+   "op": "boolean",
+   "target": "lid_slab",
+   "tool": "lid_slab_cut",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_lining",
+   "kind": "cylinder",
+   "from": [
+    -0.265,
+    0.4923,
+    -0.0381
+   ],
+   "to": [
+    0.265,
+    0.4923,
+    -0.0381
+   ],
+   "radius": 0.175,
+   "bone": "lid",
+   "color": "#5a0f1e",
+   "material": "flesh",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "lining_cut",
+   "kind": "box",
+   "center": [
+    0,
+    0.4014,
+    0.0144
+   ],
+   "size": [
+    0.6,
+    0.21,
+    0.44
+   ],
+   "rotation": [
+    -30,
+    0,
+    0
+   ],
+   "bone": "lid"
+  },
+  {
+   "op": "boolean",
+   "target": "lid_lining",
+   "tool": "lining_cut",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_band1",
+   "kind": "cylinder",
+   "from": [
+    -0.2125,
+    0.501,
+    -0.0431
+   ],
+   "to": [
+    -0.1675,
+    0.501,
+    -0.0431
+   ],
+   "radius": 0.216,
+   "bone": "lid",
+   "color": "#e2b43c",
+   "material": "gold",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_band2",
+   "kind": "cylinder",
+   "from": [
+    0.1675,
+    0.501,
+    -0.0431
+   ],
+   "to": [
+    0.2125,
+    0.501,
+    -0.0431
+   ],
+   "radius": 0.216,
+   "bone": "lid",
+   "color": "#e2b43c",
+   "material": "gold",
+   "segments": 20
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_band_cut1",
+   "kind": "box",
+   "center": [
+    -0.19,
+    0.4083,
+    0.0104
+   ],
+   "size": [
+    0.06,
+    0.21,
+    0.45999999999999996
+   ],
+   "rotation": [
+    -30,
+    0,
+    0
+   ],
+   "bone": "lid"
+  },
+  {
+   "op": "boolean",
+   "target": "lid_band1",
+   "tool": "lid_band_cut1",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_band_in1",
+   "kind": "cylinder",
+   "from": [
+    -0.22,
+    0.501,
+    -0.0431
+   ],
+   "to": [
+    -0.16,
+    0.501,
+    -0.0431
+   ],
+   "radius": 0.19,
+   "bone": "lid",
+   "segments": 20
+  },
+  {
+   "op": "boolean",
+   "target": "lid_band1",
+   "tool": "lid_band_in1",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_band_cut2",
+   "kind": "box",
+   "center": [
+    0.19,
+    0.4083,
+    0.0104
+   ],
+   "size": [
+    0.06,
+    0.21,
+    0.45999999999999996
+   ],
+   "rotation": [
+    -30,
+    0,
+    0
+   ],
+   "bone": "lid"
+  },
+  {
+   "op": "boolean",
+   "target": "lid_band2",
+   "tool": "lid_band_cut2",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "lid_band_in2",
+   "kind": "cylinder",
+   "from": [
+    0.16,
+    0.501,
+    -0.0431
+   ],
+   "to": [
+    0.22,
+    0.501,
+    -0.0431
+   ],
+   "radius": 0.19,
+   "bone": "lid",
+   "segments": 20
+  },
+  {
+   "op": "boolean",
+   "target": "lid_band2",
+   "tool": "lid_band_in2",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up1",
+   "kind": "cone",
+   "from": [
+    -0.2,
+    0.5712,
+    0.1184
+   ],
+   "to": [
+    -0.2,
+    0.5167,
+    0.1441
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "lid",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up2",
+   "kind": "cone",
+   "from": [
+    -0.12,
+    0.5712,
+    0.1184
+   ],
+   "to": [
+    -0.12,
+    0.5167,
+    0.1441
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "lid",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up3",
+   "kind": "cone",
+   "from": [
+    -0.04,
+    0.5712,
+    0.1184
+   ],
+   "to": [
+    -0.04,
+    0.5167,
+    0.1441
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "lid",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up4",
+   "kind": "cone",
+   "from": [
+    0.04,
+    0.5712,
+    0.1184
+   ],
+   "to": [
+    0.04,
+    0.5167,
+    0.1441
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "lid",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up5",
+   "kind": "cone",
+   "from": [
+    0.12,
+    0.5712,
+    0.1184
+   ],
+   "to": [
+    0.12,
+    0.5167,
+    0.1441
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "lid",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "tooth_up6",
+   "kind": "cone",
+   "from": [
+    0.2,
+    0.5712,
+    0.1184
+   ],
+   "to": [
+    0.2,
+    0.5167,
+    0.1441
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.003,
+   "bone": "lid",
+   "color": "#f4efe1",
+   "material": "bone",
+   "segments": 8
+  },
+  {
+   "op": "add_solid",
+   "name": "eye_R",
+   "kind": "sphere",
+   "center": [
+    -0.1,
+    0.6479,
+    0.0914
+   ],
+   "radius": 0.048,
+   "bone": "lid",
+   "color": "#ffd23a",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 0.9,
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "pupil_R",
+   "kind": "box",
+   "center": [
+    -0.1,
+    0.6699,
+    0.1295
+   ],
+   "size": [
+    0.014,
+    0.06,
+    0.012
+   ],
+   "rotation": [
+    -30,
+    0,
+    0
+   ],
+   "bone": "lid",
+   "color": "#120808",
+   "material": "gloss"
+  },
+  {
+   "op": "add_solid",
+   "name": "brow_R",
+   "kind": "box",
+   "center": [
+    -0.1,
+    0.6956,
+    0.0639
+   ],
+   "size": [
+    0.12,
+    0.03,
+    0.07
+   ],
+   "rotation": [
+    -30,
+    0,
+    -14
+   ],
+   "bone": "lid",
+   "color": "#4e1f16",
+   "material": "wood",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "eye_L",
+   "kind": "sphere",
+   "center": [
+    0.1,
+    0.6479,
+    0.0914
+   ],
+   "radius": 0.048,
+   "bone": "lid",
+   "color": "#ffd23a",
+   "material": "glow",
+   "emissive": "self",
+   "glow": 0.9,
+   "segments": 14
+  },
+  {
+   "op": "add_solid",
+   "name": "pupil_L",
+   "kind": "box",
+   "center": [
+    0.1,
+    0.6699,
+    0.1295
+   ],
+   "size": [
+    0.014,
+    0.06,
+    0.012
+   ],
+   "rotation": [
+    -30,
+    0,
+    0
+   ],
+   "bone": "lid",
+   "color": "#120808",
+   "material": "gloss"
+  },
+  {
+   "op": "add_solid",
+   "name": "brow_L",
+   "kind": "box",
+   "center": [
+    0.1,
+    0.6956,
+    0.0639
+   ],
+   "size": [
+    0.12,
+    0.03,
+    0.07
+   ],
+   "rotation": [
+    -30,
+    0,
+    14
+   ],
+   "bone": "lid",
+   "color": "#4e1f16",
+   "material": "wood",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_bone",
+   "name": "tongue_1",
+   "parent": "body",
+   "head": [
+    0,
+    0.18,
+    -0.06
+   ],
+   "tail": [
+    0,
+    0.25,
+    0.08
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "tongue_2",
+   "parent": "tongue_1",
+   "head": "tongue_1.tail",
+   "tail": [
+    0,
+    0.4,
+    0.24
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "tongue_3",
+   "parent": "tongue_2",
+   "head": "tongue_2.tail",
+   "tail": [
+    0.03,
+    0.21,
+    0.285
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "tongue1",
+   "kind": "loft",
+   "from": "tongue_1.head",
+   "to": "tongue_1.tail",
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "sections": [
+    [
+     0,
+     0.06,
+     0.028
+    ],
+    [
+     1,
+     0.07,
+     0.024
+    ]
+   ],
+   "bone": "tongue_1",
+   "group": "tongue",
+   "color": "#d8485a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "tongue2",
+   "kind": "loft",
+   "from": "tongue_2.head",
+   "to": "tongue_2.tail",
+   "front": [
+    0,
+    1,
+    0
+   ],
+   "sections": [
+    [
+     0,
+     0.07,
+     0.028
+    ],
+    [
+     1,
+     0.07,
+     0.024
+    ]
+   ],
+   "bone": "tongue_2",
+   "group": "tongue",
+   "color": "#d8485a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "tongue3",
+   "kind": "loft",
+   "from": "tongue_3.head",
+   "to": "tongue_3.tail",
+   "front": [
+    0,
+    0.3,
+    1
+   ],
+   "sections": [
+    [
+     0,
+     0.07,
+     0.028
+    ],
+    [
+     1,
+     0.045,
+     0.024
+    ]
+   ],
+   "bone": "tongue_3",
+   "group": "tongue",
+   "color": "#d8485a",
+   "material": "gloss",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "tongue_line",
+   "kind": "capsule",
+   "mode": "paint",
+   "from": "tongue_2.head",
+   "to": "tongue_3.tail",
+   "radius": 0.012,
+   "group": "tongue",
+   "color": "#a8304a",
+   "material": "gloss"
+  },
+  {
+   "op": "add_bone",
+   "name": "leg_B.R",
+   "parent": "body",
+   "head": [
+    -0.22,
+    0.13,
+    -0.13
+   ],
+   "tail": [
+    -0.3,
+    0.035,
+    -0.2
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:leg_B.R",
+   "kind": "capsule",
+   "from": "leg_B.R.head",
+   "to": "leg_B.R.tail",
+   "radius": [
+    0.05,
+    0.035
+   ],
+   "bone": "leg_B.R",
+   "group": "legs",
+   "color": "#5a2a2a",
+   "material": "skin",
+   "blend": 0.02
+  },
+  {
+   "op": "add_shape",
+   "id": "claw1:leg_B.R",
+   "kind": "cone",
+   "from": {
+    "at": "leg_B.R.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_B.R.tail",
+    "offset": [
+     -0.07,
+     -0.02,
+     -0.06
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_B.R",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "claw2:leg_B.R",
+   "kind": "cone",
+   "from": {
+    "at": "leg_B.R.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_B.R.tail",
+    "offset": [
+     -0.04,
+     -0.02,
+     -0.05
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_B.R",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "claw3:leg_B.R",
+   "kind": "cone",
+   "from": {
+    "at": "leg_B.R.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_B.R.tail",
+    "offset": [
+     -0.01,
+     -0.02,
+     -0.04
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_B.R",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_bone",
+   "name": "leg_F.R",
+   "parent": "body",
+   "head": [
+    -0.22,
+    0.13,
+    0.13
+   ],
+   "tail": [
+    -0.3,
+    0.035,
+    0.2
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:leg_F.R",
+   "kind": "capsule",
+   "from": "leg_F.R.head",
+   "to": "leg_F.R.tail",
+   "radius": [
+    0.05,
+    0.035
+   ],
+   "bone": "leg_F.R",
+   "group": "legs",
+   "color": "#5a2a2a",
+   "material": "skin",
+   "blend": 0.02
+  },
+  {
+   "op": "add_shape",
+   "id": "claw1:leg_F.R",
+   "kind": "cone",
+   "from": {
+    "at": "leg_F.R.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_F.R.tail",
+    "offset": [
+     -0.07,
+     -0.02,
+     0.04
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_F.R",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "claw2:leg_F.R",
+   "kind": "cone",
+   "from": {
+    "at": "leg_F.R.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_F.R.tail",
+    "offset": [
+     -0.04,
+     -0.02,
+     0.05
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_F.R",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "claw3:leg_F.R",
+   "kind": "cone",
+   "from": {
+    "at": "leg_F.R.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_F.R.tail",
+    "offset": [
+     -0.01,
+     -0.02,
+     0.06
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_F.R",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_bone",
+   "name": "leg_B.L",
+   "parent": "body",
+   "head": [
+    0.22,
+    0.13,
+    -0.13
+   ],
+   "tail": [
+    0.3,
+    0.035,
+    -0.2
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:leg_B.L",
+   "kind": "capsule",
+   "from": "leg_B.L.head",
+   "to": "leg_B.L.tail",
+   "radius": [
+    0.05,
+    0.035
+   ],
+   "bone": "leg_B.L",
+   "group": "legs",
+   "color": "#5a2a2a",
+   "material": "skin",
+   "blend": 0.02
+  },
+  {
+   "op": "add_shape",
+   "id": "claw1:leg_B.L",
+   "kind": "cone",
+   "from": {
+    "at": "leg_B.L.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_B.L.tail",
+    "offset": [
+     0.01,
+     -0.02,
+     -0.06
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_B.L",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "claw2:leg_B.L",
+   "kind": "cone",
+   "from": {
+    "at": "leg_B.L.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_B.L.tail",
+    "offset": [
+     0.04,
+     -0.02,
+     -0.05
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_B.L",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "claw3:leg_B.L",
+   "kind": "cone",
+   "from": {
+    "at": "leg_B.L.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_B.L.tail",
+    "offset": [
+     0.07,
+     -0.02,
+     -0.04
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_B.L",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_bone",
+   "name": "leg_F.L",
+   "parent": "body",
+   "head": [
+    0.22,
+    0.13,
+    0.13
+   ],
+   "tail": [
+    0.3,
+    0.035,
+    0.2
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "flesh:leg_F.L",
+   "kind": "capsule",
+   "from": "leg_F.L.head",
+   "to": "leg_F.L.tail",
+   "radius": [
+    0.05,
+    0.035
+   ],
+   "bone": "leg_F.L",
+   "group": "legs",
+   "color": "#5a2a2a",
+   "material": "skin",
+   "blend": 0.02
+  },
+  {
+   "op": "add_shape",
+   "id": "claw1:leg_F.L",
+   "kind": "cone",
+   "from": {
+    "at": "leg_F.L.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_F.L.tail",
+    "offset": [
+     0.01,
+     -0.02,
+     0.04
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_F.L",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "claw2:leg_F.L",
+   "kind": "cone",
+   "from": {
+    "at": "leg_F.L.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_F.L.tail",
+    "offset": [
+     0.04,
+     -0.02,
+     0.05
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_F.L",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_shape",
+   "id": "claw3:leg_F.L",
+   "kind": "cone",
+   "from": {
+    "at": "leg_F.L.tail",
+    "offset": [
+     0,
+     0,
+     0
+    ]
+   },
+   "to": {
+    "at": "leg_F.L.tail",
+    "offset": [
+     0.07,
+     -0.02,
+     0.06
+    ]
+   },
+   "radius": 0.018,
+   "tipRadius": 0.005,
+   "bone": "leg_F.L",
+   "group": "legs",
+   "color": "#e8dcc0",
+   "material": "bone",
+   "blend": 0.008
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 3,
+   "interp": "smooth",
+   "keys": {
+    "lid": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2,
+      -8
+     ],
+     [
+      1.5,
+      -6
+     ],
+     [
+      2.4,
+      3
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "tongue_1": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       -6,
+       0,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "tongue_2": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.75,
+      [
+       0,
+       8,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       -8,
+       0,
+       0
+      ]
+     ],
+     [
+      2.25,
+      [
+       0,
+       -8,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "tongue_3": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.75,
+      [
+       0,
+       12,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       12,
+       0,
+       0
+      ]
+     ],
+     [
+      2.25,
+      [
+       0,
+       -12,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "chomp",
+   "duration": 1.6,
+   "keys": {
+    "lid": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      -45
+     ],
+     [
+      0.4,
+      26
+     ],
+     [
+      0.48,
+      21
+     ],
+     [
+      0.56,
+      26
+     ],
+     [
+      0.85,
+      -45
+     ],
+     [
+      1,
+      26
+     ],
+     [
+      1.08,
+      21
+     ],
+     [
+      1.16,
+      26
+     ],
+     [
+      1.6,
+      0
+     ]
+    ],
+    "tongue_2": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.25,
+      [
+       -12,
+       10,
+       0
+      ]
+     ],
+     [
+      0.4,
+      [
+       4,
+       -6,
+       0
+      ]
+     ],
+     [
+      0.85,
+      [
+       -12,
+       -10,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       4,
+       6,
+       0
+      ]
+     ],
+     [
+      1.6,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "tongue_3": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.25,
+      [
+       -20,
+       0,
+       8
+      ]
+     ],
+     [
+      0.4,
+      [
+       15,
+       0,
+       -8
+      ]
+     ],
+     [
+      0.85,
+      [
+       -20,
+       0,
+       -8
+      ]
+     ],
+     [
+      1,
+      [
+       15,
+       0,
+       8
+      ]
+     ],
+     [
+      1.6,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "body": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.25,
+      [
+       -6,
+       0,
+       0
+      ]
+     ],
+     [
+      0.4,
+      [
+       4,
+       0,
+       0
+      ]
+     ],
+     [
+      0.85,
+      [
+       -6,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       4,
+       0,
+       0
+      ]
+     ],
+     [
+      1.6,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "walk",
+   "duration": 0.6,
+   "interp": "smooth",
+   "keys": {
+    "leg_F.L": [
+     [
+      0,
+      [
+       25,
+       0,
+       0
+      ]
+     ],
+     [
+      0.3,
+      [
+       -25,
+       0,
+       0
+      ]
+     ],
+     [
+      0.6,
+      [
+       25,
+       0,
+       0
+      ]
+     ]
+    ],
+    "leg_B.R": [
+     [
+      0,
+      [
+       25,
+       0,
+       0
+      ]
+     ],
+     [
+      0.3,
+      [
+       -25,
+       0,
+       0
+      ]
+     ],
+     [
+      0.6,
+      [
+       25,
+       0,
+       0
+      ]
+     ]
+    ],
+    "leg_F.R": [
+     [
+      0,
+      [
+       -25,
+       0,
+       0
+      ]
+     ],
+     [
+      0.3,
+      [
+       25,
+       0,
+       0
+      ]
+     ],
+     [
+      0.6,
+      [
+       -25,
+       0,
+       0
+      ]
+     ]
+    ],
+    "leg_B.L": [
+     [
+      0,
+      [
+       -25,
+       0,
+       0
+      ]
+     ],
+     [
+      0.3,
+      [
+       25,
+       0,
+       0
+      ]
+     ],
+     [
+      0.6,
+      [
+       -25,
+       0,
+       0
+      ]
+     ]
+    ],
+    "body": [
+     [
+      0,
+      [
+       0,
+       0,
+       3
+      ]
+     ],
+     [
+      0.3,
+      [
+       0,
+       0,
+       -3
+      ]
+     ],
+     [
+      0.6,
+      [
+       0,
+       0,
+       3
+      ]
+     ]
+    ],
+    "lid": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      -10
+     ],
+     [
+      0.3,
+      0
+     ],
+     [
+      0.45,
+      -10
+     ],
+     [
+      0.6,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

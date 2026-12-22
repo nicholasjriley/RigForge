@@ -1,0 +1,375 @@
+{
+ "type": "book",
+ "aliases": [
+  "tome",
+  "spellbook",
+  "grimoire"
+ ],
+ "description": "a leather-bound spellbook lying flat (0.25 m long, 0.18 wide, 0.05 thick) with gold corners and a glowing blue gem: back cover, spine and pages on bone book, front cover on bone cover (hinge z along the spine, 0..170 deg), one page on bone page (hinge z, flips when the cover is open); clip open (opens, a page turns and back, closes; loops)",
+ "next": "make it act: gestures hatch {bone:'cover', angle:170} (it flips open and shut), sparkle {at:{at:'cover.mid', offset:[0.005,0.015,0]}}, hover (a floating spellbook), dust_motes {beam:true}. render clip 'open' to see it.",
+ "height": 0.05,
+ "saved": "2026-11-26T17:33:19.408Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.02,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "book",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.04,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "cover",
+   "head": [
+    -0.094,
+    0.042,
+    0
+   ],
+   "tail": [
+    0.09,
+    0.042,
+    0
+   ],
+   "parent": "book"
+  },
+  {
+   "op": "set_joint",
+   "bone": "cover",
+   "type": "hinge",
+   "axis": "z",
+   "min": 0,
+   "max": 170
+  },
+  {
+   "op": "add_bone",
+   "name": "page",
+   "head": [
+    -0.082,
+    0.04,
+    0
+   ],
+   "tail": [
+    0.084,
+    0.04,
+    0
+   ],
+   "parent": "book"
+  },
+  {
+   "op": "set_joint",
+   "bone": "page",
+   "type": "hinge",
+   "axis": "z",
+   "min": 0,
+   "max": 160,
+   "interlock": {
+    "cover": 170
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "back_cover",
+   "kind": "box",
+   "center": [
+    -0.002,
+    0.004,
+    0
+   ],
+   "size": [
+    0.184,
+    0.008,
+    0.25
+   ],
+   "bone": "book",
+   "color": "#7a2e2a",
+   "material": "leather",
+   "chamfer": 0.002
+  },
+  {
+   "op": "add_solid",
+   "name": "spine",
+   "kind": "box",
+   "center": [
+    -0.088,
+    0.02,
+    0
+   ],
+   "size": [
+    0.012,
+    0.04,
+    0.25
+   ],
+   "bone": "book",
+   "color": "#7a2e2a",
+   "material": "leather",
+   "chamfer": 0.002
+  },
+  {
+   "op": "add_solid",
+   "name": "pages",
+   "kind": "box",
+   "center": [
+    0.002,
+    0.024,
+    0
+   ],
+   "size": [
+    0.168,
+    0.032,
+    0.238
+   ],
+   "bone": "book",
+   "color": "#f1e6c8",
+   "material": "matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "page_edge_B",
+   "kind": "box",
+   "center": [
+    0.002,
+    0.024,
+    -0.1188
+   ],
+   "size": [
+    0.164,
+    0.003,
+    0.0006
+   ],
+   "bone": "book",
+   "color": "#d8c9a0",
+   "material": "matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "page_edge_F",
+   "kind": "box",
+   "center": [
+    0.002,
+    0.024,
+    0.1188
+   ],
+   "size": [
+    0.164,
+    0.003,
+    0.0006
+   ],
+   "bone": "book",
+   "color": "#d8c9a0",
+   "material": "matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "flip_page",
+   "kind": "box",
+   "center": [
+    0.001,
+    0.041,
+    0
+   ],
+   "size": [
+    0.166,
+    0.002,
+    0.234
+   ],
+   "bone": "page",
+   "color": "#f7eed6",
+   "material": "matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "front_cover",
+   "kind": "box",
+   "center": [
+    -0.002,
+    0.046,
+    0
+   ],
+   "size": [
+    0.184,
+    0.008,
+    0.25
+   ],
+   "bone": "cover",
+   "color": "#7a2e2a",
+   "material": "leather",
+   "chamfer": 0.002
+  },
+  {
+   "op": "add_solid",
+   "name": "corner_B",
+   "kind": "box",
+   "center": [
+    0.074,
+    0.0515,
+    -0.109
+   ],
+   "size": [
+    0.03,
+    0.003,
+    0.03
+   ],
+   "bone": "cover",
+   "color": "#e2b43c",
+   "material": "gold"
+  },
+  {
+   "op": "add_solid",
+   "name": "corner_F",
+   "kind": "box",
+   "center": [
+    0.074,
+    0.0515,
+    0.109
+   ],
+   "size": [
+    0.03,
+    0.003,
+    0.03
+   ],
+   "bone": "cover",
+   "color": "#e2b43c",
+   "material": "gold"
+  },
+  {
+   "op": "add_solid",
+   "name": "title_plate",
+   "kind": "box",
+   "center": [
+    0.003,
+    0.0515,
+    0
+   ],
+   "size": [
+    0.11,
+    0.003,
+    0.15
+   ],
+   "bone": "cover",
+   "color": "#5a1f1c",
+   "material": "leather"
+  },
+  {
+   "op": "add_solid",
+   "name": "cover_gem",
+   "kind": "sphere",
+   "center": [
+    0.003,
+    0.053,
+    0
+   ],
+   "radius": 0.016,
+   "bone": "cover",
+   "color": "#3fb8ff",
+   "material": "gloss",
+   "emissive": "self",
+   "glow": 0.6,
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "cover_gem_cut",
+   "kind": "box",
+   "center": [
+    0.003,
+    0.03,
+    0
+   ],
+   "size": [
+    0.04,
+    0.04,
+    0.04
+   ],
+   "bone": "cover"
+  },
+  {
+   "op": "boolean",
+   "target": "cover_gem",
+   "tool": "cover_gem_cut",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_clip",
+   "name": "open",
+   "duration": 5,
+   "interp": "smooth",
+   "keys": {
+    "cover": [
+     [
+      0,
+      0
+     ],
+     [
+      0.3,
+      0
+     ],
+     [
+      1.1,
+      170
+     ],
+     [
+      3.9,
+      170
+     ],
+     [
+      4.7,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "page": [
+     [
+      0,
+      0
+     ],
+     [
+      1.4,
+      0
+     ],
+     [
+      2.2,
+      158
+     ],
+     [
+      2.9,
+      158
+     ],
+     [
+      3.5,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ]
+   }
+  }
+ ]
+}

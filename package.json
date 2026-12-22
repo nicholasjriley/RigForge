@@ -1,0 +1,79 @@
+{
+  "name": "rig-forge",
+  "version": "0.7.0",
+  "type": "module",
+  "description": "AI-first 3D modeling + rigging tool, driven over MCP: JSON op log -> skinned, game-ready GLB",
+  "license": "Apache-2.0",
+  "author": "The Rig Forge authors",
+  "homepage": "https://github.com/nicholasjriley/RigForge#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nicholasjriley/RigForge.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nicholasjriley/RigForge/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "3d",
+    "rigging",
+    "gltf",
+    "glb",
+    "skinning",
+    "procedural",
+    "ai"
+  ],
+  "bin": {
+    "rig-forge": "cli.js"
+  },
+  "files": [
+    "cli.js",
+    "cli/",
+    "server.js",
+    "core/",
+    "mcp/",
+    "web/",
+    "kit/",
+    "examples/",
+    "bases/",
+    "docs/",
+    "INSTALL.md",
+    "CHANGELOG.md",
+    "NOTICE",
+    "!docs/CREATURE_KITS_PLAN.md",
+    "!docs/FEEDBACK_TRIAGE.md",
+    "!docs/IDEAL_TOOL.md",
+    "!docs/ISSUES.md",
+    "!docs/issues.json"
+  ],
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "mcp": "node cli.js mcp",
+    "doctor": "node cli.js doctor --render",
+    "test": "node tools/test.mjs",
+    "test:mech": "node tools/test.mjs --only=mech",
+    "test:mcp": "node tools/mcp-reload-test.mjs",
+    "test:lite": "node tools/lite-smoke.mjs",
+    "test:agent": "node tools/agent-smoke.mjs",
+    "test:pack": "node tools/pack-test.mjs",
+    "gallery": "node tools/parts-gallery.mjs",
+    "bundle": "node tools/make-mcpb.mjs",
+    "portable": "node tools/make-portable.mjs",
+    "gemini": "node tools/make-gemini.mjs",
+    "antigravity": "node tools/make-antigravity.mjs"
+  },
+  "dependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@puppeteer/browsers": "^2.13.2",
+    "manifold-3d": "^3.5.5",
+    "three": "^0.170.0",
+    "three-mesh-bvh": "^0.9.18"
+  },
+  "optionalDependencies": {
+    "sharp": "^0.35.5"
+  }
+}

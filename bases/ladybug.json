@@ -1,0 +1,1027 @@
+{
+ "type": "ladybug",
+ "aliases": [
+  "ladybird",
+  "lady_beetle",
+  "ladybird_beetle"
+ ],
+ "description": "a ladybug (0.03 m long, 0.021 m tall: about 4x life size so it is workable): a red domed back of two hollow wing cases case.L/.R (hinge z, 0..75 deg, they lift open) with black spots, black head with white cheeks and eyes, black pronotum with white sides, short antennae antenna_1..2.L/.R, six black legs on the insect-template leg bones, clear hind wings folded under the cases on wing_1.L/.R; clips walk (scuttle) and fly (cases open, wings swing out and beat, it lifts off: one-shot)",
+ "next": "make it act: gestures hatch {bone:'case.L'} (a wing case pops open), look_around, nod, hover, e.g. {op:'gesture', kind:'look_around', into:'walk'}. render clip 'fly' at t 1 to see it flying.",
+ "height": 0.021,
+ "saved": "2026-12-19T18:26:26.611Z",
+ "from": "tools/bases/small.mjs",
+ "ops": [
+  {
+   "op": "new_skeleton",
+   "template": "arthropod",
+   "params": {
+    "style": "insect",
+    "size": 0.03,
+    "legLength": 0.75,
+    "bodyHeight": 0.5,
+    "antennae": 0,
+    "mandibles": 0,
+    "wings": 0
+   }
+  },
+  {
+   "op": "add_chain",
+   "name": "antenna.L",
+   "parent": "head",
+   "from": [
+    0.0022,
+    0.0115,
+    0.0145
+   ],
+   "to": [
+    0.006,
+    0.0135,
+    0.0205
+   ],
+   "count": 2,
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "case.L",
+   "parent": "thorax",
+   "head": [
+    0.0004,
+    0.0205,
+    0.006
+   ],
+   "tail": [
+    0.0004,
+    0.0205,
+    -0.02
+   ],
+   "mirror": true
+  },
+  {
+   "op": "set_joint",
+   "bone": "case.L",
+   "type": "hinge",
+   "axis": "z",
+   "min": 0,
+   "max": 75,
+   "mirror": true
+  },
+  {
+   "op": "add_bone",
+   "name": "wing_1.L",
+   "parent": "thorax",
+   "head": [
+    0.0015,
+    0.0151,
+    0.003
+   ],
+   "tail": [
+    0.004,
+    0.0151,
+    -0.016
+   ],
+   "mirror": true
+  },
+  {
+   "op": "settings",
+   "detail": 0.0003,
+   "maxTris": 16000,
+   "groupDetail": {
+    "spots_L": 0.0005,
+    "spots_R": 0.0005
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "body",
+   "kind": "ellipsoid",
+   "bone": "abdomen",
+   "center": [
+    0,
+    0.0088,
+    -0.007
+   ],
+   "radii": [
+    0.0108,
+    0.0055,
+    0.0138
+   ],
+   "color": "#141210",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "pronotum",
+   "kind": "ellipsoid",
+   "bone": "thorax",
+   "center": [
+    0,
+    0.011,
+    0.0065
+   ],
+   "radii": [
+    0.0098,
+    0.0062,
+    0.0052
+   ],
+   "color": "#141210",
+   "material": "gloss",
+   "blend": 0.0015
+  },
+  {
+   "op": "add_shape",
+   "id": "pronotum_side.L",
+   "kind": "sphere",
+   "bone": "thorax",
+   "mode": "paint",
+   "color": "#f4f0e6",
+   "center": [
+    0.0082,
+    0.0122,
+    0.0084
+   ],
+   "radius": 0.0021,
+   "blend": 0.0003,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "head",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "center": [
+    0,
+    0.0088,
+    0.0118
+   ],
+   "radii": [
+    0.0055,
+    0.0042,
+    0.0042
+   ],
+   "color": "#141210",
+   "material": "gloss",
+   "blend": 0.0012
+  },
+  {
+   "op": "add_shape",
+   "id": "cheek.L",
+   "kind": "sphere",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#f4f0e6",
+   "center": [
+    0.0037,
+    0.0094,
+    0.0146
+   ],
+   "radius": 0.0009,
+   "blend": 0.0002,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "eye.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": [
+    0.0028,
+    0.0108,
+    0.0148
+   ],
+   "radius": 0.0016,
+   "color": "#f4f0e6",
+   "material": "gloss",
+   "group": "eyes",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "pupil.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": [
+    0.0031,
+    0.011,
+    0.0161
+   ],
+   "radius": 0.0008,
+   "color": "#050505",
+   "material": "gloss",
+   "group": "eyes",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "antenna_1.L",
+   "kind": "capsule",
+   "bone": "antenna_1.L",
+   "from": "antenna_1.L.head",
+   "to": "antenna_1.L.tail",
+   "radius": [
+    0.00045,
+    0.00045
+   ],
+   "color": "#141210",
+   "material": "matte",
+   "group": "eyes",
+   "blend": 0.0002,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "antenna_2.L",
+   "kind": "capsule",
+   "bone": "antenna_2.L",
+   "from": "antenna_2.L.head",
+   "to": "antenna_2.L.tail",
+   "radius": [
+    0.00045,
+    0.0007
+   ],
+   "color": "#141210",
+   "material": "matte",
+   "group": "eyes",
+   "blend": 0.0002,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg1_1.L",
+   "kind": "capsule",
+   "bone": "leg1_1.L",
+   "from": "leg1_1.L.head",
+   "to": "leg1_1.L.tail",
+   "radius": [
+    0.0011,
+    0.0009350000000000001
+   ],
+   "color": "#141210",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg1_2.L",
+   "kind": "capsule",
+   "bone": "leg1_2.L",
+   "from": "leg1_2.L.head",
+   "to": "leg1_2.L.tail",
+   "radius": [
+    0.0009,
+    0.000765
+   ],
+   "color": "#141210",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg1_3.L",
+   "kind": "capsule",
+   "bone": "leg1_3.L",
+   "from": "leg1_3.L.head",
+   "to": {
+    "at": "leg1_3.L.tail",
+    "offset": [
+     0,
+     0.00063,
+     0
+    ]
+   },
+   "radius": [
+    0.0007,
+    0.0005949999999999999
+   ],
+   "color": "#141210",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg2_1.L",
+   "kind": "capsule",
+   "bone": "leg2_1.L",
+   "from": "leg2_1.L.head",
+   "to": "leg2_1.L.tail",
+   "radius": [
+    0.0011,
+    0.0009350000000000001
+   ],
+   "color": "#141210",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg2_2.L",
+   "kind": "capsule",
+   "bone": "leg2_2.L",
+   "from": "leg2_2.L.head",
+   "to": "leg2_2.L.tail",
+   "radius": [
+    0.0009,
+    0.000765
+   ],
+   "color": "#141210",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg2_3.L",
+   "kind": "capsule",
+   "bone": "leg2_3.L",
+   "from": "leg2_3.L.head",
+   "to": {
+    "at": "leg2_3.L.tail",
+    "offset": [
+     0,
+     0.00063,
+     0
+    ]
+   },
+   "radius": [
+    0.0007,
+    0.0005949999999999999
+   ],
+   "color": "#141210",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg3_1.L",
+   "kind": "capsule",
+   "bone": "leg3_1.L",
+   "from": "leg3_1.L.head",
+   "to": "leg3_1.L.tail",
+   "radius": [
+    0.0011,
+    0.0009350000000000001
+   ],
+   "color": "#141210",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg3_2.L",
+   "kind": "capsule",
+   "bone": "leg3_2.L",
+   "from": "leg3_2.L.head",
+   "to": "leg3_2.L.tail",
+   "radius": [
+    0.0009,
+    0.000765
+   ],
+   "color": "#141210",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "leg3_3.L",
+   "kind": "capsule",
+   "bone": "leg3_3.L",
+   "from": "leg3_3.L.head",
+   "to": {
+    "at": "leg3_3.L.tail",
+    "offset": [
+     0,
+     0.00063,
+     0
+    ]
+   },
+   "radius": [
+    0.0007,
+    0.0005949999999999999
+   ],
+   "color": "#141210",
+   "material": "matte",
+   "group": "legs",
+   "blend": 0.0004,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "case.L",
+   "kind": "ellipsoid",
+   "bone": "case.L",
+   "rigid": true,
+   "center": [
+    0,
+    0.0078,
+    -0.007
+   ],
+   "radii": [
+    0.0135,
+    0.0127,
+    0.0155
+   ],
+   "color": "#d8231b",
+   "material": "gloss",
+   "blend": 0.001,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "case_hollow.L",
+   "kind": "ellipsoid",
+   "bone": "case.L",
+   "rigid": true,
+   "mode": "subtract",
+   "center": [
+    0,
+    0.0078,
+    -0.007
+   ],
+   "radii": [
+    0.0124,
+    0.0116,
+    0.0144
+   ],
+   "blend": 0.0003,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "case_cut.L",
+   "kind": "box",
+   "bone": "case.L",
+   "rigid": true,
+   "mode": "intersect",
+   "center": [
+    0.0103,
+    0.0175,
+    -0.006
+   ],
+   "size": [
+    0.02,
+    0.02,
+    0.04
+   ],
+   "blend": 0.0006,
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "spot0.L",
+   "kind": "sphere",
+   "bone": "case.L",
+   "center": [
+    0.0033,
+    0.01498,
+    -0.00133
+   ],
+   "radius": 0.00455,
+   "color": "#141210",
+   "material": "gloss",
+   "rigid": true,
+   "group": "spots_L",
+   "blend": 0.0002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot0.R",
+   "kind": "sphere",
+   "bone": "case.R",
+   "center": [
+    -0.0033,
+    0.01498,
+    -0.00133
+   ],
+   "radius": 0.00455,
+   "color": "#141210",
+   "material": "gloss",
+   "rigid": true,
+   "group": "spots_R",
+   "blend": 0.0002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot1.L",
+   "kind": "sphere",
+   "bone": "case.L",
+   "center": [
+    0.00813,
+    0.01242,
+    -0.00641
+   ],
+   "radius": 0.00473,
+   "color": "#141210",
+   "material": "gloss",
+   "rigid": true,
+   "group": "spots_L",
+   "blend": 0.0002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot1.R",
+   "kind": "sphere",
+   "bone": "case.R",
+   "center": [
+    -0.00813,
+    0.01242,
+    -0.00641
+   ],
+   "radius": 0.00473,
+   "color": "#141210",
+   "material": "gloss",
+   "rigid": true,
+   "group": "spots_R",
+   "blend": 0.0002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot2.L",
+   "kind": "sphere",
+   "bone": "case.L",
+   "center": [
+    0.00441,
+    0.0148,
+    -0.01232
+   ],
+   "radius": 0.00438,
+   "color": "#141210",
+   "material": "gloss",
+   "rigid": true,
+   "group": "spots_L",
+   "blend": 0.0002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot2.R",
+   "kind": "sphere",
+   "bone": "case.R",
+   "center": [
+    -0.00441,
+    0.0148,
+    -0.01232
+   ],
+   "radius": 0.00438,
+   "color": "#141210",
+   "material": "gloss",
+   "rigid": true,
+   "group": "spots_R",
+   "blend": 0.0002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot3.L",
+   "kind": "sphere",
+   "bone": "case.L",
+   "center": [
+    0.00847,
+    0.01087,
+    -0.01376
+   ],
+   "radius": 0.00333,
+   "color": "#141210",
+   "material": "gloss",
+   "rigid": true,
+   "group": "spots_L",
+   "blend": 0.0002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot3.R",
+   "kind": "sphere",
+   "bone": "case.R",
+   "center": [
+    -0.00847,
+    0.01087,
+    -0.01376
+   ],
+   "radius": 0.00333,
+   "color": "#141210",
+   "material": "gloss",
+   "rigid": true,
+   "group": "spots_R",
+   "blend": 0.0002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot4.L",
+   "kind": "sphere",
+   "bone": "case.L",
+   "center": [
+    0.00258,
+    0.0138,
+    -0.01688
+   ],
+   "radius": 0.00315,
+   "color": "#141210",
+   "material": "gloss",
+   "rigid": true,
+   "group": "spots_L",
+   "blend": 0.0002
+  },
+  {
+   "op": "add_shape",
+   "id": "spot4.R",
+   "kind": "sphere",
+   "bone": "case.R",
+   "center": [
+    -0.00258,
+    0.0138,
+    -0.01688
+   ],
+   "radius": 0.00315,
+   "color": "#141210",
+   "material": "gloss",
+   "rigid": true,
+   "group": "spots_R",
+   "blend": 0.0002
+  },
+  {
+   "op": "add_solid",
+   "name": "wing.L",
+   "kind": "hull",
+   "bone": "wing_1.L",
+   "points": [
+    [
+     0.00752,
+     0.0151,
+     -0.00633
+    ],
+    [
+     0.00686,
+     0.0151,
+     -0.00313
+    ],
+    [
+     0.00589,
+     0.0151,
+     -0.00036
+    ],
+    [
+     0.00471,
+     0.0151,
+     0.00162
+    ],
+    [
+     0.00347,
+     0.0151,
+     0.00259
+    ],
+    [
+     0.00232,
+     0.0151,
+     0.00243
+    ],
+    [
+     0.00139,
+     0.0151,
+     0.00116
+    ],
+    [
+     0.0008,
+     0.0151,
+     -0.00108
+    ],
+    [
+     0.00063,
+     0.0151,
+     -0.004
+    ],
+    [
+     0.00088,
+     0.0151,
+     -0.00727
+    ],
+    [
+     0.00154,
+     0.0151,
+     -0.01047
+    ],
+    [
+     0.00251,
+     0.0151,
+     -0.01324
+    ],
+    [
+     0.00369,
+     0.0151,
+     -0.01522
+    ],
+    [
+     0.00493,
+     0.0151,
+     -0.01619
+    ],
+    [
+     0.00608,
+     0.0151,
+     -0.01603
+    ],
+    [
+     0.00701,
+     0.0151,
+     -0.01476
+    ],
+    [
+     0.0076,
+     0.0151,
+     -0.01252
+    ],
+    [
+     0.00777,
+     0.0151,
+     -0.0096
+    ]
+   ],
+   "radius": 0.00025,
+   "segments": 6,
+   "color": "#e6eef2",
+   "material": "gloss",
+   "opacity": 0.55,
+   "mirror": true
+  },
+  {
+   "op": "procedural_clip",
+   "kind": "scuttle",
+   "name": "walk",
+   "speed": 0.8
+  },
+  {
+   "op": "add_clip",
+   "name": "fly",
+   "duration": 1.2,
+   "fps": 60,
+   "interp": "smooth",
+   "keys": {
+    "case.L": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      60
+     ],
+     [
+      1.2,
+      60
+     ]
+    ],
+    "case.R": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      60
+     ],
+     [
+      1.2,
+      60
+     ]
+    ],
+    "wing_1.L": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.3,
+      [
+       0,
+       -75,
+       0
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       -75,
+       35
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       -75,
+       -25
+      ]
+     ],
+     [
+      0.6000000000000001,
+      [
+       0,
+       -75,
+       35
+      ]
+     ],
+     [
+      0.7000000000000001,
+      [
+       0,
+       -75,
+       -25
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       -75,
+       35
+      ]
+     ],
+     [
+      0.9,
+      [
+       0,
+       -75,
+       -25
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       -75,
+       35
+      ]
+     ],
+     [
+      1.1,
+      [
+       0,
+       -75,
+       -25
+      ]
+     ],
+     [
+      1.2000000000000002,
+      [
+       0,
+       -75,
+       35
+      ]
+     ]
+    ],
+    "wing_1.R": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.3,
+      [
+       0,
+       75,
+       0
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       75,
+       -35
+      ]
+     ],
+     [
+      0.5,
+      [
+       0,
+       75,
+       25
+      ]
+     ],
+     [
+      0.6000000000000001,
+      [
+       0,
+       75,
+       -35
+      ]
+     ],
+     [
+      0.7000000000000001,
+      [
+       0,
+       75,
+       25
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       75,
+       -35
+      ]
+     ],
+     [
+      0.9,
+      [
+       0,
+       75,
+       25
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       75,
+       -35
+      ]
+     ],
+     [
+      1.1,
+      [
+       0,
+       75,
+       25
+      ]
+     ],
+     [
+      1.2000000000000002,
+      [
+       0,
+       75,
+       -35
+      ]
+     ]
+    ]
+   },
+   "moves": {
+    "thorax": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.35,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.8,
+      [
+       0,
+       0.012,
+       0
+      ]
+     ],
+     [
+      1.2,
+      [
+       0,
+       0.014,
+       0
+      ]
+     ]
+    ]
+   },
+   "loop": false
+  },
+  {
+   "op": "settings",
+   "groupTris": {
+    "eyes": 900
+   }
+  }
+ ]
+}

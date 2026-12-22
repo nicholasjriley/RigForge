@@ -1,0 +1,966 @@
+{
+ "format": "rig-forge/1",
+ "name": "telescope",
+ "ops": [
+  {
+   "op": "settings",
+   "textures": "bake",
+   "textureSize": 1024,
+   "maxTris": 24000,
+   "mergeByMaterial": true,
+   "auditPieces": true
+  },
+  {
+   "op": "add_material",
+   "name": "old_brass",
+   "base": "brushed",
+   "metal": 1,
+   "rough": 0.32,
+   "wear": 0.45,
+   "wearUnder": "polish"
+  },
+  {
+   "op": "add_material",
+   "name": "tripod_wood",
+   "base": "wood",
+   "rough": 0.55
+  },
+  {
+   "op": "add_material",
+   "name": "lens_glass",
+   "base": "gloss",
+   "metal": 0,
+   "rough": 0.05
+  },
+  {
+   "op": "add_bone",
+   "name": "stand",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.9,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "pan",
+   "parent": "stand",
+   "head": [
+    0,
+    0.98,
+    0
+   ],
+   "tail": [
+    0,
+    1.04,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "tilt",
+   "parent": "pan",
+   "head": [
+    0,
+    1.12,
+    0
+   ],
+   "tail": [
+    0,
+    1.12,
+    0.12
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "draw1",
+   "parent": "tilt",
+   "head": [
+    0,
+    1.12,
+    -0.2
+   ],
+   "tail": [
+    0,
+    1.12,
+    -0.3
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "draw2",
+   "parent": "draw1",
+   "head": [
+    0,
+    1.12,
+    -0.32
+   ],
+   "tail": [
+    0,
+    1.12,
+    -0.42
+   ]
+  },
+  {
+   "op": "set_joint",
+   "bone": "pan",
+   "type": "hinge",
+   "axis": "y",
+   "min": -180,
+   "max": 180,
+   "period": 360
+  },
+  {
+   "op": "set_joint",
+   "bone": "tilt",
+   "type": "hinge",
+   "axis": "x",
+   "min": -35,
+   "max": 25
+  },
+  {
+   "op": "set_joint",
+   "bone": "draw1",
+   "type": "slide",
+   "axis": "-z",
+   "min": 0,
+   "max": 0.16
+  },
+  {
+   "op": "set_joint",
+   "bone": "draw2",
+   "type": "slide",
+   "axis": "-z",
+   "min": 0,
+   "max": 0.16,
+   "follow": {
+    "bone": "draw1",
+    "ratio": 1
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "leg",
+   "kind": "box",
+   "center": [
+    0,
+    0.48,
+    0.2
+   ],
+   "size": [
+    0.034,
+    1.02,
+    0.022
+   ],
+   "rotation": [
+    -22.5,
+    0,
+    0
+   ],
+   "chamfer": 0.006,
+   "color": "#7a4f2a",
+   "material": "tripod_wood",
+   "bone": "stand",
+   "pattern": {
+    "count": 3,
+    "axis": "y",
+    "center": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "foot",
+   "kind": "cone",
+   "from": [
+    0,
+    0.05,
+    0.375
+   ],
+   "to": [
+    0,
+    0,
+    0.397
+   ],
+   "radius": 0.022,
+   "tipRadius": 0.008,
+   "segments": 12,
+   "color": "#c8a04a",
+   "material": "old_brass",
+   "bone": "stand",
+   "pattern": {
+    "count": 3,
+    "axis": "y",
+    "center": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "hub",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.9,
+    0
+   ],
+   "to": [
+    0,
+    1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.075,
+     0
+    ],
+    [
+     0.085,
+     0.02
+    ],
+    [
+     0.085,
+     0.05
+    ],
+    [
+     0.05,
+     0.07
+    ],
+    [
+     0.03,
+     0.08
+    ],
+    [
+     0,
+     0.08
+    ]
+   ],
+   "segments": 24,
+   "color": "#c8a04a",
+   "material": "old_brass",
+   "bone": "stand"
+  },
+  {
+   "op": "add_solid",
+   "name": "spreader",
+   "kind": "torus",
+   "center": [
+    0,
+    0.42,
+    0
+   ],
+   "radius": 0.16,
+   "thickness": 0.008,
+   "segments": 24,
+   "tubeSegments": 6,
+   "color": "#c8a04a",
+   "material": "old_brass",
+   "bone": "stand"
+  },
+  {
+   "op": "add_solid",
+   "name": "spreader_arm",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.42,
+    0.01
+   ],
+   "to": [
+    0,
+    0.42,
+    0.165
+   ],
+   "radius": 0.006,
+   "segments": 8,
+   "color": "#c8a04a",
+   "material": "old_brass",
+   "bone": "stand",
+   "pattern": {
+    "count": 3,
+    "axis": "y",
+    "center": [
+     0,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "column",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.3,
+    0
+   ],
+   "to": [
+    0,
+    0.98,
+    0
+   ],
+   "radius": 0.014,
+   "segments": 12,
+   "color": "#2a2622",
+   "material": "iron",
+   "bone": "stand"
+  },
+  {
+   "op": "add_solid",
+   "name": "turntable",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.98,
+    0
+   ],
+   "to": [
+    0,
+    1.1,
+    0
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.06,
+     0
+    ],
+    [
+     0.065,
+     0.012
+    ],
+    [
+     0.05,
+     0.03
+    ],
+    [
+     0,
+     0.03
+    ]
+   ],
+   "segments": 24,
+   "color": "#c8a04a",
+   "material": "old_brass",
+   "bone": "pan"
+  },
+  {
+   "op": "add_solid",
+   "name": "fork.L",
+   "kind": "extrude",
+   "center": [
+    0.072,
+    1.11,
+    0
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "profile": [
+    [
+     -0.04,
+     -0.11
+    ],
+    [
+     0.04,
+     -0.11
+    ],
+    [
+     0.035,
+     0.02
+    ],
+    [
+     0,
+     0.04
+    ],
+    [
+     -0.035,
+     0.02
+    ]
+   ],
+   "depth": 0.012,
+   "chamfer": 0.004,
+   "color": "#2a2622",
+   "material": "iron",
+   "bone": "pan"
+  },
+  {
+   "op": "add_solid",
+   "name": "fork.R",
+   "kind": "extrude",
+   "center": [
+    -0.072,
+    1.11,
+    0
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "profile": [
+    [
+     -0.04,
+     -0.11
+    ],
+    [
+     0.04,
+     -0.11
+    ],
+    [
+     0.035,
+     0.02
+    ],
+    [
+     0,
+     0.04
+    ],
+    [
+     -0.035,
+     0.02
+    ]
+   ],
+   "depth": 0.012,
+   "chamfer": 0.004,
+   "color": "#2a2622",
+   "material": "iron",
+   "bone": "pan"
+  },
+  {
+   "op": "add_solid",
+   "name": "fork_bridge",
+   "kind": "box",
+   "center": [
+    0,
+    1.015,
+    0
+   ],
+   "size": [
+    0.16,
+    0.014,
+    0.07
+   ],
+   "chamfer": 0.004,
+   "color": "#2a2622",
+   "material": "iron",
+   "bone": "pan"
+  },
+  {
+   "op": "add_solid",
+   "name": "pan_knob",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1,
+    0.05
+   ],
+   "to": [
+    0,
+    1,
+    0.09
+   ],
+   "radius": 0.012,
+   "segments": 10,
+   "color": "#141414",
+   "material": "rubber",
+   "bone": "pan"
+  },
+  {
+   "op": "add_solid",
+   "name": "tube",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.12,
+    -0.2
+   ],
+   "to": [
+    0,
+    1.12,
+    0.5
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.04,
+     0
+    ],
+    [
+     0.04,
+     0.012
+    ],
+    [
+     0.046,
+     0.016
+    ],
+    [
+     0.046,
+     0.6
+    ],
+    [
+     0.054,
+     0.605
+    ],
+    [
+     0.054,
+     0.7
+    ],
+    [
+     0,
+     0.7
+    ]
+   ],
+   "segments": 28,
+   "color": "#c8a04a",
+   "material": "old_brass",
+   "bone": "tilt"
+  },
+  {
+   "op": "add_solid",
+   "name": "lens",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.12,
+    0.493
+   ],
+   "to": [
+    0,
+    1.12,
+    0.501
+   ],
+   "radius": 0.047,
+   "segments": 28,
+   "color": "#1d3550",
+   "material": "lens_glass",
+   "bone": "tilt"
+  },
+  {
+   "op": "add_solid",
+   "name": "band",
+   "kind": "torus",
+   "center": [
+    0,
+    1.12,
+    0.02
+   ],
+   "radius": 0.047,
+   "thickness": 0.005,
+   "rotation": [
+    90,
+    0,
+    0
+   ],
+   "segments": 28,
+   "tubeSegments": 6,
+   "color": "#2a2622",
+   "material": "iron",
+   "bone": "tilt",
+   "pattern": {
+    "count": 3,
+    "step": [
+     0,
+     0,
+     0.17
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "trunnion.L",
+   "kind": "cylinder",
+   "from": [
+    0.042,
+    1.12,
+    0
+   ],
+   "to": [
+    0.084,
+    1.12,
+    0
+   ],
+   "radius": 0.011,
+   "segments": 12,
+   "color": "#c8a04a",
+   "material": "old_brass",
+   "bone": "tilt",
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "finder",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1.195,
+    0
+   ],
+   "to": [
+    0,
+    1.195,
+    0.2
+   ],
+   "radius": 0.013,
+   "segments": 14,
+   "color": "#c8a04a",
+   "material": "old_brass",
+   "bone": "tilt"
+  },
+  {
+   "op": "add_solid",
+   "name": "finder_post",
+   "kind": "box",
+   "center": [
+    0,
+    1.18,
+    0.1
+   ],
+   "size": [
+    0.012,
+    0.03,
+    0.05
+   ],
+   "chamfer": 0.002,
+   "color": "#2a2622",
+   "material": "iron",
+   "bone": "tilt",
+   "pattern": {
+    "count": 2,
+    "step": [
+     0,
+     0,
+     -0.1
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "draw1_tube",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.12,
+    0
+   ],
+   "to": [
+    0,
+    1.12,
+    -0.26
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.034,
+     0
+    ],
+    [
+     0.034,
+     0.25
+    ],
+    [
+     0.04,
+     0.252
+    ],
+    [
+     0.04,
+     0.26
+    ],
+    [
+     0,
+     0.26
+    ]
+   ],
+   "segments": 24,
+   "color": "#c8a04a",
+   "material": "old_brass",
+   "bone": "draw1"
+  },
+  {
+   "op": "add_solid",
+   "name": "draw2_tube",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.12,
+    -0.06
+   ],
+   "to": [
+    0,
+    1.12,
+    -0.36
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.025,
+     0
+    ],
+    [
+     0.025,
+     0.28
+    ],
+    [
+     0.03,
+     0.283
+    ],
+    [
+     0.03,
+     0.3
+    ],
+    [
+     0,
+     0.3
+    ]
+   ],
+   "segments": 20,
+   "color": "#c8a04a",
+   "material": "old_brass",
+   "bone": "draw2"
+  },
+  {
+   "op": "add_solid",
+   "name": "eyepiece",
+   "kind": "revolve",
+   "from": [
+    0,
+    1.12,
+    -0.36
+   ],
+   "to": [
+    0,
+    1.12,
+    -0.44
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.022,
+     0
+    ],
+    [
+     0.022,
+     0.05
+    ],
+    [
+     0.027,
+     0.06
+    ],
+    [
+     0.027,
+     0.08
+    ],
+    [
+     0,
+     0.08
+    ]
+   ],
+   "segments": 20,
+   "color": "#141414",
+   "material": "rubber",
+   "bone": "draw2"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "draw1_tube",
+   "b": "tube",
+   "why": "the first draw tube slides inside the main tube"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "draw2_tube",
+   "b": "draw1_tube",
+   "why": "the second draw tube slides inside the first"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "draw2_tube",
+   "b": "tube",
+   "why": "the second draw tube rests inside the main tube too"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "trunnion.L",
+   "b": "fork.L",
+   "why": "trunnion pin through the fork cheek"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "trunnion.R",
+   "b": "fork.R",
+   "why": "trunnion pin through the fork cheek"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "turntable",
+   "b": "hub",
+   "why": "the turntable sits in the hub socket"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "turntable",
+   "b": "column",
+   "why": "the column pin runs up into the turntable"
+  },
+  {
+   "op": "add_clip",
+   "name": "survey",
+   "duration": 6,
+   "interp": "smooth",
+   "keys": {
+    "pan": [
+     [
+      0,
+      0
+     ],
+     [
+      1.5,
+      40
+     ],
+     [
+      3,
+      40
+     ],
+     [
+      4.5,
+      -35
+     ],
+     [
+      6,
+      0
+     ]
+    ],
+    "tilt": [
+     [
+      0,
+      0
+     ],
+     [
+      1.5,
+      -12
+     ],
+     [
+      3,
+      -18
+     ],
+     [
+      4.5,
+      -6
+     ],
+     [
+      6,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "focus",
+   "duration": 3,
+   "interp": "ease",
+   "keys": {
+    "draw1": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2,
+      0.15
+     ],
+     [
+      1.8,
+      0.15
+     ],
+     [
+      3,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "stow",
+   "duration": 2,
+   "loop": false,
+   "interp": "ease",
+   "keys": {
+    "draw1": [
+     [
+      0,
+      0.15
+     ],
+     [
+      1,
+      0
+     ]
+    ],
+    "tilt": [
+     [
+      0,
+      0
+     ],
+     [
+      1.2,
+      20
+     ],
+     [
+      2,
+      20
+     ]
+    ],
+    "pan": [
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      90
+     ]
+    ]
+   }
+  },
+  {
+   "op": "mech_audit",
+   "root": [
+    "leg*",
+    "hub",
+    "column"
+   ]
+  }
+ ]
+}

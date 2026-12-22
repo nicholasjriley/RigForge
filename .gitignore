@@ -1,0 +1,27 @@
+node_modules/
+out/
+data/
+dist/
+logs/
+feedback/
+selftest/
+RigForge-feedback-*.zip
+
+# Work and game content, not part of the tool (examples/ and bases/ are the shipped models)
+models/
+gearfall/
+refs/
+briefs/
+tmp-issues/
+tmp-prof/
+.claude/
+
+# Working notes, kept out of the public repo and the package
+docs/CREATURE_KITS_PLAN.md
+docs/FEEDBACK_TRIAGE.md
+docs/IDEAL_TOOL.md
+docs/ISSUES.md
+docs/issues.json
+
+/horse.glb
+/horse_cart.glb

@@ -1,0 +1,706 @@
+{
+ "type": "deer",
+ "aliases": [
+  "stag",
+  "red_deer",
+  "buck",
+  "whitetail"
+ ],
+ "description": "a stag (1.3 m at the shoulder, antler tips at 2.2 m): slim tan body, cream belly, throat and rump, long slim legs with dark hooves, side ears, branching antlers; clips idle, walk and trot",
+ "next": "make it act: gestures (footprints, ear_flick, tail_swish, look_around, listen, nod), e.g. {op:'gesture', kind:'footprints', into:'walk'} or {op:'gesture', kind:'ear_flick', into:'idle'}; antlers are shapes beam*/tine* in group 'antlers' (remove_shape them for a doe). render to see it.",
+ "height": 2.2,
+ "saved": "2026-11-26T17:42:31.459Z",
+ "from": "tools/bases/wild.mjs",
+ "ops": [
+  {
+   "op": "new_skeleton",
+   "template": "quadruped",
+   "params": {
+    "height": 1.25,
+    "length": 1.05,
+    "neckLength": 1.25,
+    "tailBones": 2,
+    "tailLength": 0.28,
+    "legWidth": 0.85
+   }
+  },
+  {
+   "op": "move_joint",
+   "bone": "head",
+   "end": "tail",
+   "by": [
+    0,
+    0.04,
+    -0.1
+   ]
+  },
+  {
+   "op": "move_joint",
+   "bone": "jaw",
+   "end": "both",
+   "by": [
+    0,
+    0.05,
+    -0.1
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "ear.L",
+   "parent": "head",
+   "head": {
+    "at": "head@0.12",
+    "offset": [
+     0.07,
+     0.05,
+     -0.02
+    ]
+   },
+   "tail": {
+    "at": "head@0.12",
+    "offset": [
+     0.2,
+     0.12,
+     -0.06
+    ]
+   },
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "chest",
+   "kind": "ellipsoid",
+   "bone": "chest",
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.1,
+   "center": {
+    "at": "chest.mid",
+    "offset": [
+     0,
+     -0.04,
+     0
+    ]
+   },
+   "radii": [
+    0.17,
+    0.25,
+    0.3
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "belly",
+   "kind": "ellipsoid",
+   "bone": "spine",
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.1,
+   "center": {
+    "at": "spine.mid",
+    "offset": [
+     0,
+     -0.06,
+     0
+    ]
+   },
+   "radii": [
+    0.16,
+    0.21,
+    0.3
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "rump",
+   "kind": "ellipsoid",
+   "bone": "hips",
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.1,
+   "center": {
+    "at": "hips.mid",
+    "offset": [
+     0,
+     -0.03,
+     0
+    ]
+   },
+   "radii": [
+    0.17,
+    0.22,
+    0.24
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "neck",
+   "kind": "capsule",
+   "bone": "neck",
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.05,
+   "from": "neck@0.05",
+   "to": "neck@0.95",
+   "radius": [
+    0.11,
+    0.075
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "head",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.05,
+   "center": "head@0.25",
+   "radii": [
+    0.085,
+    0.09,
+    0.12
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "upperArm.L",
+   "kind": "capsule",
+   "bone": "upperArm.L",
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.025,
+   "from": "upperArm.L.head",
+   "to": "upperArm.L.tail",
+   "radius": [
+    0.075,
+    0.05
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "lowerArm.L",
+   "kind": "capsule",
+   "bone": "lowerArm.L",
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.025,
+   "from": "lowerArm.L.head",
+   "to": "lowerArm.L.tail",
+   "radius": [
+    0.035,
+    0.03
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "hand.L",
+   "kind": "capsule",
+   "bone": "hand.L",
+   "color": "#2a2420",
+   "material": "fur",
+   "blend": 0.025,
+   "from": "hand.L.head",
+   "to": {
+    "at": "hand.L.tail",
+    "offset": [
+     0,
+     0.0113,
+     0
+    ]
+   },
+   "radius": [
+    0.03,
+    0.03
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "upperLeg.L",
+   "kind": "capsule",
+   "bone": "upperLeg.L",
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.025,
+   "from": "upperLeg.L.head",
+   "to": "upperLeg.L.tail",
+   "radius": [
+    0.11,
+    0.06
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "lowerLeg.L",
+   "kind": "capsule",
+   "bone": "lowerLeg.L",
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.025,
+   "from": "lowerLeg.L.head",
+   "to": "lowerLeg.L.tail",
+   "radius": [
+    0.042,
+    0.032
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "foot.L",
+   "kind": "capsule",
+   "bone": "foot.L",
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.025,
+   "from": "foot.L.head",
+   "to": {
+    "at": "foot.L.tail",
+    "offset": [
+     0,
+     0.005,
+     0
+    ]
+   },
+   "radius": [
+    0.03,
+    0.03
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "toes.L",
+   "kind": "capsule",
+   "bone": "toes.L",
+   "color": "#2a2420",
+   "material": "fur",
+   "blend": 0.025,
+   "from": {
+    "at": "toes.L.head",
+    "offset": [
+     0,
+     0.007,
+     0
+    ]
+   },
+   "to": {
+    "at": "toes.L.tail",
+    "offset": [
+     0,
+     0.0133,
+     0
+    ]
+   },
+   "radius": [
+    0.032,
+    0.032
+   ],
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "tail_1",
+   "kind": "capsule",
+   "bone": "tail_1",
+   "color": "#eee3cc",
+   "material": "fur",
+   "blend": 0.034999999999999996,
+   "from": "tail_1.head",
+   "to": "tail_1.tail",
+   "radius": [
+    0.05,
+    0.05
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "tail_2",
+   "kind": "capsule",
+   "bone": "tail_2",
+   "color": "#eee3cc",
+   "material": "fur",
+   "blend": 0.034999999999999996,
+   "from": "tail_2.head",
+   "to": "tail_2.tail",
+   "radius": [
+    0.05,
+    0.03
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "eye.L",
+   "kind": "sphere",
+   "bone": "head",
+   "center": {
+    "at": "head@0.3",
+    "offset": [
+     0.07,
+     0.035,
+     0
+    ]
+   },
+   "radius": 0.018,
+   "color": "#141210",
+   "material": "gloss",
+   "group": "eyes",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "snout",
+   "kind": "capsule",
+   "bone": "head",
+   "from": "head@0.45",
+   "to": {
+    "at": "head.tail",
+    "offset": [
+     0,
+     -0.01,
+     0.02
+    ]
+   },
+   "radius": [
+    0.07,
+    0.05
+   ],
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.04
+  },
+  {
+   "op": "add_shape",
+   "id": "nose",
+   "kind": "sphere",
+   "bone": "head",
+   "center": {
+    "at": "head.tail",
+    "offset": [
+     0,
+     0,
+     0.06
+    ]
+   },
+   "radius": 0.03,
+   "color": "#1c1715",
+   "material": "gloss",
+   "blend": 0.01
+  },
+  {
+   "op": "add_shape",
+   "id": "chin",
+   "kind": "ellipsoid",
+   "bone": "head",
+   "mode": "paint",
+   "color": "#eee3cc",
+   "center": {
+    "at": "head@0.7",
+    "offset": [
+     0,
+     -0.06,
+     0
+    ]
+   },
+   "radii": [
+    0.07,
+    0.04,
+    0.09
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "throat",
+   "kind": "ellipsoid",
+   "bone": "neck",
+   "mode": "paint",
+   "color": "#eee3cc",
+   "center": {
+    "at": "neck@0.8",
+    "offset": [
+     0,
+     -0.05,
+     0.06
+    ]
+   },
+   "radii": [
+    0.08,
+    0.08,
+    0.05
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "bellyfur",
+   "kind": "ellipsoid",
+   "bone": "spine",
+   "mode": "paint",
+   "color": "#eee3cc",
+   "center": {
+    "at": "spine.mid",
+    "offset": [
+     0,
+     -0.24,
+     0
+    ]
+   },
+   "radii": [
+    0.2,
+    0.1,
+    0.4
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "rumpwhite",
+   "kind": "ellipsoid",
+   "bone": "hips",
+   "mode": "paint",
+   "color": "#eee3cc",
+   "center": {
+    "at": "hips.head",
+    "offset": [
+     0,
+     -0.02,
+     -0.12
+    ]
+   },
+   "radii": [
+    0.12,
+    0.14,
+    0.08
+   ]
+  },
+  {
+   "op": "add_shape",
+   "id": "ear.L",
+   "kind": "ellipsoid",
+   "bone": "ear.L",
+   "center": "ear.L.mid",
+   "radii": [
+    0.09,
+    0.045,
+    0.026
+   ],
+   "rotation": [
+    0,
+    15,
+    30
+   ],
+   "color": "#8a5f3a",
+   "material": "fur",
+   "blend": 0.015,
+   "mirror": true
+  },
+  {
+   "op": "settings",
+   "groupDetail": {
+    "antlers": 0.008
+   }
+  },
+  {
+   "op": "add_shape",
+   "id": "beam0.L",
+   "kind": "capsule",
+   "bone": "head",
+   "from": {
+    "at": "head@0.15",
+    "offset": [
+     0.05,
+     0.08,
+     0
+    ]
+   },
+   "to": {
+    "at": "head@0.15",
+    "offset": [
+     0.17,
+     0.22,
+     -0.07
+    ]
+   },
+   "radius": [
+    0.024,
+    0.02
+   ],
+   "color": "#d9c7a0",
+   "material": "bone",
+   "blend": 0.01,
+   "group": "antlers",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "beam1.L",
+   "kind": "capsule",
+   "bone": "head",
+   "from": {
+    "at": "head@0.15",
+    "offset": [
+     0.17,
+     0.22,
+     -0.07
+    ]
+   },
+   "to": {
+    "at": "head@0.15",
+    "offset": [
+     0.27,
+     0.38,
+     -0.06
+    ]
+   },
+   "radius": [
+    0.02,
+    0.016
+   ],
+   "color": "#d9c7a0",
+   "material": "bone",
+   "blend": 0.01,
+   "group": "antlers",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "beam2.L",
+   "kind": "capsule",
+   "bone": "head",
+   "from": {
+    "at": "head@0.15",
+    "offset": [
+     0.27,
+     0.38,
+     -0.06
+    ]
+   },
+   "to": {
+    "at": "head@0.15",
+    "offset": [
+     0.3,
+     0.54,
+     0.03
+    ]
+   },
+   "radius": [
+    0.016,
+    0.012
+   ],
+   "color": "#d9c7a0",
+   "material": "bone",
+   "blend": 0.01,
+   "group": "antlers",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "tine0.L",
+   "kind": "capsule",
+   "bone": "head",
+   "from": {
+    "at": "head@0.15",
+    "offset": [
+     0.068,
+     0.101,
+     -0.0105
+    ]
+   },
+   "to": {
+    "at": "head@0.15",
+    "offset": [
+     0.118,
+     0.251,
+     0.1095
+    ]
+   },
+   "radius": [
+    0.016,
+    0.008
+   ],
+   "color": "#d9c7a0",
+   "material": "bone",
+   "blend": 0.01,
+   "group": "antlers",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "tine1.L",
+   "kind": "capsule",
+   "bone": "head",
+   "from": {
+    "at": "head@0.15",
+    "offset": [
+     0.21,
+     0.284,
+     -0.066
+    ]
+   },
+   "to": {
+    "at": "head@0.15",
+    "offset": [
+     0.21,
+     0.454,
+     0.054
+    ]
+   },
+   "radius": [
+    0.016,
+    0.008
+   ],
+   "color": "#d9c7a0",
+   "material": "bone",
+   "blend": 0.01,
+   "group": "antlers",
+   "mirror": true
+  },
+  {
+   "op": "add_shape",
+   "id": "tine2.L",
+   "kind": "capsule",
+   "bone": "head",
+   "from": {
+    "at": "head@0.15",
+    "offset": [
+     0.276,
+     0.412,
+     -0.042
+    ]
+   },
+   "to": {
+    "at": "head@0.15",
+    "offset": [
+     0.216,
+     0.552,
+     -0.002
+    ]
+   },
+   "radius": [
+    0.016,
+    0.008
+   ],
+   "color": "#d9c7a0",
+   "material": "bone",
+   "blend": 0.01,
+   "group": "antlers",
+   "mirror": true
+  },
+  {
+   "op": "procedural_clip",
+   "kind": "idle"
+  },
+  {
+   "op": "procedural_clip",
+   "kind": "trot",
+   "name": "walk",
+   "speed": 0.8
+  },
+  {
+   "op": "procedural_clip",
+   "kind": "trot"
+  }
+ ]
+}

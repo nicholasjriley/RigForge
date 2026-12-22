@@ -1,0 +1,297 @@
+{
+ "type": "campfire",
+ "aliases": [
+  "bonfire",
+  "fire",
+  "camp_fire",
+  "firepit"
+ ],
+ "description": "a campfire: a ring of stones, five logs in a tepee and glowing embers, burning with flame, smoke and embers (clip burn)",
+ "next": "change it: a pot over it (add_solid on 'fire'), more smoke (gesture smoke into:'burn'), a different size (edit_solid). render clip 'burn' to see it.",
+ "saved": "2026-11-26T03:44:35.217Z",
+ "from": "rig-forge-probe/gx/make_prop_bases.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.1,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "fire",
+   "parent": "root",
+   "head": [
+    0,
+    0.05,
+    0
+   ],
+   "tail": [
+    0,
+    0.3,
+    0
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "stone_1",
+   "kind": "sphere",
+   "center": [
+    0.36,
+    0.045,
+    0
+   ],
+   "radius": 0.07,
+   "bone": "root",
+   "color": "#6e6a63",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "stone_2",
+   "kind": "sphere",
+   "center": [
+    0.27577599952283205,
+    0.045,
+    0.23140353948715411
+   ],
+   "radius": 0.082,
+   "bone": "root",
+   "color": "#5f5b55",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "stone_3",
+   "kind": "sphere",
+   "center": [
+    0.06251334396009495,
+    0.045,
+    0.3545307910843949
+   ],
+   "radius": 0.094,
+   "bone": "root",
+   "color": "#6e6a63",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "stone_4",
+   "kind": "sphere",
+   "center": [
+    -0.1799999999999999,
+    0.045,
+    0.3117691453623979
+   ],
+   "radius": 0.07,
+   "bone": "root",
+   "color": "#5f5b55",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "stone_5",
+   "kind": "sphere",
+   "center": [
+    -0.338289343482927,
+    0.045,
+    0.12312725159724079
+   ],
+   "radius": 0.082,
+   "bone": "root",
+   "color": "#6e6a63",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "stone_6",
+   "kind": "sphere",
+   "center": [
+    -0.338289343482927,
+    0.045,
+    -0.12312725159724071
+   ],
+   "radius": 0.094,
+   "bone": "root",
+   "color": "#5f5b55",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "stone_7",
+   "kind": "sphere",
+   "center": [
+    -0.18000000000000016,
+    0.045,
+    -0.31176914536239786
+   ],
+   "radius": 0.07,
+   "bone": "root",
+   "color": "#6e6a63",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "stone_8",
+   "kind": "sphere",
+   "center": [
+    0.06251334396009478,
+    0.045,
+    -0.3545307910843949
+   ],
+   "radius": 0.082,
+   "bone": "root",
+   "color": "#5f5b55",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "stone_9",
+   "kind": "sphere",
+   "center": [
+    0.275775999522832,
+    0.045,
+    -0.23140353948715425
+   ],
+   "radius": 0.094,
+   "bone": "root",
+   "color": "#6e6a63",
+   "material": "stone"
+  },
+  {
+   "op": "add_solid",
+   "name": "log_1",
+   "kind": "cylinder",
+   "from": [
+    0.22928075739014542,
+    0.03,
+    0.07092484959872149
+   ],
+   "to": [
+    0.03821345956502424,
+    0.3,
+    0.011820808266453582
+   ],
+   "radius": 0.035,
+   "bone": "root",
+   "color": "#6d4522",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "log_2",
+   "kind": "cylinder",
+   "from": [
+    0.003398110138596472,
+    0.03,
+    0.2399759422264781
+   ],
+   "to": [
+    0.0005663516897660788,
+    0.3,
+    0.03999599037107969
+   ],
+   "radius": 0.035,
+   "bone": "root",
+   "color": "#5e3b1a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "log_3",
+   "kind": "cylinder",
+   "from": [
+    -0.2271806098269772,
+    0.03,
+    0.07738843917952316
+   ],
+   "to": [
+    -0.03786343497116287,
+    0.3,
+    0.012898073196587194
+   ],
+   "radius": 0.035,
+   "bone": "root",
+   "color": "#6d4522",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "log_4",
+   "kind": "cylinder",
+   "from": [
+    -0.1438034485965968,
+    0.03,
+    -0.19214725647722877
+   ],
+   "to": [
+    -0.023967241432766136,
+    0.3,
+    -0.032024542746204795
+   ],
+   "radius": 0.035,
+   "bone": "root",
+   "color": "#5e3b1a",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "log_5",
+   "kind": "cylinder",
+   "from": [
+    0.13830519089483198,
+    0.03,
+    -0.19614197452749393
+   ],
+   "to": [
+    0.023050865149138663,
+    0.3,
+    -0.03269032908791566
+   ],
+   "radius": 0.035,
+   "bone": "root",
+   "color": "#6d4522",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "embers",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    0,
+    0.025,
+    0
+   ],
+   "radius": 0.2,
+   "bone": "root",
+   "color": "#3a1d0e",
+   "material": "stone",
+   "emissive": "#c0401a",
+   "glow": 0.6
+  },
+  {
+   "op": "gesture",
+   "kind": "campfire",
+   "name": "burn",
+   "at": [
+    0,
+    0.04,
+    0
+   ],
+   "size": 0.2
+  }
+ ]
+}

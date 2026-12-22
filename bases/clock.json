@@ -1,0 +1,1038 @@
+{
+ "type": "clock",
+ "aliases": [
+  "mantel_clock",
+  "mantle_clock",
+  "timepiece"
+ ],
+ "description": "an arched wooden mantel clock (0.4 m): cream face with hour ticks and a brass bezel, hands on bones hour_hand and minute_hand (hinge z, set at 10:10; negative = clockwise), a pendulum on bone pendulum (hinge z) behind a brass-framed glass door on bone door (hinge y, 0 to -110); clips tick (the pendulum swings, loops) and time_flies (the hands race round, 12 s loop)",
+ "next": "make it act: gestures hatch {bone:'door'} (the door opens), spin {bone:'minute_hand', axis:'z', period:2, reverse:true}, gauge_flicker {needle:'minute_hand'} (the hand jitters), dust_motes. render clip 'tick' or 'time_flies'.",
+ "height": 0.4,
+ "saved": "2026-11-26T17:33:25.858Z",
+ "from": "tools/bases/props.mjs",
+ "ops": [
+  {
+   "op": "add_bone",
+   "name": "root",
+   "head": [
+    0,
+    0,
+    0
+   ],
+   "tail": [
+    0,
+    0.04,
+    0
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "case",
+   "head": [
+    0,
+    0.04,
+    0
+   ],
+   "tail": [
+    0,
+    0.27,
+    0
+   ],
+   "parent": "root"
+  },
+  {
+   "op": "add_bone",
+   "name": "hour_hand",
+   "head": [
+    0,
+    0.27,
+    0.0775
+   ],
+   "tail": [
+    -0.0476,
+    0.2975,
+    0.0775
+   ],
+   "parent": "case"
+  },
+  {
+   "op": "add_bone",
+   "name": "minute_hand",
+   "head": [
+    0,
+    0.27,
+    0.0805
+   ],
+   "tail": [
+    0.0693,
+    0.31,
+    0.0805
+   ],
+   "parent": "case"
+  },
+  {
+   "op": "set_joint",
+   "bone": "hour_hand",
+   "type": "hinge",
+   "axis": "z",
+   "min": -100000,
+   "max": 100000
+  },
+  {
+   "op": "set_joint",
+   "bone": "minute_hand",
+   "type": "hinge",
+   "axis": "z",
+   "min": -100000,
+   "max": 100000
+  },
+  {
+   "op": "add_bone",
+   "name": "pendulum",
+   "head": [
+    0,
+    0.155,
+    0.05
+   ],
+   "tail": [
+    0,
+    0.095,
+    0.05
+   ],
+   "parent": "case"
+  },
+  {
+   "op": "set_joint",
+   "bone": "pendulum",
+   "type": "hinge",
+   "axis": "z",
+   "min": -15,
+   "max": 15
+  },
+  {
+   "op": "add_bone",
+   "name": "door",
+   "head": [
+    -0.08,
+    0.11,
+    0.073
+   ],
+   "tail": [
+    0.08,
+    0.11,
+    0.073
+   ],
+   "parent": "case"
+  },
+  {
+   "op": "set_joint",
+   "bone": "door",
+   "type": "hinge",
+   "axis": "y",
+   "min": -110,
+   "max": 0
+  },
+  {
+   "op": "add_solid",
+   "name": "plinth",
+   "kind": "box",
+   "center": [
+    0,
+    0.02,
+    0
+   ],
+   "size": [
+    0.32,
+    0.04,
+    0.17
+   ],
+   "bone": "case",
+   "color": "#5e3b1a",
+   "material": "wood",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "case_body",
+   "kind": "extrude",
+   "center": [
+    0,
+    0.04,
+    0
+   ],
+   "profile": [
+    [
+     -0.13,
+     0
+    ],
+    [
+     0.13,
+     0
+    ],
+    [
+     0.13,
+     0.23
+    ],
+    [
+     0.1256,
+     0.2636
+    ],
+    [
+     0.1126,
+     0.295
+    ],
+    [
+     0.0919,
+     0.3219
+    ],
+    [
+     0.065,
+     0.3426
+    ],
+    [
+     0.0336,
+     0.3556
+    ],
+    [
+     0,
+     0.36
+    ],
+    [
+     -0.0336,
+     0.3556
+    ],
+    [
+     -0.065,
+     0.3426
+    ],
+    [
+     -0.0919,
+     0.3219
+    ],
+    [
+     -0.1126,
+     0.295
+    ],
+    [
+     -0.1256,
+     0.2636
+    ],
+    [
+     -0.13,
+     0.23
+    ]
+   ],
+   "depth": 0.14,
+   "bone": "case",
+   "color": "#8a5a2b",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "recess",
+   "kind": "box",
+   "center": [
+    0,
+    0.11,
+    0.06
+   ],
+   "size": [
+    0.15,
+    0.09,
+    0.04
+   ],
+   "bone": "case"
+  },
+  {
+   "op": "boolean",
+   "target": "case_body",
+   "tool": "recess",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "recess_back",
+   "kind": "box",
+   "center": [
+    0,
+    0.11,
+    0.042
+   ],
+   "size": [
+    0.15,
+    0.09,
+    0.004
+   ],
+   "bone": "case",
+   "color": "#2a1d12",
+   "material": "wood"
+  },
+  {
+   "op": "add_solid",
+   "name": "face",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.27,
+    0.069
+   ],
+   "to": [
+    0,
+    0.27,
+    0.075
+   ],
+   "radius": 0.1,
+   "bone": "case",
+   "color": "#f6f0e2",
+   "material": "ceramic",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "bezel",
+   "kind": "revolve",
+   "from": [
+    0,
+    0.27,
+    0.075
+   ],
+   "to": [
+    0,
+    0.27,
+    0.175
+   ],
+   "profile": [
+    [
+     0.108,
+     0
+    ],
+    [
+     0.1065,
+     0.0047
+    ],
+    [
+     0.1025,
+     0.0076
+    ],
+    [
+     0.0975,
+     0.0076
+    ],
+    [
+     0.0935,
+     0.0047
+    ],
+    [
+     0.092,
+     0
+    ],
+    [
+     0.0935,
+     -0.0047
+    ],
+    [
+     0.0975,
+     -0.0076
+    ],
+    [
+     0.1025,
+     -0.0076
+    ],
+    [
+     0.1065,
+     -0.0047
+    ]
+   ],
+   "bone": "case",
+   "color": "#c08a3e",
+   "material": "gold",
+   "segments": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "hour_tick",
+   "kind": "box",
+   "center": [
+    0,
+    0.352,
+    0.0762
+   ],
+   "size": [
+    0.007,
+    0.018,
+    0.003
+   ],
+   "bone": "case",
+   "color": "#2b2b2b",
+   "material": "paint",
+   "pattern": {
+    "count": 12,
+    "axis": "z",
+    "center": [
+     0,
+     0.27,
+     0.0762
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "hand_cap",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.27,
+    0.075
+   ],
+   "to": [
+    0,
+    0.27,
+    0.0845
+   ],
+   "radius": 0.007,
+   "bone": "case",
+   "color": "#c08a3e",
+   "material": "gold",
+   "segments": 10
+  },
+  {
+   "op": "add_solid",
+   "name": "hour_blade",
+   "kind": "box",
+   "center": [
+    -0.0234,
+    0.2835,
+    0.0785
+   ],
+   "size": [
+    0.012,
+    0.058,
+    0.003
+   ],
+   "bone": "hour_hand",
+   "color": "#1e1e22",
+   "material": "metal",
+   "rotation": [
+    0,
+    0,
+    60
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "minute_blade",
+   "kind": "box",
+   "center": [
+    0.0338,
+    0.2895,
+    0.0815
+   ],
+   "size": [
+    0.008,
+    0.086,
+    0.003
+   ],
+   "bone": "minute_hand",
+   "color": "#1e1e22",
+   "material": "metal",
+   "rotation": [
+    0,
+    0,
+    -60
+   ]
+  },
+  {
+   "op": "add_solid",
+   "name": "pendulum_rod",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.155,
+    0.05
+   ],
+   "to": [
+    0,
+    0.095,
+    0.05
+   ],
+   "radius": 0.003,
+   "bone": "pendulum",
+   "color": "#c08a3e",
+   "material": "gold",
+   "segments": 6
+  },
+  {
+   "op": "add_solid",
+   "name": "pendulum_bob",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.095,
+    0.045
+   ],
+   "to": [
+    0,
+    0.095,
+    0.055
+   ],
+   "radius": 0.018,
+   "bone": "pendulum",
+   "color": "#e2b43c",
+   "material": "gold",
+   "segments": 16
+  },
+  {
+   "op": "add_solid",
+   "name": "door_frame",
+   "kind": "box",
+   "center": [
+    0,
+    0.11,
+    0.0735
+   ],
+   "size": [
+    0.16,
+    0.1,
+    0.007
+   ],
+   "bone": "door",
+   "color": "#c08a3e",
+   "material": "gold"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_hole",
+   "kind": "box",
+   "center": [
+    0,
+    0.11,
+    0.0735
+   ],
+   "size": [
+    0.136,
+    0.076,
+    0.02
+   ],
+   "bone": "door"
+  },
+  {
+   "op": "boolean",
+   "target": "door_frame",
+   "tool": "door_hole",
+   "mode": "subtract"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_glass",
+   "kind": "box",
+   "center": [
+    0,
+    0.11,
+    0.0735
+   ],
+   "size": [
+    0.138,
+    0.078,
+    0.003
+   ],
+   "bone": "door",
+   "color": "#cfe8f0",
+   "material": "gloss",
+   "opacity": 0.25
+  },
+  {
+   "op": "add_solid",
+   "name": "finial",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.405,
+    0
+   ],
+   "radius": 0.016,
+   "bone": "case",
+   "color": "#c08a3e",
+   "material": "gold",
+   "segments": 10
+  },
+  {
+   "op": "add_clip",
+   "name": "tick",
+   "duration": 2,
+   "interp": "ease",
+   "keys": {
+    "pendulum": [
+     [
+      0,
+      9
+     ],
+     [
+      1,
+      -9
+     ],
+     [
+      2,
+      9
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "time_flies",
+   "duration": 12,
+   "keys": {
+    "minute_hand": [
+     [
+      0,
+      0
+     ],
+     [
+      0.25,
+      -90
+     ],
+     [
+      0.5,
+      -180
+     ],
+     [
+      0.75,
+      -270
+     ],
+     [
+      1,
+      -360
+     ],
+     [
+      1.25,
+      -450
+     ],
+     [
+      1.5,
+      -540
+     ],
+     [
+      1.75,
+      -630
+     ],
+     [
+      2,
+      -720
+     ],
+     [
+      2.25,
+      -810
+     ],
+     [
+      2.5,
+      -900
+     ],
+     [
+      2.75,
+      -990
+     ],
+     [
+      3,
+      -1080
+     ],
+     [
+      3.25,
+      -1170
+     ],
+     [
+      3.5,
+      -1260
+     ],
+     [
+      3.75,
+      -1350
+     ],
+     [
+      4,
+      -1440
+     ],
+     [
+      4.25,
+      -1530
+     ],
+     [
+      4.5,
+      -1620
+     ],
+     [
+      4.75,
+      -1710
+     ],
+     [
+      5,
+      -1800
+     ],
+     [
+      5.25,
+      -1890
+     ],
+     [
+      5.5,
+      -1980
+     ],
+     [
+      5.75,
+      -2070
+     ],
+     [
+      6,
+      -2160
+     ],
+     [
+      6.25,
+      -2250
+     ],
+     [
+      6.5,
+      -2340
+     ],
+     [
+      6.75,
+      -2430
+     ],
+     [
+      7,
+      -2520
+     ],
+     [
+      7.25,
+      -2610
+     ],
+     [
+      7.5,
+      -2700
+     ],
+     [
+      7.75,
+      -2790
+     ],
+     [
+      8,
+      -2880
+     ],
+     [
+      8.25,
+      -2970
+     ],
+     [
+      8.5,
+      -3060
+     ],
+     [
+      8.75,
+      -3150
+     ],
+     [
+      9,
+      -3240
+     ],
+     [
+      9.25,
+      -3330
+     ],
+     [
+      9.5,
+      -3420
+     ],
+     [
+      9.75,
+      -3510
+     ],
+     [
+      10,
+      -3600
+     ],
+     [
+      10.25,
+      -3690
+     ],
+     [
+      10.5,
+      -3780
+     ],
+     [
+      10.75,
+      -3870
+     ],
+     [
+      11,
+      -3960
+     ],
+     [
+      11.25,
+      -4050
+     ],
+     [
+      11.5,
+      -4140
+     ],
+     [
+      11.75,
+      -4230
+     ],
+     [
+      12,
+      -4320
+     ]
+    ],
+    "hour_hand": [
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      -30
+     ],
+     [
+      2,
+      -60
+     ],
+     [
+      3,
+      -90
+     ],
+     [
+      4,
+      -120
+     ],
+     [
+      5,
+      -150
+     ],
+     [
+      6,
+      -180
+     ],
+     [
+      7,
+      -210
+     ],
+     [
+      8,
+      -240
+     ],
+     [
+      9,
+      -270
+     ],
+     [
+      10,
+      -300
+     ],
+     [
+      11,
+      -330
+     ],
+     [
+      12,
+      -360
+     ]
+    ],
+    "pendulum": [
+     [
+      0,
+      9
+     ],
+     [
+      0.25,
+      -9
+     ],
+     [
+      0.5,
+      9
+     ],
+     [
+      0.75,
+      -9
+     ],
+     [
+      1,
+      9
+     ],
+     [
+      1.25,
+      -9
+     ],
+     [
+      1.5,
+      9
+     ],
+     [
+      1.75,
+      -9
+     ],
+     [
+      2,
+      9
+     ],
+     [
+      2.25,
+      -9
+     ],
+     [
+      2.5,
+      9
+     ],
+     [
+      2.75,
+      -9
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      3.25,
+      -9
+     ],
+     [
+      3.5,
+      9
+     ],
+     [
+      3.75,
+      -9
+     ],
+     [
+      4,
+      9
+     ],
+     [
+      4.25,
+      -9
+     ],
+     [
+      4.5,
+      9
+     ],
+     [
+      4.75,
+      -9
+     ],
+     [
+      5,
+      9
+     ],
+     [
+      5.25,
+      -9
+     ],
+     [
+      5.5,
+      9
+     ],
+     [
+      5.75,
+      -9
+     ],
+     [
+      6,
+      9
+     ],
+     [
+      6.25,
+      -9
+     ],
+     [
+      6.5,
+      9
+     ],
+     [
+      6.75,
+      -9
+     ],
+     [
+      7,
+      9
+     ],
+     [
+      7.25,
+      -9
+     ],
+     [
+      7.5,
+      9
+     ],
+     [
+      7.75,
+      -9
+     ],
+     [
+      8,
+      9
+     ],
+     [
+      8.25,
+      -9
+     ],
+     [
+      8.5,
+      9
+     ],
+     [
+      8.75,
+      -9
+     ],
+     [
+      9,
+      9
+     ],
+     [
+      9.25,
+      -9
+     ],
+     [
+      9.5,
+      9
+     ],
+     [
+      9.75,
+      -9
+     ],
+     [
+      10,
+      9
+     ],
+     [
+      10.25,
+      -9
+     ],
+     [
+      10.5,
+      9
+     ],
+     [
+      10.75,
+      -9
+     ],
+     [
+      11,
+      9
+     ],
+     [
+      11.25,
+      -9
+     ],
+     [
+      11.5,
+      9
+     ],
+     [
+      11.75,
+      -9
+     ],
+     [
+      12,
+      9
+     ]
+    ]
+   }
+  }
+ ]
+}
