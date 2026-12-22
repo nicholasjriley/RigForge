@@ -13,14 +13,17 @@ const home = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-portable-'));
 const env = { ...process.env, RF_HOME: home, RF_PORT: process.env.RF_PORT || '8494' };
 for (const k of ['RF_MODELS', 'RF_DEV', 'RF_PROFILE', 'RF_PORTABLE']) delete env[k];
 let fails = 0;
-const ok = (c, what) => { console.log(`${c ? ' ok ' : 'FAIL'}  ${what}`); if (!c) fails++; };
+// on GitHub a failure is also an annotation: anyone can read those, the log needs a sign-in
+const annotate = (what) => { if (process.env.GITHUB_ACTIONS) console.log(`::error title=portable-test::${String(what).replace(/%/g, '%25').replace(/\r/g, '').replace(/\n/g, '%0A')}`); };
+const ok = (c, what) => { console.log(`${c ? ' ok ' : 'FAIL'}  ${what}`); if (!c) { fails++; annotate(what); } };
+process.on('uncaughtException', (e) => { console.error(e); annotate(e.stack || e); process.exit(1); });
 const launcher = path.join(dir, win ? 'rig-forge.cmd' : 'rig-forge');
 const run = (...a) => execFileSync(launcher, a, { env, encoding: 'utf8', timeout: 240000, shell: win });
 
 ok(fs.existsSync(launcher), `launcher ${path.basename(launcher)}`);
 if (!win) ok((fs.statSync(launcher).mode & 0o111) && (fs.statSync(path.join(dir, 'node', 'node')).mode & 0o111), 'launcher and node are executable after unzip');
 let doc = '';
-try { doc = run('doctor', ...(noRender ? [] : ['--render'])); ok(true, 'doctor'); } catch (e) { doc = `${e.stdout || ''}${e.stderr || ''}`; ok(false, 'doctor'); }
+try { doc = run('doctor', ...(noRender ? [] : ['--render'])); ok(true, 'doctor'); } catch (e) { doc = `${e.stdout || ''}${e.stderr || ''}`; ok(false, `doctor\n${doc.slice(-1500)}`); }
 console.log(doc.trimEnd().split('\n').map((l) => `        ${l}`).join('\n'));
 ok(doc.includes(path.join(dir, 'app')), 'runs the app inside the package');
 
@@ -73,6 +76,6 @@ if (zip) { const z = fs.readFileSync(zip); ok(z.includes(Buffer.from('portable-t
 // the shipped bases come with the package
 ok(fs.existsSync(path.join(dir, 'app', 'bases')) && fs.readdirSync(path.join(dir, 'app', 'bases')).filter((f) => f.endsWith('.json')).length >= 100, 'ships the 100+ bases');
 ok(!fs.existsSync(path.join(dir, 'app', 'models')) && !fs.existsSync(path.join(dir, 'app', 'out')), 'nothing written inside the package');
-fs.rmSync(home, { recursive: true, force: true });
+try { fs.rmSync(home, { recursive: true, force: true, maxRetries: 10, retryDelay: 300 }); } catch (e) { console.log(`(could not remove ${home}: ${e.code})`); }
 console.log(fails ? `\n${fails} FAILED` : '\nall passed');
 process.exit(fails ? 1 : 0);

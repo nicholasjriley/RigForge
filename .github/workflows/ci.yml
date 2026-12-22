@@ -1,6 +1,13 @@
 # Proves the package works on all three systems: install the packed tarball like a user would, then drive it.
 name: ci
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: ['**'] # a tag runs release.yml instead
+  pull_request:
+  workflow_dispatch:
+concurrency: # a newer push to the same branch replaces the run in progress
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 jobs:
   pack-test:
     strategy:
@@ -10,8 +17,8 @@ jobs:
         node: [20, 22]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: ${{ matrix.node }}
       - run: npm ci
@@ -32,8 +39,8 @@ jobs:
           - { os: windows-latest, target: windows-x64 }
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
       - run: npm ci
@@ -42,7 +49,7 @@ jobs:
         shell: bash
         run: |
           mkdir try
-          if [ "$RUNNER_OS" = Windows ]; then tar -xf dist/share/*-${{ matrix.target }}.zip -C try; else unzip -q dist/share/*-${{ matrix.target }}.zip -d try; fi
+          if [ "$RUNNER_OS" = Windows ]; then /c/Windows/System32/tar.exe -xf dist/share/*-${{ matrix.target }}.zip -C try; else unzip -q dist/share/*-${{ matrix.target }}.zip -d try; fi
       - name: test with the package's own node
         shell: bash
         run: |
