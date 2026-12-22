@@ -4,11 +4,15 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
-## 0.7.0 (2026-12-21)
+## 0.7.0 (2026-12-22)
 
 - `add_person`: believable people in one op (body, face, hands, hair, clothes, skeleton, clips, blend shapes), in natural,
   stylised and lowpoly styles. `new_model {type: 'person'}` now starts from it (also human, man, woman, boy, girl, child);
   `humanoid` is still the plain starter body for goblins, robots and toys. Saved docs are unchanged. Guide: docs/PEOPLE.md.
+- 13 new bases from finished models: T. rex, triceratops, velociraptor, stegosaurus, brachiosaurus, pteranodon, eagle,
+  songbird, hummingbird, kitten, corn snake, battle tank and army truck. That makes 129. Asking for a cat, snake, tank or
+  truck still gives the plain starter, and now also names the finished one.
+- The first picture of a model that takes more than about 5 s to build no longer waits out a 60 s timeout.
 - Renders work on Windows machines without a GPU (servers, virtual machines): when the GPU path draws nothing, the picture
   is taken in software instead of being refused as blank.
 - Layered clothes stay in order: a jacket, coat or vest is moved clear of what is under it, and a hood lies over the jacket.

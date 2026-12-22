@@ -317,7 +317,13 @@ export function birdCard(doc, a = {}, word = '') {
   }
   return { card, notes };
 }
+// a built-in word gives a plain starter; where a finished base covers the same subject (its `offer` words), say so
 export function scaffold(doc, a = {}) {
+  const s = scaffoldFor(doc, a), w = String(a.type || '').toLowerCase().trim().replace(/[\s-]+/g, '_').replace(/s$/, '');
+  const b = a.species != null || a.card != null || findBase(a.type) ? null : listBases().find((x) => (x.offer || []).includes(w));
+  return b ? { ...s, next: `this is a plain starter; a finished model is ready too: new_model {doc:'${doc}', type:'${b.type}', replace:true} (${b.description.split(':')[0]}). Otherwise: ${s.next}` } : s;
+}
+function scaffoldFor(doc, a) {
   const t0 = String(a.type || '').toLowerCase().trim();
   const knownWord = (w) => !!(PEOPLE[w] || CREATURES[w] || TYPE_WORDS[w] || MODEL_TYPES.includes(w) || CRYSTAL_WORDS.test(w));
   const t = knownWord(t0) ? t0 : knownWord(t0.replace(/[\s-]+/g, '_')) ? t0.replace(/[\s-]+/g, '_') : t0.replace(/s$/, ''); // ('octopus' is a word, not the plural of 'octopu')

@@ -17,10 +17,14 @@ const ok = (c, m) => { if (!c) { fail++; console.log('FAIL', m); } };
 // Sections. `npm test` runs every one; `npm run test:mech` (--only=mech, or RF_TEST_ONLY=mech) runs the mechanical ones
 // (joints, IK, tracks, solids, posed parts, mechanical examples) for quick iteration. Each prints its time at the end.
 const ONLY = (process.argv.find((a) => a.startsWith('--only='))?.slice(7) || process.env.RF_TEST_ONLY || '').split(',').filter(Boolean);
+// --part=2/4: every 4th section starting at the 2nd, so 4 processes started together run the whole suite between them
+const PART = (process.argv.find((a) => a.startsWith('--part='))?.slice(7) || '1/1').split('/').map(Number);
+if (!(PART[1] >= 1 && PART[0] >= 1 && PART[0] <= PART[1])) throw new Error('--part: expected i/n, e.g. --part=2/4');
+let sectionCount = 0;
 const sectionTimes = []; let sectionNow = null;
 const section = (name, tags) => {
   const t = Date.now(); if (sectionNow) sectionTimes.push([sectionNow.name, t - sectionNow.t]);
-  const on = !ONLY.length || tags.some((x) => ONLY.includes(x));
+  const on = (!ONLY.length || tags.some((x) => ONLY.includes(x))) && sectionCount++ % PART[1] === PART[0] - 1;
   sectionNow = on ? { name, t } : null;
   return on;
 };
@@ -2701,6 +2705,17 @@ if (section('prop scaffold drop box', ['lite', 'scaffold'])) {
   const { scaffold } = await import('../mcp/lite.js');
   const nx = scaffold('prop_t', { type: 'prop', size: [1.4, 0.75, 0.7] }).next;
   ok(/set_ops/.test(nx) && /remove: 3/.test(nx) && /main/.test(nx), `a prop scaffold says how to drop its box: ${nx.slice(0, 200)}`);
+}
+// ---------- shipped bases: every one loads, and a starter with a finished base names it ----------
+if (section('bases', ['bases', 'lite'])) {
+  const { scaffold } = await import('../mcp/lite.js'), { findBase } = await import('../mcp/bases.js');
+  const all = fs.readdirSync('bases').filter((f) => f.endsWith('.json')).map((f) => JSON.parse(fs.readFileSync(`bases/${f}`, 'utf8')));
+  const bad = all.filter((b) => { try { return !new Forge(b.type, { ops: b.ops }).state.bones.length || !b.description || !b.next; } catch { return true; } });
+  ok(all.length >= 129 && !bad.length, `${all.length} bases load with bones, a description and a next hint${bad.length ? '; bad: ' + bad.map((b) => b.type) : ''}`);
+  const offers = all.flatMap((b) => (b.offer || []).map((w) => [w, b.type]));
+  const wrong = offers.filter(([w, t]) => findBase(w) || !scaffold('b_t', { type: w }).next.includes(`type:'${t}'`) || !findBase(t));
+  ok(offers.length >= 4 && !wrong.length, `a built-in starter names its finished base: ${offers.map((o) => o.join(' -> ')).join(', ')}${wrong.length ? '; wrong: ' + wrong.join(' ') : ''}`);
+  ok(!/finished model is ready/.test(scaffold('b_t', { type: 'horse' }).next), 'a starter without one says nothing about it');
 }
 // ---------- self-test run office_chair_task: a bump that is dropped and an overlap list that is cut short ----------
 // add_material bump is baked only with settings.textures 'bake'; with the default 'vertex' it was dropped with no word

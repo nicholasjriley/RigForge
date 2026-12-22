@@ -1,0 +1,4610 @@
+{
+ "type": "kitten",
+ "aliases": [
+  "kitty",
+  "cartoon_cat",
+  "cute_cat",
+  "calico_cat"
+ ],
+ "offer": [
+  "cat"
+ ],
+ "description": "a cute stylised calico kitten (1.1 m tall, toy proportions): big head, huge glossy eyes with lids that blink, pink ears on bones, whiskers, a springy tail; clips idle, walk; planted feet",
+ "next": "make it act: gestures tail_swish {into:'idle'}, ear_flick {into:'idle'}, look_around, footprints {into:'walk'}; recolour the fur with edit_shape {id, set:{color}} (get_doc lists the parts).",
+ "height": 1.1,
+ "saved": "2026-12-22T20:45:55.195Z",
+ "from": "tools/bases/packed.mjs",
+ "ops": [
+  {
+   "op": "add_material",
+   "name": "cat_fur",
+   "base": "fur",
+   "rough": 0.9,
+   "metal": 0
+  },
+  {
+   "op": "add_material",
+   "name": "cat_skin",
+   "base": "skin",
+   "rough": 0.6,
+   "metal": 0
+  },
+  {
+   "op": "add_material",
+   "name": "cat_eye",
+   "base": "gloss",
+   "rough": 0.06,
+   "metal": 0.1
+  },
+  {
+   "op": "add_material",
+   "name": "cat_leather",
+   "base": "leather",
+   "rough": 0.7,
+   "metal": 0
+  },
+  {
+   "op": "settings",
+   "maxTris": 5600,
+   "detail": 0.016,
+   "groupDetail": {
+    "eyes": 0.006,
+    "tail": 0.011
+   },
+   "ownership": 5
+  },
+  {
+   "op": "add_bone",
+   "name": "hips",
+   "head": [
+    0,
+    0.36,
+    -0.2
+   ],
+   "tail": [
+    0,
+    0.37,
+    0
+   ],
+   "role": "spine"
+  },
+  {
+   "op": "add_bone",
+   "name": "chest",
+   "parent": "hips",
+   "head": [
+    0,
+    0.37,
+    0
+   ],
+   "tail": [
+    0,
+    0.41,
+    0.2
+   ],
+   "role": "spine"
+  },
+  {
+   "op": "add_bone",
+   "name": "neck",
+   "parent": "chest",
+   "head": [
+    0,
+    0.41,
+    0.2
+   ],
+   "tail": [
+    0,
+    0.56,
+    0.3
+   ],
+   "role": "neck"
+  },
+  {
+   "op": "add_bone",
+   "name": "head",
+   "parent": "neck",
+   "head": [
+    0,
+    0.56,
+    0.3
+   ],
+   "tail": [
+    0,
+    0.7,
+    0.56
+   ],
+   "role": "head"
+  },
+  {
+   "op": "add_bone",
+   "name": "ear.L",
+   "parent": "head",
+   "head": [
+    0.13,
+    0.88,
+    0.33
+   ],
+   "tail": [
+    0.17,
+    0.96,
+    0.32
+   ],
+   "role": "ear"
+  },
+  {
+   "op": "add_bone",
+   "name": "ear.R",
+   "parent": "head",
+   "head": [
+    -0.13,
+    0.88,
+    0.33
+   ],
+   "tail": [
+    -0.17,
+    0.96,
+    0.32
+   ],
+   "role": "ear"
+  },
+  {
+   "op": "add_bone",
+   "name": "upperArm.L",
+   "parent": "chest",
+   "head": [
+    0.105,
+    0.41,
+    0.2
+   ],
+   "tail": [
+    0.115,
+    0.29,
+    0.155
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "lowerArm.L",
+   "parent": "upperArm.L",
+   "head": [
+    0.115,
+    0.29,
+    0.155
+   ],
+   "tail": [
+    0.115,
+    0.055,
+    0.215
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "hand.L",
+   "parent": "lowerArm.L",
+   "head": [
+    0.115,
+    0.055,
+    0.215
+   ],
+   "tail": [
+    0.115,
+    0.02,
+    0.305
+   ]
+  },
+  {
+   "op": "set_joint",
+   "bone": "upperArm.L",
+   "type": "hinge",
+   "axis": "x",
+   "min": -30,
+   "max": 60
+  },
+  {
+   "op": "set_joint",
+   "bone": "lowerArm.L",
+   "type": "hinge",
+   "axis": "x",
+   "min": -75,
+   "max": 5
+  },
+  {
+   "op": "set_joint",
+   "bone": "hand.L",
+   "type": "hinge",
+   "axis": "x",
+   "min": -45,
+   "max": 45
+  },
+  {
+   "op": "add_ik",
+   "name": "front.L",
+   "chain": [
+    "upperArm.L",
+    "lowerArm.L",
+    "hand.L"
+   ],
+   "orient": "bind"
+  },
+  {
+   "op": "add_bone",
+   "name": "upperArm.R",
+   "parent": "chest",
+   "head": [
+    -0.105,
+    0.41,
+    0.2
+   ],
+   "tail": [
+    -0.115,
+    0.29,
+    0.155
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "lowerArm.R",
+   "parent": "upperArm.R",
+   "head": [
+    -0.115,
+    0.29,
+    0.155
+   ],
+   "tail": [
+    -0.115,
+    0.055,
+    0.215
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "hand.R",
+   "parent": "lowerArm.R",
+   "head": [
+    -0.115,
+    0.055,
+    0.215
+   ],
+   "tail": [
+    -0.115,
+    0.02,
+    0.305
+   ]
+  },
+  {
+   "op": "set_joint",
+   "bone": "upperArm.R",
+   "type": "hinge",
+   "axis": "x",
+   "min": -30,
+   "max": 60
+  },
+  {
+   "op": "set_joint",
+   "bone": "lowerArm.R",
+   "type": "hinge",
+   "axis": "x",
+   "min": -75,
+   "max": 5
+  },
+  {
+   "op": "set_joint",
+   "bone": "hand.R",
+   "type": "hinge",
+   "axis": "x",
+   "min": -45,
+   "max": 45
+  },
+  {
+   "op": "add_ik",
+   "name": "front.R",
+   "chain": [
+    "upperArm.R",
+    "lowerArm.R",
+    "hand.R"
+   ],
+   "orient": "bind"
+  },
+  {
+   "op": "add_bone",
+   "name": "upperLeg.L",
+   "parent": "hips",
+   "head": [
+    0.12,
+    0.33,
+    -0.2
+   ],
+   "tail": [
+    0.13,
+    0.19,
+    -0.11
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "lowerLeg.L",
+   "parent": "upperLeg.L",
+   "head": [
+    0.13,
+    0.19,
+    -0.11
+   ],
+   "tail": [
+    0.13,
+    0.055,
+    -0.24
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "foot.L",
+   "parent": "lowerLeg.L",
+   "head": [
+    0.13,
+    0.055,
+    -0.24
+   ],
+   "tail": [
+    0.13,
+    0.02,
+    -0.13
+   ]
+  },
+  {
+   "op": "set_joint",
+   "bone": "upperLeg.L",
+   "type": "hinge",
+   "axis": "x",
+   "min": -50,
+   "max": 45
+  },
+  {
+   "op": "set_joint",
+   "bone": "lowerLeg.L",
+   "type": "hinge",
+   "axis": "x",
+   "min": -25,
+   "max": 70
+  },
+  {
+   "op": "set_joint",
+   "bone": "foot.L",
+   "type": "hinge",
+   "axis": "x",
+   "min": -60,
+   "max": 60
+  },
+  {
+   "op": "add_ik",
+   "name": "hind.L",
+   "chain": [
+    "upperLeg.L",
+    "lowerLeg.L",
+    "foot.L"
+   ],
+   "orient": "bind"
+  },
+  {
+   "op": "add_bone",
+   "name": "upperLeg.R",
+   "parent": "hips",
+   "head": [
+    -0.12,
+    0.33,
+    -0.2
+   ],
+   "tail": [
+    -0.13,
+    0.19,
+    -0.11
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "lowerLeg.R",
+   "parent": "upperLeg.R",
+   "head": [
+    -0.13,
+    0.19,
+    -0.11
+   ],
+   "tail": [
+    -0.13,
+    0.055,
+    -0.24
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "foot.R",
+   "parent": "lowerLeg.R",
+   "head": [
+    -0.13,
+    0.055,
+    -0.24
+   ],
+   "tail": [
+    -0.13,
+    0.02,
+    -0.13
+   ]
+  },
+  {
+   "op": "set_joint",
+   "bone": "upperLeg.R",
+   "type": "hinge",
+   "axis": "x",
+   "min": -50,
+   "max": 45
+  },
+  {
+   "op": "set_joint",
+   "bone": "lowerLeg.R",
+   "type": "hinge",
+   "axis": "x",
+   "min": -25,
+   "max": 70
+  },
+  {
+   "op": "set_joint",
+   "bone": "foot.R",
+   "type": "hinge",
+   "axis": "x",
+   "min": -60,
+   "max": 60
+  },
+  {
+   "op": "add_ik",
+   "name": "hind.R",
+   "chain": [
+    "upperLeg.R",
+    "lowerLeg.R",
+    "foot.R"
+   ],
+   "orient": "bind"
+  },
+  {
+   "op": "add_bone",
+   "name": "tail_1",
+   "parent": "hips",
+   "head": [
+    0,
+    0.4,
+    -0.32
+   ],
+   "tail": [
+    0,
+    0.48,
+    -0.44
+   ],
+   "role": "tail"
+  },
+  {
+   "op": "add_bone",
+   "name": "tail_2",
+   "parent": "tail_1",
+   "head": [
+    0,
+    0.48,
+    -0.44
+   ],
+   "tail": [
+    0,
+    0.6,
+    -0.52
+   ],
+   "role": "tail"
+  },
+  {
+   "op": "add_bone",
+   "name": "tail_3",
+   "parent": "tail_2",
+   "head": [
+    0,
+    0.6,
+    -0.52
+   ],
+   "tail": [
+    0,
+    0.74,
+    -0.55
+   ],
+   "role": "tail"
+  },
+  {
+   "op": "add_bone",
+   "name": "tail_4",
+   "parent": "tail_3",
+   "head": [
+    0,
+    0.74,
+    -0.55
+   ],
+   "tail": [
+    0,
+    0.86,
+    -0.496
+   ],
+   "role": "tail"
+  },
+  {
+   "op": "add_bone",
+   "name": "tail_5",
+   "parent": "tail_4",
+   "head": [
+    0,
+    0.86,
+    -0.496
+   ],
+   "tail": [
+    0,
+    0.93,
+    -0.402
+   ],
+   "role": "tail"
+  },
+  {
+   "op": "add_shape",
+   "id": "belly",
+   "kind": "ellipsoid",
+   "center": [
+    0,
+    0.37,
+    -0.05
+   ],
+   "radii": [
+    0.2,
+    0.2,
+    0.29
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "hips",
+   "blend": 0.08
+  },
+  {
+   "op": "add_shape",
+   "id": "chestfluff",
+   "kind": "ellipsoid",
+   "center": [
+    0,
+    0.42,
+    0.17
+   ],
+   "radii": [
+    0.17,
+    0.19,
+    0.15
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "chest",
+   "blend": 0.08
+  },
+  {
+   "op": "add_shape",
+   "id": "skull",
+   "kind": "ellipsoid",
+   "center": [
+    0,
+    0.74,
+    0.36
+   ],
+   "radii": [
+    0.3,
+    0.26,
+    0.26
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "head",
+   "blend": 0.08
+  },
+  {
+   "op": "add_shape",
+   "id": "cheek.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.15,
+    0.65,
+    0.45
+   ],
+   "radii": [
+    0.13,
+    0.1,
+    0.11
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "head",
+   "blend": 0.07
+  },
+  {
+   "op": "add_shape",
+   "id": "cheek.R",
+   "kind": "ellipsoid",
+   "center": [
+    -0.15,
+    0.65,
+    0.45
+   ],
+   "radii": [
+    0.13,
+    0.1,
+    0.11
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "head",
+   "blend": 0.07
+  },
+  {
+   "op": "add_shape",
+   "id": "muzzle",
+   "kind": "ellipsoid",
+   "center": [
+    0,
+    0.655,
+    0.575
+   ],
+   "radii": [
+    0.085,
+    0.055,
+    0.045
+   ],
+   "color": "#fffaf2",
+   "material": "cat_fur",
+   "bone": "head",
+   "blend": 0.04
+  },
+  {
+   "op": "add_shape",
+   "id": "bib",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    0,
+    0.36,
+    0.25
+   ],
+   "radii": [
+    0.13,
+    0.17,
+    0.14
+   ],
+   "color": "#fffaf2",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_shape",
+   "id": "tummy",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    0,
+    0.2,
+    -0.04
+   ],
+   "radii": [
+    0.14,
+    0.09,
+    0.24
+   ],
+   "color": "#fffaf2",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_shape",
+   "id": "chin",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    0,
+    0.6,
+    0.55
+   ],
+   "radii": [
+    0.1,
+    0.06,
+    0.07
+   ],
+   "color": "#fffaf2",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_shape",
+   "id": "uparm.L",
+   "kind": "capsule",
+   "from": [
+    0.105,
+    0.41,
+    0.2
+   ],
+   "to": [
+    0.115,
+    0.29,
+    0.155
+   ],
+   "radius": [
+    0.08,
+    0.075
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "upperArm.L",
+   "blend": 0.04
+  },
+  {
+   "op": "add_shape",
+   "id": "arm.L",
+   "kind": "capsule",
+   "from": [
+    0.115,
+    0.29,
+    0.155
+   ],
+   "to": [
+    0.115,
+    0.055,
+    0.215
+   ],
+   "radius": [
+    0.07,
+    0.058
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "lowerArm.L",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "fbeans.L",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    0.115,
+    -0.00075,
+    0.2555
+   ],
+   "radii": [
+    0.04,
+    0.02,
+    0.05
+   ],
+   "color": "#f6a8b4",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_shape",
+   "id": "fpaw.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.115,
+    0.0392,
+    0.2555
+   ],
+   "radii": [
+    0.06,
+    0.042,
+    0.07
+   ],
+   "color": "#fffaf2",
+   "material": "cat_fur",
+   "bone": "hand.L",
+   "blend": 0.025
+  },
+  {
+   "op": "add_shape",
+   "id": "haunch.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.15,
+    0.3,
+    -0.17
+   ],
+   "radii": [
+    0.1,
+    0.14,
+    0.15
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "upperLeg.L",
+   "blend": 0.06
+  },
+  {
+   "op": "add_shape",
+   "id": "shin.L",
+   "kind": "capsule",
+   "from": [
+    0.13,
+    0.19,
+    -0.11
+   ],
+   "to": [
+    0.13,
+    0.055,
+    -0.24
+   ],
+   "radius": [
+    0.068,
+    0.058
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "lowerLeg.L",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "hpaw.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.13,
+    0.0375,
+    -0.185
+   ],
+   "radii": [
+    0.06,
+    0.042,
+    0.085
+   ],
+   "color": "#fffaf2",
+   "material": "cat_fur",
+   "bone": "foot.L",
+   "blend": 0.025
+  },
+  {
+   "op": "add_shape",
+   "id": "beans.L",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    0.13,
+    -0.0025,
+    -0.185
+   ],
+   "radii": [
+    0.045,
+    0.02,
+    0.06
+   ],
+   "color": "#f6a8b4",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_shape",
+   "id": "uparm.R",
+   "kind": "capsule",
+   "from": [
+    -0.105,
+    0.41,
+    0.2
+   ],
+   "to": [
+    -0.115,
+    0.29,
+    0.155
+   ],
+   "radius": [
+    0.08,
+    0.075
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "upperArm.R",
+   "blend": 0.04
+  },
+  {
+   "op": "add_shape",
+   "id": "arm.R",
+   "kind": "capsule",
+   "from": [
+    -0.115,
+    0.29,
+    0.155
+   ],
+   "to": [
+    -0.115,
+    0.055,
+    0.215
+   ],
+   "radius": [
+    0.07,
+    0.058
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "lowerArm.R",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "fbeans.R",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    -0.115,
+    -0.00075,
+    0.2555
+   ],
+   "radii": [
+    0.04,
+    0.02,
+    0.05
+   ],
+   "color": "#f6a8b4",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_shape",
+   "id": "fpaw.R",
+   "kind": "ellipsoid",
+   "center": [
+    -0.115,
+    0.0392,
+    0.2555
+   ],
+   "radii": [
+    0.06,
+    0.042,
+    0.07
+   ],
+   "color": "#fffaf2",
+   "material": "cat_fur",
+   "bone": "hand.R",
+   "blend": 0.025
+  },
+  {
+   "op": "add_shape",
+   "id": "haunch.R",
+   "kind": "ellipsoid",
+   "center": [
+    -0.15,
+    0.3,
+    -0.17
+   ],
+   "radii": [
+    0.1,
+    0.14,
+    0.15
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "upperLeg.R",
+   "blend": 0.06
+  },
+  {
+   "op": "add_shape",
+   "id": "shin.R",
+   "kind": "capsule",
+   "from": [
+    -0.13,
+    0.19,
+    -0.11
+   ],
+   "to": [
+    -0.13,
+    0.055,
+    -0.24
+   ],
+   "radius": [
+    0.068,
+    0.058
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "bone": "lowerLeg.R",
+   "blend": 0.03
+  },
+  {
+   "op": "add_shape",
+   "id": "hpaw.R",
+   "kind": "ellipsoid",
+   "center": [
+    -0.13,
+    0.0375,
+    -0.185
+   ],
+   "radii": [
+    0.06,
+    0.042,
+    0.085
+   ],
+   "color": "#fffaf2",
+   "material": "cat_fur",
+   "bone": "foot.R",
+   "blend": 0.025
+  },
+  {
+   "op": "add_shape",
+   "id": "beans.R",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    -0.13,
+    -0.0025,
+    -0.185
+   ],
+   "radii": [
+    0.045,
+    0.02,
+    0.06
+   ],
+   "color": "#f6a8b4",
+   "material": "cat_skin"
+  },
+  {
+   "op": "weight_edit",
+   "mode": "remove",
+   "bone": "upperLeg.L",
+   "center": [
+    0.12,
+    0.4,
+    -0.02
+   ],
+   "radius": 0.13,
+   "amount": 1,
+   "mirror": true
+  },
+  {
+   "op": "weight_edit",
+   "mode": "remove",
+   "bone": "upperArm.L",
+   "center": [
+    0.08,
+    0.5,
+    0.2
+   ],
+   "radius": 0.1,
+   "amount": 1,
+   "mirror": true
+  },
+  {
+   "op": "weight_edit",
+   "mode": "remove",
+   "bone": "upperLeg.L",
+   "center": [
+    0.115,
+    0.27,
+    0.1
+   ],
+   "radius": 0.07,
+   "amount": 1,
+   "mirror": true
+  },
+  {
+   "op": "weight_edit",
+   "mode": "remove",
+   "bone": "upperLeg.L",
+   "center": [
+    0.13,
+    0.51,
+    0.12
+   ],
+   "radius": 0.12,
+   "amount": 1,
+   "mirror": true
+  },
+  {
+   "op": "weight_edit",
+   "mode": "remove",
+   "bone": "upperArm.L",
+   "center": [
+    0.14,
+    0.52,
+    0.13
+   ],
+   "radius": 0.08,
+   "amount": 1,
+   "mirror": true
+  },
+  {
+   "op": "weight_edit",
+   "mode": "remove",
+   "bone": "upperArm.L",
+   "center": [
+    0.1466,
+    0.2881,
+    0.0178
+   ],
+   "radius": 0.13,
+   "amount": 1,
+   "mirror": true
+  },
+  {
+   "op": "weight_edit",
+   "mode": "remove",
+   "bone": "lowerArm.L",
+   "center": [
+    0.075,
+    0.2,
+    0
+   ],
+   "radius": 0.08,
+   "amount": 1,
+   "mirror": true
+  },
+  {
+   "op": "weight_edit",
+   "mode": "remove",
+   "bone": "upperArm.L",
+   "center": [
+    0.075,
+    0.2,
+    0
+   ],
+   "radius": 0.08,
+   "amount": 1,
+   "mirror": true
+  },
+  {
+   "op": "add_solid",
+   "name": "eye.L",
+   "kind": "sphere",
+   "center": [
+    0.13,
+    0.75,
+    0.535
+   ],
+   "radius": 0.085,
+   "segments": 22,
+   "bone": "head",
+   "color": "#1a1214",
+   "material": "cat_eye"
+  },
+  {
+   "op": "add_solid",
+   "name": "iris.L",
+   "kind": "sphere",
+   "center": [
+    0.13,
+    0.728,
+    0.547
+   ],
+   "radius": 0.072,
+   "segments": 20,
+   "bone": "head",
+   "color": "#d89a2a",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "glint.L",
+   "kind": "sphere",
+   "center": [
+    0.106,
+    0.78,
+    0.603
+   ],
+   "radius": 0.026,
+   "segments": 10,
+   "bone": "head",
+   "color": "#ffffff",
+   "material": "cat_eye"
+  },
+  {
+   "op": "add_solid",
+   "name": "glint2.L",
+   "kind": "sphere",
+   "center": [
+    0.16,
+    0.72,
+    0.609
+   ],
+   "radius": 0.012,
+   "segments": 8,
+   "bone": "head",
+   "color": "#ffffff",
+   "material": "cat_eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "iris.L",
+   "b": "eye.L",
+   "why": "iris in the eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "glint*.L",
+   "b": "eye.L",
+   "why": "catch-light"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "glint*.L",
+   "b": "iris.L",
+   "why": "catch-light"
+  },
+  {
+   "op": "add_solid",
+   "name": "earflap.L",
+   "kind": "hull",
+   "points": [
+    [
+     0.2397,
+     0.8427,
+     0.3007
+    ],
+    [
+     0.0467,
+     0.9199,
+     0.3634
+    ],
+    [
+     0.2112,
+     0.8506,
+     0.2785
+    ],
+    [
+     0.0568,
+     0.9124,
+     0.3286
+    ],
+    [
+     0.1303,
+     0.8816,
+     0.2921
+    ],
+    [
+     0.2385,
+     0.9246,
+     0.3016
+    ],
+    [
+     0.0996,
+     0.9801,
+     0.3467
+    ],
+    [
+     0.2168,
+     0.9303,
+     0.2819
+    ],
+    [
+     0.1057,
+     0.9747,
+     0.318
+    ],
+    [
+     0.1581,
+     0.9525,
+     0.2903
+    ],
+    [
+     0.2392,
+     1.0056,
+     0.3019
+    ],
+    [
+     0.1506,
+     1.0411,
+     0.3307
+    ],
+    [
+     0.2244,
+     1.0093,
+     0.2864
+    ],
+    [
+     0.1535,
+     1.0377,
+     0.3095
+    ],
+    [
+     0.1866,
+     1.0235,
+     0.2906
+    ],
+    [
+     0.1352,
+     0.872,
+     0.3188
+    ]
+   ],
+   "bone": "ear.L",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earflap_t.L",
+   "kind": "hull",
+   "points": [
+    [
+     0.2392,
+     1.0056,
+     0.3019
+    ],
+    [
+     0.1506,
+     1.0411,
+     0.3307
+    ],
+    [
+     0.2244,
+     1.0093,
+     0.2864
+    ],
+    [
+     0.1535,
+     1.0377,
+     0.3095
+    ],
+    [
+     0.1866,
+     1.0235,
+     0.2906
+    ],
+    [
+     0.2372,
+     1.0604,
+     0.3029
+    ],
+    [
+     0.1869,
+     1.0805,
+     0.3192
+    ],
+    [
+     0.2275,
+     1.0625,
+     0.29
+    ],
+    [
+     0.1873,
+     1.0786,
+     0.3031
+    ],
+    [
+     0.2055,
+     1.0706,
+     0.2908
+    ],
+    [
+     0.2327,
+     1.1162,
+     0.3046
+    ],
+    [
+     0.2256,
+     1.119,
+     0.307
+    ],
+    [
+     0.2286,
+     1.1165,
+     0.2943
+    ],
+    [
+     0.2229,
+     1.1188,
+     0.2962
+    ],
+    [
+     0.2244,
+     1.1177,
+     0.291
+    ],
+    [
+     0.23,
+     1.1243,
+     0.3001
+    ]
+   ],
+   "bone": "ear.L",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earrima.L",
+   "kind": "hull",
+   "points": [
+    [
+     0.2343,
+     0.8645,
+     0.2868
+    ],
+    [
+     0.2193,
+     0.8723,
+     0.3075
+    ],
+    [
+     0.245,
+     0.8643,
+     0.3202
+    ],
+    [
+     0.2294,
+     0.8706,
+     0.3252
+    ],
+    [
+     0.2348,
+     0.9353,
+     0.2899
+    ],
+    [
+     0.2217,
+     0.942,
+     0.3071
+    ],
+    [
+     0.2437,
+     0.9351,
+     0.3175
+    ],
+    [
+     0.2302,
+     0.9405,
+     0.3219
+    ],
+    [
+     0.2363,
+     1.0057,
+     0.2927
+    ],
+    [
+     0.225,
+     1.0113,
+     0.3065
+    ],
+    [
+     0.2433,
+     1.0056,
+     0.3146
+    ],
+    [
+     0.232,
+     1.0101,
+     0.3183
+    ]
+   ],
+   "bone": "ear.L",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earrima_t.L",
+   "kind": "hull",
+   "points": [
+    [
+     0.2363,
+     1.0057,
+     0.2927
+    ],
+    [
+     0.225,
+     1.0113,
+     0.3065
+    ],
+    [
+     0.2433,
+     1.0056,
+     0.3146
+    ],
+    [
+     0.232,
+     1.0101,
+     0.3183
+    ],
+    [
+     0.2351,
+     1.0566,
+     0.2954
+    ],
+    [
+     0.2252,
+     1.0615,
+     0.3067
+    ],
+    [
+     0.2409,
+     1.0565,
+     0.3133
+    ],
+    [
+     0.231,
+     1.0604,
+     0.3165
+    ],
+    [
+     0.231,
+     1.1087,
+     0.299
+    ],
+    [
+     0.2268,
+     1.111,
+     0.3065
+    ],
+    [
+     0.2355,
+     1.1086,
+     0.3129
+    ],
+    [
+     0.2307,
+     1.1105,
+     0.3144
+    ]
+   ],
+   "bone": "ear.L",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earrimb.L",
+   "kind": "hull",
+   "points": [
+    [
+     0.0565,
+     0.9357,
+     0.3446
+    ],
+    [
+     0.0807,
+     0.9277,
+     0.3525
+    ],
+    [
+     0.0673,
+     0.9354,
+     0.3779
+    ],
+    [
+     0.0829,
+     0.9292,
+     0.3728
+    ],
+    [
+     0.1025,
+     0.9882,
+     0.3329
+    ],
+    [
+     0.1232,
+     0.9814,
+     0.3392
+    ],
+    [
+     0.1114,
+     0.9881,
+     0.3605
+    ],
+    [
+     0.1249,
+     0.9827,
+     0.3561
+    ],
+    [
+     0.1476,
+     1.0412,
+     0.3215
+    ],
+    [
+     0.1648,
+     1.0354,
+     0.3261
+    ],
+    [
+     0.1547,
+     1.041,
+     0.3434
+    ],
+    [
+     0.166,
+     1.0365,
+     0.3397
+    ]
+   ],
+   "bone": "ear.L",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earrimb_t.L",
+   "kind": "hull",
+   "points": [
+    [
+     0.1476,
+     1.0412,
+     0.3215
+    ],
+    [
+     0.1648,
+     1.0354,
+     0.3261
+    ],
+    [
+     0.1547,
+     1.041,
+     0.3434
+    ],
+    [
+     0.166,
+     1.0365,
+     0.3397
+    ],
+    [
+     0.1819,
+     1.0779,
+     0.3127
+    ],
+    [
+     0.1965,
+     1.0729,
+     0.3161
+    ],
+    [
+     0.1877,
+     1.0778,
+     0.3306
+    ],
+    [
+     0.1975,
+     1.0739,
+     0.3274
+    ],
+    [
+     0.2191,
+     1.1135,
+     0.3029
+    ],
+    [
+     0.2268,
+     1.111,
+     0.3065
+    ],
+    [
+     0.2235,
+     1.1134,
+     0.3168
+    ],
+    [
+     0.2283,
+     1.1115,
+     0.3152
+    ]
+   ],
+   "bone": "ear.L",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earin.L",
+   "kind": "hull",
+   "points": [
+    [
+     0.2229,
+     0.8792,
+     0.3126
+    ],
+    [
+     0.0856,
+     0.9342,
+     0.3572
+    ],
+    [
+     0.2142,
+     0.882,
+     0.3091
+    ],
+    [
+     0.0906,
+     0.9314,
+     0.3492
+    ],
+    [
+     0.2226,
+     0.9461,
+     0.3121
+    ],
+    [
+     0.1278,
+     0.984,
+     0.3429
+    ],
+    [
+     0.216,
+     0.948,
+     0.3079
+    ],
+    [
+     0.1307,
+     0.9821,
+     0.3356
+    ],
+    [
+     0.2228,
+     1.0127,
+     0.3114
+    ],
+    [
+     0.1694,
+     1.034,
+     0.3288
+    ],
+    [
+     0.2183,
+     1.0138,
+     0.3066
+    ],
+    [
+     0.1703,
+     1.033,
+     0.3222
+    ]
+   ],
+   "bone": "ear.L",
+   "color": "#f6a8b4",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "earin_t.L",
+   "kind": "hull",
+   "points": [
+    [
+     0.2228,
+     1.0127,
+     0.3114
+    ],
+    [
+     0.1694,
+     1.034,
+     0.3288
+    ],
+    [
+     0.2183,
+     1.0138,
+     0.3066
+    ],
+    [
+     0.1703,
+     1.033,
+     0.3222
+    ],
+    [
+     0.2213,
+     1.0572,
+     0.3116
+    ],
+    [
+     0.1986,
+     1.0663,
+     0.3189
+    ],
+    [
+     0.2183,
+     1.0577,
+     0.3062
+    ],
+    [
+     0.1979,
+     1.0659,
+     0.3129
+    ],
+    [
+     0.2264,
+     1.0991,
+     0.3095
+    ],
+    [
+     0.221,
+     1.1012,
+     0.3113
+    ],
+    [
+     0.2243,
+     1.0992,
+     0.3039
+    ],
+    [
+     0.2195,
+     1.1011,
+     0.3055
+    ]
+   ],
+   "bone": "ear.L",
+   "color": "#f6a8b4",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "eartuft0.L",
+   "kind": "cone",
+   "from": [
+    0.1171,
+    0.9242,
+    0.3471
+   ],
+   "to": [
+    0.1551,
+    0.9937,
+    0.358
+   ],
+   "radius": 0.008,
+   "tipRadius": 0.0015,
+   "segments": 5,
+   "bone": "ear.L",
+   "color": "#fffaf2",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "eartuft1.L",
+   "kind": "cone",
+   "from": [
+    0.1931,
+    0.8937,
+    0.3224
+   ],
+   "to": [
+    0.2206,
+    0.9675,
+    0.3367
+   ],
+   "radius": 0.008,
+   "tipRadius": 0.0015,
+   "segments": 5,
+   "bone": "ear.L",
+   "color": "#fffaf2",
+   "material": "cat_fur"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "ear*.L",
+   "b": "ear*.L",
+   "why": "one ear: shell, rims, lining and tufts"
+  },
+  {
+   "op": "add_shape",
+   "id": "wpad.L",
+   "kind": "ellipsoid",
+   "center": [
+    0.045,
+    0.648,
+    0.598
+   ],
+   "radii": [
+    0.042,
+    0.034,
+    0.032
+   ],
+   "color": "#fffaf2",
+   "material": "cat_fur",
+   "bone": "head",
+   "blend": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "whisk.L.0",
+   "kind": "hull",
+   "points": [
+    [
+     0.0787,
+     0.6414,
+     0.6022
+    ],
+    [
+     0.0773,
+     0.6346,
+     0.6018
+    ],
+    [
+     0.0784,
+     0.638,
+     0.6003
+    ],
+    [
+     0.0776,
+     0.638,
+     0.6037
+    ],
+    [
+     0.3361,
+     0.5826,
+     0.6588
+    ],
+    [
+     0.3356,
+     0.5805,
+     0.6587
+    ]
+   ],
+   "bone": "head",
+   "color": "#2a2520",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "whisk.L.1",
+   "kind": "hull",
+   "points": [
+    [
+     0.0782,
+     0.6555,
+     0.594
+    ],
+    [
+     0.0778,
+     0.6485,
+     0.594
+    ],
+    [
+     0.0783,
+     0.652,
+     0.5923
+    ],
+    [
+     0.0777,
+     0.652,
+     0.5957
+    ],
+    [
+     0.3443,
+     0.6389,
+     0.6363
+    ],
+    [
+     0.3442,
+     0.6368,
+     0.6363
+    ]
+   ],
+   "bone": "head",
+   "color": "#2a2520",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "whisk.L.2",
+   "kind": "hull",
+   "points": [
+    [
+     0.0776,
+     0.6695,
+     0.586
+    ],
+    [
+     0.0784,
+     0.6625,
+     0.586
+    ],
+    [
+     0.0782,
+     0.666,
+     0.5843
+    ],
+    [
+     0.0778,
+     0.666,
+     0.5877
+    ],
+    [
+     0.3451,
+     0.6953,
+     0.6123
+    ],
+    [
+     0.3453,
+     0.6932,
+     0.6123
+    ]
+   ],
+   "bone": "head",
+   "color": "#2a2520",
+   "material": "cat_skin"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "whisk.L.*",
+   "b": "whisk.L.*",
+   "why": "whiskers from one pad"
+  },
+  {
+   "op": "add_solid",
+   "name": "eye.R",
+   "kind": "sphere",
+   "center": [
+    -0.13,
+    0.75,
+    0.535
+   ],
+   "radius": 0.085,
+   "segments": 22,
+   "bone": "head",
+   "color": "#1a1214",
+   "material": "cat_eye"
+  },
+  {
+   "op": "add_solid",
+   "name": "iris.R",
+   "kind": "sphere",
+   "center": [
+    -0.13,
+    0.728,
+    0.547
+   ],
+   "radius": 0.072,
+   "segments": 20,
+   "bone": "head",
+   "color": "#d89a2a",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "glint.R",
+   "kind": "sphere",
+   "center": [
+    -0.106,
+    0.78,
+    0.603
+   ],
+   "radius": 0.026,
+   "segments": 10,
+   "bone": "head",
+   "color": "#ffffff",
+   "material": "cat_eye"
+  },
+  {
+   "op": "add_solid",
+   "name": "glint2.R",
+   "kind": "sphere",
+   "center": [
+    -0.16,
+    0.72,
+    0.609
+   ],
+   "radius": 0.012,
+   "segments": 8,
+   "bone": "head",
+   "color": "#ffffff",
+   "material": "cat_eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "iris.R",
+   "b": "eye.R",
+   "why": "iris in the eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "glint*.R",
+   "b": "eye.R",
+   "why": "catch-light"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "glint*.R",
+   "b": "iris.R",
+   "why": "catch-light"
+  },
+  {
+   "op": "add_solid",
+   "name": "earflap.R",
+   "kind": "hull",
+   "points": [
+    [
+     -0.0467,
+     0.9199,
+     0.3634
+    ],
+    [
+     -0.2397,
+     0.8427,
+     0.3007
+    ],
+    [
+     -0.0568,
+     0.9124,
+     0.3286
+    ],
+    [
+     -0.2112,
+     0.8506,
+     0.2785
+    ],
+    [
+     -0.1303,
+     0.8816,
+     0.2921
+    ],
+    [
+     -0.0996,
+     0.9801,
+     0.3467
+    ],
+    [
+     -0.2385,
+     0.9246,
+     0.3016
+    ],
+    [
+     -0.1057,
+     0.9747,
+     0.318
+    ],
+    [
+     -0.2168,
+     0.9303,
+     0.2819
+    ],
+    [
+     -0.1581,
+     0.9525,
+     0.2903
+    ],
+    [
+     -0.1506,
+     1.0411,
+     0.3307
+    ],
+    [
+     -0.2392,
+     1.0056,
+     0.3019
+    ],
+    [
+     -0.1535,
+     1.0377,
+     0.3095
+    ],
+    [
+     -0.2244,
+     1.0093,
+     0.2864
+    ],
+    [
+     -0.1866,
+     1.0235,
+     0.2906
+    ],
+    [
+     -0.1352,
+     0.872,
+     0.3188
+    ]
+   ],
+   "bone": "ear.R",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earflap_t.R",
+   "kind": "hull",
+   "points": [
+    [
+     -0.1506,
+     1.0411,
+     0.3307
+    ],
+    [
+     -0.2392,
+     1.0056,
+     0.3019
+    ],
+    [
+     -0.1535,
+     1.0377,
+     0.3095
+    ],
+    [
+     -0.2244,
+     1.0093,
+     0.2864
+    ],
+    [
+     -0.1866,
+     1.0235,
+     0.2906
+    ],
+    [
+     -0.1869,
+     1.0805,
+     0.3192
+    ],
+    [
+     -0.2372,
+     1.0604,
+     0.3029
+    ],
+    [
+     -0.1873,
+     1.0786,
+     0.3031
+    ],
+    [
+     -0.2275,
+     1.0625,
+     0.29
+    ],
+    [
+     -0.2055,
+     1.0706,
+     0.2908
+    ],
+    [
+     -0.2256,
+     1.119,
+     0.307
+    ],
+    [
+     -0.2327,
+     1.1162,
+     0.3046
+    ],
+    [
+     -0.2229,
+     1.1188,
+     0.2962
+    ],
+    [
+     -0.2286,
+     1.1165,
+     0.2943
+    ],
+    [
+     -0.2244,
+     1.1177,
+     0.291
+    ],
+    [
+     -0.23,
+     1.1243,
+     0.3001
+    ]
+   ],
+   "bone": "ear.R",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earrima.R",
+   "kind": "hull",
+   "points": [
+    [
+     -0.0565,
+     0.9357,
+     0.3446
+    ],
+    [
+     -0.0807,
+     0.9277,
+     0.3525
+    ],
+    [
+     -0.0673,
+     0.9354,
+     0.3779
+    ],
+    [
+     -0.0829,
+     0.9292,
+     0.3728
+    ],
+    [
+     -0.1025,
+     0.9882,
+     0.3329
+    ],
+    [
+     -0.1232,
+     0.9814,
+     0.3392
+    ],
+    [
+     -0.1114,
+     0.9881,
+     0.3605
+    ],
+    [
+     -0.1249,
+     0.9827,
+     0.3561
+    ],
+    [
+     -0.1476,
+     1.0412,
+     0.3215
+    ],
+    [
+     -0.1648,
+     1.0354,
+     0.3261
+    ],
+    [
+     -0.1547,
+     1.041,
+     0.3434
+    ],
+    [
+     -0.166,
+     1.0365,
+     0.3397
+    ]
+   ],
+   "bone": "ear.R",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earrima_t.R",
+   "kind": "hull",
+   "points": [
+    [
+     -0.1476,
+     1.0412,
+     0.3215
+    ],
+    [
+     -0.1648,
+     1.0354,
+     0.3261
+    ],
+    [
+     -0.1547,
+     1.041,
+     0.3434
+    ],
+    [
+     -0.166,
+     1.0365,
+     0.3397
+    ],
+    [
+     -0.1819,
+     1.0779,
+     0.3127
+    ],
+    [
+     -0.1965,
+     1.0729,
+     0.3161
+    ],
+    [
+     -0.1877,
+     1.0778,
+     0.3306
+    ],
+    [
+     -0.1975,
+     1.0739,
+     0.3274
+    ],
+    [
+     -0.2191,
+     1.1135,
+     0.3029
+    ],
+    [
+     -0.2268,
+     1.111,
+     0.3065
+    ],
+    [
+     -0.2235,
+     1.1134,
+     0.3168
+    ],
+    [
+     -0.2283,
+     1.1115,
+     0.3152
+    ]
+   ],
+   "bone": "ear.R",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earrimb.R",
+   "kind": "hull",
+   "points": [
+    [
+     -0.2343,
+     0.8645,
+     0.2868
+    ],
+    [
+     -0.2193,
+     0.8723,
+     0.3075
+    ],
+    [
+     -0.245,
+     0.8643,
+     0.3202
+    ],
+    [
+     -0.2294,
+     0.8706,
+     0.3252
+    ],
+    [
+     -0.2348,
+     0.9353,
+     0.2899
+    ],
+    [
+     -0.2217,
+     0.942,
+     0.3071
+    ],
+    [
+     -0.2437,
+     0.9351,
+     0.3175
+    ],
+    [
+     -0.2302,
+     0.9405,
+     0.3219
+    ],
+    [
+     -0.2363,
+     1.0057,
+     0.2927
+    ],
+    [
+     -0.225,
+     1.0113,
+     0.3065
+    ],
+    [
+     -0.2433,
+     1.0056,
+     0.3146
+    ],
+    [
+     -0.232,
+     1.0101,
+     0.3183
+    ]
+   ],
+   "bone": "ear.R",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earrimb_t.R",
+   "kind": "hull",
+   "points": [
+    [
+     -0.2363,
+     1.0057,
+     0.2927
+    ],
+    [
+     -0.225,
+     1.0113,
+     0.3065
+    ],
+    [
+     -0.2433,
+     1.0056,
+     0.3146
+    ],
+    [
+     -0.232,
+     1.0101,
+     0.3183
+    ],
+    [
+     -0.2351,
+     1.0566,
+     0.2954
+    ],
+    [
+     -0.2252,
+     1.0615,
+     0.3067
+    ],
+    [
+     -0.2409,
+     1.0565,
+     0.3133
+    ],
+    [
+     -0.231,
+     1.0604,
+     0.3165
+    ],
+    [
+     -0.231,
+     1.1087,
+     0.299
+    ],
+    [
+     -0.2268,
+     1.111,
+     0.3065
+    ],
+    [
+     -0.2355,
+     1.1086,
+     0.3129
+    ],
+    [
+     -0.2307,
+     1.1105,
+     0.3144
+    ]
+   ],
+   "bone": "ear.R",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "earin.R",
+   "kind": "hull",
+   "points": [
+    [
+     -0.0856,
+     0.9342,
+     0.3572
+    ],
+    [
+     -0.2229,
+     0.8792,
+     0.3126
+    ],
+    [
+     -0.0906,
+     0.9314,
+     0.3492
+    ],
+    [
+     -0.2142,
+     0.882,
+     0.3091
+    ],
+    [
+     -0.1278,
+     0.984,
+     0.3429
+    ],
+    [
+     -0.2226,
+     0.9461,
+     0.3121
+    ],
+    [
+     -0.1307,
+     0.9821,
+     0.3356
+    ],
+    [
+     -0.216,
+     0.948,
+     0.3079
+    ],
+    [
+     -0.1694,
+     1.034,
+     0.3288
+    ],
+    [
+     -0.2228,
+     1.0127,
+     0.3114
+    ],
+    [
+     -0.1703,
+     1.033,
+     0.3222
+    ],
+    [
+     -0.2183,
+     1.0138,
+     0.3066
+    ]
+   ],
+   "bone": "ear.R",
+   "color": "#f6a8b4",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "earin_t.R",
+   "kind": "hull",
+   "points": [
+    [
+     -0.1694,
+     1.034,
+     0.3288
+    ],
+    [
+     -0.2228,
+     1.0127,
+     0.3114
+    ],
+    [
+     -0.1703,
+     1.033,
+     0.3222
+    ],
+    [
+     -0.2183,
+     1.0138,
+     0.3066
+    ],
+    [
+     -0.1986,
+     1.0663,
+     0.3189
+    ],
+    [
+     -0.2213,
+     1.0572,
+     0.3116
+    ],
+    [
+     -0.1979,
+     1.0659,
+     0.3129
+    ],
+    [
+     -0.2183,
+     1.0577,
+     0.3062
+    ],
+    [
+     -0.221,
+     1.1012,
+     0.3113
+    ],
+    [
+     -0.2264,
+     1.0991,
+     0.3095
+    ],
+    [
+     -0.2195,
+     1.1011,
+     0.3055
+    ],
+    [
+     -0.2243,
+     1.0992,
+     0.3039
+    ]
+   ],
+   "bone": "ear.R",
+   "color": "#f6a8b4",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "eartuft0.R",
+   "kind": "cone",
+   "from": [
+    -0.1931,
+    0.8937,
+    0.3224
+   ],
+   "to": [
+    -0.2206,
+    0.9675,
+    0.3367
+   ],
+   "radius": 0.008,
+   "tipRadius": 0.0015,
+   "segments": 5,
+   "bone": "ear.R",
+   "color": "#fffaf2",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_solid",
+   "name": "eartuft1.R",
+   "kind": "cone",
+   "from": [
+    -0.1171,
+    0.9242,
+    0.3471
+   ],
+   "to": [
+    -0.1551,
+    0.9937,
+    0.358
+   ],
+   "radius": 0.008,
+   "tipRadius": 0.0015,
+   "segments": 5,
+   "bone": "ear.R",
+   "color": "#fffaf2",
+   "material": "cat_fur"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "ear*.R",
+   "b": "ear*.R",
+   "why": "one ear: shell, rims, lining and tufts"
+  },
+  {
+   "op": "add_shape",
+   "id": "wpad.R",
+   "kind": "ellipsoid",
+   "center": [
+    -0.045,
+    0.648,
+    0.598
+   ],
+   "radii": [
+    0.042,
+    0.034,
+    0.032
+   ],
+   "color": "#fffaf2",
+   "material": "cat_fur",
+   "bone": "head",
+   "blend": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "whisk.R.0",
+   "kind": "hull",
+   "points": [
+    [
+     -0.0787,
+     0.6414,
+     0.6022
+    ],
+    [
+     -0.0773,
+     0.6346,
+     0.6018
+    ],
+    [
+     -0.0776,
+     0.638,
+     0.6037
+    ],
+    [
+     -0.0784,
+     0.638,
+     0.6003
+    ],
+    [
+     -0.3361,
+     0.5826,
+     0.6588
+    ],
+    [
+     -0.3356,
+     0.5805,
+     0.6587
+    ]
+   ],
+   "bone": "head",
+   "color": "#2a2520",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "whisk.R.1",
+   "kind": "hull",
+   "points": [
+    [
+     -0.0782,
+     0.6555,
+     0.594
+    ],
+    [
+     -0.0778,
+     0.6485,
+     0.594
+    ],
+    [
+     -0.0777,
+     0.652,
+     0.5957
+    ],
+    [
+     -0.0783,
+     0.652,
+     0.5923
+    ],
+    [
+     -0.3443,
+     0.6389,
+     0.6363
+    ],
+    [
+     -0.3442,
+     0.6368,
+     0.6363
+    ]
+   ],
+   "bone": "head",
+   "color": "#2a2520",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "whisk.R.2",
+   "kind": "hull",
+   "points": [
+    [
+     -0.0776,
+     0.6695,
+     0.586
+    ],
+    [
+     -0.0784,
+     0.6625,
+     0.586
+    ],
+    [
+     -0.0778,
+     0.666,
+     0.5877
+    ],
+    [
+     -0.0782,
+     0.666,
+     0.5843
+    ],
+    [
+     -0.3451,
+     0.6953,
+     0.6123
+    ],
+    [
+     -0.3453,
+     0.6932,
+     0.6123
+    ]
+   ],
+   "bone": "head",
+   "color": "#2a2520",
+   "material": "cat_skin"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "whisk.R.*",
+   "b": "whisk.R.*",
+   "why": "whiskers from one pad"
+  },
+  {
+   "op": "add_bone",
+   "name": "lid.L",
+   "parent": "head",
+   "head": [
+    0.13,
+    0.75,
+    0.535
+   ],
+   "tail": [
+    0.18,
+    0.75,
+    0.535
+   ]
+  },
+  {
+   "op": "set_joint",
+   "bone": "lid.L",
+   "type": "hinge",
+   "axis": "x",
+   "min": -5,
+   "max": 185
+  },
+  {
+   "op": "add_solid",
+   "name": "eyelid.L",
+   "kind": "hull",
+   "points": [
+    [
+     0.237,
+     0.75,
+     0.535
+    ],
+    [
+     0.227,
+     0.75,
+     0.4898
+    ],
+    [
+     0.1988,
+     0.75,
+     0.453
+    ],
+    [
+     0.1631,
+     0.75,
+     0.4332
+    ],
+    [
+     0.2227,
+     0.6965,
+     0.535
+    ],
+    [
+     0.214,
+     0.7015,
+     0.4898
+    ],
+    [
+     0.1896,
+     0.7156,
+     0.453
+    ],
+    [
+     0.1586,
+     0.7335,
+     0.4332
+    ],
+    [
+     0.1835,
+     0.6573,
+     0.535
+    ],
+    [
+     0.1785,
+     0.666,
+     0.4898
+    ],
+    [
+     0.1644,
+     0.6904,
+     0.453
+    ],
+    [
+     0.1465,
+     0.7214,
+     0.4332
+    ],
+    [
+     0.13,
+     0.643,
+     0.535
+    ],
+    [
+     0.13,
+     0.653,
+     0.4898
+    ],
+    [
+     0.13,
+     0.6812,
+     0.453
+    ],
+    [
+     0.13,
+     0.7169,
+     0.4332
+    ],
+    [
+     0.0765,
+     0.6573,
+     0.535
+    ],
+    [
+     0.0815,
+     0.666,
+     0.4898
+    ],
+    [
+     0.0956,
+     0.6904,
+     0.453
+    ],
+    [
+     0.1135,
+     0.7214,
+     0.4332
+    ],
+    [
+     0.0373,
+     0.6965,
+     0.535
+    ],
+    [
+     0.046,
+     0.7015,
+     0.4898
+    ],
+    [
+     0.0704,
+     0.7156,
+     0.453
+    ],
+    [
+     0.1014,
+     0.7335,
+     0.4332
+    ],
+    [
+     0.023,
+     0.75,
+     0.535
+    ],
+    [
+     0.033,
+     0.75,
+     0.4898
+    ],
+    [
+     0.0612,
+     0.75,
+     0.453
+    ],
+    [
+     0.0969,
+     0.75,
+     0.4332
+    ],
+    [
+     0.0373,
+     0.8035,
+     0.535
+    ],
+    [
+     0.046,
+     0.7985,
+     0.4898
+    ],
+    [
+     0.0704,
+     0.7844,
+     0.453
+    ],
+    [
+     0.1014,
+     0.7665,
+     0.4332
+    ],
+    [
+     0.0765,
+     0.8427,
+     0.535
+    ],
+    [
+     0.0815,
+     0.834,
+     0.4898
+    ],
+    [
+     0.0956,
+     0.8096,
+     0.453
+    ],
+    [
+     0.1135,
+     0.7786,
+     0.4332
+    ],
+    [
+     0.13,
+     0.857,
+     0.535
+    ],
+    [
+     0.13,
+     0.847,
+     0.4898
+    ],
+    [
+     0.13,
+     0.8188,
+     0.453
+    ],
+    [
+     0.13,
+     0.7831,
+     0.4332
+    ],
+    [
+     0.1835,
+     0.8427,
+     0.535
+    ],
+    [
+     0.1785,
+     0.834,
+     0.4898
+    ],
+    [
+     0.1644,
+     0.8096,
+     0.453
+    ],
+    [
+     0.1465,
+     0.7786,
+     0.4332
+    ],
+    [
+     0.2227,
+     0.8035,
+     0.535
+    ],
+    [
+     0.214,
+     0.7985,
+     0.4898
+    ],
+    [
+     0.1896,
+     0.7844,
+     0.453
+    ],
+    [
+     0.1586,
+     0.7665,
+     0.4332
+    ],
+    [
+     0.13,
+     0.75,
+     0.428
+    ]
+   ],
+   "bone": "lid.L",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "eyelid.L",
+   "b": "eye.L",
+   "why": "the lid folds over the eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "eyelid.L",
+   "b": "iris.L",
+   "why": "the lid folds over the eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "eyelid.L",
+   "b": "glint.L",
+   "why": "the lid folds over the eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "eyelid.L",
+   "b": "glint2.L",
+   "why": "the lid folds over the eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "eyelid.L",
+   "b": "cap*",
+   "why": "lid under the brow"
+  },
+  {
+   "op": "add_shape",
+   "id": "blush.L",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    0.205,
+    0.655,
+    0.5
+   ],
+   "radii": [
+    0.055,
+    0.03,
+    0.05
+   ],
+   "color": "#f7a0a0",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "mouth0.L",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.6443,
+    0.6268
+   ],
+   "to": [
+    0.0187,
+    0.6403,
+    0.6248
+   ],
+   "radius": 0.0055,
+   "segments": 6,
+   "bone": "head",
+   "color": "#4a2620",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "mouth1.L",
+   "kind": "cylinder",
+   "from": [
+    0.0187,
+    0.6403,
+    0.6248
+   ],
+   "to": [
+    0.0294,
+    0.6292,
+    0.6248
+   ],
+   "radius": 0.0055,
+   "segments": 6,
+   "bone": "head",
+   "color": "#4a2620",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "mouth2.L",
+   "kind": "cylinder",
+   "from": [
+    0.0294,
+    0.6292,
+    0.6248
+   ],
+   "to": [
+    0.043,
+    0.6254,
+    0.6248
+   ],
+   "radius": 0.0055,
+   "segments": 6,
+   "bone": "head",
+   "color": "#4a2620",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "mouth3.L",
+   "kind": "cylinder",
+   "from": [
+    0.043,
+    0.6254,
+    0.6248
+   ],
+   "to": [
+    0.0573,
+    0.6277,
+    0.6248
+   ],
+   "radius": 0.0055,
+   "segments": 6,
+   "bone": "head",
+   "color": "#4a2620",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "mouth4.L",
+   "kind": "cylinder",
+   "from": [
+    0.0573,
+    0.6277,
+    0.6248
+   ],
+   "to": [
+    0.0682,
+    0.6353,
+    0.6248
+   ],
+   "radius": 0.0055,
+   "segments": 6,
+   "bone": "head",
+   "color": "#4a2620",
+   "material": "cat_skin"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "mouth*.L",
+   "b": "mouth*",
+   "why": "one mouth line"
+  },
+  {
+   "op": "add_solid",
+   "name": "philtrum",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.672,
+    0.632
+   ],
+   "to": [
+    0,
+    0.6443,
+    0.6268
+   ],
+   "radius": 0.0055,
+   "segments": 6,
+   "bone": "head",
+   "color": "#4a2620",
+   "material": "cat_skin"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "philtrum",
+   "b": "mouth*",
+   "why": "one mouth line"
+  },
+  {
+   "op": "add_bone",
+   "name": "lid.R",
+   "parent": "head",
+   "head": [
+    -0.13,
+    0.75,
+    0.535
+   ],
+   "tail": [
+    -0.18,
+    0.75,
+    0.535
+   ]
+  },
+  {
+   "op": "set_joint",
+   "bone": "lid.R",
+   "type": "hinge",
+   "axis": "x",
+   "min": -5,
+   "max": 185
+  },
+  {
+   "op": "add_solid",
+   "name": "eyelid.R",
+   "kind": "hull",
+   "points": [
+    [
+     -0.023,
+     0.75,
+     0.535
+    ],
+    [
+     -0.033,
+     0.75,
+     0.4898
+    ],
+    [
+     -0.0612,
+     0.75,
+     0.453
+    ],
+    [
+     -0.0969,
+     0.75,
+     0.4332
+    ],
+    [
+     -0.0373,
+     0.6965,
+     0.535
+    ],
+    [
+     -0.046,
+     0.7015,
+     0.4898
+    ],
+    [
+     -0.0704,
+     0.7156,
+     0.453
+    ],
+    [
+     -0.1014,
+     0.7335,
+     0.4332
+    ],
+    [
+     -0.0765,
+     0.6573,
+     0.535
+    ],
+    [
+     -0.0815,
+     0.666,
+     0.4898
+    ],
+    [
+     -0.0956,
+     0.6904,
+     0.453
+    ],
+    [
+     -0.1135,
+     0.7214,
+     0.4332
+    ],
+    [
+     -0.13,
+     0.643,
+     0.535
+    ],
+    [
+     -0.13,
+     0.653,
+     0.4898
+    ],
+    [
+     -0.13,
+     0.6812,
+     0.453
+    ],
+    [
+     -0.13,
+     0.7169,
+     0.4332
+    ],
+    [
+     -0.1835,
+     0.6573,
+     0.535
+    ],
+    [
+     -0.1785,
+     0.666,
+     0.4898
+    ],
+    [
+     -0.1644,
+     0.6904,
+     0.453
+    ],
+    [
+     -0.1465,
+     0.7214,
+     0.4332
+    ],
+    [
+     -0.2227,
+     0.6965,
+     0.535
+    ],
+    [
+     -0.214,
+     0.7015,
+     0.4898
+    ],
+    [
+     -0.1896,
+     0.7156,
+     0.453
+    ],
+    [
+     -0.1586,
+     0.7335,
+     0.4332
+    ],
+    [
+     -0.237,
+     0.75,
+     0.535
+    ],
+    [
+     -0.227,
+     0.75,
+     0.4898
+    ],
+    [
+     -0.1988,
+     0.75,
+     0.453
+    ],
+    [
+     -0.1631,
+     0.75,
+     0.4332
+    ],
+    [
+     -0.2227,
+     0.8035,
+     0.535
+    ],
+    [
+     -0.214,
+     0.7985,
+     0.4898
+    ],
+    [
+     -0.1896,
+     0.7844,
+     0.453
+    ],
+    [
+     -0.1586,
+     0.7665,
+     0.4332
+    ],
+    [
+     -0.1835,
+     0.8427,
+     0.535
+    ],
+    [
+     -0.1785,
+     0.834,
+     0.4898
+    ],
+    [
+     -0.1644,
+     0.8096,
+     0.453
+    ],
+    [
+     -0.1465,
+     0.7786,
+     0.4332
+    ],
+    [
+     -0.13,
+     0.857,
+     0.535
+    ],
+    [
+     -0.13,
+     0.847,
+     0.4898
+    ],
+    [
+     -0.13,
+     0.8188,
+     0.453
+    ],
+    [
+     -0.13,
+     0.7831,
+     0.4332
+    ],
+    [
+     -0.0765,
+     0.8427,
+     0.535
+    ],
+    [
+     -0.0815,
+     0.834,
+     0.4898
+    ],
+    [
+     -0.0956,
+     0.8096,
+     0.453
+    ],
+    [
+     -0.1135,
+     0.7786,
+     0.4332
+    ],
+    [
+     -0.0373,
+     0.8035,
+     0.535
+    ],
+    [
+     -0.046,
+     0.7985,
+     0.4898
+    ],
+    [
+     -0.0704,
+     0.7844,
+     0.453
+    ],
+    [
+     -0.1014,
+     0.7665,
+     0.4332
+    ],
+    [
+     -0.13,
+     0.75,
+     0.428
+    ]
+   ],
+   "bone": "lid.R",
+   "color": "#fbf4ea",
+   "material": "cat_fur"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "eyelid.R",
+   "b": "eye.R",
+   "why": "the lid folds over the eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "eyelid.R",
+   "b": "iris.R",
+   "why": "the lid folds over the eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "eyelid.R",
+   "b": "glint.R",
+   "why": "the lid folds over the eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "eyelid.R",
+   "b": "glint2.R",
+   "why": "the lid folds over the eye"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "eyelid.R",
+   "b": "cap*",
+   "why": "lid under the brow"
+  },
+  {
+   "op": "add_shape",
+   "id": "blush.R",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    -0.205,
+    0.655,
+    0.5
+   ],
+   "radii": [
+    0.055,
+    0.03,
+    0.05
+   ],
+   "color": "#f7a0a0",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "mouth0.R",
+   "kind": "cylinder",
+   "from": [
+    0,
+    0.6443,
+    0.6268
+   ],
+   "to": [
+    -0.0187,
+    0.6403,
+    0.6248
+   ],
+   "radius": 0.0055,
+   "segments": 6,
+   "bone": "head",
+   "color": "#4a2620",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "mouth1.R",
+   "kind": "cylinder",
+   "from": [
+    -0.0187,
+    0.6403,
+    0.6248
+   ],
+   "to": [
+    -0.0294,
+    0.6292,
+    0.6248
+   ],
+   "radius": 0.0055,
+   "segments": 6,
+   "bone": "head",
+   "color": "#4a2620",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "mouth2.R",
+   "kind": "cylinder",
+   "from": [
+    -0.0294,
+    0.6292,
+    0.6248
+   ],
+   "to": [
+    -0.043,
+    0.6254,
+    0.6248
+   ],
+   "radius": 0.0055,
+   "segments": 6,
+   "bone": "head",
+   "color": "#4a2620",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "mouth3.R",
+   "kind": "cylinder",
+   "from": [
+    -0.043,
+    0.6254,
+    0.6248
+   ],
+   "to": [
+    -0.0573,
+    0.6277,
+    0.6248
+   ],
+   "radius": 0.0055,
+   "segments": 6,
+   "bone": "head",
+   "color": "#4a2620",
+   "material": "cat_skin"
+  },
+  {
+   "op": "add_solid",
+   "name": "mouth4.R",
+   "kind": "cylinder",
+   "from": [
+    -0.0573,
+    0.6277,
+    0.6248
+   ],
+   "to": [
+    -0.0682,
+    0.6353,
+    0.6248
+   ],
+   "radius": 0.0055,
+   "segments": 6,
+   "bone": "head",
+   "color": "#4a2620",
+   "material": "cat_skin"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "mouth*.R",
+   "b": "mouth*",
+   "why": "one mouth line"
+  },
+  {
+   "op": "add_shape",
+   "id": "nose",
+   "kind": "ellipsoid",
+   "center": [
+    0,
+    0.69,
+    0.618
+   ],
+   "radii": [
+    0.034,
+    0.022,
+    0.018
+   ],
+   "color": "#f6a8b4",
+   "material": "cat_skin",
+   "bone": "head",
+   "group": "eyes",
+   "blend": 0.003
+  },
+  {
+   "op": "allow_overlap",
+   "a": "whisk.*",
+   "b": "whisk.*",
+   "why": "whisker pads"
+  },
+  {
+   "op": "add_shape",
+   "id": "patch0",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    0.12,
+    0.82,
+    0.48
+   ],
+   "radii": [
+    0.12,
+    0.11,
+    0.12
+   ],
+   "color": "#e8903a",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_shape",
+   "id": "patch1",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    -0.16,
+    0.95,
+    0.3
+   ],
+   "radii": [
+    0.14,
+    0.12,
+    0.14
+   ],
+   "color": "#2e2a28",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_shape",
+   "id": "patch2",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    -0.12,
+    0.45,
+    -0.18
+   ],
+   "radii": [
+    0.15,
+    0.14,
+    0.16
+   ],
+   "color": "#e8903a",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_shape",
+   "id": "patch3",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    0.15,
+    0.42,
+    0.02
+   ],
+   "radii": [
+    0.12,
+    0.12,
+    0.13
+   ],
+   "color": "#2e2a28",
+   "material": "cat_fur"
+  },
+  {
+   "op": "add_shape",
+   "id": "tailf_1",
+   "kind": "capsule",
+   "from": [
+    0,
+    0.4,
+    -0.32
+   ],
+   "to": [
+    0,
+    0.48,
+    -0.44
+   ],
+   "radius": [
+    0.062,
+    0.056
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "group": "tail",
+   "bone": "tail_1",
+   "blend": 0.06
+  },
+  {
+   "op": "add_shape",
+   "id": "tailf_2",
+   "kind": "capsule",
+   "from": [
+    0,
+    0.48,
+    -0.44
+   ],
+   "to": [
+    0,
+    0.6,
+    -0.52
+   ],
+   "radius": [
+    0.056,
+    0.05
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "group": "tail",
+   "bone": "tail_2",
+   "blend": 0.06
+  },
+  {
+   "op": "add_shape",
+   "id": "tailf_3",
+   "kind": "capsule",
+   "from": [
+    0,
+    0.6,
+    -0.52
+   ],
+   "to": [
+    0,
+    0.74,
+    -0.55
+   ],
+   "radius": [
+    0.05,
+    0.046
+   ],
+   "color": "#fbf4ea",
+   "material": "cat_fur",
+   "group": "tail",
+   "bone": "tail_3",
+   "blend": 0.06
+  },
+  {
+   "op": "add_shape",
+   "id": "tailf_4",
+   "kind": "capsule",
+   "from": [
+    0,
+    0.74,
+    -0.55
+   ],
+   "to": [
+    0,
+    0.86,
+    -0.496
+   ],
+   "radius": [
+    0.046,
+    0.044
+   ],
+   "color": "#2e2a28",
+   "material": "cat_fur",
+   "group": "tail",
+   "bone": "tail_4",
+   "blend": 0.06
+  },
+  {
+   "op": "add_shape",
+   "id": "tailf_5",
+   "kind": "capsule",
+   "from": [
+    0,
+    0.86,
+    -0.496
+   ],
+   "to": [
+    0,
+    0.93,
+    -0.402
+   ],
+   "radius": [
+    0.044,
+    0.046
+   ],
+   "color": "#2e2a28",
+   "material": "cat_fur",
+   "group": "tail",
+   "bone": "tail_5",
+   "blend": 0.06
+  },
+  {
+   "op": "add_shape",
+   "id": "tailtip",
+   "kind": "sphere",
+   "center": [
+    0,
+    0.93,
+    -0.402
+   ],
+   "radius": 0.052,
+   "color": "#2e2a28",
+   "material": "cat_fur",
+   "group": "tail",
+   "bone": "tail_5",
+   "blend": 0.04
+  },
+  {
+   "op": "add_spring",
+   "bones": [
+    "tail_*"
+   ],
+   "stiffness": 0.55,
+   "tipStiffness": 0.3,
+   "damping": 0.3
+  },
+  {
+   "op": "add_shape",
+   "id": "strap.L",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    0.17,
+    0.4,
+    -0.1
+   ],
+   "radii": [
+    0.06,
+    0.2,
+    0.035
+   ],
+   "color": "#4a3a2c",
+   "material": "cat_leather"
+  },
+  {
+   "op": "add_shape",
+   "id": "strap.R",
+   "kind": "ellipsoid",
+   "mode": "paint",
+   "center": [
+    -0.17,
+    0.4,
+    -0.1
+   ],
+   "radii": [
+    0.06,
+    0.2,
+    0.035
+   ],
+   "color": "#4a3a2c",
+   "material": "cat_leather"
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 3,
+   "interp": "smooth",
+   "root": [
+    [
+     0,
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     0.75,
+     [
+      0,
+      -0.006,
+      0
+     ]
+    ],
+    [
+     1.5,
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    [
+     2.25,
+     [
+      0,
+      -0.006,
+      0
+     ]
+    ],
+    [
+     3,
+     [
+      0,
+      0,
+      0
+     ]
+    ]
+   ],
+   "keys": {
+    "lid.L": [
+     [
+      0,
+      0
+     ],
+     [
+      1.55,
+      0
+     ],
+     [
+      1.63,
+      180
+     ],
+     [
+      1.71,
+      180
+     ],
+     [
+      1.8,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "lid.R": [
+     [
+      0,
+      0
+     ],
+     [
+      1.55,
+      0
+     ],
+     [
+      1.63,
+      180
+     ],
+     [
+      1.71,
+      180
+     ],
+     [
+      1.8,
+      0
+     ],
+     [
+      3,
+      0
+     ]
+    ],
+    "neck": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.8,
+      [
+       -4,
+       10,
+       6
+      ]
+     ],
+     [
+      1.5,
+      [
+       -4,
+       10,
+       6
+      ]
+     ],
+     [
+      2.2,
+      [
+       2,
+       -8,
+       -5
+      ]
+     ],
+     [
+      2.7,
+      [
+       2,
+       -8,
+       -5
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "ear.L": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1.08,
+      [
+       0,
+       0,
+       -18
+      ]
+     ],
+     [
+      1.22,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "ear.R": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      2.1,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      2.18,
+      [
+       0,
+       0,
+       18
+      ]
+     ],
+     [
+      2.32,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "tail_1": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.375,
+      [
+       0,
+       4.2426,
+       0
+      ]
+     ],
+     [
+      0.75,
+      [
+       0,
+       6,
+       0
+      ]
+     ],
+     [
+      1.125,
+      [
+       0,
+       4.2426,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1.875,
+      [
+       0,
+       -4.2426,
+       0
+      ]
+     ],
+     [
+      2.25,
+      [
+       0,
+       -6,
+       0
+      ]
+     ],
+     [
+      2.625,
+      [
+       0,
+       -4.2426,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "tail_3": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.375,
+      [
+       0,
+       6.364,
+       0
+      ]
+     ],
+     [
+      0.75,
+      [
+       0,
+       9,
+       0
+      ]
+     ],
+     [
+      1.125,
+      [
+       0,
+       6.364,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1.875,
+      [
+       0,
+       -6.364,
+       0
+      ]
+     ],
+     [
+      2.25,
+      [
+       0,
+       -9,
+       0
+      ]
+     ],
+     [
+      2.625,
+      [
+       0,
+       -6.364,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ],
+    "tail_5": [
+     [
+      0,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      0.375,
+      [
+       0,
+       8.4853,
+       0
+      ]
+     ],
+     [
+      0.75,
+      [
+       0,
+       12,
+       0
+      ]
+     ],
+     [
+      1.125,
+      [
+       0,
+       8.4853,
+       0
+      ]
+     ],
+     [
+      1.5,
+      [
+       0,
+       0,
+       0
+      ]
+     ],
+     [
+      1.875,
+      [
+       0,
+       -8.4853,
+       0
+      ]
+     ],
+     [
+      2.25,
+      [
+       0,
+       -12,
+       0
+      ]
+     ],
+     [
+      2.625,
+      [
+       0,
+       -8.4853,
+       0
+      ]
+     ],
+     [
+      3,
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "op": "gait_clip",
+   "name": "walk",
+   "pattern": "trot",
+   "legs": [
+    "front.L",
+    "front.R",
+    "hind.L",
+    "hind.R"
+   ],
+   "duration": 0.4,
+   "stride": 0.2,
+   "duty": 0.55,
+   "lift": 0.05,
+   "bob": 0,
+   "crouch": 0.02,
+   "keys": {
+    "neck": [
+     [
+      0,
+      [
+       0,
+       0,
+       -3
+      ]
+     ],
+     [
+      0.2,
+      [
+       0,
+       0,
+       3
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       0,
+       -3
+      ]
+     ]
+    ],
+    "tail_2": [
+     [
+      0,
+      [
+       0,
+       6,
+       0
+      ]
+     ],
+     [
+      0.2,
+      [
+       0,
+       -6,
+       0
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       6,
+       0
+      ]
+     ]
+    ],
+    "tail_4": [
+     [
+      0,
+      [
+       0,
+       -8,
+       0
+      ]
+     ],
+     [
+      0.2,
+      [
+       0,
+       8,
+       0
+      ]
+     ],
+     [
+      0.4,
+      [
+       0,
+       -8,
+       0
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

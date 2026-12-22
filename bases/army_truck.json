@@ -1,0 +1,11212 @@
+{
+ "type": "army_truck",
+ "aliases": [
+  "cargo_truck",
+  "lorry",
+  "military_truck"
+ ],
+ "offer": [
+  "truck"
+ ],
+ "description": "an eight-wheeled army cargo truck (7.3 m long, 3.3 m wide): canvas-covered bed, steering front wheels, opening cab doors, a furnished cab with a wheel and seats, wipers; clips drive, cab_open, cab_close, wipe, idle",
+ "next": "recolour with edit_solid {name, set:{color}} (get_doc lists the parts); gesture engine_start; render clip 'cab_open' to see inside the cab.",
+ "height": 3.3,
+ "saved": "2026-12-22T20:50:52.307Z",
+ "from": "tools/bases/packed.mjs",
+ "ops": [
+  {
+   "op": "add_material",
+   "name": "army_glass",
+   "base": "gloss",
+   "rough": 0.1,
+   "metal": 0.45
+  },
+  {
+   "op": "add_material",
+   "name": "army_glow",
+   "base": "glow",
+   "emissive": "#ffd890",
+   "glow": 1.6
+  },
+  {
+   "op": "add_material",
+   "name": "army_matte",
+   "base": "paint",
+   "rough": 0.8,
+   "metal": 0.04
+  },
+  {
+   "op": "add_material",
+   "name": "army_metal",
+   "base": "steel",
+   "rough": 0.5,
+   "metal": 0.35
+  },
+  {
+   "op": "add_material",
+   "name": "army_window",
+   "base": "gloss",
+   "rough": 0.06,
+   "metal": 0.15,
+   "opacity": 0.22
+  },
+  {
+   "op": "add_bone",
+   "name": "hull",
+   "head": [
+    0,
+    1.2,
+    0
+   ],
+   "tail": [
+    0,
+    1.2,
+    1
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "steer_l",
+   "parent": "hull",
+   "head": [
+    1.02,
+    0.6,
+    2.25
+   ],
+   "tail": [
+    1.02,
+    0.6,
+    2.5
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "axle1_l",
+   "parent": "steer_l",
+   "head": [
+    1.02,
+    0.6,
+    2.25
+   ],
+   "tail": [
+    1.02,
+    0.6,
+    2.5
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "steer_r",
+   "parent": "hull",
+   "head": [
+    -1.02,
+    0.6,
+    2.25
+   ],
+   "tail": [
+    -1.02,
+    0.6,
+    2.5
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "axle1_r",
+   "parent": "steer_r",
+   "head": [
+    -1.02,
+    0.6,
+    2.25
+   ],
+   "tail": [
+    -1.02,
+    0.6,
+    2.5
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "axle2",
+   "parent": "hull",
+   "head": [
+    0,
+    0.6,
+    -1.45
+   ],
+   "tail": [
+    0,
+    0.6,
+    -1.2
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "axle3",
+   "parent": "hull",
+   "head": [
+    0,
+    0.6,
+    -2.78
+   ],
+   "tail": [
+    0,
+    0.6,
+    -2.53
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "cab_door_l",
+   "parent": "hull",
+   "head": [
+    1.224,
+    2.068,
+    2.634
+   ],
+   "tail": [
+    1.224,
+    2.368,
+    2.634
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "cab_door_r",
+   "parent": "hull",
+   "head": [
+    -1.224,
+    2.068,
+    2.634
+   ],
+   "tail": [
+    -1.224,
+    2.368,
+    2.634
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "wiper_l",
+   "parent": "hull",
+   "head": [
+    0.9028,
+    2.21183,
+    3.11866
+   ],
+   "tail": [
+    0.7028,
+    2.21183,
+    3.11866
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "wiper_r",
+   "parent": "hull",
+   "head": [
+    -0.1586,
+    2.21183,
+    3.11866
+   ],
+   "tail": [
+    -0.3586,
+    2.21183,
+    3.11866
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "needle_speed",
+   "parent": "hull",
+   "head": [
+    0.728,
+    2.19251,
+    2.74951
+   ],
+   "tail": [
+    0.728,
+    2.21435,
+    2.70013
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "needle_rpm",
+   "parent": "hull",
+   "head": [
+    0.552,
+    2.19251,
+    2.74951
+   ],
+   "tail": [
+    0.552,
+    2.21435,
+    2.70013
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "steering_wheel",
+   "parent": "hull",
+   "head": [
+    0.64,
+    1.95208,
+    2.43
+   ],
+   "tail": [
+    0.64,
+    2.10526,
+    2.30141
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "pedal_clutch",
+   "parent": "hull",
+   "head": [
+    0.81,
+    1.341,
+    2.7
+   ],
+   "tail": [
+    0.81,
+    1.506,
+    2.8
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "pedal_brake",
+   "parent": "hull",
+   "head": [
+    0.65,
+    1.341,
+    2.7
+   ],
+   "tail": [
+    0.65,
+    1.506,
+    2.8
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "pedal_gas",
+   "parent": "hull",
+   "head": [
+    0.48,
+    1.341,
+    2.7
+   ],
+   "tail": [
+    0.48,
+    1.506,
+    2.8
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "gear_lever",
+   "parent": "hull",
+   "head": [
+    0.21,
+    1.606,
+    2.34
+   ],
+   "tail": [
+    0.21,
+    1.916,
+    2.325
+   ]
+  },
+  {
+   "op": "add_bone",
+   "name": "handbrake",
+   "parent": "hull",
+   "head": [
+    0.295,
+    1.618,
+    2
+   ],
+   "tail": [
+    0.295,
+    1.818,
+    2.19
+   ]
+  },
+  {
+   "op": "set_joint",
+   "bone": "steer_l",
+   "type": "hinge",
+   "axis": "y",
+   "min": -32,
+   "max": 32
+  },
+  {
+   "op": "set_joint",
+   "bone": "axle1_l",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "set_joint",
+   "bone": "steer_r",
+   "type": "hinge",
+   "axis": "y",
+   "min": -32,
+   "max": 32
+  },
+  {
+   "op": "set_joint",
+   "bone": "axle1_r",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "set_joint",
+   "bone": "axle2",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "set_joint",
+   "bone": "axle3",
+   "type": "hinge",
+   "axis": "x"
+  },
+  {
+   "op": "set_joint",
+   "bone": "cab_door_l",
+   "type": "hinge",
+   "axis": [
+    0,
+    -1,
+    0
+   ],
+   "min": 0,
+   "max": 70
+  },
+  {
+   "op": "set_joint",
+   "bone": "cab_door_r",
+   "type": "hinge",
+   "axis": [
+    0,
+    1,
+    0
+   ],
+   "min": 0,
+   "max": 70
+  },
+  {
+   "op": "set_joint",
+   "bone": "wiper_l",
+   "type": "hinge",
+   "axis": [
+    0,
+    -0.3916,
+    -0.92014
+   ],
+   "min": 0,
+   "max": 100
+  },
+  {
+   "op": "set_joint",
+   "bone": "wiper_r",
+   "type": "hinge",
+   "axis": [
+    0,
+    -0.3916,
+    -0.92014
+   ],
+   "min": 0,
+   "max": 100
+  },
+  {
+   "op": "set_joint",
+   "bone": "needle_speed",
+   "type": "hinge",
+   "axis": [
+    0,
+    -0.40448,
+    0.91455
+   ],
+   "min": 0,
+   "max": 240
+  },
+  {
+   "op": "set_joint",
+   "bone": "needle_rpm",
+   "type": "hinge",
+   "axis": [
+    0,
+    -0.40448,
+    0.91455
+   ],
+   "min": 0,
+   "max": 240
+  },
+  {
+   "op": "set_joint",
+   "bone": "steering_wheel",
+   "type": "hinge",
+   "axis": [
+    0,
+    0.76592,
+    -0.64293
+   ],
+   "min": -450,
+   "max": 450
+  },
+  {
+   "op": "set_joint",
+   "bone": "pedal_clutch",
+   "type": "hinge",
+   "axis": "x",
+   "min": 0,
+   "max": 16
+  },
+  {
+   "op": "set_joint",
+   "bone": "pedal_brake",
+   "type": "hinge",
+   "axis": "x",
+   "min": 0,
+   "max": 16
+  },
+  {
+   "op": "set_joint",
+   "bone": "pedal_gas",
+   "type": "hinge",
+   "axis": "x",
+   "min": 0,
+   "max": 16
+  },
+  {
+   "op": "set_joint",
+   "bone": "handbrake",
+   "type": "hinge",
+   "axis": [
+    -1,
+    0,
+    0
+   ],
+   "min": 0,
+   "max": 28
+  },
+  {
+   "op": "add_solid",
+   "name": "frame_rail",
+   "kind": "box",
+   "center": [
+    0.48,
+    1.12,
+    -0.27
+   ],
+   "size": [
+    0.12,
+    0.26,
+    6.7
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "frame_rail_2",
+   "kind": "box",
+   "center": [
+    -0.48,
+    1.12,
+    -0.27
+   ],
+   "size": [
+    0.12,
+    0.26,
+    6.7
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "frame_cross",
+   "kind": "box",
+   "center": [
+    0,
+    1.094,
+    -3.47
+   ],
+   "size": [
+    0.96,
+    0.13,
+    0.1
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal",
+   "pattern": {
+    "count": 7,
+    "step": [
+     0,
+     0,
+     1.06667
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "bumper",
+   "kind": "box",
+   "center": [
+    0,
+    1,
+    3.18
+   ],
+   "size": [
+    2.4,
+    0.3,
+    0.24
+   ],
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte",
+   "chamfer": 0.04
+  },
+  {
+   "op": "add_solid",
+   "name": "tow_lug",
+   "kind": "box",
+   "center": [
+    0.48,
+    1.01,
+    3.32
+   ],
+   "size": [
+    0.09,
+    0.14,
+    0.12
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "tow_shackle",
+   "kind": "cylinder",
+   "from": [
+    0.41,
+    1.01,
+    3.35
+   ],
+   "to": [
+    0.41,
+    0.92,
+    3.42
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "tow_shackle_2",
+   "kind": "cylinder",
+   "from": [
+    0.41,
+    0.92,
+    3.42
+   ],
+   "to": [
+    0.55,
+    0.92,
+    3.42
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "tow_shackle_3",
+   "kind": "cylinder",
+   "from": [
+    0.55,
+    0.92,
+    3.42
+   ],
+   "to": [
+    0.55,
+    1.01,
+    3.35
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "tow_lug_2",
+   "kind": "box",
+   "center": [
+    -0.48,
+    1.01,
+    3.32
+   ],
+   "size": [
+    0.09,
+    0.14,
+    0.12
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal",
+   "chamfer": 0.02
+  },
+  {
+   "op": "add_solid",
+   "name": "tow_shackle_4",
+   "kind": "cylinder",
+   "from": [
+    -0.55,
+    1.01,
+    3.35
+   ],
+   "to": [
+    -0.55,
+    0.92,
+    3.42
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "tow_shackle_5",
+   "kind": "cylinder",
+   "from": [
+    -0.55,
+    0.92,
+    3.42
+   ],
+   "to": [
+    -0.41,
+    0.92,
+    3.42
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "tow_shackle_6",
+   "kind": "cylinder",
+   "from": [
+    -0.41,
+    0.92,
+    3.42
+   ],
+   "to": [
+    -0.41,
+    1.01,
+    3.35
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rear_bar",
+   "kind": "box",
+   "center": [
+    0,
+    1.01,
+    -3.66
+   ],
+   "size": [
+    2.28,
+    0.12,
+    0.12
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "taillamp_housing",
+   "kind": "cylinder",
+   "from": [
+    0.984,
+    1.01,
+    -3.67
+   ],
+   "to": [
+    0.984,
+    1.01,
+    -3.76
+   ],
+   "radius": 0.06,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "taillamp_lens",
+   "kind": "cylinder",
+   "from": [
+    0.984,
+    1.01,
+    -3.754
+   ],
+   "to": [
+    0.984,
+    1.01,
+    -3.776
+   ],
+   "radius": 0.0444,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#b8372c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "taillamp_housing_2",
+   "kind": "cylinder",
+   "from": [
+    -0.984,
+    1.01,
+    -3.67
+   ],
+   "to": [
+    -0.984,
+    1.01,
+    -3.76
+   ],
+   "radius": 0.06,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "taillamp_lens_2",
+   "kind": "cylinder",
+   "from": [
+    -0.984,
+    1.01,
+    -3.754
+   ],
+   "to": [
+    -0.984,
+    1.01,
+    -3.776
+   ],
+   "radius": 0.0444,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#b8372c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_wheell_tyre",
+   "kind": "revolve",
+   "from": [
+    0.82,
+    0.6,
+    2.25
+   ],
+   "to": [
+    1.22,
+    0.6,
+    2.25
+   ],
+   "profile": [
+    [
+     0.505,
+     0
+    ],
+    [
+     0.559,
+     0
+    ],
+    [
+     0.565,
+     0.01
+    ],
+    [
+     0.565,
+     0.39
+    ],
+    [
+     0.559,
+     0.4
+    ],
+    [
+     0.505,
+     0.4
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle1_l",
+   "color": "#242628",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_wheell_dish",
+   "kind": "revolve",
+   "from": [
+    0.82,
+    0.6,
+    2.25
+   ],
+   "to": [
+    1.22,
+    0.6,
+    2.25
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.507,
+     0.01
+    ],
+    [
+     0.507,
+     0.388
+    ],
+    [
+     0.3364,
+     0.388
+    ],
+    [
+     0.3164,
+     0.37
+    ],
+    [
+     0,
+     0.37
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle1_l",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_wheell_cap",
+   "kind": "cylinder",
+   "from": [
+    1.188,
+    0.6,
+    2.25
+   ],
+   "to": [
+    1.208,
+    0.6,
+    2.25
+   ],
+   "radius": 0.14238,
+   "segments": 16,
+   "bone": "axle1_l",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_wheell_bolts",
+   "kind": "cylinder",
+   "from": [
+    1.186,
+    0.6,
+    2.47781
+   ],
+   "to": [
+    1.205,
+    0.6,
+    2.47781
+   ],
+   "radius": 0.02215,
+   "segments": 6,
+   "pattern": {
+    "count": 8,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "center": [
+     1.19,
+     0.6,
+     2.25
+    ]
+   },
+   "bone": "axle1_l",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_wheell_lugs",
+   "kind": "box",
+   "center": [
+    1.02,
+    1.1785,
+    2.25
+   ],
+   "size": [
+    0.336,
+    0.043,
+    0.11537
+   ],
+   "bone": "axle1_l",
+   "color": "#242628",
+   "material": "army_matte",
+   "pattern": {
+    "count": 16,
+    "axis": "x",
+    "center": [
+     1.02,
+     0.6,
+     2.25
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_wheelr_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.82,
+    0.6,
+    2.25
+   ],
+   "to": [
+    -1.22,
+    0.6,
+    2.25
+   ],
+   "profile": [
+    [
+     0.505,
+     0
+    ],
+    [
+     0.559,
+     0
+    ],
+    [
+     0.565,
+     0.01
+    ],
+    [
+     0.565,
+     0.39
+    ],
+    [
+     0.559,
+     0.4
+    ],
+    [
+     0.505,
+     0.4
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle1_r",
+   "color": "#242628",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_wheelr_dish",
+   "kind": "revolve",
+   "from": [
+    -0.82,
+    0.6,
+    2.25
+   ],
+   "to": [
+    -1.22,
+    0.6,
+    2.25
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.507,
+     0.01
+    ],
+    [
+     0.507,
+     0.388
+    ],
+    [
+     0.3364,
+     0.388
+    ],
+    [
+     0.3164,
+     0.37
+    ],
+    [
+     0,
+     0.37
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle1_r",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_wheelr_cap",
+   "kind": "cylinder",
+   "from": [
+    -1.188,
+    0.6,
+    2.25
+   ],
+   "to": [
+    -1.208,
+    0.6,
+    2.25
+   ],
+   "radius": 0.14238,
+   "segments": 16,
+   "bone": "axle1_r",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_wheelr_bolts",
+   "kind": "cylinder",
+   "from": [
+    -1.186,
+    0.6,
+    2.02219
+   ],
+   "to": [
+    -1.205,
+    0.6,
+    2.02219
+   ],
+   "radius": 0.02215,
+   "segments": 6,
+   "pattern": {
+    "count": 8,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "center": [
+     -1.19,
+     0.6,
+     2.25
+    ]
+   },
+   "bone": "axle1_r",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_wheelr_lugs",
+   "kind": "box",
+   "center": [
+    -1.02,
+    1.1785,
+    2.25
+   ],
+   "size": [
+    0.336,
+    0.043,
+    0.11537
+   ],
+   "bone": "axle1_r",
+   "color": "#242628",
+   "material": "army_matte",
+   "pattern": {
+    "count": 16,
+    "axis": "x",
+    "center": [
+     -1.02,
+     0.6,
+     2.25
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_beam",
+   "kind": "cylinder",
+   "from": [
+    -1.02,
+    0.6,
+    2.25
+   ],
+   "to": [
+    1.02,
+    0.6,
+    2.25
+   ],
+   "radius": 0.078,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_diff",
+   "kind": "cylinder",
+   "from": [
+    -0.18,
+    0.6,
+    2.25
+   ],
+   "to": [
+    0.18,
+    0.6,
+    2.25
+   ],
+   "radius": 0.18,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_spring",
+   "kind": "box",
+   "center": [
+    0.48,
+    0.689,
+    2.25
+   ],
+   "size": [
+    0.1,
+    0.07,
+    0.84
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_hanger",
+   "kind": "box",
+   "center": [
+    0.48,
+    0.862,
+    2.25
+   ],
+   "size": [
+    0.08,
+    0.316,
+    0.16
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_spring_2",
+   "kind": "box",
+   "center": [
+    -0.48,
+    0.689,
+    2.25
+   ],
+   "size": [
+    0.1,
+    0.07,
+    0.84
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle1_hanger_2",
+   "kind": "box",
+   "center": [
+    -0.48,
+    0.862,
+    2.25
+   ],
+   "size": [
+    0.08,
+    0.316,
+    0.16
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_wheell_tyre",
+   "kind": "revolve",
+   "from": [
+    0.82,
+    0.6,
+    -1.45
+   ],
+   "to": [
+    1.22,
+    0.6,
+    -1.45
+   ],
+   "profile": [
+    [
+     0.505,
+     0
+    ],
+    [
+     0.559,
+     0
+    ],
+    [
+     0.565,
+     0.01
+    ],
+    [
+     0.565,
+     0.39
+    ],
+    [
+     0.559,
+     0.4
+    ],
+    [
+     0.505,
+     0.4
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle2",
+   "color": "#242628",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_wheell_dish",
+   "kind": "revolve",
+   "from": [
+    0.82,
+    0.6,
+    -1.45
+   ],
+   "to": [
+    1.22,
+    0.6,
+    -1.45
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.507,
+     0.01
+    ],
+    [
+     0.507,
+     0.388
+    ],
+    [
+     0.3364,
+     0.388
+    ],
+    [
+     0.3164,
+     0.37
+    ],
+    [
+     0,
+     0.37
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle2",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_wheell_cap",
+   "kind": "cylinder",
+   "from": [
+    1.188,
+    0.6,
+    -1.45
+   ],
+   "to": [
+    1.208,
+    0.6,
+    -1.45
+   ],
+   "radius": 0.14238,
+   "segments": 16,
+   "bone": "axle2",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_wheell_bolts",
+   "kind": "cylinder",
+   "from": [
+    1.186,
+    0.6,
+    -1.22219
+   ],
+   "to": [
+    1.205,
+    0.6,
+    -1.22219
+   ],
+   "radius": 0.02215,
+   "segments": 6,
+   "pattern": {
+    "count": 8,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "center": [
+     1.19,
+     0.6,
+     -1.45
+    ]
+   },
+   "bone": "axle2",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_wheell_lugs",
+   "kind": "box",
+   "center": [
+    1.02,
+    1.1785,
+    -1.45
+   ],
+   "size": [
+    0.336,
+    0.043,
+    0.11537
+   ],
+   "bone": "axle2",
+   "color": "#242628",
+   "material": "army_matte",
+   "pattern": {
+    "count": 16,
+    "axis": "x",
+    "center": [
+     1.02,
+     0.6,
+     -1.45
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_wheelr_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.82,
+    0.6,
+    -1.45
+   ],
+   "to": [
+    -1.22,
+    0.6,
+    -1.45
+   ],
+   "profile": [
+    [
+     0.505,
+     0
+    ],
+    [
+     0.559,
+     0
+    ],
+    [
+     0.565,
+     0.01
+    ],
+    [
+     0.565,
+     0.39
+    ],
+    [
+     0.559,
+     0.4
+    ],
+    [
+     0.505,
+     0.4
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle2",
+   "color": "#242628",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_wheelr_dish",
+   "kind": "revolve",
+   "from": [
+    -0.82,
+    0.6,
+    -1.45
+   ],
+   "to": [
+    -1.22,
+    0.6,
+    -1.45
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.507,
+     0.01
+    ],
+    [
+     0.507,
+     0.388
+    ],
+    [
+     0.3364,
+     0.388
+    ],
+    [
+     0.3164,
+     0.37
+    ],
+    [
+     0,
+     0.37
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle2",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_wheelr_cap",
+   "kind": "cylinder",
+   "from": [
+    -1.188,
+    0.6,
+    -1.45
+   ],
+   "to": [
+    -1.208,
+    0.6,
+    -1.45
+   ],
+   "radius": 0.14238,
+   "segments": 16,
+   "bone": "axle2",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_wheelr_bolts",
+   "kind": "cylinder",
+   "from": [
+    -1.186,
+    0.6,
+    -1.67781
+   ],
+   "to": [
+    -1.205,
+    0.6,
+    -1.67781
+   ],
+   "radius": 0.02215,
+   "segments": 6,
+   "pattern": {
+    "count": 8,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "center": [
+     -1.19,
+     0.6,
+     -1.45
+    ]
+   },
+   "bone": "axle2",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_wheelr_lugs",
+   "kind": "box",
+   "center": [
+    -1.02,
+    1.1785,
+    -1.45
+   ],
+   "size": [
+    0.336,
+    0.043,
+    0.11537
+   ],
+   "bone": "axle2",
+   "color": "#242628",
+   "material": "army_matte",
+   "pattern": {
+    "count": 16,
+    "axis": "x",
+    "center": [
+     -1.02,
+     0.6,
+     -1.45
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_beam",
+   "kind": "cylinder",
+   "from": [
+    -1.02,
+    0.6,
+    -1.45
+   ],
+   "to": [
+    1.02,
+    0.6,
+    -1.45
+   ],
+   "radius": 0.078,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_diff",
+   "kind": "cylinder",
+   "from": [
+    -0.18,
+    0.6,
+    -1.45
+   ],
+   "to": [
+    0.18,
+    0.6,
+    -1.45
+   ],
+   "radius": 0.18,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_spring",
+   "kind": "box",
+   "center": [
+    0.48,
+    0.689,
+    -1.45
+   ],
+   "size": [
+    0.1,
+    0.07,
+    0.84
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_hanger",
+   "kind": "box",
+   "center": [
+    0.48,
+    0.862,
+    -1.45
+   ],
+   "size": [
+    0.08,
+    0.316,
+    0.16
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_spring_2",
+   "kind": "box",
+   "center": [
+    -0.48,
+    0.689,
+    -1.45
+   ],
+   "size": [
+    0.1,
+    0.07,
+    0.84
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle2_hanger_2",
+   "kind": "box",
+   "center": [
+    -0.48,
+    0.862,
+    -1.45
+   ],
+   "size": [
+    0.08,
+    0.316,
+    0.16
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_wheell_tyre",
+   "kind": "revolve",
+   "from": [
+    0.82,
+    0.6,
+    -2.78
+   ],
+   "to": [
+    1.22,
+    0.6,
+    -2.78
+   ],
+   "profile": [
+    [
+     0.505,
+     0
+    ],
+    [
+     0.559,
+     0
+    ],
+    [
+     0.565,
+     0.01
+    ],
+    [
+     0.565,
+     0.39
+    ],
+    [
+     0.559,
+     0.4
+    ],
+    [
+     0.505,
+     0.4
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle3",
+   "color": "#242628",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_wheell_dish",
+   "kind": "revolve",
+   "from": [
+    0.82,
+    0.6,
+    -2.78
+   ],
+   "to": [
+    1.22,
+    0.6,
+    -2.78
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.507,
+     0.01
+    ],
+    [
+     0.507,
+     0.388
+    ],
+    [
+     0.3364,
+     0.388
+    ],
+    [
+     0.3164,
+     0.37
+    ],
+    [
+     0,
+     0.37
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle3",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_wheell_cap",
+   "kind": "cylinder",
+   "from": [
+    1.188,
+    0.6,
+    -2.78
+   ],
+   "to": [
+    1.208,
+    0.6,
+    -2.78
+   ],
+   "radius": 0.14238,
+   "segments": 16,
+   "bone": "axle3",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_wheell_bolts",
+   "kind": "cylinder",
+   "from": [
+    1.186,
+    0.6,
+    -2.55219
+   ],
+   "to": [
+    1.205,
+    0.6,
+    -2.55219
+   ],
+   "radius": 0.02215,
+   "segments": 6,
+   "pattern": {
+    "count": 8,
+    "axis": [
+     1,
+     0,
+     0
+    ],
+    "center": [
+     1.19,
+     0.6,
+     -2.78
+    ]
+   },
+   "bone": "axle3",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_wheell_lugs",
+   "kind": "box",
+   "center": [
+    1.02,
+    1.1785,
+    -2.78
+   ],
+   "size": [
+    0.336,
+    0.043,
+    0.11537
+   ],
+   "bone": "axle3",
+   "color": "#242628",
+   "material": "army_matte",
+   "pattern": {
+    "count": 16,
+    "axis": "x",
+    "center": [
+     1.02,
+     0.6,
+     -2.78
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_wheelr_tyre",
+   "kind": "revolve",
+   "from": [
+    -0.82,
+    0.6,
+    -2.78
+   ],
+   "to": [
+    -1.22,
+    0.6,
+    -2.78
+   ],
+   "profile": [
+    [
+     0.505,
+     0
+    ],
+    [
+     0.559,
+     0
+    ],
+    [
+     0.565,
+     0.01
+    ],
+    [
+     0.565,
+     0.39
+    ],
+    [
+     0.559,
+     0.4
+    ],
+    [
+     0.505,
+     0.4
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle3",
+   "color": "#242628",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_wheelr_dish",
+   "kind": "revolve",
+   "from": [
+    -0.82,
+    0.6,
+    -2.78
+   ],
+   "to": [
+    -1.22,
+    0.6,
+    -2.78
+   ],
+   "profile": [
+    [
+     0,
+     0.01
+    ],
+    [
+     0.507,
+     0.01
+    ],
+    [
+     0.507,
+     0.388
+    ],
+    [
+     0.3364,
+     0.388
+    ],
+    [
+     0.3164,
+     0.37
+    ],
+    [
+     0,
+     0.37
+    ]
+   ],
+   "segments": 16,
+   "bone": "axle3",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_wheelr_cap",
+   "kind": "cylinder",
+   "from": [
+    -1.188,
+    0.6,
+    -2.78
+   ],
+   "to": [
+    -1.208,
+    0.6,
+    -2.78
+   ],
+   "radius": 0.14238,
+   "segments": 16,
+   "bone": "axle3",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_wheelr_bolts",
+   "kind": "cylinder",
+   "from": [
+    -1.186,
+    0.6,
+    -3.00781
+   ],
+   "to": [
+    -1.205,
+    0.6,
+    -3.00781
+   ],
+   "radius": 0.02215,
+   "segments": 6,
+   "pattern": {
+    "count": 8,
+    "axis": [
+     -1,
+     0,
+     0
+    ],
+    "center": [
+     -1.19,
+     0.6,
+     -2.78
+    ]
+   },
+   "bone": "axle3",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_wheelr_lugs",
+   "kind": "box",
+   "center": [
+    -1.02,
+    1.1785,
+    -2.78
+   ],
+   "size": [
+    0.336,
+    0.043,
+    0.11537
+   ],
+   "bone": "axle3",
+   "color": "#242628",
+   "material": "army_matte",
+   "pattern": {
+    "count": 16,
+    "axis": "x",
+    "center": [
+     -1.02,
+     0.6,
+     -2.78
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_beam",
+   "kind": "cylinder",
+   "from": [
+    -1.02,
+    0.6,
+    -2.78
+   ],
+   "to": [
+    1.02,
+    0.6,
+    -2.78
+   ],
+   "radius": 0.078,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_diff",
+   "kind": "cylinder",
+   "from": [
+    -0.18,
+    0.6,
+    -2.78
+   ],
+   "to": [
+    0.18,
+    0.6,
+    -2.78
+   ],
+   "radius": 0.18,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_spring",
+   "kind": "box",
+   "center": [
+    0.48,
+    0.689,
+    -2.78
+   ],
+   "size": [
+    0.1,
+    0.07,
+    0.84
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_hanger",
+   "kind": "box",
+   "center": [
+    0.48,
+    0.862,
+    -2.78
+   ],
+   "size": [
+    0.08,
+    0.316,
+    0.16
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_spring_2",
+   "kind": "box",
+   "center": [
+    -0.48,
+    0.689,
+    -2.78
+   ],
+   "size": [
+    0.1,
+    0.07,
+    0.84
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "axle3_hanger_2",
+   "kind": "box",
+   "center": [
+    -0.48,
+    0.862,
+    -2.78
+   ],
+   "size": [
+    0.08,
+    0.316,
+    0.16
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "fenderl",
+   "kind": "extrude",
+   "center": [
+    1.02,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "profile": [
+    [
+     -3.0228,
+     0.738
+    ],
+    [
+     -2.6778,
+     1.29
+    ],
+    [
+     -1.8222,
+     1.29
+    ],
+    [
+     -1.4772,
+     0.738
+    ],
+    [
+     -1.5122,
+     0.738
+    ],
+    [
+     -1.8397,
+     1.255
+    ],
+    [
+     -2.6603,
+     1.255
+    ],
+    [
+     -2.9878,
+     0.738
+    ]
+   ],
+   "depth": 0.46,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "fenderr",
+   "kind": "extrude",
+   "center": [
+    -1.02,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "profile": [
+    [
+     -3.0228,
+     0.738
+    ],
+    [
+     -2.6778,
+     1.29
+    ],
+    [
+     -1.8222,
+     1.29
+    ],
+    [
+     -1.4772,
+     0.738
+    ],
+    [
+     -1.5122,
+     0.738
+    ],
+    [
+     -1.8397,
+     1.255
+    ],
+    [
+     -2.6603,
+     1.255
+    ],
+    [
+     -2.9878,
+     0.738
+    ]
+   ],
+   "depth": 0.46,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_floor",
+   "kind": "hull",
+   "points": [
+    [
+     1.22,
+     1.246,
+     1.3
+    ],
+    [
+     -1.22,
+     1.246,
+     1.3
+    ],
+    [
+     1.22,
+     1.246,
+     3.06
+    ],
+    [
+     -1.22,
+     1.246,
+     3.06
+    ],
+    [
+     1.22,
+     1.306,
+     1.3
+    ],
+    [
+     -1.22,
+     1.306,
+     1.3
+    ],
+    [
+     1.22,
+     1.306,
+     3.075
+    ],
+    [
+     -1.22,
+     1.306,
+     3.075
+    ]
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_nose",
+   "kind": "hull",
+   "points": [
+    [
+     1.22,
+     1.286,
+     3.035
+    ],
+    [
+     -1.22,
+     1.286,
+     3.035
+    ],
+    [
+     1.22,
+     1.286,
+     3.07
+    ],
+    [
+     -1.22,
+     1.286,
+     3.07
+    ],
+    [
+     1.22,
+     1.386,
+     3.12
+    ],
+    [
+     -1.22,
+     1.386,
+     3.12
+    ],
+    [
+     1.22,
+     2.13208,
+     3.12
+    ],
+    [
+     -1.22,
+     2.13208,
+     3.12
+    ],
+    [
+     1.22,
+     2.13208,
+     3.035
+    ],
+    [
+     -1.22,
+     2.13208,
+     3.035
+    ]
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_back",
+   "kind": "box",
+   "center": [
+    0,
+    2.047,
+    1.33
+   ],
+   "size": [
+    2.44,
+    1.494,
+    0.06
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_roof",
+   "kind": "hull",
+   "points": [
+    [
+     1.22,
+     2.79,
+     1.3
+    ],
+    [
+     -1.22,
+     2.79,
+     1.3
+    ],
+    [
+     1.1834,
+     2.79,
+     2.84
+    ],
+    [
+     -1.1834,
+     2.79,
+     2.84
+    ],
+    [
+     1.1224,
+     2.95,
+     2.7
+    ],
+    [
+     -1.1224,
+     2.95,
+     2.7
+    ],
+    [
+     1.1224,
+     2.95,
+     1.36
+    ],
+    [
+     -1.1224,
+     2.95,
+     1.36
+    ]
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_cowl",
+   "kind": "hull",
+   "points": [
+    [
+     -1.22,
+     2.12808,
+     3.1217
+    ],
+    [
+     -1.22,
+     2.12808,
+     3.0517
+    ],
+    [
+     -1.22,
+     2.21208,
+     3.08595
+    ],
+    [
+     -1.22,
+     2.21208,
+     3.01595
+    ],
+    [
+     1.22,
+     2.12808,
+     3.1217
+    ],
+    [
+     1.22,
+     2.12808,
+     3.0517
+    ],
+    [
+     1.22,
+     2.21208,
+     3.08595
+    ],
+    [
+     1.22,
+     2.21208,
+     3.01595
+    ]
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_header",
+   "kind": "hull",
+   "points": [
+    [
+     -1.1895,
+     2.72,
+     2.86979
+    ],
+    [
+     -1.1895,
+     2.72,
+     2.79979
+    ],
+    [
+     -1.1895,
+     2.794,
+     2.8383
+    ],
+    [
+     -1.1895,
+     2.794,
+     2.7683
+    ],
+    [
+     1.1895,
+     2.72,
+     2.86979
+    ],
+    [
+     1.1895,
+     2.72,
+     2.79979
+    ],
+    [
+     1.1895,
+     2.794,
+     2.8383
+    ],
+    [
+     1.1895,
+     2.794,
+     2.7683
+    ]
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_apillar",
+   "kind": "hull",
+   "points": [
+    [
+     1.135,
+     2.20208,
+     3.09021
+    ],
+    [
+     1.135,
+     2.20208,
+     3.02021
+    ],
+    [
+     1.135,
+     2.73,
+     2.86554
+    ],
+    [
+     1.135,
+     2.73,
+     2.79554
+    ],
+    [
+     1.2017,
+     2.20208,
+     3.09021
+    ],
+    [
+     1.2017,
+     2.20208,
+     3.02021
+    ],
+    [
+     1.2017,
+     2.73,
+     2.86554
+    ],
+    [
+     1.2017,
+     2.73,
+     2.79554
+    ]
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_apillar_2",
+   "kind": "hull",
+   "points": [
+    [
+     -1.135,
+     2.20208,
+     3.09021
+    ],
+    [
+     -1.135,
+     2.20208,
+     3.02021
+    ],
+    [
+     -1.135,
+     2.73,
+     2.86554
+    ],
+    [
+     -1.135,
+     2.73,
+     2.79554
+    ],
+    [
+     -1.2017,
+     2.20208,
+     3.09021
+    ],
+    [
+     -1.2017,
+     2.20208,
+     3.02021
+    ],
+    [
+     -1.2017,
+     2.73,
+     2.86554
+    ],
+    [
+     -1.2017,
+     2.73,
+     2.79554
+    ]
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_mullion",
+   "kind": "hull",
+   "points": [
+    [
+     -0.04,
+     2.20208,
+     3.09021
+    ],
+    [
+     -0.04,
+     2.20208,
+     3.02021
+    ],
+    [
+     -0.04,
+     2.73,
+     2.86554
+    ],
+    [
+     -0.04,
+     2.73,
+     2.79554
+    ],
+    [
+     0.04,
+     2.20208,
+     3.09021
+    ],
+    [
+     0.04,
+     2.20208,
+     3.02021
+    ],
+    [
+     0.04,
+     2.73,
+     2.86554
+    ],
+    [
+     0.04,
+     2.73,
+     2.79554
+    ]
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "windscreen",
+   "kind": "hull",
+   "points": [
+    [
+     0.04,
+     2.21012,
+     3.06735
+    ],
+    [
+     0.04,
+     2.21365,
+     3.07563
+    ],
+    [
+     1.135,
+     2.21012,
+     3.06735
+    ],
+    [
+     1.135,
+     2.21365,
+     3.07563
+    ],
+    [
+     1.135,
+     2.71804,
+     2.85119
+    ],
+    [
+     1.135,
+     2.72157,
+     2.85947
+    ],
+    [
+     0.04,
+     2.71804,
+     2.85119
+    ],
+    [
+     0.04,
+     2.72157,
+     2.85947
+    ]
+   ],
+   "bone": "hull",
+   "color": "#45677a",
+   "material": "army_window"
+  },
+  {
+   "op": "add_solid",
+   "name": "windscreen_frame",
+   "kind": "cylinder",
+   "from": [
+    0.04,
+    2.21521,
+    3.07931
+   ],
+   "to": [
+    1.135,
+    2.21521,
+    3.07931
+   ],
+   "radius": 0.016,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "windscreen_frame_2",
+   "kind": "cylinder",
+   "from": [
+    1.135,
+    2.21521,
+    3.07931
+   ],
+   "to": [
+    1.135,
+    2.72313,
+    2.86315
+   ],
+   "radius": 0.016,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "windscreen_frame_3",
+   "kind": "cylinder",
+   "from": [
+    1.135,
+    2.72313,
+    2.86315
+   ],
+   "to": [
+    0.04,
+    2.72313,
+    2.86315
+   ],
+   "radius": 0.016,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "windscreen_frame_4",
+   "kind": "cylinder",
+   "from": [
+    0.04,
+    2.72313,
+    2.86315
+   ],
+   "to": [
+    0.04,
+    2.21521,
+    3.07931
+   ],
+   "radius": 0.016,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "windscreen_2",
+   "kind": "hull",
+   "points": [
+    [
+     -0.04,
+     2.21012,
+     3.06735
+    ],
+    [
+     -0.04,
+     2.21365,
+     3.07563
+    ],
+    [
+     -1.135,
+     2.21012,
+     3.06735
+    ],
+    [
+     -1.135,
+     2.21365,
+     3.07563
+    ],
+    [
+     -1.135,
+     2.71804,
+     2.85119
+    ],
+    [
+     -1.135,
+     2.72157,
+     2.85947
+    ],
+    [
+     -0.04,
+     2.71804,
+     2.85119
+    ],
+    [
+     -0.04,
+     2.72157,
+     2.85947
+    ]
+   ],
+   "bone": "hull",
+   "color": "#45677a",
+   "material": "army_window"
+  },
+  {
+   "op": "add_solid",
+   "name": "windscreen_frame_5",
+   "kind": "cylinder",
+   "from": [
+    -0.04,
+    2.21521,
+    3.07931
+   ],
+   "to": [
+    -1.135,
+    2.21521,
+    3.07931
+   ],
+   "radius": 0.016,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "windscreen_frame_6",
+   "kind": "cylinder",
+   "from": [
+    -1.135,
+    2.21521,
+    3.07931
+   ],
+   "to": [
+    -1.135,
+    2.72313,
+    2.86315
+   ],
+   "radius": 0.016,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "windscreen_frame_7",
+   "kind": "cylinder",
+   "from": [
+    -1.135,
+    2.72313,
+    2.86315
+   ],
+   "to": [
+    -0.04,
+    2.72313,
+    2.86315
+   ],
+   "radius": 0.016,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "windscreen_frame_8",
+   "kind": "cylinder",
+   "from": [
+    -0.04,
+    2.72313,
+    2.86315
+   ],
+   "to": [
+    -0.04,
+    2.21521,
+    3.07931
+   ],
+   "radius": 0.016,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_side_rear",
+   "kind": "box",
+   "center": [
+    1.195,
+    2.047,
+    1.52
+   ],
+   "size": [
+    0.05,
+    1.494,
+    0.34
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_sill",
+   "kind": "box",
+   "center": [
+    1.195,
+    1.323,
+    2.165
+   ],
+   "size": [
+    0.05,
+    0.046,
+    0.958
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_side_front",
+   "kind": "box",
+   "center": [
+    1.195,
+    1.71604,
+    2.84
+   ],
+   "size": [
+    0.05,
+    0.83208,
+    0.4
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_doorpost",
+   "kind": "box",
+   "center": [
+    1.195,
+    2.46104,
+    2.6575
+   ],
+   "size": [
+    0.05,
+    0.66592,
+    0.035
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_quarter_top",
+   "kind": "hull",
+   "points": [
+    [
+     1.17,
+     2.72,
+     2.66
+    ],
+    [
+     1.17,
+     2.72,
+     2.83979
+    ],
+    [
+     1.17,
+     2.79,
+     2.66
+    ],
+    [
+     1.17,
+     2.79,
+     2.84
+    ],
+    [
+     1.22,
+     2.72,
+     2.66
+    ],
+    [
+     1.22,
+     2.72,
+     2.83979
+    ],
+    [
+     1.22,
+     2.79,
+     2.66
+    ],
+    [
+     1.22,
+     2.79,
+     2.84
+    ]
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "quarterlight",
+   "kind": "hull",
+   "points": [
+    [
+     1.193,
+     2.13208,
+     2.675
+    ],
+    [
+     1.202,
+     2.13208,
+     2.675
+    ],
+    [
+     1.193,
+     2.13208,
+     3.055
+    ],
+    [
+     1.202,
+     2.13208,
+     3.055
+    ],
+    [
+     1.193,
+     2.72,
+     2.80479
+    ],
+    [
+     1.202,
+     2.72,
+     2.80479
+    ],
+    [
+     1.193,
+     2.72,
+     2.675
+    ],
+    [
+     1.202,
+     2.72,
+     2.675
+    ]
+   ],
+   "bone": "hull",
+   "color": "#45677a",
+   "material": "army_window"
+  },
+  {
+   "op": "add_solid",
+   "name": "quarterlight_frame",
+   "kind": "cylinder",
+   "from": [
+    1.206,
+    2.13208,
+    2.675
+   ],
+   "to": [
+    1.206,
+    2.13208,
+    3.055
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "quarterlight_frame_2",
+   "kind": "cylinder",
+   "from": [
+    1.206,
+    2.13208,
+    3.055
+   ],
+   "to": [
+    1.206,
+    2.72,
+    2.80479
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "quarterlight_frame_3",
+   "kind": "cylinder",
+   "from": [
+    1.206,
+    2.72,
+    2.80479
+   ],
+   "to": [
+    1.206,
+    2.72,
+    2.675
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "quarterlight_frame_4",
+   "kind": "cylinder",
+   "from": [
+    1.206,
+    2.72,
+    2.675
+   ],
+   "to": [
+    1.206,
+    2.13208,
+    2.675
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_panel",
+   "kind": "box",
+   "center": [
+    1.197,
+    1.74804,
+    2.164
+   ],
+   "size": [
+    0.054,
+    0.79208,
+    0.932
+   ],
+   "bone": "cab_door_l",
+   "color": "#5b6140",
+   "material": "army_matte",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "door_top",
+   "kind": "box",
+   "center": [
+    1.197,
+    2.7415,
+    2.164
+   ],
+   "size": [
+    0.054,
+    0.073,
+    0.932
+   ],
+   "bone": "cab_door_l",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_post_rear",
+   "kind": "box",
+   "center": [
+    1.197,
+    2.42154,
+    1.734
+   ],
+   "size": [
+    0.054,
+    0.57892,
+    0.072
+   ],
+   "bone": "cab_door_l",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_post_front",
+   "kind": "box",
+   "center": [
+    1.197,
+    2.42154,
+    2.6025
+   ],
+   "size": [
+    0.054,
+    0.57892,
+    0.055
+   ],
+   "bone": "cab_door_l",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_window",
+   "kind": "hull",
+   "points": [
+    [
+     1.195,
+     2.14408,
+     1.77
+    ],
+    [
+     1.204,
+     2.14408,
+     1.77
+    ],
+    [
+     1.195,
+     2.14408,
+     2.575
+    ],
+    [
+     1.204,
+     2.14408,
+     2.575
+    ],
+    [
+     1.195,
+     2.705,
+     2.575
+    ],
+    [
+     1.204,
+     2.705,
+     2.575
+    ],
+    [
+     1.195,
+     2.705,
+     1.77
+    ],
+    [
+     1.204,
+     2.705,
+     1.77
+    ]
+   ],
+   "bone": "cab_door_l",
+   "color": "#45677a",
+   "material": "army_window"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_window_frame",
+   "kind": "cylinder",
+   "from": [
+    1.208,
+    2.14408,
+    1.77
+   ],
+   "to": [
+    1.208,
+    2.14408,
+    2.575
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "cab_door_l",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_window_frame_2",
+   "kind": "cylinder",
+   "from": [
+    1.208,
+    2.14408,
+    2.575
+   ],
+   "to": [
+    1.208,
+    2.705,
+    2.575
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "cab_door_l",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_window_frame_3",
+   "kind": "cylinder",
+   "from": [
+    1.208,
+    2.705,
+    2.575
+   ],
+   "to": [
+    1.208,
+    2.705,
+    1.77
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "cab_door_l",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_window_frame_4",
+   "kind": "cylinder",
+   "from": [
+    1.208,
+    2.705,
+    1.77
+   ],
+   "to": [
+    1.208,
+    2.14408,
+    1.77
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "cab_door_l",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_handle",
+   "kind": "box",
+   "center": [
+    1.247,
+    2.01208,
+    1.85
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.18
+   ],
+   "bone": "cab_door_l",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_doorcard",
+   "kind": "box",
+   "center": [
+    1.164,
+    1.75154,
+    2.1625
+   ],
+   "size": [
+    0.012,
+    0.73108,
+    0.875
+   ],
+   "bone": "cab_door_l",
+   "color": "#74786a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_door_armrest",
+   "kind": "box",
+   "center": [
+    1.1275,
+    1.84208,
+    2.1025
+   ],
+   "size": [
+    0.065,
+    0.05,
+    0.555
+   ],
+   "bone": "cab_door_l",
+   "color": "#4d4c37",
+   "material": "army_matte",
+   "chamfer": 0.012
+  },
+  {
+   "op": "add_solid",
+   "name": "in_door_handle_base",
+   "kind": "box",
+   "center": [
+    1.154,
+    1.97708,
+    2.2475
+   ],
+   "size": [
+    0.012,
+    0.06,
+    0.14
+   ],
+   "bone": "cab_door_l",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_door_handle",
+   "kind": "cylinder",
+   "from": [
+    1.138,
+    1.97708,
+    2.1925
+   ],
+   "to": [
+    1.138,
+    1.97708,
+    2.3025
+   ],
+   "radius": 0.013,
+   "segments": 6,
+   "bone": "cab_door_l",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_door_speaker",
+   "kind": "cylinder",
+   "from": [
+    1.16,
+    1.526,
+    2.42
+   ],
+   "to": [
+    1.15,
+    1.526,
+    2.42
+   ],
+   "radius": 0.075,
+   "segments": 12,
+   "bone": "cab_door_l",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_door_switch",
+   "kind": "box",
+   "center": [
+    1.092,
+    1.87208,
+    2.26
+   ],
+   "size": [
+    0.03,
+    0.012,
+    0.028
+   ],
+   "bone": "cab_door_l",
+   "color": "#17181a",
+   "material": "army_matte",
+   "pattern": {
+    "count": 2,
+    "step": [
+     0,
+     0,
+     0.045
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "door_hinge",
+   "kind": "cylinder",
+   "from": [
+    1.232,
+    1.506,
+    2.634
+   ],
+   "to": [
+    1.232,
+    1.606,
+    2.634
+   ],
+   "radius": 0.016,
+   "segments": 6,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_hinge_2",
+   "kind": "cylinder",
+   "from": [
+    1.232,
+    1.91208,
+    2.634
+   ],
+   "to": [
+    1.232,
+    2.01208,
+    2.634
+   ],
+   "radius": 0.016,
+   "segments": 6,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_step",
+   "kind": "box",
+   "center": [
+    1.18,
+    0.906,
+    1.37
+   ],
+   "size": [
+    0.24,
+    0.06,
+    0.5
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_step_arm",
+   "kind": "cylinder",
+   "from": [
+    1.1,
+    0.906,
+    1.37
+   ],
+   "to": [
+    1.1,
+    1.266,
+    1.37
+   ],
+   "radius": 0.025,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mirror_arm",
+   "kind": "cylinder",
+   "from": [
+    1.1834,
+    2.77,
+    2.81
+   ],
+   "to": [
+    1.52,
+    2.63,
+    3.16
+   ],
+   "radius": 0.018,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mirror_arm_2",
+   "kind": "cylinder",
+   "from": [
+    1.52,
+    2.63,
+    3.16
+   ],
+   "to": [
+    1.52,
+    2.23208,
+    3.16
+   ],
+   "radius": 0.018,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mirror_arm_3",
+   "kind": "cylinder",
+   "from": [
+    1.52,
+    2.23208,
+    3.16
+   ],
+   "to": [
+    1.2078,
+    2.08208,
+    3.07
+   ],
+   "radius": 0.018,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mirror",
+   "kind": "hull",
+   "points": [
+    [
+     1.62656,
+     2.22104,
+     3.16118
+    ],
+    [
+     1.60198,
+     2.22104,
+     3.09563
+    ],
+    [
+     1.62656,
+     2.64104,
+     3.16118
+    ],
+    [
+     1.60198,
+     2.64104,
+     3.09563
+    ],
+    [
+     1.45802,
+     2.22104,
+     3.22437
+    ],
+    [
+     1.43344,
+     2.22104,
+     3.15882
+    ],
+    [
+     1.45802,
+     2.64104,
+     3.22437
+    ],
+    [
+     1.43344,
+     2.64104,
+     3.15882
+    ]
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mirror_glass",
+   "kind": "hull",
+   "points": [
+    [
+     1.58899,
+     2.24104,
+     3.10371
+    ],
+    [
+     1.58548,
+     2.24104,
+     3.09434
+    ],
+    [
+     1.58899,
+     2.62104,
+     3.10371
+    ],
+    [
+     1.58548,
+     2.62104,
+     3.09434
+    ],
+    [
+     1.44854,
+     2.24104,
+     3.15637
+    ],
+    [
+     1.44503,
+     2.24104,
+     3.147
+    ],
+    [
+     1.44854,
+     2.62104,
+     3.15637
+    ],
+    [
+     1.44503,
+     2.62104,
+     3.147
+    ]
+   ],
+   "bone": "hull",
+   "color": "#2d4756",
+   "material": "army_glass"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_side_rear_2",
+   "kind": "box",
+   "center": [
+    -1.195,
+    2.047,
+    1.52
+   ],
+   "size": [
+    0.05,
+    1.494,
+    0.34
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_sill_2",
+   "kind": "box",
+   "center": [
+    -1.195,
+    1.323,
+    2.165
+   ],
+   "size": [
+    0.05,
+    0.046,
+    0.958
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_side_front_2",
+   "kind": "box",
+   "center": [
+    -1.195,
+    1.71604,
+    2.84
+   ],
+   "size": [
+    0.05,
+    0.83208,
+    0.4
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_doorpost_2",
+   "kind": "box",
+   "center": [
+    -1.195,
+    2.46104,
+    2.6575
+   ],
+   "size": [
+    0.05,
+    0.66592,
+    0.035
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_quarter_top_2",
+   "kind": "hull",
+   "points": [
+    [
+     -1.17,
+     2.72,
+     2.66
+    ],
+    [
+     -1.17,
+     2.72,
+     2.83979
+    ],
+    [
+     -1.17,
+     2.79,
+     2.66
+    ],
+    [
+     -1.17,
+     2.79,
+     2.84
+    ],
+    [
+     -1.22,
+     2.72,
+     2.66
+    ],
+    [
+     -1.22,
+     2.72,
+     2.83979
+    ],
+    [
+     -1.22,
+     2.79,
+     2.66
+    ],
+    [
+     -1.22,
+     2.79,
+     2.84
+    ]
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "quarterlight_2",
+   "kind": "hull",
+   "points": [
+    [
+     -1.193,
+     2.13208,
+     2.675
+    ],
+    [
+     -1.202,
+     2.13208,
+     2.675
+    ],
+    [
+     -1.193,
+     2.13208,
+     3.055
+    ],
+    [
+     -1.202,
+     2.13208,
+     3.055
+    ],
+    [
+     -1.193,
+     2.72,
+     2.80479
+    ],
+    [
+     -1.202,
+     2.72,
+     2.80479
+    ],
+    [
+     -1.193,
+     2.72,
+     2.675
+    ],
+    [
+     -1.202,
+     2.72,
+     2.675
+    ]
+   ],
+   "bone": "hull",
+   "color": "#45677a",
+   "material": "army_window"
+  },
+  {
+   "op": "add_solid",
+   "name": "quarterlight_frame_5",
+   "kind": "cylinder",
+   "from": [
+    -1.206,
+    2.13208,
+    2.675
+   ],
+   "to": [
+    -1.206,
+    2.13208,
+    3.055
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "quarterlight_frame_6",
+   "kind": "cylinder",
+   "from": [
+    -1.206,
+    2.13208,
+    3.055
+   ],
+   "to": [
+    -1.206,
+    2.72,
+    2.80479
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "quarterlight_frame_7",
+   "kind": "cylinder",
+   "from": [
+    -1.206,
+    2.72,
+    2.80479
+   ],
+   "to": [
+    -1.206,
+    2.72,
+    2.675
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "quarterlight_frame_8",
+   "kind": "cylinder",
+   "from": [
+    -1.206,
+    2.72,
+    2.675
+   ],
+   "to": [
+    -1.206,
+    2.13208,
+    2.675
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_panel_2",
+   "kind": "box",
+   "center": [
+    -1.197,
+    1.74804,
+    2.164
+   ],
+   "size": [
+    0.054,
+    0.79208,
+    0.932
+   ],
+   "bone": "cab_door_r",
+   "color": "#5b6140",
+   "material": "army_matte",
+   "chamfer": 0.008
+  },
+  {
+   "op": "add_solid",
+   "name": "door_top_2",
+   "kind": "box",
+   "center": [
+    -1.197,
+    2.7415,
+    2.164
+   ],
+   "size": [
+    0.054,
+    0.073,
+    0.932
+   ],
+   "bone": "cab_door_r",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_post_rear_2",
+   "kind": "box",
+   "center": [
+    -1.197,
+    2.42154,
+    1.734
+   ],
+   "size": [
+    0.054,
+    0.57892,
+    0.072
+   ],
+   "bone": "cab_door_r",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_post_front_2",
+   "kind": "box",
+   "center": [
+    -1.197,
+    2.42154,
+    2.6025
+   ],
+   "size": [
+    0.054,
+    0.57892,
+    0.055
+   ],
+   "bone": "cab_door_r",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_window_2",
+   "kind": "hull",
+   "points": [
+    [
+     -1.195,
+     2.14408,
+     1.77
+    ],
+    [
+     -1.204,
+     2.14408,
+     1.77
+    ],
+    [
+     -1.195,
+     2.14408,
+     2.575
+    ],
+    [
+     -1.204,
+     2.14408,
+     2.575
+    ],
+    [
+     -1.195,
+     2.705,
+     2.575
+    ],
+    [
+     -1.204,
+     2.705,
+     2.575
+    ],
+    [
+     -1.195,
+     2.705,
+     1.77
+    ],
+    [
+     -1.204,
+     2.705,
+     1.77
+    ]
+   ],
+   "bone": "cab_door_r",
+   "color": "#45677a",
+   "material": "army_window"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_window_frame_5",
+   "kind": "cylinder",
+   "from": [
+    -1.208,
+    2.14408,
+    1.77
+   ],
+   "to": [
+    -1.208,
+    2.14408,
+    2.575
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "cab_door_r",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_window_frame_6",
+   "kind": "cylinder",
+   "from": [
+    -1.208,
+    2.14408,
+    2.575
+   ],
+   "to": [
+    -1.208,
+    2.705,
+    2.575
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "cab_door_r",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_window_frame_7",
+   "kind": "cylinder",
+   "from": [
+    -1.208,
+    2.705,
+    2.575
+   ],
+   "to": [
+    -1.208,
+    2.705,
+    1.77
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "cab_door_r",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_window_frame_8",
+   "kind": "cylinder",
+   "from": [
+    -1.208,
+    2.705,
+    1.77
+   ],
+   "to": [
+    -1.208,
+    2.14408,
+    1.77
+   ],
+   "radius": 0.015,
+   "segments": 4,
+   "bone": "cab_door_r",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_handle_2",
+   "kind": "box",
+   "center": [
+    -1.247,
+    2.01208,
+    1.85
+   ],
+   "size": [
+    0.05,
+    0.05,
+    0.18
+   ],
+   "bone": "cab_door_r",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_doorcard_2",
+   "kind": "box",
+   "center": [
+    -1.164,
+    1.75154,
+    2.1625
+   ],
+   "size": [
+    0.012,
+    0.73108,
+    0.875
+   ],
+   "bone": "cab_door_r",
+   "color": "#74786a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_door_armrest_2",
+   "kind": "box",
+   "center": [
+    -1.1275,
+    1.84208,
+    2.1025
+   ],
+   "size": [
+    0.065,
+    0.05,
+    0.555
+   ],
+   "bone": "cab_door_r",
+   "color": "#4d4c37",
+   "material": "army_matte",
+   "chamfer": 0.012
+  },
+  {
+   "op": "add_solid",
+   "name": "in_door_handle_base_2",
+   "kind": "box",
+   "center": [
+    -1.154,
+    1.97708,
+    2.2475
+   ],
+   "size": [
+    0.012,
+    0.06,
+    0.14
+   ],
+   "bone": "cab_door_r",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_door_handle_2",
+   "kind": "cylinder",
+   "from": [
+    -1.138,
+    1.97708,
+    2.1925
+   ],
+   "to": [
+    -1.138,
+    1.97708,
+    2.3025
+   ],
+   "radius": 0.013,
+   "segments": 6,
+   "bone": "cab_door_r",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_door_speaker_2",
+   "kind": "cylinder",
+   "from": [
+    -1.16,
+    1.526,
+    2.42
+   ],
+   "to": [
+    -1.15,
+    1.526,
+    2.42
+   ],
+   "radius": 0.075,
+   "segments": 12,
+   "bone": "cab_door_r",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_door_switch_2",
+   "kind": "box",
+   "center": [
+    -1.092,
+    1.87208,
+    2.26
+   ],
+   "size": [
+    0.03,
+    0.012,
+    0.028
+   ],
+   "bone": "cab_door_r",
+   "color": "#17181a",
+   "material": "army_matte",
+   "pattern": {
+    "count": 2,
+    "step": [
+     0,
+     0,
+     0.045
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "door_hinge_3",
+   "kind": "cylinder",
+   "from": [
+    -1.232,
+    1.506,
+    2.634
+   ],
+   "to": [
+    -1.232,
+    1.606,
+    2.634
+   ],
+   "radius": 0.016,
+   "segments": 6,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "door_hinge_4",
+   "kind": "cylinder",
+   "from": [
+    -1.232,
+    1.91208,
+    2.634
+   ],
+   "to": [
+    -1.232,
+    2.01208,
+    2.634
+   ],
+   "radius": 0.016,
+   "segments": 6,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_step_2",
+   "kind": "box",
+   "center": [
+    -1.18,
+    0.906,
+    1.37
+   ],
+   "size": [
+    0.24,
+    0.06,
+    0.5
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_step_arm_2",
+   "kind": "cylinder",
+   "from": [
+    -1.1,
+    0.906,
+    1.37
+   ],
+   "to": [
+    -1.1,
+    1.266,
+    1.37
+   ],
+   "radius": 0.025,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mirror_arm_4",
+   "kind": "cylinder",
+   "from": [
+    -1.1834,
+    2.77,
+    2.81
+   ],
+   "to": [
+    -1.52,
+    2.63,
+    2.92
+   ],
+   "radius": 0.018,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mirror_arm_5",
+   "kind": "cylinder",
+   "from": [
+    -1.52,
+    2.63,
+    2.92
+   ],
+   "to": [
+    -1.52,
+    2.23208,
+    2.92
+   ],
+   "radius": 0.018,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mirror_arm_6",
+   "kind": "cylinder",
+   "from": [
+    -1.52,
+    2.23208,
+    2.92
+   ],
+   "to": [
+    -1.2078,
+    2.08208,
+    3.07
+   ],
+   "radius": 0.018,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mirror_2",
+   "kind": "hull",
+   "points": [
+    [
+     -1.47651,
+     2.22104,
+     3.0004
+    ],
+    [
+     -1.43625,
+     2.22104,
+     2.94314
+    ],
+    [
+     -1.47651,
+     2.64104,
+     3.0004
+    ],
+    [
+     -1.43625,
+     2.64104,
+     2.94314
+    ],
+    [
+     -1.62375,
+     2.22104,
+     2.89686
+    ],
+    [
+     -1.58349,
+     2.22104,
+     2.8396
+    ],
+    [
+     -1.62375,
+     2.64104,
+     2.89686
+    ],
+    [
+     -1.58349,
+     2.64104,
+     2.8396
+    ]
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mirror_glass_2",
+   "kind": "hull",
+   "points": [
+    [
+     -1.45024,
+     2.24104,
+     2.93696
+    ],
+    [
+     -1.44449,
+     2.24104,
+     2.92878
+    ],
+    [
+     -1.45024,
+     2.62104,
+     2.93696
+    ],
+    [
+     -1.44449,
+     2.62104,
+     2.92878
+    ],
+    [
+     -1.57294,
+     2.24104,
+     2.85068
+    ],
+    [
+     -1.56719,
+     2.24104,
+     2.8425
+    ],
+    [
+     -1.57294,
+     2.62104,
+     2.85068
+    ],
+    [
+     -1.56719,
+     2.62104,
+     2.8425
+    ]
+   ],
+   "bone": "hull",
+   "color": "#2d4756",
+   "material": "army_glass"
+  },
+  {
+   "op": "add_solid",
+   "name": "grille_back",
+   "kind": "hull",
+   "points": [
+    [
+     -0.671,
+     1.50752,
+     3.114
+    ],
+    [
+     0.671,
+     1.50752,
+     3.114
+    ],
+    [
+     0.671,
+     1.95056,
+     3.114
+    ],
+    [
+     -0.671,
+     1.95056,
+     3.114
+    ],
+    [
+     -0.671,
+     1.50752,
+     3.13
+    ],
+    [
+     0.671,
+     1.50752,
+     3.13
+    ],
+    [
+     0.671,
+     1.95056,
+     3.13
+    ],
+    [
+     -0.671,
+     1.95056,
+     3.13
+    ]
+   ],
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "grille_slat",
+   "kind": "hull",
+   "points": [
+    [
+     -0.63074,
+     1.53322,
+     3.126
+    ],
+    [
+     0.63074,
+     1.53322,
+     3.126
+    ],
+    [
+     0.63074,
+     1.57043,
+     3.126
+    ],
+    [
+     -0.63074,
+     1.57043,
+     3.126
+    ],
+    [
+     -0.63074,
+     1.53322,
+     3.148
+    ],
+    [
+     0.63074,
+     1.53322,
+     3.148
+    ],
+    [
+     0.63074,
+     1.57043,
+     3.148
+    ],
+    [
+     -0.63074,
+     1.57043,
+     3.148
+    ]
+   ],
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte",
+   "pattern": {
+    "count": 5,
+    "step": [
+     0,
+     0.08861,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_housing",
+   "kind": "cylinder",
+   "from": [
+    0.9028,
+    1.446,
+    3.09
+   ],
+   "to": [
+    0.9028,
+    1.446,
+    3.18
+   ],
+   "radius": 0.1,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_lens",
+   "kind": "cylinder",
+   "from": [
+    0.9028,
+    1.446,
+    3.174
+   ],
+   "to": [
+    0.9028,
+    1.446,
+    3.196
+   ],
+   "radius": 0.074,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#ffe6b0",
+   "material": "army_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "lampguard_rail",
+   "kind": "cylinder",
+   "from": [
+    0.7628,
+    1.306,
+    3.08
+   ],
+   "to": [
+    0.7628,
+    1.466,
+    3.24
+   ],
+   "radius": 0.015,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "lampguard_rail_2",
+   "kind": "cylinder",
+   "from": [
+    0.7628,
+    1.466,
+    3.24
+   ],
+   "to": [
+    1.0428,
+    1.466,
+    3.24
+   ],
+   "radius": 0.015,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "lampguard_rail_3",
+   "kind": "cylinder",
+   "from": [
+    1.0428,
+    1.466,
+    3.24
+   ],
+   "to": [
+    1.0428,
+    1.306,
+    3.08
+   ],
+   "radius": 0.015,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_housing_2",
+   "kind": "cylinder",
+   "from": [
+    -0.9028,
+    1.446,
+    3.09
+   ],
+   "to": [
+    -0.9028,
+    1.446,
+    3.18
+   ],
+   "radius": 0.1,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "lamp_lens_2",
+   "kind": "cylinder",
+   "from": [
+    -0.9028,
+    1.446,
+    3.174
+   ],
+   "to": [
+    -0.9028,
+    1.446,
+    3.196
+   ],
+   "radius": 0.074,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#ffe6b0",
+   "material": "army_glow"
+  },
+  {
+   "op": "add_solid",
+   "name": "lampguard_rail_4",
+   "kind": "cylinder",
+   "from": [
+    -1.0428,
+    1.306,
+    3.08
+   ],
+   "to": [
+    -1.0428,
+    1.466,
+    3.24
+   ],
+   "radius": 0.015,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "lampguard_rail_5",
+   "kind": "cylinder",
+   "from": [
+    -1.0428,
+    1.466,
+    3.24
+   ],
+   "to": [
+    -0.7628,
+    1.466,
+    3.24
+   ],
+   "radius": 0.015,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "lampguard_rail_6",
+   "kind": "cylinder",
+   "from": [
+    -0.7628,
+    1.466,
+    3.24
+   ],
+   "to": [
+    -0.7628,
+    1.306,
+    3.08
+   ],
+   "radius": 0.015,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "wiper_boss",
+   "kind": "cylinder",
+   "from": [
+    0.9028,
+    2.19616,
+    3.08186
+   ],
+   "to": [
+    0.9028,
+    2.21183,
+    3.11866
+   ],
+   "radius": 0.022,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "wiper_arm",
+   "kind": "cylinder",
+   "from": [
+    0.9028,
+    2.21183,
+    3.11866
+   ],
+   "to": [
+    0.59419,
+    2.21418,
+    3.12419
+   ],
+   "radius": 0.009,
+   "segments": 5,
+   "bone": "wiper_l",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "wiper_blade",
+   "kind": "cylinder",
+   "from": [
+    0.79329,
+    2.21496,
+    3.12603
+   ],
+   "to": [
+    0.40504,
+    2.21496,
+    3.12603
+   ],
+   "radius": 0.012,
+   "segments": 4,
+   "bone": "wiper_l",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "wiper_boss_2",
+   "kind": "cylinder",
+   "from": [
+    -0.1586,
+    2.19616,
+    3.08186
+   ],
+   "to": [
+    -0.1586,
+    2.21183,
+    3.11866
+   ],
+   "radius": 0.022,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "wiper_arm_2",
+   "kind": "cylinder",
+   "from": [
+    -0.1586,
+    2.21183,
+    3.11866
+   ],
+   "to": [
+    -0.46721,
+    2.21418,
+    3.12419
+   ],
+   "radius": 0.009,
+   "segments": 5,
+   "bone": "wiper_r",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "wiper_blade_2",
+   "kind": "cylinder",
+   "from": [
+    -0.26811,
+    2.21496,
+    3.12603
+   ],
+   "to": [
+    -0.65636,
+    2.21496,
+    3.12603
+   ],
+   "radius": 0.012,
+   "segments": 4,
+   "bone": "wiper_r",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_hatch_ring",
+   "kind": "cylinder",
+   "from": [
+    0.45,
+    2.94,
+    1.85
+   ],
+   "to": [
+    0.45,
+    3.01,
+    1.85
+   ],
+   "radius": 0.3,
+   "segments": 12,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "cab_hatch_lid",
+   "kind": "cylinder",
+   "from": [
+    0.45,
+    3,
+    1.85
+   ],
+   "to": [
+    0.45,
+    3.04,
+    1.85
+   ],
+   "radius": 0.24,
+   "segments": 12,
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_housing",
+   "kind": "cylinder",
+   "from": [
+    0.8784,
+    2.99,
+    2.6
+   ],
+   "to": [
+    0.8784,
+    2.99,
+    2.69
+   ],
+   "radius": 0.05,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_lens",
+   "kind": "cylinder",
+   "from": [
+    0.8784,
+    2.99,
+    2.684
+   ],
+   "to": [
+    0.8784,
+    2.99,
+    2.706
+   ],
+   "radius": 0.037,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#d99a24",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_housing_2",
+   "kind": "cylinder",
+   "from": [
+    -0.8784,
+    2.99,
+    2.6
+   ],
+   "to": [
+    -0.8784,
+    2.99,
+    2.69
+   ],
+   "radius": 0.05,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "marker_lens_2",
+   "kind": "cylinder",
+   "from": [
+    -0.8784,
+    2.99,
+    2.684
+   ],
+   "to": [
+    -0.8784,
+    2.99,
+    2.706
+   ],
+   "radius": 0.037,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#d99a24",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_dash",
+   "kind": "extrude",
+   "center": [
+    0,
+    0,
+    0
+   ],
+   "rotation": [
+    0,
+    90,
+    0
+   ],
+   "profile": [
+    [
+     -3.038,
+     2.15708
+    ],
+    [
+     -2.67,
+     2.13208
+    ],
+    [
+     -2.645,
+     2.00208
+    ],
+    [
+     -2.79,
+     1.79208
+    ],
+    [
+     -3.038,
+     1.79208
+    ]
+   ],
+   "depth": 2.332,
+   "bone": "hull",
+   "color": "#44484c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_dash_lip",
+   "kind": "box",
+   "center": [
+    0,
+    2.13408,
+    2.677
+   ],
+   "size": [
+    2.332,
+    0.02,
+    0.046
+   ],
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_vent",
+   "kind": "box",
+   "center": [
+    -1.03,
+    2.08208,
+    2.651
+   ],
+   "size": [
+    0.14,
+    0.05,
+    0.022
+   ],
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_vent_slat",
+   "kind": "box",
+   "center": [
+    -1.03,
+    2.06708,
+    2.637
+   ],
+   "size": [
+    0.125,
+    0.006,
+    0.006
+   ],
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal",
+   "pattern": {
+    "count": 3,
+    "step": [
+     0,
+     0.015,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "in_vent_2",
+   "kind": "box",
+   "center": [
+    0.33,
+    2.08208,
+    2.651
+   ],
+   "size": [
+    0.14,
+    0.05,
+    0.022
+   ],
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_vent_slat_2",
+   "kind": "box",
+   "center": [
+    0.33,
+    2.06708,
+    2.637
+   ],
+   "size": [
+    0.125,
+    0.006,
+    0.006
+   ],
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal",
+   "pattern": {
+    "count": 3,
+    "step": [
+     0,
+     0.015,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "in_dial_panel",
+   "kind": "hull",
+   "points": [
+    [
+     0.825,
+     2.10276,
+     2.75465
+    ],
+    [
+     0.825,
+     2.11166,
+     2.73453
+    ],
+    [
+     0.825,
+     2.24909,
+     2.81937
+    ],
+    [
+     0.825,
+     2.25799,
+     2.79925
+    ],
+    [
+     0.455,
+     2.10276,
+     2.75465
+    ],
+    [
+     0.455,
+     2.11166,
+     2.73453
+    ],
+    [
+     0.455,
+     2.24909,
+     2.81937
+    ],
+    [
+     0.455,
+     2.25799,
+     2.79925
+    ]
+   ],
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_bezel",
+   "kind": "cylinder",
+   "from": [
+    0.728,
+    2.18199,
+    2.77329
+   ],
+   "to": [
+    0.728,
+    2.18765,
+    2.76049
+   ],
+   "radius": 0.074,
+   "segments": 20,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_dial",
+   "kind": "cylinder",
+   "from": [
+    0.728,
+    2.18523,
+    2.76597
+   ],
+   "to": [
+    0.728,
+    2.19008,
+    2.755
+   ],
+   "radius": 0.066,
+   "segments": 20,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick",
+   "kind": "cylinder",
+   "from": [
+    0.76858,
+    2.16926,
+    2.74415
+   ],
+   "to": [
+    0.78001,
+    2.16322,
+    2.74148
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_2",
+   "kind": "cylinder",
+   "from": [
+    0.77486,
+    2.19069,
+    2.75363
+   ],
+   "to": [
+    0.78806,
+    2.19069,
+    2.75363
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_3",
+   "kind": "cylinder",
+   "from": [
+    0.76858,
+    2.21211,
+    2.76311
+   ],
+   "to": [
+    0.78001,
+    2.21815,
+    2.76577
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_4",
+   "kind": "cylinder",
+   "from": [
+    0.75143,
+    2.2278,
+    2.77004
+   ],
+   "to": [
+    0.75803,
+    2.23826,
+    2.77467
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_5",
+   "kind": "cylinder",
+   "from": [
+    0.728,
+    2.23354,
+    2.77258
+   ],
+   "to": [
+    0.728,
+    2.24561,
+    2.77792
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_6",
+   "kind": "cylinder",
+   "from": [
+    0.70457,
+    2.2278,
+    2.77004
+   ],
+   "to": [
+    0.69797,
+    2.23826,
+    2.77467
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_7",
+   "kind": "cylinder",
+   "from": [
+    0.68742,
+    2.21211,
+    2.76311
+   ],
+   "to": [
+    0.67599,
+    2.21815,
+    2.76577
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_8",
+   "kind": "cylinder",
+   "from": [
+    0.68114,
+    2.19069,
+    2.75363
+   ],
+   "to": [
+    0.66794,
+    2.19069,
+    2.75363
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_9",
+   "kind": "cylinder",
+   "from": [
+    0.68742,
+    2.16926,
+    2.74415
+   ],
+   "to": [
+    0.67599,
+    2.16322,
+    2.74148
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_needle",
+   "kind": "cylinder",
+   "from": [
+    0.728,
+    2.19251,
+    2.74951
+   ],
+   "to": [
+    0.77315,
+    2.16866,
+    2.73897
+   ],
+   "radius": 0.0035,
+   "segments": 4,
+   "bone": "needle_speed",
+   "color": "#a63a2e",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_needle_hub",
+   "kind": "cylinder",
+   "from": [
+    0.728,
+    2.19048,
+    2.75409
+   ],
+   "to": [
+    0.728,
+    2.19493,
+    2.74403
+   ],
+   "radius": 0.009,
+   "segments": 8,
+   "bone": "needle_speed",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_bezel_2",
+   "kind": "cylinder",
+   "from": [
+    0.552,
+    2.18199,
+    2.77329
+   ],
+   "to": [
+    0.552,
+    2.18765,
+    2.76049
+   ],
+   "radius": 0.074,
+   "segments": 20,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_dial_2",
+   "kind": "cylinder",
+   "from": [
+    0.552,
+    2.18523,
+    2.76597
+   ],
+   "to": [
+    0.552,
+    2.19008,
+    2.755
+   ],
+   "radius": 0.066,
+   "segments": 20,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_10",
+   "kind": "cylinder",
+   "from": [
+    0.59258,
+    2.16926,
+    2.74415
+   ],
+   "to": [
+    0.60401,
+    2.16322,
+    2.74148
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_11",
+   "kind": "cylinder",
+   "from": [
+    0.59886,
+    2.19069,
+    2.75363
+   ],
+   "to": [
+    0.61206,
+    2.19069,
+    2.75363
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_12",
+   "kind": "cylinder",
+   "from": [
+    0.59258,
+    2.21211,
+    2.76311
+   ],
+   "to": [
+    0.60401,
+    2.21815,
+    2.76577
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_13",
+   "kind": "cylinder",
+   "from": [
+    0.57543,
+    2.2278,
+    2.77004
+   ],
+   "to": [
+    0.58203,
+    2.23826,
+    2.77467
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_14",
+   "kind": "cylinder",
+   "from": [
+    0.552,
+    2.23354,
+    2.77258
+   ],
+   "to": [
+    0.552,
+    2.24561,
+    2.77792
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_15",
+   "kind": "cylinder",
+   "from": [
+    0.52857,
+    2.2278,
+    2.77004
+   ],
+   "to": [
+    0.52197,
+    2.23826,
+    2.77467
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_16",
+   "kind": "cylinder",
+   "from": [
+    0.51142,
+    2.21211,
+    2.76311
+   ],
+   "to": [
+    0.49999,
+    2.21815,
+    2.76577
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_17",
+   "kind": "cylinder",
+   "from": [
+    0.50514,
+    2.19069,
+    2.75363
+   ],
+   "to": [
+    0.49194,
+    2.19069,
+    2.75363
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#b8372c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_tick_18",
+   "kind": "cylinder",
+   "from": [
+    0.51142,
+    2.16926,
+    2.74415
+   ],
+   "to": [
+    0.49999,
+    2.16322,
+    2.74148
+   ],
+   "radius": 0.0026,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#b8372c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_needle_2",
+   "kind": "cylinder",
+   "from": [
+    0.552,
+    2.19251,
+    2.74951
+   ],
+   "to": [
+    0.59715,
+    2.16866,
+    2.73897
+   ],
+   "radius": 0.0035,
+   "segments": 4,
+   "bone": "needle_rpm",
+   "color": "#a63a2e",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_needle_hub_2",
+   "kind": "cylinder",
+   "from": [
+    0.552,
+    2.19048,
+    2.75409
+   ],
+   "to": [
+    0.552,
+    2.19493,
+    2.74403
+   ],
+   "radius": 0.009,
+   "segments": 8,
+   "bone": "needle_rpm",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_warnlamp",
+   "kind": "hull",
+   "points": [
+    [
+     0.719,
+     2.09662,
+     2.72897
+    ],
+    [
+     0.719,
+     2.10147,
+     2.718
+    ],
+    [
+     0.719,
+     2.1076,
+     2.73383
+    ],
+    [
+     0.719,
+     2.11245,
+     2.72285
+    ],
+    [
+     0.697,
+     2.09662,
+     2.72897
+    ],
+    [
+     0.697,
+     2.10147,
+     2.718
+    ],
+    [
+     0.697,
+     2.1076,
+     2.73383
+    ],
+    [
+     0.697,
+     2.11245,
+     2.72285
+    ]
+   ],
+   "bone": "hull",
+   "color": "#2f9a55",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_warnlamp_2",
+   "kind": "hull",
+   "points": [
+    [
+     0.685,
+     2.09662,
+     2.72897
+    ],
+    [
+     0.685,
+     2.10147,
+     2.718
+    ],
+    [
+     0.685,
+     2.1076,
+     2.73383
+    ],
+    [
+     0.685,
+     2.11245,
+     2.72285
+    ],
+    [
+     0.663,
+     2.09662,
+     2.72897
+    ],
+    [
+     0.663,
+     2.10147,
+     2.718
+    ],
+    [
+     0.663,
+     2.1076,
+     2.73383
+    ],
+    [
+     0.663,
+     2.11245,
+     2.72285
+    ]
+   ],
+   "bone": "hull",
+   "color": "#d99a24",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_warnlamp_3",
+   "kind": "hull",
+   "points": [
+    [
+     0.651,
+     2.09662,
+     2.72897
+    ],
+    [
+     0.651,
+     2.10147,
+     2.718
+    ],
+    [
+     0.651,
+     2.1076,
+     2.73383
+    ],
+    [
+     0.651,
+     2.11245,
+     2.72285
+    ],
+    [
+     0.629,
+     2.09662,
+     2.72897
+    ],
+    [
+     0.629,
+     2.10147,
+     2.718
+    ],
+    [
+     0.629,
+     2.1076,
+     2.73383
+    ],
+    [
+     0.629,
+     2.11245,
+     2.72285
+    ]
+   ],
+   "bone": "hull",
+   "color": "#b8372c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_warnlamp_4",
+   "kind": "hull",
+   "points": [
+    [
+     0.617,
+     2.09662,
+     2.72897
+    ],
+    [
+     0.617,
+     2.10147,
+     2.718
+    ],
+    [
+     0.617,
+     2.1076,
+     2.73383
+    ],
+    [
+     0.617,
+     2.11245,
+     2.72285
+    ],
+    [
+     0.595,
+     2.09662,
+     2.72897
+    ],
+    [
+     0.595,
+     2.10147,
+     2.718
+    ],
+    [
+     0.595,
+     2.1076,
+     2.73383
+    ],
+    [
+     0.595,
+     2.11245,
+     2.72285
+    ]
+   ],
+   "bone": "hull",
+   "color": "#2f9a55",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_warnlamp_5",
+   "kind": "hull",
+   "points": [
+    [
+     0.583,
+     2.09662,
+     2.72897
+    ],
+    [
+     0.583,
+     2.10147,
+     2.718
+    ],
+    [
+     0.583,
+     2.1076,
+     2.73383
+    ],
+    [
+     0.583,
+     2.11245,
+     2.72285
+    ],
+    [
+     0.561,
+     2.09662,
+     2.72897
+    ],
+    [
+     0.561,
+     2.10147,
+     2.718
+    ],
+    [
+     0.561,
+     2.1076,
+     2.73383
+    ],
+    [
+     0.561,
+     2.11245,
+     2.72285
+    ]
+   ],
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_hood_top",
+   "kind": "box",
+   "center": [
+    0.64,
+    2.28008,
+    2.785
+   ],
+   "size": [
+    0.4,
+    0.02,
+    0.17
+   ],
+   "bone": "hull",
+   "color": "#44484c",
+   "material": "army_matte",
+   "chamfer": 0.006
+  },
+  {
+   "op": "add_solid",
+   "name": "in_hood_side",
+   "kind": "box",
+   "center": [
+    0.449,
+    2.20508,
+    2.79
+   ],
+   "size": [
+    0.018,
+    0.146,
+    0.14
+   ],
+   "bone": "hull",
+   "color": "#44484c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_hood_side_2",
+   "kind": "box",
+   "center": [
+    0.831,
+    2.20508,
+    2.79
+   ],
+   "size": [
+    0.018,
+    0.146,
+    0.14
+   ],
+   "bone": "hull",
+   "color": "#44484c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_hood_back",
+   "kind": "box",
+   "center": [
+    0.64,
+    2.20208,
+    2.84
+   ],
+   "size": [
+    0.38,
+    0.14,
+    0.04
+   ],
+   "bone": "hull",
+   "color": "#44484c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_case",
+   "kind": "hull",
+   "points": [
+    [
+     0.24049,
+     1.99687,
+     2.67466
+    ],
+    [
+     0.25082,
+     2.0044,
+     2.65676
+    ],
+    [
+     0.20455,
+     2.19417,
+     2.73694
+    ],
+    [
+     0.21488,
+     2.20171,
+     2.71904
+    ],
+    [
+     -0.02803,
+     1.99687,
+     2.51975
+    ],
+    [
+     -0.0177,
+     2.0044,
+     2.50184
+    ],
+    [
+     -0.06396,
+     2.19417,
+     2.58203
+    ],
+    [
+     -0.05363,
+     2.20171,
+     2.56413
+    ]
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen",
+   "kind": "hull",
+   "points": [
+    [
+     0.23385,
+     2.01747,
+     2.65615
+    ],
+    [
+     0.23667,
+     2.01952,
+     2.65127
+    ],
+    [
+     0.20305,
+     2.18659,
+     2.70954
+    ],
+    [
+     0.20587,
+     2.18864,
+     2.70465
+    ],
+    [
+     -0.00868,
+     2.01747,
+     2.51623
+    ],
+    [
+     -0.00587,
+     2.01952,
+     2.51135
+    ],
+    [
+     -0.03948,
+     2.18659,
+     2.56961
+    ],
+    [
+     -0.03667,
+     2.18864,
+     2.56473
+    ]
+   ],
+   "bone": "hull",
+   "color": "#2d4756",
+   "material": "army_glass"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_route",
+   "kind": "cylinder",
+   "from": [
+    0.19525,
+    2.03677,
+    2.63341
+   ],
+   "to": [
+    0.17477,
+    2.09597,
+    2.64649
+   ],
+   "radius": 0.0035,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#2f9a55",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_route_2",
+   "kind": "cylinder",
+   "from": [
+    0.17477,
+    2.09597,
+    2.64649
+   ],
+   "to": [
+    0.1047,
+    2.1078,
+    2.61105
+   ],
+   "radius": 0.0035,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#2f9a55",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_route_3",
+   "kind": "cylinder",
+   "from": [
+    0.1047,
+    2.1078,
+    2.61105
+   ],
+   "to": [
+    0.07183,
+    2.15516,
+    2.61201
+   ],
+   "radius": 0.0035,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#2f9a55",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_route_4",
+   "kind": "cylinder",
+   "from": [
+    0.07183,
+    2.15516,
+    2.61201
+   ],
+   "to": [
+    0.00207,
+    2.16531,
+    2.57603
+   ],
+   "radius": 0.0035,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#2f9a55",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_mark",
+   "kind": "hull",
+   "points": [
+    [
+     0.20199,
+     2.03196,
+     2.63773
+    ],
+    [
+     0.20387,
+     2.03333,
+     2.63447
+    ],
+    [
+     0.19926,
+     2.04699,
+     2.64247
+    ],
+    [
+     0.20113,
+     2.04836,
+     2.63922
+    ],
+    [
+     0.18813,
+     2.03196,
+     2.62973
+    ],
+    [
+     0.19001,
+     2.03333,
+     2.62648
+    ],
+    [
+     0.1854,
+     2.04699,
+     2.63448
+    ],
+    [
+     0.18727,
+     2.04836,
+     2.63122
+    ]
+   ],
+   "bone": "hull",
+   "color": "#d99a24",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_case_2",
+   "kind": "hull",
+   "points": [
+    [
+     -0.25185,
+     2.00588,
+     2.69667
+    ],
+    [
+     -0.23658,
+     2.01202,
+     2.68207
+    ],
+    [
+     -0.2902,
+     2.18833,
+     2.73329
+    ],
+    [
+     -0.27492,
+     2.19447,
+     2.71869
+    ],
+    [
+     -0.42453,
+     2.00588,
+     2.51588
+    ],
+    [
+     -0.40925,
+     2.01202,
+     2.50129
+    ],
+    [
+     -0.46287,
+     2.18833,
+     2.5525
+    ],
+    [
+     -0.44759,
+     2.19447,
+     2.53791
+    ]
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_2",
+   "kind": "hull",
+   "points": [
+    [
+     -0.25205,
+     2.02558,
+     2.67611
+    ],
+    [
+     -0.24788,
+     2.02726,
+     2.67213
+    ],
+    [
+     -0.28433,
+     2.17923,
+     2.70695
+    ],
+    [
+     -0.28017,
+     2.1809,
+     2.70297
+    ],
+    [
+     -0.404,
+     2.02558,
+     2.51701
+    ],
+    [
+     -0.39983,
+     2.02726,
+     2.51303
+    ],
+    [
+     -0.43629,
+     2.17923,
+     2.54785
+    ],
+    [
+     -0.43212,
+     2.1809,
+     2.54387
+    ]
+   ],
+   "bone": "hull",
+   "color": "#2d4756",
+   "material": "army_glass"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_line",
+   "kind": "hull",
+   "points": [
+    [
+     -0.29214,
+     2.14571,
+     2.67638
+    ],
+    [
+     -0.29006,
+     2.14655,
+     2.67439
+    ],
+    [
+     -0.29396,
+     2.15436,
+     2.67811
+    ],
+    [
+     -0.29188,
+     2.15519,
+     2.67612
+    ],
+    [
+     -0.37572,
+     2.14571,
+     2.58887
+    ],
+    [
+     -0.37363,
+     2.14655,
+     2.58688
+    ],
+    [
+     -0.37753,
+     2.15436,
+     2.59061
+    ],
+    [
+     -0.37545,
+     2.15519,
+     2.58862
+    ]
+   ],
+   "bone": "hull",
+   "color": "#2f9a55",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_line_2",
+   "kind": "hull",
+   "points": [
+    [
+     -0.3024,
+     2.11498,
+     2.65271
+    ],
+    [
+     -0.30032,
+     2.11582,
+     2.65072
+    ],
+    [
+     -0.30422,
+     2.12363,
+     2.65444
+    ],
+    [
+     -0.30213,
+     2.12446,
+     2.65245
+    ],
+    [
+     -0.37078,
+     2.11498,
+     2.58112
+    ],
+    [
+     -0.3687,
+     2.11582,
+     2.57913
+    ],
+    [
+     -0.37259,
+     2.12363,
+     2.58285
+    ],
+    [
+     -0.37051,
+     2.12446,
+     2.58086
+    ]
+   ],
+   "bone": "hull",
+   "color": "#2f9a55",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_line_3",
+   "kind": "hull",
+   "points": [
+    [
+     -0.29442,
+     2.08425,
+     2.64813
+    ],
+    [
+     -0.29234,
+     2.08509,
+     2.64614
+    ],
+    [
+     -0.29624,
+     2.0929,
+     2.64987
+    ],
+    [
+     -0.29416,
+     2.09373,
+     2.64788
+    ],
+    [
+     -0.34761,
+     2.08425,
+     2.59245
+    ],
+    [
+     -0.34552,
+     2.08509,
+     2.59046
+    ],
+    [
+     -0.34942,
+     2.0929,
+     2.59418
+    ],
+    [
+     -0.34734,
+     2.09373,
+     2.59219
+    ]
+   ],
+   "bone": "hull",
+   "color": "#d99a24",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_screen_line_4",
+   "kind": "hull",
+   "points": [
+    [
+     -0.28189,
+     2.05353,
+     2.64833
+    ],
+    [
+     -0.27981,
+     2.05436,
+     2.64634
+    ],
+    [
+     -0.2837,
+     2.06217,
+     2.65006
+    ],
+    [
+     -0.28162,
+     2.06301,
+     2.64807
+    ],
+    [
+     -0.36546,
+     2.05353,
+     2.56083
+    ],
+    [
+     -0.36338,
+     2.05436,
+     2.55884
+    ],
+    [
+     -0.36728,
+     2.06217,
+     2.56256
+    ],
+    [
+     -0.36519,
+     2.06301,
+     2.56057
+    ]
+   ],
+   "bone": "hull",
+   "color": "#2f9a55",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_switch_panel",
+   "kind": "hull",
+   "points": [
+    [
+     0.27091,
+     1.86291,
+     2.6732
+    ],
+    [
+     0.27542,
+     1.87943,
+     2.64857
+    ],
+    [
+     0.26001,
+     1.95473,
+     2.73279
+    ],
+    [
+     0.26452,
+     1.97125,
+     2.70816
+    ],
+    [
+     -0.06452,
+     1.86291,
+     2.61184
+    ],
+    [
+     -0.06001,
+     1.87943,
+     2.58721
+    ],
+    [
+     -0.07542,
+     1.95473,
+     2.67143
+    ],
+    [
+     -0.07091,
+     1.97125,
+     2.6468
+    ]
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_toggle",
+   "kind": "cylinder",
+   "from": [
+    0.22562,
+    1.94235,
+    2.69019
+   ],
+   "to": [
+    0.23236,
+    1.95271,
+    2.65331
+   ],
+   "radius": 0.0055,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_toggle_2",
+   "kind": "cylinder",
+   "from": [
+    0.18332,
+    1.94235,
+    2.68245
+   ],
+   "to": [
+    0.18769,
+    1.97275,
+    2.65857
+   ],
+   "radius": 0.0055,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_toggle_3",
+   "kind": "cylinder",
+   "from": [
+    0.14102,
+    1.94235,
+    2.67471
+   ],
+   "to": [
+    0.14539,
+    1.97275,
+    2.65083
+   ],
+   "radius": 0.0055,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_toggle_4",
+   "kind": "cylinder",
+   "from": [
+    0.09872,
+    1.94235,
+    2.66697
+   ],
+   "to": [
+    0.10547,
+    1.95271,
+    2.63009
+   ],
+   "radius": 0.0055,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_toggle_5",
+   "kind": "cylinder",
+   "from": [
+    0.05643,
+    1.94235,
+    2.65924
+   ],
+   "to": [
+    0.06079,
+    1.97275,
+    2.63536
+   ],
+   "radius": 0.0055,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_toggle_6",
+   "kind": "cylinder",
+   "from": [
+    0.01413,
+    1.94235,
+    2.6515
+   ],
+   "to": [
+    0.0185,
+    1.97275,
+    2.62762
+   ],
+   "radius": 0.0055,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_toggle_7",
+   "kind": "cylinder",
+   "from": [
+    -0.02817,
+    1.94235,
+    2.64376
+   ],
+   "to": [
+    -0.02142,
+    1.95271,
+    2.60688
+   ],
+   "radius": 0.0055,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_button",
+   "kind": "hull",
+   "points": [
+    [
+     0.24525,
+     1.89197,
+     2.65511
+    ],
+    [
+     0.24705,
+     1.89858,
+     2.64526
+    ],
+    [
+     0.24307,
+     1.91033,
+     2.66703
+    ],
+    [
+     0.24487,
+     1.91694,
+     2.65718
+    ],
+    [
+     0.21967,
+     1.89197,
+     2.65044
+    ],
+    [
+     0.22148,
+     1.89858,
+     2.64058
+    ],
+    [
+     0.21749,
+     1.91033,
+     2.66235
+    ],
+    [
+     0.2193,
+     1.91694,
+     2.6525
+    ]
+   ],
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_button_2",
+   "kind": "hull",
+   "points": [
+    [
+     0.20295,
+     1.89197,
+     2.64738
+    ],
+    [
+     0.20475,
+     1.89858,
+     2.63752
+    ],
+    [
+     0.20077,
+     1.91033,
+     2.65929
+    ],
+    [
+     0.20257,
+     1.91694,
+     2.64944
+    ],
+    [
+     0.17738,
+     1.89197,
+     2.6427
+    ],
+    [
+     0.17918,
+     1.89858,
+     2.63284
+    ],
+    [
+     0.1752,
+     1.91033,
+     2.65462
+    ],
+    [
+     0.177,
+     1.91694,
+     2.64476
+    ]
+   ],
+   "bone": "hull",
+   "color": "#b8372c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_button_3",
+   "kind": "hull",
+   "points": [
+    [
+     0.16065,
+     1.89197,
+     2.63964
+    ],
+    [
+     0.16246,
+     1.89858,
+     2.62979
+    ],
+    [
+     0.15847,
+     1.91033,
+     2.65156
+    ],
+    [
+     0.16028,
+     1.91694,
+     2.6417
+    ],
+    [
+     0.13508,
+     1.89197,
+     2.63496
+    ],
+    [
+     0.13688,
+     1.89858,
+     2.62511
+    ],
+    [
+     0.1329,
+     1.91033,
+     2.64688
+    ],
+    [
+     0.1347,
+     1.91694,
+     2.63703
+    ]
+   ],
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_button_4",
+   "kind": "hull",
+   "points": [
+    [
+     0.11836,
+     1.89197,
+     2.6319
+    ],
+    [
+     0.12016,
+     1.89858,
+     2.62205
+    ],
+    [
+     0.11618,
+     1.91033,
+     2.64382
+    ],
+    [
+     0.11798,
+     1.91694,
+     2.63397
+    ],
+    [
+     0.09278,
+     1.89197,
+     2.62722
+    ],
+    [
+     0.09458,
+     1.89858,
+     2.61737
+    ],
+    [
+     0.0906,
+     1.91033,
+     2.63914
+    ],
+    [
+     0.0924,
+     1.91694,
+     2.62929
+    ]
+   ],
+   "bone": "hull",
+   "color": "#2f9a55",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_button_5",
+   "kind": "hull",
+   "points": [
+    [
+     0.07606,
+     1.89197,
+     2.62416
+    ],
+    [
+     0.07786,
+     1.89858,
+     2.61431
+    ],
+    [
+     0.07388,
+     1.91033,
+     2.63608
+    ],
+    [
+     0.07568,
+     1.91694,
+     2.62623
+    ],
+    [
+     0.05048,
+     1.89197,
+     2.61948
+    ],
+    [
+     0.05228,
+     1.89858,
+     2.60963
+    ],
+    [
+     0.0483,
+     1.91033,
+     2.6314
+    ],
+    [
+     0.0501,
+     1.91694,
+     2.62155
+    ]
+   ],
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_button_6",
+   "kind": "hull",
+   "points": [
+    [
+     0.03376,
+     1.89197,
+     2.61643
+    ],
+    [
+     0.03556,
+     1.89858,
+     2.60657
+    ],
+    [
+     0.03158,
+     1.91033,
+     2.62834
+    ],
+    [
+     0.03338,
+     1.91694,
+     2.61849
+    ],
+    [
+     0.00818,
+     1.89197,
+     2.61175
+    ],
+    [
+     0.00999,
+     1.89858,
+     2.60189
+    ],
+    [
+     0.006,
+     1.91033,
+     2.62366
+    ],
+    [
+     0.00781,
+     1.91694,
+     2.61381
+    ]
+   ],
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_button_7",
+   "kind": "hull",
+   "points": [
+    [
+     -0.00854,
+     1.89197,
+     2.60869
+    ],
+    [
+     -0.00674,
+     1.89858,
+     2.59883
+    ],
+    [
+     -0.01072,
+     1.91033,
+     2.62061
+    ],
+    [
+     -0.00892,
+     1.91694,
+     2.61075
+    ],
+    [
+     -0.03411,
+     1.89197,
+     2.60401
+    ],
+    [
+     -0.03231,
+     1.89858,
+     2.59416
+    ],
+    [
+     -0.03629,
+     1.91033,
+     2.61593
+    ],
+    [
+     -0.03449,
+     1.91694,
+     2.60607
+    ]
+   ],
+   "bone": "hull",
+   "color": "#d99a24",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_knob_collar",
+   "kind": "cylinder",
+   "from": [
+    0.39,
+    2.00708,
+    2.649
+   ],
+   "to": [
+    0.39,
+    2.00708,
+    2.635
+   ],
+   "radius": 0.0319,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_knob_engine",
+   "kind": "cylinder",
+   "from": [
+    0.39,
+    2.00708,
+    2.637
+   ],
+   "to": [
+    0.39,
+    2.00708,
+    2.615
+   ],
+   "radius": 0.022,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#a63a2e",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_knob_collar_2",
+   "kind": "cylinder",
+   "from": [
+    0.91,
+    2.03208,
+    2.654
+   ],
+   "to": [
+    0.91,
+    2.03208,
+    2.64
+   ],
+   "radius": 0.029,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_knob_lights",
+   "kind": "cylinder",
+   "from": [
+    0.91,
+    2.03208,
+    2.642
+   ],
+   "to": [
+    0.91,
+    2.03208,
+    2.62
+   ],
+   "radius": 0.02,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#d99a24",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_glovebox",
+   "kind": "box",
+   "center": [
+    -0.87,
+    1.95708,
+    2.685
+   ],
+   "size": [
+    0.4,
+    0.15,
+    0.09
+   ],
+   "bone": "hull",
+   "color": "#74786a",
+   "material": "army_matte",
+   "chamfer": 0.01
+  },
+  {
+   "op": "add_solid",
+   "name": "in_glove_latch",
+   "kind": "cylinder",
+   "from": [
+    -0.92,
+    2.01208,
+    2.634
+   ],
+   "to": [
+    -0.82,
+    2.01208,
+    2.634
+   ],
+   "radius": 0.008,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim",
+   "kind": "cylinder",
+   "from": [
+    0.64,
+    2.09674,
+    2.60233
+   ],
+   "to": [
+    0.56305,
+    2.08802,
+    2.59194
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_2",
+   "kind": "cylinder",
+   "from": [
+    0.56305,
+    2.08802,
+    2.59194
+   ],
+   "to": [
+    0.49537,
+    2.0629,
+    2.56201
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_3",
+   "kind": "cylinder",
+   "from": [
+    0.49537,
+    2.0629,
+    2.56201
+   ],
+   "to": [
+    0.44514,
+    2.02441,
+    2.51617
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_4",
+   "kind": "cylinder",
+   "from": [
+    0.44514,
+    2.02441,
+    2.51617
+   ],
+   "to": [
+    0.41842,
+    1.9772,
+    2.45993
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_5",
+   "kind": "cylinder",
+   "from": [
+    0.41842,
+    1.9772,
+    2.45993
+   ],
+   "to": [
+    0.41842,
+    1.92696,
+    2.40007
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_6",
+   "kind": "cylinder",
+   "from": [
+    0.41842,
+    1.92696,
+    2.40007
+   ],
+   "to": [
+    0.44514,
+    1.87975,
+    2.34383
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_7",
+   "kind": "cylinder",
+   "from": [
+    0.44514,
+    1.87975,
+    2.34383
+   ],
+   "to": [
+    0.49537,
+    1.84126,
+    2.29799
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_8",
+   "kind": "cylinder",
+   "from": [
+    0.49537,
+    1.84126,
+    2.29799
+   ],
+   "to": [
+    0.56305,
+    1.81614,
+    2.26806
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_9",
+   "kind": "cylinder",
+   "from": [
+    0.56305,
+    1.81614,
+    2.26806
+   ],
+   "to": [
+    0.64,
+    1.80742,
+    2.25767
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_10",
+   "kind": "cylinder",
+   "from": [
+    0.64,
+    1.80742,
+    2.25767
+   ],
+   "to": [
+    0.71695,
+    1.81614,
+    2.26806
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_11",
+   "kind": "cylinder",
+   "from": [
+    0.71695,
+    1.81614,
+    2.26806
+   ],
+   "to": [
+    0.78463,
+    1.84126,
+    2.29799
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_12",
+   "kind": "cylinder",
+   "from": [
+    0.78463,
+    1.84126,
+    2.29799
+   ],
+   "to": [
+    0.83486,
+    1.87975,
+    2.34383
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_13",
+   "kind": "cylinder",
+   "from": [
+    0.83486,
+    1.87975,
+    2.34383
+   ],
+   "to": [
+    0.86158,
+    1.92696,
+    2.40007
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_14",
+   "kind": "cylinder",
+   "from": [
+    0.86158,
+    1.92696,
+    2.40007
+   ],
+   "to": [
+    0.86158,
+    1.9772,
+    2.45993
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_15",
+   "kind": "cylinder",
+   "from": [
+    0.86158,
+    1.9772,
+    2.45993
+   ],
+   "to": [
+    0.83486,
+    2.02441,
+    2.51617
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_16",
+   "kind": "cylinder",
+   "from": [
+    0.83486,
+    2.02441,
+    2.51617
+   ],
+   "to": [
+    0.78463,
+    2.0629,
+    2.56201
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_17",
+   "kind": "cylinder",
+   "from": [
+    0.78463,
+    2.0629,
+    2.56201
+   ],
+   "to": [
+    0.71695,
+    2.08802,
+    2.59194
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_rim_18",
+   "kind": "cylinder",
+   "from": [
+    0.71695,
+    2.08802,
+    2.59194
+   ],
+   "to": [
+    0.64,
+    2.09674,
+    2.60233
+   ],
+   "radius": 0.019,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_spoke",
+   "kind": "cylinder",
+   "from": [
+    0.64,
+    1.95208,
+    2.43
+   ],
+   "to": [
+    0.86414,
+    1.93947,
+    2.41498
+   ],
+   "radius": 0.017,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_spoke_2",
+   "kind": "cylinder",
+   "from": [
+    0.64,
+    1.95208,
+    2.43
+   ],
+   "to": [
+    0.41586,
+    1.93947,
+    2.41498
+   ],
+   "radius": 0.017,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_spoke_3",
+   "kind": "cylinder",
+   "from": [
+    0.64,
+    1.95208,
+    2.43
+   ],
+   "to": [
+    0.64,
+    1.80742,
+    2.25767
+   ],
+   "radius": 0.017,
+   "segments": 6,
+   "bone": "steering_wheel",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_hub",
+   "kind": "cylinder",
+   "from": [
+    0.64,
+    1.93063,
+    2.448
+   ],
+   "to": [
+    0.64,
+    1.96893,
+    2.41586
+   ],
+   "radius": 0.058,
+   "segments": 14,
+   "bone": "steering_wheel",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_horn",
+   "kind": "cylinder",
+   "from": [
+    0.64,
+    1.96587,
+    2.41843
+   ],
+   "to": [
+    0.64,
+    1.97965,
+    2.40685
+   ],
+   "radius": 0.036,
+   "segments": 12,
+   "bone": "steering_wheel",
+   "color": "#74786a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_wheel_mark",
+   "kind": "hull",
+   "points": [
+    [
+     0.653,
+     2.06542,
+     2.59924
+    ],
+    [
+     0.653,
+     2.09912,
+     2.57095
+    ],
+    [
+     0.653,
+     2.09436,
+     2.63371
+    ],
+    [
+     0.653,
+     2.12806,
+     2.60542
+    ],
+    [
+     0.627,
+     2.06542,
+     2.59924
+    ],
+    [
+     0.627,
+     2.09912,
+     2.57095
+    ],
+    [
+     0.627,
+     2.09436,
+     2.63371
+    ],
+    [
+     0.627,
+     2.12806,
+     2.60542
+    ]
+   ],
+   "bone": "steering_wheel",
+   "color": "#c9c4b0",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_column",
+   "kind": "cylinder",
+   "from": [
+    0.64,
+    1.9291,
+    2.44929
+   ],
+   "to": [
+    0.64,
+    1.66869,
+    2.66788
+   ],
+   "radius": 0.03,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_column_shroud",
+   "kind": "hull",
+   "points": [
+    [
+     0.695,
+     1.798,
+     2.48753
+    ],
+    [
+     0.695,
+     1.86693,
+     2.42966
+    ],
+    [
+     0.695,
+     1.86872,
+     2.57178
+    ],
+    [
+     0.695,
+     1.93766,
+     2.51392
+    ],
+    [
+     0.585,
+     1.798,
+     2.48753
+    ],
+    [
+     0.585,
+     1.86693,
+     2.42966
+    ],
+    [
+     0.585,
+     1.86872,
+     2.57178
+    ],
+    [
+     0.585,
+     1.93766,
+     2.51392
+    ]
+   ],
+   "bone": "hull",
+   "color": "#44484c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_stalk",
+   "kind": "cylinder",
+   "from": [
+    0.64,
+    1.87549,
+    2.49429
+   ],
+   "to": [
+    0.45,
+    1.88835,
+    2.50961
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_stalk_tip",
+   "kind": "cylinder",
+   "from": [
+    0.49,
+    1.88565,
+    2.50639
+   ],
+   "to": [
+    0.44,
+    1.88899,
+    2.51038
+   ],
+   "radius": 0.017,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_stalk_2",
+   "kind": "cylinder",
+   "from": [
+    0.64,
+    1.87549,
+    2.49429
+   ],
+   "to": [
+    0.81,
+    1.88513,
+    2.50578
+   ],
+   "radius": 0.011,
+   "segments": 6,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_column_mount",
+   "kind": "box",
+   "center": [
+    0.64,
+    1.74708,
+    2.705
+   ],
+   "size": [
+    0.1,
+    0.11,
+    0.33
+   ],
+   "bone": "hull",
+   "color": "#44484c",
+   "material": "army_matte",
+   "chamfer": 0.012
+  },
+  {
+   "op": "add_solid",
+   "name": "in_pedal_arm",
+   "kind": "cylinder",
+   "from": [
+    0.81,
+    1.341,
+    2.7
+   ],
+   "to": [
+    0.81,
+    1.506,
+    2.8
+   ],
+   "radius": 0.012,
+   "segments": 5,
+   "bone": "pedal_clutch",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_pedal_pad",
+   "kind": "hull",
+   "points": [
+    [
+     0.8525,
+     1.46397,
+     2.77231
+    ],
+    [
+     0.8525,
+     1.4754,
+     2.75352
+    ],
+    [
+     0.8525,
+     1.5366,
+     2.81648
+    ],
+    [
+     0.8525,
+     1.54803,
+     2.79769
+    ],
+    [
+     0.7675,
+     1.46397,
+     2.77231
+    ],
+    [
+     0.7675,
+     1.4754,
+     2.75352
+    ],
+    [
+     0.7675,
+     1.5366,
+     2.81648
+    ],
+    [
+     0.7675,
+     1.54803,
+     2.79769
+    ]
+   ],
+   "bone": "pedal_clutch",
+   "color": "#242628",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_pedal_foot",
+   "kind": "box",
+   "center": [
+    0.81,
+    1.3235,
+    2.7
+   ],
+   "size": [
+    0.06,
+    0.045,
+    0.05
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_pedal_arm_2",
+   "kind": "cylinder",
+   "from": [
+    0.65,
+    1.341,
+    2.7
+   ],
+   "to": [
+    0.65,
+    1.506,
+    2.8
+   ],
+   "radius": 0.012,
+   "segments": 5,
+   "bone": "pedal_brake",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_pedal_pad_2",
+   "kind": "hull",
+   "points": [
+    [
+     0.6975,
+     1.46397,
+     2.77231
+    ],
+    [
+     0.6975,
+     1.4754,
+     2.75352
+    ],
+    [
+     0.6975,
+     1.5366,
+     2.81648
+    ],
+    [
+     0.6975,
+     1.54803,
+     2.79769
+    ],
+    [
+     0.6025,
+     1.46397,
+     2.77231
+    ],
+    [
+     0.6025,
+     1.4754,
+     2.75352
+    ],
+    [
+     0.6025,
+     1.5366,
+     2.81648
+    ],
+    [
+     0.6025,
+     1.54803,
+     2.79769
+    ]
+   ],
+   "bone": "pedal_brake",
+   "color": "#242628",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_pedal_foot_2",
+   "kind": "box",
+   "center": [
+    0.65,
+    1.3235,
+    2.7
+   ],
+   "size": [
+    0.06,
+    0.045,
+    0.05
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_pedal_arm_3",
+   "kind": "cylinder",
+   "from": [
+    0.48,
+    1.341,
+    2.7
+   ],
+   "to": [
+    0.48,
+    1.506,
+    2.8
+   ],
+   "radius": 0.012,
+   "segments": 5,
+   "bone": "pedal_gas",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_pedal_pad_3",
+   "kind": "hull",
+   "points": [
+    [
+     0.51,
+     1.3812,
+     2.72243
+    ],
+    [
+     0.51,
+     1.39264,
+     2.70363
+    ],
+    [
+     0.51,
+     1.50936,
+     2.80037
+    ],
+    [
+     0.51,
+     1.5208,
+     2.78157
+    ],
+    [
+     0.45,
+     1.3812,
+     2.72243
+    ],
+    [
+     0.45,
+     1.39264,
+     2.70363
+    ],
+    [
+     0.45,
+     1.50936,
+     2.80037
+    ],
+    [
+     0.45,
+     1.5208,
+     2.78157
+    ]
+   ],
+   "bone": "pedal_gas",
+   "color": "#242628",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_pedal_foot_3",
+   "kind": "box",
+   "center": [
+    0.48,
+    1.3235,
+    2.7
+   ],
+   "size": [
+    0.06,
+    0.045,
+    0.05
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_hump",
+   "kind": "box",
+   "center": [
+    0,
+    1.4535,
+    2.295
+   ],
+   "size": [
+    0.68,
+    0.305,
+    0.87
+   ],
+   "bone": "hull",
+   "color": "#74786a",
+   "material": "army_matte",
+   "chamfer": 0.04
+  },
+  {
+   "op": "add_solid",
+   "name": "in_mat",
+   "kind": "box",
+   "center": [
+    0.64,
+    1.308,
+    2.49
+   ],
+   "size": [
+    0.6,
+    0.012,
+    0.8
+   ],
+   "bone": "hull",
+   "color": "#34352f",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_mat_2",
+   "kind": "box",
+   "center": [
+    -0.64,
+    1.308,
+    2.49
+   ],
+   "size": [
+    0.6,
+    0.012,
+    0.8
+   ],
+   "bone": "hull",
+   "color": "#34352f",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_gear_boot",
+   "kind": "revolve",
+   "from": [
+    0.21,
+    1.6,
+    2.34
+   ],
+   "to": [
+    0.21,
+    1.681,
+    2.34
+   ],
+   "profile": [
+    [
+     0,
+     0
+    ],
+    [
+     0.062,
+     0
+    ],
+    [
+     0.022,
+     0.081
+    ],
+    [
+     0,
+     0.081
+    ]
+   ],
+   "segments": 10,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_gear_rod",
+   "kind": "cylinder",
+   "from": [
+    0.21,
+    1.636,
+    2.34
+   ],
+   "to": [
+    0.21,
+    1.916,
+    2.325
+   ],
+   "radius": 0.013,
+   "segments": 6,
+   "bone": "gear_lever",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_gear_knob",
+   "kind": "sphere",
+   "center": [
+    0.21,
+    1.916,
+    2.325
+   ],
+   "radius": 0.036,
+   "segments": 10,
+   "bone": "gear_lever",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_range_lever",
+   "kind": "cylinder",
+   "from": [
+    0.07,
+    1.596,
+    2.41
+   ],
+   "to": [
+    0.07,
+    1.776,
+    2.39
+   ],
+   "radius": 0.01,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_range_knob",
+   "kind": "sphere",
+   "center": [
+    0.07,
+    1.786,
+    2.389
+   ],
+   "radius": 0.022,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#a63a2e",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_diff_lever",
+   "kind": "cylinder",
+   "from": [
+    -0.02,
+    1.596,
+    2.37
+   ],
+   "to": [
+    -0.02,
+    1.736,
+    2.34
+   ],
+   "radius": 0.009,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_diff_knob",
+   "kind": "sphere",
+   "center": [
+    -0.02,
+    1.746,
+    2.338
+   ],
+   "radius": 0.019,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#d6a81e",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_handbrake_foot",
+   "kind": "box",
+   "center": [
+    0.295,
+    1.6185,
+    2
+   ],
+   "size": [
+    0.07,
+    0.035,
+    0.1
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_handbrake_rod",
+   "kind": "cylinder",
+   "from": [
+    0.295,
+    1.618,
+    2
+   ],
+   "to": [
+    0.295,
+    1.818,
+    2.19
+   ],
+   "radius": 0.014,
+   "segments": 6,
+   "bone": "handbrake",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_handbrake_grip",
+   "kind": "cylinder",
+   "from": [
+    0.295,
+    1.738,
+    2.114
+   ],
+   "to": [
+    0.295,
+    1.818,
+    2.19
+   ],
+   "radius": 0.023,
+   "segments": 8,
+   "bone": "handbrake",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_handbrake_stud",
+   "kind": "sphere",
+   "center": [
+    0.295,
+    1.818,
+    2.19
+   ],
+   "radius": 0.017,
+   "segments": 8,
+   "bone": "handbrake",
+   "color": "#a63a2e",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_mapcase",
+   "kind": "box",
+   "center": [
+    -0.15,
+    1.614,
+    2.15
+   ],
+   "size": [
+    0.24,
+    0.024,
+    0.26
+   ],
+   "bone": "hull",
+   "color": "#55543a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_mug",
+   "kind": "cylinder",
+   "from": [
+    -0.22,
+    1.602,
+    2.42
+   ],
+   "to": [
+    -0.22,
+    1.706,
+    2.42
+   ],
+   "radius": 0.04,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#d9dcd8",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_seat_base",
+   "kind": "box",
+   "center": [
+    0.64,
+    1.47204,
+    2.07
+   ],
+   "size": [
+    0.4,
+    0.34008,
+    0.34
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_seat_cushion",
+   "kind": "box",
+   "center": [
+    0.64,
+    1.68208,
+    2.09
+   ],
+   "size": [
+    0.5,
+    0.1,
+    0.5
+   ],
+   "bone": "hull",
+   "color": "#68664c",
+   "material": "army_matte",
+   "chamfer": 0.025
+  },
+  {
+   "op": "add_solid",
+   "name": "in_seat_back",
+   "kind": "hull",
+   "points": [
+    [
+     0.41,
+     1.69208,
+     1.83
+    ],
+    [
+     0.41,
+     1.69208,
+     1.94
+    ],
+    [
+     0.4284,
+     2.39208,
+     1.69
+    ],
+    [
+     0.4284,
+     2.39208,
+     1.78
+    ],
+    [
+     0.87,
+     1.69208,
+     1.83
+    ],
+    [
+     0.87,
+     1.69208,
+     1.94
+    ],
+    [
+     0.8516,
+     2.39208,
+     1.69
+    ],
+    [
+     0.8516,
+     2.39208,
+     1.78
+    ]
+   ],
+   "bone": "hull",
+   "color": "#68664c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_seat_bolster",
+   "kind": "hull",
+   "points": [
+    [
+     0.405,
+     1.73208,
+     1.9
+    ],
+    [
+     0.405,
+     1.73208,
+     1.97
+    ],
+    [
+     0.415,
+     2.23368,
+     1.78
+    ],
+    [
+     0.415,
+     2.23368,
+     1.83
+    ],
+    [
+     0.455,
+     1.73208,
+     1.9
+    ],
+    [
+     0.455,
+     1.73208,
+     1.97
+    ],
+    [
+     0.465,
+     2.23368,
+     1.78
+    ],
+    [
+     0.465,
+     2.23368,
+     1.83
+    ]
+   ],
+   "bone": "hull",
+   "color": "#4d4c37",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_headrest_post",
+   "kind": "cylinder",
+   "from": [
+    0.59,
+    2.37208,
+    1.735
+   ],
+   "to": [
+    0.59,
+    2.49208,
+    1.72
+   ],
+   "radius": 0.009,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_seat_bolster_2",
+   "kind": "hull",
+   "points": [
+    [
+     0.825,
+     1.73208,
+     1.9
+    ],
+    [
+     0.825,
+     1.73208,
+     1.97
+    ],
+    [
+     0.815,
+     2.23368,
+     1.78
+    ],
+    [
+     0.815,
+     2.23368,
+     1.83
+    ],
+    [
+     0.875,
+     1.73208,
+     1.9
+    ],
+    [
+     0.875,
+     1.73208,
+     1.97
+    ],
+    [
+     0.865,
+     2.23368,
+     1.78
+    ],
+    [
+     0.865,
+     2.23368,
+     1.83
+    ]
+   ],
+   "bone": "hull",
+   "color": "#4d4c37",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_headrest_post_2",
+   "kind": "cylinder",
+   "from": [
+    0.69,
+    2.37208,
+    1.735
+   ],
+   "to": [
+    0.69,
+    2.49208,
+    1.72
+   ],
+   "radius": 0.009,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_headrest",
+   "kind": "box",
+   "center": [
+    0.64,
+    2.55208,
+    1.715
+   ],
+   "size": [
+    0.24,
+    0.16,
+    0.09
+   ],
+   "bone": "hull",
+   "color": "#4d4c37",
+   "material": "army_matte",
+   "chamfer": 0.025
+  },
+  {
+   "op": "add_solid",
+   "name": "in_belt",
+   "kind": "cylinder",
+   "from": [
+    0.83,
+    2.33208,
+    1.8
+   ],
+   "to": [
+    0.48,
+    1.75208,
+    1.97
+   ],
+   "radius": 0.012,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_seat_base_2",
+   "kind": "box",
+   "center": [
+    -0.64,
+    1.47204,
+    2.07
+   ],
+   "size": [
+    0.4,
+    0.34008,
+    0.34
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_seat_cushion_2",
+   "kind": "box",
+   "center": [
+    -0.64,
+    1.68208,
+    2.09
+   ],
+   "size": [
+    0.5,
+    0.1,
+    0.5
+   ],
+   "bone": "hull",
+   "color": "#68664c",
+   "material": "army_matte",
+   "chamfer": 0.025
+  },
+  {
+   "op": "add_solid",
+   "name": "in_seat_back_2",
+   "kind": "hull",
+   "points": [
+    [
+     -0.87,
+     1.69208,
+     1.83
+    ],
+    [
+     -0.87,
+     1.69208,
+     1.94
+    ],
+    [
+     -0.8516,
+     2.39208,
+     1.69
+    ],
+    [
+     -0.8516,
+     2.39208,
+     1.78
+    ],
+    [
+     -0.41,
+     1.69208,
+     1.83
+    ],
+    [
+     -0.41,
+     1.69208,
+     1.94
+    ],
+    [
+     -0.4284,
+     2.39208,
+     1.69
+    ],
+    [
+     -0.4284,
+     2.39208,
+     1.78
+    ]
+   ],
+   "bone": "hull",
+   "color": "#68664c",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_seat_bolster_3",
+   "kind": "hull",
+   "points": [
+    [
+     -0.875,
+     1.73208,
+     1.9
+    ],
+    [
+     -0.875,
+     1.73208,
+     1.97
+    ],
+    [
+     -0.865,
+     2.23368,
+     1.78
+    ],
+    [
+     -0.865,
+     2.23368,
+     1.83
+    ],
+    [
+     -0.825,
+     1.73208,
+     1.9
+    ],
+    [
+     -0.825,
+     1.73208,
+     1.97
+    ],
+    [
+     -0.815,
+     2.23368,
+     1.78
+    ],
+    [
+     -0.815,
+     2.23368,
+     1.83
+    ]
+   ],
+   "bone": "hull",
+   "color": "#4d4c37",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_headrest_post_3",
+   "kind": "cylinder",
+   "from": [
+    -0.69,
+    2.37208,
+    1.735
+   ],
+   "to": [
+    -0.69,
+    2.49208,
+    1.72
+   ],
+   "radius": 0.009,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_seat_bolster_4",
+   "kind": "hull",
+   "points": [
+    [
+     -0.455,
+     1.73208,
+     1.9
+    ],
+    [
+     -0.455,
+     1.73208,
+     1.97
+    ],
+    [
+     -0.465,
+     2.23368,
+     1.78
+    ],
+    [
+     -0.465,
+     2.23368,
+     1.83
+    ],
+    [
+     -0.405,
+     1.73208,
+     1.9
+    ],
+    [
+     -0.405,
+     1.73208,
+     1.97
+    ],
+    [
+     -0.415,
+     2.23368,
+     1.78
+    ],
+    [
+     -0.415,
+     2.23368,
+     1.83
+    ]
+   ],
+   "bone": "hull",
+   "color": "#4d4c37",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_headrest_post_4",
+   "kind": "cylinder",
+   "from": [
+    -0.59,
+    2.37208,
+    1.735
+   ],
+   "to": [
+    -0.59,
+    2.49208,
+    1.72
+   ],
+   "radius": 0.009,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_headrest_2",
+   "kind": "box",
+   "center": [
+    -0.64,
+    2.55208,
+    1.715
+   ],
+   "size": [
+    0.24,
+    0.16,
+    0.09
+   ],
+   "bone": "hull",
+   "color": "#4d4c37",
+   "material": "army_matte",
+   "chamfer": 0.025
+  },
+  {
+   "op": "add_solid",
+   "name": "in_belt_2",
+   "kind": "cylinder",
+   "from": [
+    -0.83,
+    2.33208,
+    1.8
+   ],
+   "to": [
+    -0.48,
+    1.75208,
+    1.97
+   ],
+   "radius": 0.012,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_extinguisher",
+   "kind": "cylinder",
+   "from": [
+    1.07,
+    1.78208,
+    1.418
+   ],
+   "to": [
+    1.07,
+    2.18208,
+    1.418
+   ],
+   "radius": 0.06,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#a63a2e",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_extinguisher_neck",
+   "kind": "cylinder",
+   "from": [
+    1.07,
+    2.17208,
+    1.418
+   ],
+   "to": [
+    1.07,
+    2.26208,
+    1.418
+   ],
+   "radius": 0.02,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_locker",
+   "kind": "box",
+   "center": [
+    0,
+    2.30208,
+    1.425
+   ],
+   "size": [
+    0.8,
+    0.3,
+    0.13
+   ],
+   "bone": "hull",
+   "color": "#74786a",
+   "material": "army_matte",
+   "chamfer": 0.012
+  },
+  {
+   "op": "add_solid",
+   "name": "in_locker_latch",
+   "kind": "box",
+   "center": [
+    -0.2,
+    2.29708,
+    1.4925
+   ],
+   "size": [
+    0.08,
+    0.03,
+    0.025
+   ],
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_locker_latch_2",
+   "kind": "box",
+   "center": [
+    0.2,
+    2.29708,
+    1.4925
+   ],
+   "size": [
+    0.08,
+    0.03,
+    0.025
+   ],
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_console",
+   "kind": "box",
+   "center": [
+    0,
+    2.7495,
+    2.645
+   ],
+   "size": [
+    0.72,
+    0.089,
+    0.21
+   ],
+   "bone": "hull",
+   "color": "#74786a",
+   "material": "army_matte",
+   "chamfer": 0.015
+  },
+  {
+   "op": "add_solid",
+   "name": "in_radio",
+   "kind": "hull",
+   "points": [
+    [
+     0.3,
+     2.71727,
+     2.55168
+    ],
+    [
+     0.3,
+     2.71238,
+     2.53856
+    ],
+    [
+     0.3,
+     2.77162,
+     2.53144
+    ],
+    [
+     0.3,
+     2.76673,
+     2.51832
+    ],
+    [
+     0.04,
+     2.71727,
+     2.55168
+    ],
+    [
+     0.04,
+     2.71238,
+     2.53856
+    ],
+    [
+     0.04,
+     2.77162,
+     2.53144
+    ],
+    [
+     0.04,
+     2.76673,
+     2.51832
+    ]
+   ],
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_radio_2",
+   "kind": "hull",
+   "points": [
+    [
+     -0.02,
+     2.71727,
+     2.55168
+    ],
+    [
+     -0.02,
+     2.71238,
+     2.53856
+    ],
+    [
+     -0.02,
+     2.77162,
+     2.53144
+    ],
+    [
+     -0.02,
+     2.76673,
+     2.51832
+    ],
+    [
+     -0.3,
+     2.71727,
+     2.55168
+    ],
+    [
+     -0.3,
+     2.71238,
+     2.53856
+    ],
+    [
+     -0.3,
+     2.77162,
+     2.53144
+    ],
+    [
+     -0.3,
+     2.76673,
+     2.51832
+    ]
+   ],
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_radio_knob",
+   "kind": "cylinder",
+   "from": [
+    0.08,
+    2.738,
+    2.53
+   ],
+   "to": [
+    0.08,
+    2.734,
+    2.505
+   ],
+   "radius": 0.012,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal",
+   "pattern": {
+    "count": 4,
+    "step": [
+     0.06,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "in_radio_display",
+   "kind": "hull",
+   "points": [
+    [
+     -0.08,
+     2.73086,
+     2.53335
+    ],
+    [
+     -0.08,
+     2.72877,
+     2.52772
+    ],
+    [
+     -0.08,
+     2.75523,
+     2.52428
+    ],
+    [
+     -0.08,
+     2.75314,
+     2.51865
+    ],
+    [
+     -0.24,
+     2.73086,
+     2.53335
+    ],
+    [
+     -0.24,
+     2.72877,
+     2.52772
+    ],
+    [
+     -0.24,
+     2.75523,
+     2.52428
+    ],
+    [
+     -0.24,
+     2.75314,
+     2.51865
+    ]
+   ],
+   "bone": "hull",
+   "color": "#2f9a55",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_mic_cord",
+   "kind": "cylinder",
+   "from": [
+    -0.31,
+    2.72,
+    2.54
+   ],
+   "to": [
+    -0.33,
+    2.59,
+    2.53
+   ],
+   "radius": 0.006,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_mic_cord_2",
+   "kind": "cylinder",
+   "from": [
+    -0.33,
+    2.59,
+    2.53
+   ],
+   "to": [
+    -0.28,
+    2.62,
+    2.53
+   ],
+   "radius": 0.006,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_mic",
+   "kind": "box",
+   "center": [
+    -0.2725,
+    2.62,
+    2.53
+   ],
+   "size": [
+    0.055,
+    0.08,
+    0.04
+   ],
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte",
+   "chamfer": 0.012
+  },
+  {
+   "op": "add_solid",
+   "name": "in_visor",
+   "kind": "box",
+   "center": [
+    0.715,
+    2.771,
+    2.69
+   ],
+   "size": [
+    0.63,
+    0.022,
+    0.18
+   ],
+   "bone": "hull",
+   "color": "#74786a",
+   "material": "army_matte",
+   "chamfer": 0.003
+  },
+  {
+   "op": "add_solid",
+   "name": "in_visor_rod",
+   "kind": "cylinder",
+   "from": [
+    0.38,
+    2.778,
+    2.775
+   ],
+   "to": [
+    1.05,
+    2.778,
+    2.775
+   ],
+   "radius": 0.008,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "in_visor_2",
+   "kind": "box",
+   "center": [
+    -0.715,
+    2.771,
+    2.69
+   ],
+   "size": [
+    0.63,
+    0.022,
+    0.18
+   ],
+   "bone": "hull",
+   "color": "#74786a",
+   "material": "army_matte",
+   "chamfer": 0.003
+  },
+  {
+   "op": "add_solid",
+   "name": "in_visor_rod_2",
+   "kind": "cylinder",
+   "from": [
+    -0.38,
+    2.778,
+    2.775
+   ],
+   "to": [
+    -1.05,
+    2.778,
+    2.775
+   ],
+   "radius": 0.008,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#9a9ea3",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "bed_floor",
+   "kind": "box",
+   "center": [
+    0,
+    1.306,
+    -1.325
+   ],
+   "size": [
+    2.44,
+    0.12,
+    4.75
+   ],
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "bed_side",
+   "kind": "box",
+   "center": [
+    1.22,
+    1.646,
+    -1.325
+   ],
+   "size": [
+    0.09,
+    0.6,
+    4.75
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte",
+   "chamfer": 0.012
+  },
+  {
+   "op": "add_solid",
+   "name": "bed_rib",
+   "kind": "box",
+   "center": [
+    1.275,
+    1.646,
+    -3.6
+   ],
+   "size": [
+    0.04,
+    0.66,
+    0.09
+   ],
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte",
+   "pattern": {
+    "count": 7,
+    "step": [
+     0,
+     0,
+     0.75833
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "bed_side_2",
+   "kind": "box",
+   "center": [
+    -1.22,
+    1.646,
+    -1.325
+   ],
+   "size": [
+    0.09,
+    0.6,
+    4.75
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte",
+   "chamfer": 0.012
+  },
+  {
+   "op": "add_solid",
+   "name": "bed_rib_2",
+   "kind": "box",
+   "center": [
+    -1.275,
+    1.646,
+    -3.6
+   ],
+   "size": [
+    0.04,
+    0.66,
+    0.09
+   ],
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte",
+   "pattern": {
+    "count": 7,
+    "step": [
+     0,
+     0,
+     0.75833
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "bed_head",
+   "kind": "box",
+   "center": [
+    0,
+    1.826,
+    1.005
+   ],
+   "size": [
+    2.44,
+    0.96,
+    0.09
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte",
+   "chamfer": 0.015
+  },
+  {
+   "op": "add_solid",
+   "name": "bed_tail",
+   "kind": "box",
+   "center": [
+    0,
+    1.646,
+    -3.66
+   ],
+   "size": [
+    2.44,
+    0.6,
+    0.08
+   ],
+   "bone": "hull",
+   "color": "#5b6140",
+   "material": "army_matte",
+   "chamfer": 0.012
+  },
+  {
+   "op": "add_solid",
+   "name": "bed_hinge",
+   "kind": "box",
+   "center": [
+    -0.8052,
+    1.366,
+    -3.72
+   ],
+   "size": [
+    0.18,
+    0.07,
+    0.05
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal",
+   "pattern": {
+    "count": 3,
+    "step": [
+     0.8052,
+     0,
+     0
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "tilt_skin",
+   "kind": "extrude",
+   "center": [
+    0,
+    0,
+    -1.34
+   ],
+   "profile": [
+    [
+     -1.22,
+     1.942
+    ],
+    [
+     1.22,
+     1.942
+    ],
+    [
+     1.22,
+     2.8132
+    ],
+    [
+     1.0004,
+     3.13
+    ],
+    [
+     0.4392,
+     3.262
+    ],
+    [
+     -0.4392,
+     3.262
+    ],
+    [
+     -1.0004,
+     3.13
+    ],
+    [
+     -1.22,
+     2.8132
+    ]
+   ],
+   "depth": 4.6,
+   "bone": "hull",
+   "color": "#6d6b47",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "tilt_hoop",
+   "kind": "extrude",
+   "center": [
+    0,
+    0,
+    -3.57
+   ],
+   "profile": [
+    [
+     -1.24196,
+     1.942
+    ],
+    [
+     1.24196,
+     1.942
+    ],
+    [
+     1.24196,
+     2.8132
+    ],
+    [
+     1.01841,
+     3.15138
+    ],
+    [
+     0.44711,
+     3.28576
+    ],
+    [
+     -0.44711,
+     3.28576
+    ],
+    [
+     -1.01841,
+     3.15138
+    ],
+    [
+     -1.24196,
+     2.8132
+    ]
+   ],
+   "depth": 0.06,
+   "bone": "hull",
+   "color": "#55543a",
+   "material": "army_matte",
+   "pattern": {
+    "count": 6,
+    "step": [
+     0,
+     0,
+     0.892
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "tilt_flap",
+   "kind": "box",
+   "center": [
+    0,
+    2.4272,
+    -3.6425
+   ],
+   "size": [
+    1.7568,
+    0.9304,
+    0.045
+   ],
+   "bone": "hull",
+   "color": "#55543a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "tilt_roll",
+   "kind": "cylinder",
+   "from": [
+    -0.9272,
+    2.9716,
+    -3.68
+   ],
+   "to": [
+    0.9272,
+    2.9716,
+    -3.68
+   ],
+   "radius": 0.07,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#6d6b47",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "tilt_tie",
+   "kind": "box",
+   "center": [
+    1.23464,
+    2.042,
+    -3.29
+   ],
+   "size": [
+    0.02,
+    0.2,
+    0.05
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal",
+   "pattern": {
+    "count": 5,
+    "step": [
+     0,
+     0,
+     0.975
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "tilt_tie_2",
+   "kind": "box",
+   "center": [
+    -1.23464,
+    2.042,
+    -3.29
+   ],
+   "size": [
+    0.02,
+    0.2,
+    0.05
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal",
+   "pattern": {
+    "count": 5,
+    "step": [
+     0,
+     0,
+     0.975
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "fuel_tank",
+   "kind": "cylinder",
+   "from": [
+    0.86,
+    1,
+    -0.25
+   ],
+   "to": [
+    0.86,
+    1,
+    0.85
+   ],
+   "radius": 0.3,
+   "segments": 12,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "fuel_strap",
+   "kind": "cylinder",
+   "from": [
+    0.86,
+    1,
+    -0.06
+   ],
+   "to": [
+    0.86,
+    1,
+    0
+   ],
+   "radius": 0.315,
+   "segments": 12,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal",
+   "pattern": {
+    "count": 2,
+    "step": [
+     0,
+     0,
+     0.66
+    ]
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "fuel_cap",
+   "kind": "cylinder",
+   "from": [
+    0.86,
+    1.28,
+    0.608
+   ],
+   "to": [
+    0.86,
+    1.35,
+    0.608
+   ],
+   "radius": 0.07,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "fuel_bracket",
+   "kind": "box",
+   "center": [
+    0.67,
+    1.11,
+    0.02
+   ],
+   "size": [
+    0.38,
+    0.1,
+    0.1
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "fuel_bracket_2",
+   "kind": "box",
+   "center": [
+    0.67,
+    1.11,
+    0.58
+   ],
+   "size": [
+    0.38,
+    0.1,
+    0.1
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "spare_tyre",
+   "kind": "revolve",
+   "from": [
+    -1.16,
+    0.7,
+    0.3
+   ],
+   "to": [
+    -0.82,
+    0.7,
+    0.3
+   ],
+   "profile": [
+    [
+     0.33,
+     0
+    ],
+    [
+     0.53,
+     0
+    ],
+    [
+     0.55,
+     0.068
+    ],
+    [
+     0.55,
+     0.272
+    ],
+    [
+     0.53,
+     0.34
+    ],
+    [
+     0.33,
+     0.34
+    ]
+   ],
+   "segments": 16,
+   "bone": "hull",
+   "color": "#242628",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "spare_rim",
+   "kind": "cylinder",
+   "from": [
+    -1.0988,
+    0.7,
+    0.3
+   ],
+   "to": [
+    -0.8812,
+    0.7,
+    0.3
+   ],
+   "radius": 0.341,
+   "segments": 12,
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "spare_hub",
+   "kind": "cylinder",
+   "from": [
+    -1.16,
+    0.7,
+    0.3
+   ],
+   "to": [
+    -0.8,
+    0.7,
+    0.3
+   ],
+   "radius": 0.077,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "spare_post",
+   "kind": "box",
+   "center": [
+    -0.5,
+    0.82,
+    0.3
+   ],
+   "size": [
+    0.12,
+    0.4,
+    0.12
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "spare_arm",
+   "kind": "box",
+   "center": [
+    -0.66,
+    0.7,
+    0.3
+   ],
+   "size": [
+    0.4,
+    0.12,
+    0.1
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "locker",
+   "kind": "box",
+   "center": [
+    0.97,
+    1.015,
+    -0.56
+   ],
+   "size": [
+    0.42,
+    0.47,
+    0.52
+   ],
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte",
+   "chamfer": 0.04
+  },
+  {
+   "op": "add_solid",
+   "name": "locker_latch",
+   "kind": "box",
+   "center": [
+    1.185,
+    1.07,
+    -0.56
+   ],
+   "size": [
+    0.03,
+    0.1,
+    0.12
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mudflap",
+   "kind": "box",
+   "center": [
+    1.025,
+    0.84,
+    -3.47
+   ],
+   "size": [
+    0.41,
+    0.84,
+    0.04
+   ],
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "locker_2",
+   "kind": "box",
+   "center": [
+    -0.97,
+    1.015,
+    -0.56
+   ],
+   "size": [
+    0.42,
+    0.47,
+    0.52
+   ],
+   "bone": "hull",
+   "color": "#454b31",
+   "material": "army_matte",
+   "chamfer": 0.04
+  },
+  {
+   "op": "add_solid",
+   "name": "locker_latch_2",
+   "kind": "box",
+   "center": [
+    -1.185,
+    1.07,
+    -0.56
+   ],
+   "size": [
+    0.03,
+    0.1,
+    0.12
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "mudflap_2",
+   "kind": "box",
+   "center": [
+    -1.025,
+    0.84,
+    -3.47
+   ],
+   "size": [
+    0.41,
+    0.84,
+    0.04
+   ],
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "airbottle",
+   "kind": "cylinder",
+   "from": [
+    -0.46,
+    0.92,
+    -0.42
+   ],
+   "to": [
+    0.46,
+    0.92,
+    -0.42
+   ],
+   "radius": 0.12,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "airbottle_2",
+   "kind": "cylinder",
+   "from": [
+    -0.46,
+    0.92,
+    -0.72
+   ],
+   "to": [
+    0.46,
+    0.92,
+    -0.72
+   ],
+   "radius": 0.12,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rack_rail",
+   "kind": "cylinder",
+   "from": [
+    0.98,
+    2.93,
+    1.4
+   ],
+   "to": [
+    0.98,
+    3.12,
+    1.4
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rack_rail_2",
+   "kind": "cylinder",
+   "from": [
+    0.98,
+    3.12,
+    1.4
+   ],
+   "to": [
+    0.98,
+    3.12,
+    2.3
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rack_rail_3",
+   "kind": "cylinder",
+   "from": [
+    0.98,
+    3.12,
+    2.3
+   ],
+   "to": [
+    0.98,
+    2.93,
+    2.3
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rack_rail_4",
+   "kind": "cylinder",
+   "from": [
+    -0.98,
+    2.93,
+    1.4
+   ],
+   "to": [
+    -0.98,
+    3.12,
+    1.4
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rack_rail_5",
+   "kind": "cylinder",
+   "from": [
+    -0.98,
+    3.12,
+    1.4
+   ],
+   "to": [
+    -0.98,
+    3.12,
+    2.3
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rack_rail_6",
+   "kind": "cylinder",
+   "from": [
+    -0.98,
+    3.12,
+    2.3
+   ],
+   "to": [
+    -0.98,
+    2.93,
+    2.3
+   ],
+   "radius": 0.022,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rack_rail_7",
+   "kind": "cylinder",
+   "from": [
+    -0.98,
+    3.12,
+    1.4
+   ],
+   "to": [
+    0.98,
+    3.12,
+    1.4
+   ],
+   "radius": 0.02,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rack_rail_8",
+   "kind": "cylinder",
+   "from": [
+    -0.98,
+    3.12,
+    1.85
+   ],
+   "to": [
+    0.98,
+    3.12,
+    1.85
+   ],
+   "radius": 0.02,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rack_rail_9",
+   "kind": "cylinder",
+   "from": [
+    -0.98,
+    3.12,
+    2.3
+   ],
+   "to": [
+    0.98,
+    3.12,
+    2.3
+   ],
+   "radius": 0.02,
+   "segments": 5,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "rack_net",
+   "kind": "cylinder",
+   "from": [
+    -0.9,
+    3.23,
+    1.49
+   ],
+   "to": [
+    0.2,
+    3.23,
+    1.49
+   ],
+   "radius": 0.13,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#55543a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "exhaust_can",
+   "kind": "cylinder",
+   "from": [
+    -0.98,
+    1.2,
+    1.2
+   ],
+   "to": [
+    -0.98,
+    2.2725,
+    1.2
+   ],
+   "radius": 0.10875,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "exhaust_pipe",
+   "kind": "cylinder",
+   "from": [
+    -0.98,
+    2.175,
+    1.2
+   ],
+   "to": [
+    -0.98,
+    3.15,
+    1.2
+   ],
+   "radius": 0.075,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "exhaust_tip",
+   "kind": "cylinder",
+   "from": [
+    -0.98,
+    3.13,
+    1.2
+   ],
+   "to": [
+    -0.98,
+    3.2,
+    1.2
+   ],
+   "radius": 0.06,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "antenna_mount",
+   "kind": "cylinder",
+   "from": [
+    -1.02,
+    2.92,
+    2.55
+   ],
+   "to": [
+    -1.02,
+    3.06,
+    2.55
+   ],
+   "radius": 0.055,
+   "segments": 8,
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "antenna_whip",
+   "kind": "cylinder",
+   "from": [
+    -1.02,
+    3.04,
+    2.55
+   ],
+   "to": [
+    -1.02,
+    4.43,
+    2.4
+   ],
+   "radius": 0.014,
+   "segments": 4,
+   "bone": "hull",
+   "color": "#17181a",
+   "material": "army_matte"
+  },
+  {
+   "op": "add_solid",
+   "name": "hitch",
+   "kind": "box",
+   "center": [
+    0,
+    1.01,
+    -3.76
+   ],
+   "size": [
+    0.28,
+    0.18,
+    0.16
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal",
+   "chamfer": 0.03
+  },
+  {
+   "op": "add_solid",
+   "name": "hitch_eye",
+   "kind": "cylinder",
+   "from": [
+    0,
+    1,
+    -3.88
+   ],
+   "to": [
+    0,
+    1,
+    -3.8
+   ],
+   "radius": 0.08,
+   "segments": 10,
+   "bone": "hull",
+   "color": "#61666a",
+   "material": "army_metal"
+  },
+  {
+   "op": "add_solid",
+   "name": "hitch_arm",
+   "kind": "box",
+   "center": [
+    0,
+    1.01,
+    -3.66
+   ],
+   "size": [
+    0.2,
+    0.12,
+    0.12
+   ],
+   "bone": "hull",
+   "color": "#3d4145",
+   "material": "army_metal"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "axle1_beam",
+   "b": "axle1_wheell_*",
+   "why": "axle beam in its hub"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "axle1_beam",
+   "b": "axle1_wheelr_*",
+   "why": "axle beam in its hub"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "axle2_beam",
+   "b": "axle2_wheell_*",
+   "why": "axle beam in its hub"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "axle2_beam",
+   "b": "axle2_wheelr_*",
+   "why": "axle beam in its hub"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "axle3_beam",
+   "b": "axle3_wheell_*",
+   "why": "axle beam in its hub"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "axle3_beam",
+   "b": "axle3_wheelr_*",
+   "why": "axle beam in its hub"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "door_hinge*",
+   "b": "door_*",
+   "why": "door on its hinges"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "door_hinge*",
+   "b": "door_*",
+   "why": "door on its hinges"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wiper_arm*",
+   "b": "wiper_boss*",
+   "why": "arm on its spindle"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "wiper_arm*",
+   "b": "wiper_boss*",
+   "why": "arm on its spindle"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "in_column*",
+   "b": "in_wheel_*",
+   "why": "wheel on its column"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "in_pedal_arm*",
+   "b": "in_pedal_foot*",
+   "why": "pedal on its pin"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "in_pedal_arm*",
+   "b": "in_pedal_foot*",
+   "why": "pedal on its pin"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "in_pedal_arm*",
+   "b": "in_pedal_foot*",
+   "why": "pedal on its pin"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "in_gear_rod*",
+   "b": "in_gear_boot*",
+   "why": "lever in its boot"
+  },
+  {
+   "op": "allow_overlap",
+   "a": "in_handbrake_rod*",
+   "b": "in_handbrake_foot*",
+   "why": "lever on its pin"
+  },
+  {
+   "op": "add_clip",
+   "name": "drive",
+   "duration": 1.26667,
+   "loop": true,
+   "keys": {
+    "axle1_l": [
+     [
+      0,
+      0
+     ],
+     [
+      0.63333,
+      180
+     ],
+     [
+      1.26667,
+      360
+     ]
+    ],
+    "axle1_r": [
+     [
+      0,
+      0
+     ],
+     [
+      0.63333,
+      180
+     ],
+     [
+      1.26667,
+      360
+     ]
+    ],
+    "axle2": [
+     [
+      0,
+      0
+     ],
+     [
+      0.63333,
+      180
+     ],
+     [
+      1.26667,
+      360
+     ]
+    ],
+    "axle3": [
+     [
+      0,
+      0
+     ],
+     [
+      0.63333,
+      180
+     ],
+     [
+      1.26667,
+      360
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "cab_open",
+   "duration": 1.2,
+   "loop": false,
+   "keys": {
+    "cab_door_l": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      3.00781
+     ],
+     [
+      0.3,
+      10.9375
+     ],
+     [
+      0.45,
+      22.14844
+     ],
+     [
+      0.6,
+      35
+     ],
+     [
+      0.75,
+      47.85156
+     ],
+     [
+      0.9,
+      59.0625
+     ],
+     [
+      1.05,
+      66.99219
+     ],
+     [
+      1.2,
+      70
+     ]
+    ],
+    "cab_door_r": [
+     [
+      0,
+      0
+     ],
+     [
+      0.15,
+      3.00781
+     ],
+     [
+      0.3,
+      10.9375
+     ],
+     [
+      0.45,
+      22.14844
+     ],
+     [
+      0.6,
+      35
+     ],
+     [
+      0.75,
+      47.85156
+     ],
+     [
+      0.9,
+      59.0625
+     ],
+     [
+      1.05,
+      66.99219
+     ],
+     [
+      1.2,
+      70
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "cab_close",
+   "duration": 1.2,
+   "loop": false,
+   "keys": {
+    "cab_door_l": [
+     [
+      0,
+      70
+     ],
+     [
+      0.15,
+      66.99219
+     ],
+     [
+      0.3,
+      59.0625
+     ],
+     [
+      0.45,
+      47.85156
+     ],
+     [
+      0.6,
+      35
+     ],
+     [
+      0.75,
+      22.14844
+     ],
+     [
+      0.9,
+      10.9375
+     ],
+     [
+      1.05,
+      3.00781
+     ],
+     [
+      1.2,
+      0
+     ]
+    ],
+    "cab_door_r": [
+     [
+      0,
+      70
+     ],
+     [
+      0.15,
+      66.99219
+     ],
+     [
+      0.3,
+      59.0625
+     ],
+     [
+      0.45,
+      47.85156
+     ],
+     [
+      0.6,
+      35
+     ],
+     [
+      0.75,
+      22.14844
+     ],
+     [
+      0.9,
+      10.9375
+     ],
+     [
+      1.05,
+      3.00781
+     ],
+     [
+      1.2,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "wipe",
+   "duration": 1.4,
+   "loop": true,
+   "keys": {
+    "wiper_l": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      5.09621
+     ],
+     [
+      0.2,
+      18.23907
+     ],
+     [
+      0.3,
+      36.20991
+     ],
+     [
+      0.4,
+      55.79009
+     ],
+     [
+      0.5,
+      73.76093
+     ],
+     [
+      0.6,
+      86.90379
+     ],
+     [
+      0.7,
+      92
+     ],
+     [
+      0.8,
+      86.90379
+     ],
+     [
+      0.9,
+      73.76093
+     ],
+     [
+      1,
+      55.79009
+     ],
+     [
+      1.1,
+      36.20991
+     ],
+     [
+      1.2,
+      18.23907
+     ],
+     [
+      1.3,
+      5.09621
+     ],
+     [
+      1.4,
+      0
+     ]
+    ],
+    "wiper_r": [
+     [
+      0,
+      0
+     ],
+     [
+      0.1,
+      5.09621
+     ],
+     [
+      0.2,
+      18.23907
+     ],
+     [
+      0.3,
+      36.20991
+     ],
+     [
+      0.4,
+      55.79009
+     ],
+     [
+      0.5,
+      73.76093
+     ],
+     [
+      0.6,
+      86.90379
+     ],
+     [
+      0.7,
+      92
+     ],
+     [
+      0.8,
+      86.90379
+     ],
+     [
+      0.9,
+      73.76093
+     ],
+     [
+      1,
+      55.79009
+     ],
+     [
+      1.1,
+      36.20991
+     ],
+     [
+      1.2,
+      18.23907
+     ],
+     [
+      1.3,
+      5.09621
+     ],
+     [
+      1.4,
+      0
+     ]
+    ]
+   }
+  },
+  {
+   "op": "add_clip",
+   "name": "idle",
+   "duration": 2,
+   "loop": true,
+   "keys": {}
+  },
+  {
+   "op": "settings",
+   "vertices": "flat"
+  },
+  {
+   "op": "add_lods",
+   "levels": [
+    "lite",
+    "far"
+   ],
+   "embed": "none",
+   "keep": [
+    "antenna*",
+    "*whip*",
+    "*rail*",
+    "*guy*",
+    "*mast*",
+    "*lamp*",
+    "*barrel*",
+    "windscreen*",
+    "quarterlight*",
+    "door_window*",
+    "wiper*"
+   ]
+  },
+  {
+   "op": "settings",
+   "zfightFix": "recess"
+  }
+ ]
+}

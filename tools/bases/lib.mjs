@@ -77,7 +77,7 @@ export async function run() {
         const aliases = (b.aliases || []).map(word).filter((a) => !taken.has(a) && !builtinWord(a) && !RESERVED.includes(a) && a !== t);
         if (taken.has(t)) throw new Error(`type '${t}' is already an alias of shipped base '${taken.get(t)}'`);
         if (clash.length) row.droppedAliases = clash;
-        fs.writeFileSync(path.join(RF, 'bases', `${t}.json`), JSON.stringify({ type: t, aliases, description: b.description, next: b.next, ...(b.height ? { height: b.height } : {}), saved: new Date().toISOString(), from: `tools/bases/${path.basename(process.argv[1])}`, ops: b.ops }, null, 1));
+        fs.writeFileSync(path.join(RF, 'bases', `${t}.json`), JSON.stringify({ type: t, aliases, ...(b.offer?.length ? { offer: b.offer } : {}), description: b.description, next: b.next, ...(b.height ? { height: b.height } : {}), saved: new Date().toISOString(), from: `tools/bases/${path.basename(process.argv[1])}`, ops: b.ops }, null, 1));
         row.wrote = true;
       }
     } catch (e) { row.error = String(e.message).slice(0, 300); }

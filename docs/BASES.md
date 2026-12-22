@@ -1,7 +1,8 @@
 # Bases: ready-made starting models
 
 `new_model {doc, type:'cow'}` starts from a **base**: a finished, rigged, coloured and animated model kept as an op list
-in `bases/<type>.json`. Synonyms work (`cattle`, `heifer`), and plurals. Rig Forge ships 116 of them: 101 chunky toy-like ones, and 15
+in `bases/<type>.json`. Synonyms work (`cattle`, `heifer`), and plurals. Rig Forge ships 129 of them: 101 chunky toy-like ones, 13 [finished
+models](#dinosaurs-6) (dinosaurs, birds, a kitten, a snake, a tank, a truck), and 15
 [ultra low poly](#ultra-low-poly-15) ones for crowds. A person or a model can add more with `save_base`; those go to
 `<models>/bases/` and are listed first.
 
@@ -17,6 +18,7 @@ costume, and `lowpoly_person` is the 524-triangle crowd figure.
 ![sheet 2](bases/sheet_2.png)
 ![sheet 3](bases/sheet_3.png)
 ![sheet 4](bases/sheet_4.png)
+![the finished models](bases/sheet_5.png)
 
 ## What every base has
 - A clean check with flex on (scores 88-100; most 95+), no `floating` / `below-ground` / `overlap` / `clash`.
@@ -90,6 +92,17 @@ Still weak, not changed (each needs a decision or more work than a settings line
 
 No base was renamed or deleted.
 
+## Added 2026-12-22: 13 finished models
+`tools/bases/packed.mjs` packs models that were built as finished work in other projects. It takes off what belonged to a
+game (team colours, leg bands, wing tags, a basket), trims the clip numbers to 5 decimals and lifts the flyers off the
+ground. All 13 score 100 with flex on and build in 0.1-7 s. The birds are built large (their size is in the description).
+
+Tried and left out: the big winged dragons and an Eastern dragon (46-88, about a minute to build; lighter copies tore at
+the wings), and a retriever whose leg joints flip in its gallop. The older `dragon` base stays.
+
+A base can list `offer` words: built-in `new_model` types it covers better than their plain starter (cat, snake, tank,
+truck). `new_model {type:'cat'}` still builds the starter, and its `next` line names the finished kitten.
+
 ## How an agent finds them
 - The lite quickstart lists the base names once (no aliases: ~100 names cost ~250 tokens, the aliases would be ~1k on
   every request; the low-poly ones as `lowpoly_<word>`).
@@ -99,6 +112,34 @@ No base was renamed or deleted.
 - `guide {topic:'bases'}` describes every base.
 
 ## Catalogue
+
+### Dinosaurs (6)
+
+| type | also answers to | what it is |
+|---|---|---|
+| trex | tyrannosaurus, t_rex, tyrannosaurus_rex, dinosaur | a Tyrannosaurus rex (7.6 m long, 2.5 m tall): scaly brown hide with dark bands, heavy skull with graded teeth, two-fingered hands; jaw on bone jaw; clips idle, walk, run, attack, roar; planted feet |
+| triceratops | ceratopsian | a Triceratops (6.5 m long, 2.3 m tall): barrel body on pillar legs, long brow horns, a rust-coloured frill with bumps round its edge, hooked beak; jaw on bone jaw; clips idle, walk, run (a charge), attack; planted feet |
+| velociraptor | raptor, dromaeosaur | a Velociraptor (2.3 m long, 0.8 m tall): slim two-legged hunter with dark bands, feathered forearms, a stiff tail and a raised sickle claw on each foot; jaw on bone jaw; clips idle, walk, run, attack; planted feet |
+| stegosaurus | stegosaur | a Stegosaurus (6 m long, 2.7 m to the plate tips): arched green back with two rows of rust and tan plates, four tail spikes, a small low head; clips idle, walk, run, attack (a tail swing); planted feet |
+| brachiosaurus | sauropod, long_neck, brontosaurus | a Brachiosaurus (9.2 m long, 8.3 m tall): a giant long-necked plant eater, front legs taller than the back ones, domed nose, pillar legs, a short tail; jaw on bone jaw; clips idle, walk, run, attack; planted feet |
+| pteranodon | pterodactyl, pterosaur, flying_dinosaur | a Pteranodon in flight (8 m wingspan, 1.3 m off the ground): skin wings on one long finger each, a toothless beak, a backward head crest; clips soar, flap, attack (it flies: no standing clip) |
+
+### Birds, a kitten and a snake (5)
+
+| type | also answers to | what it is |
+|---|---|---|
+| eagle | bald_eagle, bird_of_prey, raptor_bird | a bald eagle in flight (built large: 12.5 m wingspan, 1 m off the ground; scale it down where you use it): white head and tail, brown wings with separate fingertip feathers, yellow hooked bill and feet; clips soar, flap, stoop (it flies: no standing clip) |
+| songbird | cardinal, red_bird, perching_bird | a northern cardinal (built large: 1.5 m tall, 2.1 m long; scale it down where you use it): red with a pointed crest, black mask, thick orange bill, wings that fold and open on feather blades; clips idle, hop, fly, peck |
+| hummingbird | colibri | a ruby-throated hummingbird hovering (built large: 1.5 m long, 0.4 m off the ground; scale it down where you use it): shiny green back, red throat, needle bill, wings that beat inside a faint blur disc; clips hover, fly, jab (it flies: no standing clip) |
+| kitten | kitty, cartoon_cat, cute_cat, calico_cat | a cute stylised calico kitten (1.1 m tall, toy proportions): big head, huge glossy eyes with lids that blink, pink ears on bones, whiskers, a springy tail; clips idle, walk; planted feet |
+| corn_snake | cartoon_snake, baby_snake, cute_snake | a cute corn snake (0.9 m long): orange with dark red rings and a cream belly, a big soft head with glossy black eyes, a mouth that opens (bone jaw); the body lies on the ground on bones spine_1..8; clips slither, idle, yawn |
+
+### Army vehicles (2)
+
+| type | also answers to | what it is |
+|---|---|---|
+| battle_tank | main_battle_tank, mbt, army_tank | a modern main battle tank (10.4 m with the gun, 3.8 m wide): turning turret (bone turret), gun that raises and recoils, tracks and road wheels, side skirts, hatches, a roof machine gun, a driver's cab inside; clips drive, fire, aim, cab_open, cab_close, wipe, idle |
+| army_truck | cargo_truck, lorry, military_truck | an eight-wheeled army cargo truck (7.3 m long, 3.3 m wide): canvas-covered bed, steering front wheels, opening cab doors, a furnished cab with a wheel and seats, wipers; clips drive, cab_open, cab_close, wipe, idle |
 
 ### Farm animals (10)
 

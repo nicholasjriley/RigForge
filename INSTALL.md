@@ -147,7 +147,7 @@ This checks Node, the work folder, the browser, a test build and a real render. 
 
 ## 3. Use it
 Ask your AI something like *"Use rig-forge to build a small cartoon goblin with a walk cycle and export it."* It calls
-`guide` first. Then it builds, renders, checks and exports. It can start from one of 116 ready-made bases (an owl,
+`guide` first. Then it builds, renders, checks and exports. It can start from one of 129 ready-made bases (an owl,
 a tractor, a knight, a dragon...; see [docs/BASES.md](docs/BASES.md)).
 
 **Watch it in the viewer:** `node cli.js viewer` (`rig-forge viewer` after `npm link`, or double-click **Viewer** in a

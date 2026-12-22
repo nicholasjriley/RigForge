@@ -151,12 +151,23 @@ async function viewerHas(port, doc, hash) {
   if (hash && s.hash !== hash) throw new Error(`the viewer on port ${port} serves a different '${doc}' (op hash ${s.hash}, yours ${hash}): another models folder. Point RF_PORT at your own viewer`);
 }
 
+// Build the model before Chrome starts: while the server is busy meshing (5 s and more) it answers nothing, and headless
+// Chrome's virtual clock got stuck on the open request until the 60 s timeout. The page then gets the cached file.
+// A build that fails is left to the page, which says why.
+async function buildFirst(port, doc, o) {
+  const q = new URLSearchParams();
+  if (o.lod) q.set('lod', String(o.lod));
+  if (o.textures) q.set('textures', String(o.textures));
+  try { await (await fetch(`http://localhost:${port}/api/doc/${encodeURIComponent(doc)}/glb?${q}`)).arrayBuffer(); } catch {}
+}
+
 let gpuWorked = false, softwareOnly = false; // what this process has learned about the GPU path (see render)
 export async function render(port, doc, o = {}) {
   const CHROME = findChrome();
   if (!CHROME) throw new Error(NO_BROWSER);
   const shell = /chrome-headless-shell/i.test(path.basename(CHROME));
   await viewerHas(port, doc, o.hash);
+  await buildFirst(port, doc, o);
   const w = o.width || 1200, h = o.height || 900;
   // Chrome opens no window under 500 px wide: it laid the page out 500 wide and cut the right side off the shot. So a
   // narrower picture is drawn at its own width (vw) in a 500 px window and cropped.

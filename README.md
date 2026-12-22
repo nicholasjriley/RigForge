@@ -34,7 +34,7 @@ each one shows, its build time and size: **[docs/SHOWCASE.md](docs/SHOWCASE.md)*
    or the clone itself). For a human, just describe them: *"a 60-year-old fisherman in a yellow coat"*.
 4. **Watch** it work: `rig-forge viewer` opens the live viewer.
 
-Next: [docs/BASES.md](docs/BASES.md) (116 ready-made starting models), [docs/PEOPLE.md](docs/PEOPLE.md) (believable
+Next: [docs/BASES.md](docs/BASES.md) (129 ready-made starting models), [docs/PEOPLE.md](docs/PEOPLE.md) (believable
 humans in one op), [docs/LOCAL_AI.md](docs/LOCAL_AI.md) (small
 local models), [docs/SHOWCASE.md](docs/SHOWCASE.md).
 
@@ -56,6 +56,7 @@ node cli.js build examples/goblin.rig.json  # build + check + out/goblin.glb (no
 node cli.js import examples/wolf.rig.json   # copy an example into models/ (shows up in the viewer)
 node tools/shot.mjs goblin out/g.png mode=weights views=4   # headless render (server must be running)
 npm test                                    # examples build, score >= 85, GLB re-reads + plays back = solve, op edge cases, fix predictions exact, mechanical rigs
+npm test -- --part=1/4                       # a quarter of it: run 1/4 to 4/4 in four windows for the whole suite
 node tools/glbcheck.mjs examples/robot_arm.rig.json   # GLB playback (three.js) vs rig-forge's solve, per clip
 node tools/mcp-smoke.mjs                    # drives the MCP server like a client: builds a wolf from scratch
 npm run test:mcp                            # hot reload (new worker on a code change, load errors, recovery), inspect, camera renders
@@ -1810,7 +1811,7 @@ the lessons). Every unit scores 99, with a clean audit and its own acceptance te
 **Not changed:** a long background build still needs the machine awake. The Claude app holds it awake through a turn,
 but a background job after the turn needs a keep-awake request, and a closed lid still sleeps.
 
-## Bases: 116 ready-made starting models (Nov 2026)
+## Bases: 129 ready-made starting models (Nov 2026)
 
 `new_model {type:'cow'}` (or wizard, pirate_ship, teapot, dragon...) starts from a finished, rigged, animated base, the
 way small models get good results. 15 of them are ultra low poly crowd models (`lowpoly_person`, `lowpoly_horse`,

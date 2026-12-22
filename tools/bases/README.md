@@ -9,6 +9,7 @@ they are for rebuilding or adding bases. See `docs/BASES.md` for the catalogue a
 | `lib.mjs` | the harness: `base({type, aliases, description, next, height, ops, gestures, rich})` then `await run()`; its `FIX` table holds the ops the 2026-12-19 review appended to 11 bases (docs/BASES.md "Review") |
 | `rich.mjs` | `rich(ops, options)`: an op list written for the plain starter body, moved onto the current one (`rich: {...}` on a base does it) |
 | `lowpoly.mjs` | the `lowpoly_*` bases, packed from the crowd agents' docs (`models/fa_*.rig.json`, or `--from=<folder>`) |
+| `packed.mjs` | the 13 finished models (dinosaurs, birds, kitten, snake, tank, truck), packed from their docs in the same way |
 | `farm.mjs`, `wild.mjs`, `small.mjs`, `fantasy.mjs`, `characters.mjs`, `props.mjs`, `scenery.mjs`, `vehicles.mjs` | the categories |
 | `sheet.mjs` + `stitch.py` | contact sheets: renders each base to `data/base-sheets/<type>.png`, then labelled grids |
 

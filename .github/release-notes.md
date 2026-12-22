@@ -20,6 +20,7 @@ The packages are not code-signed, so Windows or macOS may warn you the first tim
 ## New in 0.7.0
 
 - `add_person` builds a believable person in one step: body, face, hands, hair, clothes, skeleton, clips and blend shapes, in natural, stylised and low-poly styles.
+- 13 new ready-made starting models: six dinosaurs, an eagle, a songbird, a hummingbird, a kitten, a corn snake, a battle tank and an army truck. That makes 129.
 - Layered clothes stay in order, so a jacket no longer comes through a hood.
 
 Earlier changes are in [CHANGELOG.md](https://github.com/nicholasjriley/RigForge/blob/main/CHANGELOG.md).
