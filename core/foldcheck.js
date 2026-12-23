@@ -5,6 +5,7 @@
 // each other there. Rigid motion never does that, so a limb that only swings reads clean.
 // -> [{part, clip, t, edges, at: [x,y,z] (bind), bones: [dominant bones of the folded strip]}] worst frame per clip
 import { worldPose, skinPart, clipSampler } from './anim.js';
+import { hyp3 } from './math.js';
 import { clipFrames, hasSprings } from './springs.js';
 
 const BIND_SMOOTH = 0.5, POSED_FOLD = -0.3, MIN_EDGES = 3, N = 16;
@@ -14,7 +15,7 @@ function faceNormals(P, I) {
   for (let t = 0; t < nt; t++) {
     const a = I[t * 3] * 3, b = I[t * 3 + 1] * 3, c = I[t * 3 + 2] * 3;
     const ux = P[b] - P[a], uy = P[b + 1] - P[a + 1], uz = P[b + 2] - P[a + 2], vx = P[c] - P[a], vy = P[c + 1] - P[a + 1], vz = P[c + 2] - P[a + 2];
-    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = Math.hypot(nx, ny, nz);
+    const nx = uy * vz - uz * vy, ny = uz * vx - ux * vz, nz = ux * vy - uy * vx, l = hyp3(nx, ny, nz);
     area[t] = l / 2;
     if (l > 0) { out[t * 3] = nx / l; out[t * 3 + 1] = ny / l; out[t * 3 + 2] = nz / l; }
   }

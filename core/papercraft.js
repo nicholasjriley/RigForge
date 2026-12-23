@@ -14,6 +14,7 @@
 // Writes <doc>.papercraft.png (the model's colours, printable), _labels.png (label colours: a template for an image
 // model, like the paint template's), .svg (the colours as an image + vector lines: prints sharp at any size) and .json.
 import fs from 'node:fs';
+import { hyp2, hyp3 } from './math.js';
 import path from 'node:path';
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
@@ -63,13 +64,13 @@ export function simplifyPaper(P0, I0, target, { minQuality = 0.18, stops = [] } 
   }
   const err = (q, x, y, z) => q[0] * x * x + 2 * q[1] * x * y + 2 * q[2] * x * z + 2 * q[3] * x + q[4] * y * y + 2 * q[5] * y * z + 2 * q[6] * y + q[7] * z * z + 2 * q[8] * z + q[9];
   const ver = new Int32Array(nV), heap = new Heap();
-  let bbDiag = 0; { const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < nV; i++) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], P[i * 3 + k]); hi[k] = Math.max(hi[k], P[i * 3 + k]); } bbDiag = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]); }
+  let bbDiag = 0; { const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < nV; i++) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], P[i * 3 + k]); hi[k] = Math.max(hi[k], P[i * 3 + k]); } bbDiag = hyp3(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]); }
   const push = (a, b) => {
     const q = new Float64Array(10); for (let j = 0; j < 10; j++) q[j] = Q[a * 10 + j] + Q[b * 10 + j];
     let best = null;
     for (const t of [0, 0.5, 1]) { const x = P[a * 3] + (P[b * 3] - P[a * 3]) * t, y = P[a * 3 + 1] + (P[b * 3 + 1] - P[a * 3 + 1]) * t, z = P[a * 3 + 2] + (P[b * 3 + 2] - P[a * 3 + 2]) * t, e = err(q, x, y, z); if (!best || e < best[0]) best = [e, x, y, z]; }
     // a little of the edge's length too: on flat ground every collapse is free, and the short edges should go first
-    const L = Math.hypot(P[b * 3] - P[a * 3], P[b * 3 + 1] - P[a * 3 + 1], P[b * 3 + 2] - P[a * 3 + 2]) / bbDiag;
+    const L = hyp3(P[b * 3] - P[a * 3], P[b * 3 + 1] - P[a * 3 + 1], P[b * 3 + 2] - P[a * 3 + 2]) / bbDiag;
     heap.push([Math.max(0, best[0]) + L * L * 1e-4 * bbDiag * bbDiag, a, b, ver[a], ver[b], best[1], best[2], best[3]]);
   };
   const nbrs = (v) => { const s = new Set(); for (const f of vf[v]) for (let k = 0; k < 3; k++) if (F[f * 3 + k] !== v) s.add(F[f * 3 + k]); return s; };
@@ -138,7 +139,7 @@ async function shell(built, { tris, minShare, exclude = null }) {
   }
   if (!ms.length) throw new Error('papercraft: no watertight part to unfold');
   const all = ms.length === 1 ? ms[0] : W.Manifold.union(ms);
-  const bb = all.boundingBox(), diag = Math.hypot(bb.max[0] - bb.min[0], bb.max[1] - bb.min[1], bb.max[2] - bb.min[2]);
+  const bb = all.boundingBox(), diag = hyp3(bb.max[0] - bb.min[0], bb.max[1] - bb.min[1], bb.max[2] - bb.min[2]);
   const mesh = all.getMesh(), np = mesh.numProp, nv = mesh.vertProperties.length / np;
   const P0 = new Float64Array(nv * 3);
   for (let i = 0; i < nv; i++) for (let k = 0; k < 3; k++) P0[i * 3 + k] = mesh.vertProperties[i * np + k];
@@ -246,7 +247,7 @@ function unfold(P, I, region, { split, grow: growMode = 'flat' }) {
     const a = I[t * 3 + k], b = I[t * 3 + (k + 1) % 3];
     const A = [xy[t * 6 + k * 2], xy[t * 6 + k * 2 + 1]], B = [xy[t * 6 + ((k + 1) % 3) * 2], xy[t * 6 + ((k + 1) % 3) * 2 + 1]];
     const ka = [0, 1, 2].find((j) => I[u * 3 + j] === a), kb = [0, 1, 2].find((j) => I[u * 3 + j] === b), kc = 3 - ka - kb, c = I[u * 3 + kc];
-    const la = len(sub(V(c), V(a))), lb = len(sub(V(c), V(b))), dx = B[0] - A[0], dy = B[1] - A[1], d = Math.hypot(dx, dy) || 1e-12;
+    const la = len(sub(V(c), V(a))), lb = len(sub(V(c), V(b))), dx = B[0] - A[0], dy = B[1] - A[1], d = hyp2(dx, dy) || 1e-12;
     const ux = dx / d, uy = dy / d, x = (la * la - lb * lb + d * d) / (2 * d), h = Math.sqrt(Math.max(0, la * la - x * x));
     // t's third corner is on the left of a->b (counter-clockwise); u's goes on the right
     const C = [A[0] + ux * x + uy * h, A[1] + uy * x - ux * h], out = new Array(6);
@@ -324,7 +325,7 @@ export async function layoutPaper(built, { tris = 600, split = 'region', minShar
   const t0 = Date.now();
   let exclude = null;
   if (features) {
-    const box = (P) => { const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < P.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], P[i + k]); hi[k] = Math.max(hi[k], P[i + k]); } return Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]); };
+    const box = (P) => { const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < P.length; i += 3) for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k], P[i + k]); hi[k] = Math.max(hi[k], P[i + k]); } return hyp3(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]); };
     const md = box(Float32Array.from(built.parts.flatMap((p) => [...p.positions]))), size = new Map(built.parts.map((p) => [p.name, box(p.positions)]));
     exclude = (n) => { const f = featureOf(n); return FACE_FEATURES.includes(f) && (f !== 'nose' || size.get(n) < md * 0.1); };
   }
@@ -362,7 +363,7 @@ export async function layoutPaper(built, { tris = 600, split = 'region', minShar
       ux += (al * (x[2] - x[0]) + be * (x[4] - x[0])) * U.area[t]; uy += (al * (x[3] - x[1]) + be * (x[5] - x[1])) * U.area[t]; A += U.area[t];
     }
     let ang;
-    if (Math.hypot(ux, uy) > A * 0.15) ang = Math.PI / 2 - Math.atan2(uy, ux);
+    if (hyp2(ux, uy) > A * 0.15) ang = Math.PI / 2 - Math.atan2(uy, ux);
     else { // a cap (top of the head, a sole): the turn with the smallest box
       let bestA = Infinity; ang = 0;
       for (let d = 0; d < 180; d += 3) { const r = (d * Math.PI) / 180, c = Math.cos(r), s = Math.sin(r); let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; for (const t of pc.tris) for (let j = 0; j < 3; j++) { const x = xy[t * 6 + j * 2], y = xy[t * 6 + j * 2 + 1], X = x * c - y * s, Y = x * s + y * c; x0 = Math.min(x0, X); x1 = Math.max(x1, X); y0 = Math.min(y0, Y); y1 = Math.max(y1, Y); } if ((x1 - x0) * (y1 - y0) < bestA) { bestA = (x1 - x0) * (y1 - y0); ang = r; } }
@@ -386,7 +387,7 @@ export async function makePapercraft(built, { size = 2048, tris = 600, split = '
   const { t0, sh, P, I, nT, pr, triLab, U, pieces, nrm } = LP;
   const { xy, piece, nb } = U;
   // edges: folds (both triangles in one piece, the shared edge in the same place) and cuts (numbered, tab on one side)
-  const near2 = (ax, ay, bx, by) => Math.hypot(ax - bx, ay - by) < U.elen * 1e-6;
+  const near2 = (ax, ay, bx, by) => hyp2(ax - bx, ay - by) < U.elen * 1e-6;
   const folds = [], cuts = [], seen = new Set();
   let cutNo = 0;
   for (let t = 0; t < nT; t++) {
@@ -409,7 +410,7 @@ export async function makePapercraft(built, { size = 2048, tris = 600, split = '
   let tabCount = 0;
   if (tabs) for (const c of cuts) {
     if (!c.tab) continue;
-    const g = grids.get(piece[c.t]), dx = c.B[0] - c.A[0], dy = c.B[1] - c.A[1], L = Math.hypot(dx, dy); if (L < 1e-9) continue;
+    const g = grids.get(piece[c.t]), dx = c.B[0] - c.A[0], dy = c.B[1] - c.A[1], L = hyp2(dx, dy); if (L < 1e-9) continue;
     const ox = dy / L, oy = -dx / L; // outward: right of a->b (the triangle is on the left)
     for (const h of [Math.min(0.3 * L, U.elen * 0.35), Math.min(0.15 * L, U.elen * 0.2)]) {
       const ins = Math.min(h, 0.3 * L), q = [c.A, c.B, [c.B[0] - (dx / L) * ins + ox * h, c.B[1] - (dy / L) * ins + oy * h], [c.A[0] + (dx / L) * ins + ox * h, c.A[1] + (dy / L) * ins + oy * h]];
@@ -481,7 +482,7 @@ export async function makePapercraft(built, { size = 2048, tris = 600, split = '
   for (const c of cuts) { const pi = pidx.get(piece[c.t]), p1 = toPx(pi, ...c.A), p2 = toPx(pi, ...c.B); svg.push(`<line x1="${f(p1[0])}" y1="${f(p1[1])}" x2="${f(p2[0])}" y2="${f(p2[1])}" stroke="#000" stroke-width="${f(lw * 1.4)}" stroke-linecap="round"/>`); }
   if (numbers) for (const c of cuts) {
     if (!c.no) continue;
-    const pi = pidx.get(piece[c.t]), p1 = toPx(pi, ...c.A), p2 = toPx(pi, ...c.B), L = Math.hypot(p2[0] - p1[0], p2[1] - p1[1]);
+    const pi = pidx.get(piece[c.t]), p1 = toPx(pi, ...c.A), p2 = toPx(pi, ...c.B), L = hyp2(p2[0] - p1[0], p2[1] - p1[1]);
     const fs0 = Math.max(7, Math.min(S / 90, L * 0.45)); if (L < fs0 * 1.2) continue;
     // inside the triangle: the left of a->b in math coords is the right of it on the sheet (y flipped)
     const mx = (p1[0] + p2[0]) / 2, my = (p1[1] + p2[1]) / 2, ix = (p2[1] - p1[1]) / L, iy = -(p2[0] - p1[0]) / L;
@@ -569,7 +570,7 @@ export async function paperAtlas(built, { size = 1024, tris = 600, split = 'regi
       for (let t = 0; t < p.indices.length; t += 3) {
         const v = [0, 1, 2].map((j) => p.indices[t + j] * 3), c = [0, 1, 2].map((k) => (p.positions[v[0] + k] + p.positions[v[1] + k] + p.positions[v[2] + k]) / 3);
         const e1 = [0, 1, 2].map((k) => p.positions[v[1] + k] - p.positions[v[0] + k]), e2 = [0, 1, 2].map((k) => p.positions[v[2] + k] - p.positions[v[0] + k]);
-        const a = Math.hypot(e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]) / 2;
+        const a = hyp3(e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]) / 2;
         for (let d = 0; d < 6; d++) {
           const k = d >> 1, sg = d & 1 ? -1 : 1, o = [...c]; o[k] += sg * far;
           r.origin.set(o[0], o[1], o[2]); r.direction.set(k === 0 ? -sg : 0, k === 1 ? -sg : 0, k === 2 ? -sg : 0);
@@ -647,9 +648,9 @@ export async function paperAtlas(built, { size = 1024, tris = 600, split = 'regi
         for (let k = 0; k < 3; k++) {
           const v = Ip[t * 3 + k], a = viaPlane(T, pt(v)), C = closeOf(v);
           let uv = a;
-          if (C >= 0 && C !== T && piece[C] === piece[T]) { const b = viaPlane(C, pt(v)); if (Math.hypot(b[0] - a[0], b[1] - a[1]) < tolUV) uv = b; }
+          if (C >= 0 && C !== T && piece[C] === piece[T]) { const b = viaPlane(C, pt(v)); if (hyp2(b[0] - a[0], b[1] - a[1]) < tolUV) uv = b; }
           const key = (v * 4096 + pc) * 2 + (hid ? 1 : 0), list = copies.get(key) || [];
-          let ni = list.find((j) => Math.hypot(src[j][1][0] - uv[0], src[j][1][1] - uv[1]) < tolUV);
+          let ni = list.find((j) => hyp2(src[j][1][0] - uv[0], src[j][1][1] - uv[1]) < tolUV);
           if (ni === undefined) { ni = src.length; src.push([v, uv, vDist[v] + (hid ? 1 : 0)]); list.push(ni); copies.set(key, list); if (list.length > 1) split2++; }
           idx[t * 3 + k] = ni;
         }

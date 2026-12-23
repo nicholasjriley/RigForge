@@ -4,7 +4,7 @@
 import Module from 'manifold-3d';
 import { foldedTris, unfoldTris } from './unfold.js';
 import { createHash } from 'node:crypto';
-import { prepShape, makeField, makeGridField, fieldBounds, surfaceAt } from './sdf.js';
+import { prepShape, makeField, makeGridField, fieldBounds, surfaceAt, liftShape, liftShell } from './sdf.js';
 import { resolvePoint, parseColor, parseRef } from './ops.js';
 import { sortBones } from './skeleton.js';
 import { heatWeights, smoothWeights, packWeights, adjacency, capReach } from './weights.js';
@@ -12,7 +12,7 @@ import { resolveMaterial, hasMaterialFields } from './material.js';
 import { computeMorphs } from './morphs.js';
 import { personParts, withoutPerson } from './people/index.js';
 import { mergeChains } from './chains.js';
-import { add, lerp, sub, len, cross, norm, dist, segClosest, quatFromEuler, quatInv, quatRotate, quatMul } from './math.js';
+import { add, lerp, sub, len, cross, norm, dist, segClosest, quatFromEuler, quatInv, quatRotate, quatMul, hyp2, hyp3 } from './math.js';
 import { worldPose, clipSampler } from './anim.js';
 import { textPolygons, textQuat, facingVec } from './font.js';
 import { splitAtPaint, decal, loftMesh, directReason, outsideFilter, helixMesh } from './marks.js';
@@ -73,16 +73,15 @@ export function settleGround(state, parts, edges) {
   // the SDF the mesh came from, moved with it (shared shape lists are wrapped once)
   const moved = new Map();
   const at3 = (q) => [q[0], q[1] - dy, q[2]];
-  const box = (b) => [[b[0][0], b[0][1] + dy, b[0][2]], [b[1][0], b[1][1] + dy, b[1][2]]];
   const shapes = (list) => {
     if (!list) return list;
-    if (!moved.has(list)) moved.set(list, list.map((s) => (s.f ? { ...s, f: (q) => s.f(at3(q)), aabb: s.aabb && box(s.aabb) } : s)));
+    if (!moved.has(list)) moved.set(list, list.map((s) => liftShape(s, dy)));
     return moved.get(list);
   };
   for (const p of parts) {
     if (p.field) { const f = p.field; p.field = (q) => f(at3(q)); }
     if (p.sdfShapes) p.sdfShapes = shapes(p.sdfShapes);
-    if (p.sdf) { const sh = p.sdf.shell; p.sdf = { ...p.sdf, shapes: shapes(p.sdf.shapes), shell: sh && { ...sh, pre: (q) => sh.pre(at3(q)) } }; }
+    if (p.sdf) { const sh = p.sdf.shell; p.sdf = { ...p.sdf, shapes: shapes(p.sdf.shapes), shell: sh && liftShell(sh, dy) }; }
   }
   // the bones stayed, so every part now sits dy off its bone: a clip that scales a rigid part by s carries it (s - 1) * dy
   // further off (x40 on a 5 mm settle = 20 cm). Name the parts where that drift shows.
@@ -174,7 +173,7 @@ export function vertexNormals(pos, idx) {
     for (const v of [a, b, c]) { n[v] += f[0]; n[v + 1] += f[1]; n[v + 2] += f[2]; }
   }
   for (let i = 0; i < n.length; i += 3) {
-    const l = Math.hypot(n[i], n[i + 1], n[i + 2]) || 1;
+    const l = hyp3(n[i], n[i + 1], n[i + 2]) || 1;
     n[i] /= l; n[i + 1] /= l; n[i + 2] /= l;
   }
   return n;
@@ -204,7 +203,7 @@ function chamferPoly(pts, c) {
   const out = [], n = pts.length;
   for (let i = 0; i < n; i++) {
     const v = pts[i], a = pts[(i + n - 1) % n], b = pts[(i + 1) % n];
-    const la = Math.hypot(a[0] - v[0], a[1] - v[1]), lb = Math.hypot(b[0] - v[0], b[1] - v[1]), k = Math.min(c, la * 0.45, lb * 0.45);
+    const la = hyp2(a[0] - v[0], a[1] - v[1]), lb = hyp2(b[0] - v[0], b[1] - v[1]), k = Math.min(c, la * 0.45, lb * 0.45);
     out.push([v[0] + ((a[0] - v[0]) * k) / la, v[1] + ((a[1] - v[1]) * k) / la], [v[0] + ((b[0] - v[0]) * k) / lb, v[1] + ((b[1] - v[1]) * k) / lb]);
   }
   return out;
@@ -217,7 +216,7 @@ function cornerPoly(pts, sizes, round, seg) {
   for (let i = 0; i < n; i++) {
     const v = pts[i], a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], c = sizes[i] || 0;
     if (!(c > 0)) { out.push(v); continue; }
-    const la = Math.hypot(a[0] - v[0], a[1] - v[1]), lb = Math.hypot(b[0] - v[0], b[1] - v[1]);
+    const la = hyp2(a[0] - v[0], a[1] - v[1]), lb = hyp2(b[0] - v[0], b[1] - v[1]);
     const ua = [(a[0] - v[0]) / la, (a[1] - v[1]) / la], ub = [(b[0] - v[0]) / lb, (b[1] - v[1]) / lb];
     if (!round) { const k = Math.min(c, la * 0.45, lb * 0.45); out.push([v[0] + ua[0] * k, v[1] + ua[1] * k], [v[0] + ub[0] * k, v[1] + ub[1] * k]); continue; }
     const ang = Math.acos(Math.max(-1, Math.min(1, ua[0] * ub[0] + ua[1] * ub[1]))), half = ang / 2;
@@ -225,7 +224,7 @@ function cornerPoly(pts, sizes, round, seg) {
     let d = c / Math.tan(half), r = c;
     const dmax = Math.min(la, lb) * 0.45;
     if (d > dmax) { d = dmax; r = d * Math.tan(half); }
-    const bl = Math.hypot(ua[0] + ub[0], ua[1] + ub[1]), bis = [(ua[0] + ub[0]) / bl, (ua[1] + ub[1]) / bl], h = r / Math.sin(half);
+    const bl = hyp2(ua[0] + ub[0], ua[1] + ub[1]), bis = [(ua[0] + ub[0]) / bl, (ua[1] + ub[1]) / bl], h = r / Math.sin(half);
     const cen = [v[0] + bis[0] * h, v[1] + bis[1] * h], p1 = [v[0] + ua[0] * d, v[1] + ua[1] * d], p2 = [v[0] + ub[0] * d, v[1] + ub[1] * d];
     const a1 = Math.atan2(p1[1] - cen[1], p1[0] - cen[0]);
     let da = Math.atan2(p2[1] - cen[1], p2[0] - cen[0]) - a1;
@@ -337,7 +336,7 @@ function solidManifold(W, node, byName, trash, poseOf, log = null, looks = null)
         if (log && own.length && own.length <= 16) { const g = m.getMesh(), gone = hullDropped(own, g.vertProperties, g.numProp, g.triVerts); if (gone.length) log.push({ points: gone.map((x) => `#${x.i} ${JSON.stringify(p.points[x.i])} (${+(x.depth * 100).toFixed(1)} cm inside)`) }); }
         // a ring that ends up inside the hull (a waist, an inner ring) costs nothing but makes the count lower than asked
         // (and how far the hull stands off the rings it swallowed: a waist 4 cm deep filled in is not the shape asked for)
-        if (log && p.sections) { const g = m.getMesh(), want = ringHullCount(p), got = g.vertProperties.length / g.numProp; if (got < want) { const ring = pts.slice(own.length), gone = hullDropped(ring, g.vertProperties, g.numProp, g.triVerts, 0); let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (const q of ring) for (let c = 0; c < 3; c++) { lo[c] = Math.min(lo[c], q[c]); hi[c] = Math.max(hi[c], q[c]); } log.push({ rings: true, want, got, depth: Math.max(0, ...gone.map((x) => x.depth)), size: Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) }); } }
+        if (log && p.sections) { const g = m.getMesh(), want = ringHullCount(p), got = g.vertProperties.length / g.numProp; if (got < want) { const ring = pts.slice(own.length), gone = hullDropped(ring, g.vertProperties, g.numProp, g.triVerts, 0); let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; for (const q of ring) for (let c = 0; c < 3; c++) { lo[c] = Math.min(lo[c], q[c]); hi[c] = Math.max(hi[c], q[c]); } log.push({ rings: true, want, got, depth: Math.max(0, ...gone.map((x) => x.depth)), size: hyp3(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]) }); } }
       }
     } else if (p.kind === 'torus') { // a circle of radius thickness at distance radius, spun round Z; then Z -> Y (flat in XZ)
       // tubeSegments: points round the tube on their own (a thin ripple ring needs 5-6, not the ring's count)
@@ -481,7 +480,7 @@ export function applyWeightEdits(state, W, pos, n, B, nb, byName, index, partNam
     for (let i = 0; i < n; i++) {
       // (u: 0 at the centre, 1 at the region's edge; a box uses the largest of its three axis fractions)
       const d = e.box ? Math.max(Math.abs(pos[i * 3] - c[0]) / hx, Math.abs(pos[i * 3 + 1] - c[1]) / hy, Math.abs(pos[i * 3 + 2] - c[2]) / hz)
-        : Math.hypot(pos[i * 3] - c[0], pos[i * 3 + 1] - c[1], pos[i * 3 + 2] - c[2]) / r;
+        : hyp3(pos[i * 3] - c[0], pos[i * 3 + 1] - c[1], pos[i * 3 + 2] - c[2]) / r;
       if (d < 1) { const u = 1 - d * d; f[i] = hard ? e.amount : u * u * e.amount; any = true; }
     }
     if (!any) continue;
@@ -703,7 +702,7 @@ export async function build(state0, opts = {}) {
     }
     // add_shell: remember the solid field before the hollowing (inside surface = lining) and the wall thickness
     const si = shapes.findIndex((s) => s.mode === 'shell');
-    const shell = si < 0 ? null : { thickness: shapes[si].thickness, pre: makeField(shapes.slice(0, si)), lining: shapes[si].lining != null ? parseColor(shapes[si].lining) : null,
+    const shell = si < 0 ? null : { thickness: shapes[si].thickness, pre: makeField(shapes.slice(0, si)), from: shapes.slice(0, si), lining: shapes[si].lining != null ? parseColor(shapes[si].lining) : null,
       mat: shapes[si].liningMaterial ? resolveMaterial(state, { material: shapes[si].liningMaterial, color: shapes[si].lining }, 'flesh', parseColor) : null };
     if (shell && shell.thickness < edge * 1.6) warnings.push(`group '${g}': its shell is ${shell.thickness} m thick but the voxel is ${+edge.toPrecision(3)} m, so the cloth will tear into holes. Set settings.groupDetail {"${g}": ${+(shell.thickness / 2).toPrecision(2)}} or thicken it`);
     const acct = { group: g, edge, rawTris: m.numTri(), rawVolume: m.numTri() ? m.volume() : 0, rawPieces: 0, own: null };

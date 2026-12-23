@@ -4,6 +4,11 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
+## Unreleased
+
+- Exports with baked textures (`textures: 'bake'`) are faster: the bakes run on up to 4 helper threads. The GLBs are the same,
+  byte for byte. It costs more CPU time in total; `RF_THREADS=2` uses fewer threads, `RF_THREADS=0` turns them off.
+
 ## 0.7.0 (2026-12-22)
 
 - `add_person`: believable people in one op (body, face, hands, hair, clothes, skeleton, clips, blend shapes), in natural,

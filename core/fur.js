@@ -1,4 +1,6 @@
 // Fur for baked exports (settings.textures 'bake'): strands that follow the body, in the base colour and the normal
+import { hyp3 } from './math.js';
+
 // map, plus a sheen layer (KHR_materials_sheen) for the soft glow fuzz has at grazing angles. No extra triangles.
 //
 // A material is furry when it says fur: true (the 'fur' preset does; add_material {fur, furLength, furWidth,
@@ -81,7 +83,7 @@ export const furHeight = (q, f, c) => c.depth * (0.5 + 0.5 * clamp1((lic(q[0], q
 
 // ---------------------------------------------------------------------------------------------------- flow
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
-const len3 = (a) => Math.hypot(a[0], a[1], a[2]);
+const len3 = (a) => hyp3(a[0], a[1], a[2]);
 // the bone with the most weight on vertex i
 const mainBone = (p, i) => { let k = 0; for (let j = 1; j < 4; j++) if (p.weights[i * 4 + j] > p.weights[i * 4 + k]) k = j; return p.joints[i * 4 + k]; };
 const HEADISH = /head|skull|jaw|snout|muzzle|face|beak|bill/i;
@@ -143,7 +145,7 @@ export function furFlow(bones, parts, { gravity = 0.35, isNose = undefined } = {
       const single = p.joints ? -1 : idx.get(p.bone) ?? -1;
       if (!p.joints && single < 0) continue;
       for (let i = 0; i < p.positions.length / 3; i++) {
-        const d = Math.hypot(p.positions[i * 3] - nose[0], p.positions[i * 3 + 1] - nose[1], p.positions[i * 3 + 2] - nose[2]);
+        const d = hyp3(p.positions[i * 3] - nose[0], p.positions[i * 3 + 1] - nose[1], p.positions[i * 3 + 2] - nose[2]);
         if (d < bd) { bd = d; noseBone = p.joints ? mainBone(p, i) : single; }
       }
     }
@@ -166,7 +168,7 @@ export function furFlow(bones, parts, { gravity = 0.35, isNose = undefined } = {
       const single = p.joints ? -1 : idx.get(p.bone) ?? -1;
       for (let i = 0; i < p.positions.length / 3; i++) {
         if (!head.has(p.joints ? mainBone(p, i) : single)) continue;
-        ds.push(Math.hypot(p.positions[i * 3] - nose[0], p.positions[i * 3 + 1] - nose[1], p.positions[i * 3 + 2] - nose[2]));
+        ds.push(hyp3(p.positions[i * 3] - nose[0], p.positions[i * 3 + 1] - nose[1], p.positions[i * 3 + 2] - nose[2]));
       }
     }
     ds.sort((a, b) => a - b);
@@ -180,17 +182,17 @@ export function furFlow(bones, parts, { gravity = 0.35, isNose = undefined } = {
       if (p.joints) for (let k = 0; k < 4; k++) { const w = p.weights[i * 4 + k]; if (!(w > 0)) continue; const d = dir[p.joints[i * 4 + k]]; if (!d) continue; fx += w * d[0]; fy += w * d[1]; fz += w * d[2]; }
       else if (single) { fx = single[0]; fy = single[1]; fz = single[2]; }
       if (nose && R > 0) {
-        const rx = P[i * 3] - nose[0], ry = P[i * 3 + 1] - nose[1], rz = P[i * 3 + 2] - nose[2], rl = Math.hypot(rx, ry, rz);
+        const rx = P[i * 3] - nose[0], ry = P[i * 3 + 1] - nose[1], rz = P[i * 3 + 2] - nose[2], rl = hyp3(rx, ry, rz);
         const t = Math.min(1, Math.max(0, (rl - 0.6 * R) / (0.7 * R))), a = 1 - t * t * (3 - 2 * t);
         if (a > 0 && rl > 1e-9) { fx += (rx / rl - fx) * a; fy += (ry / rl - fy) * a; fz += (rz / rl - fz) * a; }
       }
       fy -= gravity;
       const nx = N ? N[i * 3] : 0, ny = N ? N[i * 3 + 1] : 1, nz = N ? N[i * 3 + 2] : 0;
       let d = fx * nx + fy * ny + fz * nz; fx -= nx * d; fy -= ny * d; fz -= nz * d;
-      let l = Math.hypot(fx, fy, fz);
+      let l = hyp3(fx, fy, fz);
       if (l < 0.05) { // a pole (the flow points straight out of the skin: a tail tip, a crown): hang, else run back
         for (const g of [[0, -1, 0], [0, 0, -1], [1, 0, 0]]) {
-          d = g[0] * nx + g[1] * ny + g[2] * nz; fx = g[0] - nx * d; fy = g[1] - ny * d; fz = g[2] - nz * d; l = Math.hypot(fx, fy, fz);
+          d = g[0] * nx + g[1] * ny + g[2] * nz; fx = g[0] - nx * d; fy = g[1] - ny * d; fz = g[2] - nz * d; l = hyp3(fx, fy, fz);
           if (l > 0.3) break;
         }
       }

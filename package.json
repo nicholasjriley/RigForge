@@ -46,6 +46,7 @@
     "!docs/FEEDBACK_TRIAGE.md",
     "!docs/IDEAL_TOOL.md",
     "!docs/ISSUES.md",
+    "!docs/RUST_CORE_PLAN.md",
     "!docs/issues.json"
   ],
   "engines": {

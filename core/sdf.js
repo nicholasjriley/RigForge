@@ -1,5 +1,5 @@
 // Signed distance shapes (negative inside) + smooth CSG. Shapes arrive RESOLVED (points are numbers).
-import { sub, dot, len, quatFromEuler, quatInv, quatRotate, clamp } from './math.js';
+import { sub, dot, len, quatFromEuler, quatInv, quatRotate, clamp, hyp2, hyp3 } from './math.js';
 
 export const SHAPE_KINDS = {
   sphere: 'center, radius',
@@ -62,7 +62,7 @@ function roundCone(p, a, b, r1, r2) {
 function cappedCylinder(p, a, b, r) {
   const ba = sub(b, a), pa = sub(p, a), baba = dot(ba, ba), paba = dot(pa, ba);
   const cx = pa[0] * baba - ba[0] * paba, cy = pa[1] * baba - ba[1] * paba, cz = pa[2] * baba - ba[2] * paba;
-  const x = Math.hypot(cx, cy, cz) - r * baba, y = Math.abs(paba - baba * 0.5) - baba * 0.5;
+  const x = hyp3(cx, cy, cz) - r * baba, y = Math.abs(paba - baba * 0.5) - baba * 0.5;
   const x2 = x * x, y2 = y * y * baba;
   const d = Math.max(x, y) < 0 ? -Math.min(x2, y2) : (x > 0 ? x2 : 0) + (y > 0 ? y2 : 0);
   return Math.sign(d) * Math.sqrt(Math.abs(d)) / baba;
@@ -144,10 +144,10 @@ function curvedLoft(s, at, st) {
     if (g < 1e-9) ds = -Math.min(rx, rz);
     else {
       const f = g ** (1 / n), k = g ** (1 / n - 1), gu = (k * au ** (n - 1)) / rx, gw = (k * aw ** (n - 1)) / rz;
-      ds = Math.max((f - 1) / Math.hypot(gu, gw), -Math.min(rx, rz));
+      ds = Math.max((f - 1) / hyp2(gu, gw), -Math.min(rx, rz));
     }
     const dv = Math.max(-v, v - L) + rd, e = ds + rd;
-    return Math.min(Math.max(e, dv), 0) + Math.hypot(Math.max(e, 0), Math.max(dv, 0)) - rd;
+    return Math.min(Math.max(e, dv), 0) + hyp2(Math.max(e, 0), Math.max(dv, 0)) - rd;
   };
   // bounds from the samples, each section in its own side and front directions
   const wide = 1 + (fo?.depth || 0), lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
@@ -172,14 +172,14 @@ export function prepShape(s) {
     [Math.max(a[0], b[0]) + r, Math.max(a[1], b[1]) + r, Math.max(a[2], b[2]) + r]];
   switch (s.kind) {
     case 'sphere':
-      s.f = (p) => Math.hypot(p[0] - s.center[0], p[1] - s.center[1], p[2] - s.center[2]) - s.radius;
+      s.f = (p) => hyp3(p[0] - s.center[0], p[1] - s.center[1], p[2] - s.center[2]) - s.radius;
       s.aabb = big(s.center, s.radius); break;
     case 'ellipsoid': {
       const r = s.radii;
       s.f = (p) => {
         const q = local(s, p);
-        const k0 = Math.hypot(q[0] / r[0], q[1] / r[1], q[2] / r[2]);
-        const k1 = Math.hypot(q[0] / (r[0] * r[0]), q[1] / (r[1] * r[1]), q[2] / (r[2] * r[2]));
+        const k0 = hyp3(q[0] / r[0], q[1] / r[1], q[2] / r[2]);
+        const k1 = hyp3(q[0] / (r[0] * r[0]), q[1] / (r[1] * r[1]), q[2] / (r[2] * r[2]));
         return k1 < 1e-9 ? -Math.min(...r) : (k0 * (k0 - 1)) / k1;
       };
       s.aabb = big(s.center, Math.max(...r)); break;
@@ -200,7 +200,7 @@ export function prepShape(s) {
       s.f = (p) => {
         const q = local(s, p);
         const qx = Math.abs(q[0]) - h[0], qy = Math.abs(q[1]) - h[1], qz = Math.abs(q[2]) - h[2];
-        return Math.hypot(Math.max(qx, 0), Math.max(qy, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qy, qz), 0) - rd;
+        return hyp3(Math.max(qx, 0), Math.max(qy, 0), Math.max(qz, 0)) + Math.min(Math.max(qx, qy, qz), 0) - rd;
       };
       s.aabb = big(s.center, Math.hypot(...s.size) / 2); break;
     }
@@ -212,7 +212,7 @@ export function prepShape(s) {
     case 'torus': {
       s.f = (p) => {
         const q = local(s, p);
-        return Math.hypot(Math.hypot(q[0], q[2]) - s.radius, q[1]) - s.thickness;
+        return hyp2(hyp2(q[0], q[2]) - s.radius, q[1]) - s.thickness;
       };
       s.aabb = big(s.center, s.radius + s.thickness); break;
     }
@@ -262,12 +262,12 @@ export function prepShape(s) {
         if (g < 1e-9) ds = -Math.min(rx, rz);
         else {
           const f = e2 ? Math.sqrt(g) : g ** (1 / n), k = g ** (1 / n - 1), gu = (k * (e2 ? au : au ** (n - 1))) / rx, gw = (k * (e2 ? aw : aw ** (n - 1))) / rz;
-          ds = Math.max((f - 1) / Math.hypot(gu, gw), -Math.min(rx, rz));
+          ds = Math.max((f - 1) / hyp2(gu, gw), -Math.min(rx, rz));
         }
         const dv = Math.max(-v, v - L) + rd, e = ds + rd; // end slab, with the end edges rounded by rd
-        return Math.min(Math.max(e, dv), 0) + Math.hypot(Math.max(e, 0), Math.max(dv, 0)) - rd;
+        return Math.min(Math.max(e, dv), 0) + hyp2(Math.max(e, 0), Math.max(dv, 0)) - rd;
       };
-      const maxR = Math.max(...st.map((q) => Math.hypot(q.rx, q.rz) * (1 + (fo?.depth || 0)) + Math.hypot(q.ox, q.oz) + Math.abs(cb) * q.rx));
+      const maxR = Math.max(...st.map((q) => hyp2(q.rx, q.rz) * (1 + (fo?.depth || 0)) + hyp2(q.ox, q.oz) + Math.abs(cb) * q.rx));
       s.aabb = segBox(a, s.to, maxR * 1.02);
       // `tight`: bounds from the sections along the axis, each in the loft's own side (x) and front (z) directions. One
       // radius in every direction made a long thin loft's box several times too big, and the build cost guard refused
@@ -304,13 +304,40 @@ export function prepShape(s) {
   return s;
 }
 
+// The same shape moved up by dy (settings.settle, core/build.js).
+export const liftShape = (s, dy) => (s.f ? { ...s, dy, f: (q) => s.f([q[0], q[1] - dy, q[2]]), aabb: s.aabb && [[s.aabb[0][0], s.aabb[0][1] + dy, s.aabb[0][2]], [s.aabb[1][0], s.aabb[1][1] + dy, s.aabb[1][2]]] } : s);
+export const liftShell = (sh, dy) => ({ ...sh, dy, pre: (q) => sh.pre([q[0], q[1] - dy, q[2]]) });
+// Prepared shapes <-> plain data for a bake thread (core/bakepool.js): functions can't be sent, so the thread prepares
+// the shapes again. Each carries its box and its value at two points: a thread whose copy differs in any bit (a shape
+// changed after prepShape in a way this doesn't know) refuses the job, and the bake runs on the main thread.
+// shell (optional): build.js's {thickness, pre, from, lining, mat}, from = the shapes its `pre` field was made of.
+const DERIVED = new Set(['f', '_loft', '_qi', 'aabb', 'tight', 'k']);
+function probe(s) {
+  const [a, b] = s.aabb, p = (t) => a.map((v, i) => v + (b[i] - v) * t[i]);
+  return [...a, ...b, s.k, s.f(p([0.5, 0.45, 0.55])), s.f(p([0.8, 0.3, 0.1]))];
+}
+export function packShapes(shapes, shell = null) {
+  const pack = (s) => { const o = {}; for (const k in s) if (!DERIVED.has(k)) o[k] = s[k]; return { s: o, probe: probe(s) }; };
+  return { shapes: shapes.map(pack), shell: shell && { ...shell, pre: null, from: shell.from.map(pack) } };
+}
+export function unpackShapes({ shapes, shell = null }) {
+  const make = (x) => {
+    const { dy, ...s } = x.s, r = prepShape(s), out = dy == null ? r : liftShape(r, dy);
+    if (!probe(out).every((v, i) => Object.is(v, x.probe[i]))) throw new Error(`shape '${s.id || s.kind}' comes out different when it is prepared again`);
+    return out;
+  };
+  if (!shell) return { shapes: shapes.map(make), shell: null };
+  const from = shell.from.map(make), pre = makeField(from);
+  return { shapes: shapes.map(make), shell: { ...shell, pre: shell.dy == null ? pre : liftShell({ pre }, shell.dy).pre } };
+}
+
 const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k * 0.25; };
 const smax = (a, b, k) => -smin(-a, -b, k);
 export function boxDist(p, bb) {
   const dx = Math.max(bb[0][0] - p[0], 0, p[0] - bb[1][0]);
   const dy = Math.max(bb[0][1] - p[1], 0, p[1] - bb[1][1]);
   const dz = Math.max(bb[0][2] - p[2], 0, p[2] - bb[1][2]);
-  return Math.hypot(dx, dy, dz);
+  return hyp3(dx, dy, dz);
 }
 
 // add_shell even: the field so far is not a true distance everywhere (a loft measures across its slice, so where it
@@ -408,7 +435,7 @@ export function makeGridField(shapes, bounds, edge) {
 }
 function boxDistBox(a, b) {
   const dx = Math.max(b[0][0] - a[1][0], a[0][0] - b[1][0], 0), dy = Math.max(b[0][1] - a[1][1], a[0][1] - b[1][1], 0), dz = Math.max(b[0][2] - a[1][2], a[0][2] - b[1][2], 0);
-  return Math.hypot(dx, dy, dz);
+  return hyp3(dx, dy, dz);
 }
 
 export function fieldBounds(shapes, margin, tight = false) {

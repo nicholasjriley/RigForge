@@ -18,7 +18,7 @@ import { fitColliders } from './colliders.js';
 import { resolveSockets } from './sockets.js';
 import { adjacency, packWeights } from './weights.js';
 import { evaluate as evalContract, measurer, measureMove } from './contract.js';
-import { sub, norm, perpFrame, quatAxisAngle, quatFromEuler, quatRotate, mirrorName, lerp, dist, segClosest, r4 } from './math.js';
+import { sub, norm, perpFrame, quatAxisAngle, quatFromEuler, quatRotate, mirrorName, lerp, dist, segClosest, r4, hyp3 } from './math.js';
 import { farFromMesh } from './account.js';
 import { softChains } from './chains.js';
 import { layerClashes } from './layers.js';
@@ -89,7 +89,7 @@ function prepParts(built) {
     const E = edgesOf(part.indices), P = part.positions, L0 = new Float32Array(E.length / 2);
     for (let e = 0; e < E.length; e += 2) {
       const a = E[e] * 3, b = E[e + 1] * 3;
-      L0[e / 2] = Math.hypot(P[a] - P[b], P[a + 1] - P[b + 1], P[a + 2] - P[b + 2]);
+      L0[e / 2] = hyp3(P[a] - P[b], P[a + 1] - P[b + 1], P[a + 2] - P[b + 2]);
     }
     return { part, E, L0, nb: null };
   });
@@ -119,7 +119,7 @@ function measure(sk, bones, world, over, size) {
       const l0 = L0[m];
       if (l0 < 1e-6) continue;
       const a = E[e] * 3, b = E[e + 1] * 3;
-      const r = Math.hypot(Q[a] - Q[b], Q[a + 1] - Q[b + 1], Q[a + 2] - Q[b + 2]) / l0;
+      const r = hyp3(Q[a] - Q[b], Q[a + 1] - Q[b + 1], Q[a + 2] - Q[b + 2]) / l0;
       if (r < 1.05 && r > 1 / 1.05) continue;
       if (r > 1.8) stretched++;
       rows.push([r, s, E[e], E[e + 1], part]);
@@ -170,7 +170,7 @@ function simulateEdit(sk, built, state, edit) {
     // a skinned solid ships unwelded (flat faces) but was weighted welded: edit that mesh, then copy to the corners
     const w = s.part.welded, P = (w || s.part).positions, n = P.length / 3;
     let touches = false;
-    for (let i = 0; i < n && !touches; i++) if (Math.hypot(P[i * 3] - c[0], P[i * 3 + 1] - c[1], P[i * 3 + 2] - c[2]) < r) touches = true;
+    for (let i = 0; i < n && !touches; i++) if (hyp3(P[i * 3] - c[0], P[i * 3 + 1] - c[1], P[i * 3 + 2] - c[2]) < r) touches = true;
     if (!touches) continue;
     // Exact: build keeps the dense weights after the doc's own weight edits, so appending this edit and packing
     // reproduces what a rebuild with the op appended gives. (Fallback: rebuild dense from the packed weights.)

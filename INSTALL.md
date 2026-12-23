@@ -170,6 +170,7 @@ colliders, sockets and levels of detail, and save a screenshot. Press **?** in t
 | Browser for renders | found automatically | `RF_CHROME=/path/to/chrome` |
 | GPU mode for renders | Windows `d3d11`, macOS default, Linux `swiftshader` (software) | `RF_ANGLE` |
 | Tool profile | `full` | `RF_PROFILE=lite` |
+| Helper threads for baked textures | up to 4 | `RF_THREADS=2`, or `0` for none |
 
 The first run copies the example models in `examples/` into the models folder (see [docs/SHOWCASE.md](docs/SHOWCASE.md)).
 

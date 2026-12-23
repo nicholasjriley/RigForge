@@ -7,6 +7,7 @@
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { png } from './bake.js';
+import { hyp3 } from './math.js';
 
 // detailed parts grouped by the bone they ride: one BVH per bone, with the attributes to look up
 function boneTargets(src) {
@@ -68,7 +69,7 @@ export function projBake(parts, src, { size = 512, depth = 1.6, samples = 4, int
       // flat face normal of the proxy triangle
       const e1 = [0, 1, 2].map((k) => P[v[1] * 3 + k] - P[v[0] * 3 + k]), e2 = [0, 1, 2].map((k) => P[v[2] * 3 + k] - P[v[0] * 3 + k]);
       let n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]];
-      const nl = Math.hypot(...n) || 1; n = n.map((c) => c / nl);
+      const nl = hyp3(n[0], n[1], n[2]) || 1; n = n.map((c) => c / nl);
       // alpha: the bone's detail spans [lo, hi] along n; rays start just outside hi and run to just past lo
       let lo = 0, hi = 0, pad = 0;
       if (alpha && T) { const ds = T.corners.map((q) => q[0] * n[0] + q[1] * n[1] + q[2] * n[2]); lo = Math.min(...ds); hi = Math.max(...ds); pad = 0.01 * (hi - lo) + 1e-4; }

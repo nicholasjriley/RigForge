@@ -4,8 +4,25 @@ export const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 export const scale = (a, s) => [a[0] * s, a[1] * s, a[2] * s];
 export const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 export const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
-export const len = (a) => Math.hypot(a[0], a[1], a[2]);
-export const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+// Math.hypot for 2 and 3 numbers, bit for bit what V8 returns (its src/builtins/math.tq) but several times faster:
+// the built-in call dominated the field and bake loops. Not sqrt(a*a+b*b+c*c), which rounds differently and would
+// change saved models. Zero, NaN and infinity go to the built-in. Checked by test.mjs --only=hypot.
+export function hyp2(a, b) {
+  a = Math.abs(a); b = Math.abs(b);
+  const m = a > b ? a : b;
+  if (!(m > 0 && m < Infinity && a === a && b === b)) return Math.hypot(a, b);
+  const x = a / m, y = b / m;
+  return Math.sqrt(x * x + y * y) * m;
+}
+export function hyp3(a, b, c) {
+  a = Math.abs(a); b = Math.abs(b); c = Math.abs(c);
+  let m = a > b ? a : b; if (c > m) m = c;
+  if (!(m > 0 && m < Infinity && a === a && b === b && c === c)) return Math.hypot(a, b, c);
+  const x = a / m, y = b / m, z = c / m, p = x * x, q = y * y;
+  return Math.sqrt(p + q + (z * z - (p + q - p - q))) * m; // (p + q - p - q: the rounding error of p + q, not zero)
+}
+export const len = (a) => hyp3(a[0], a[1], a[2]);
+export const dist = (a, b) => hyp3(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 export const norm = (a) => { const l = len(a) || 1; return [a[0] / l, a[1] / l, a[2] / l]; };
 export const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 export const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));

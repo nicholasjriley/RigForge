@@ -16,6 +16,7 @@ import { unwrapAtlas } from './uv.js';
 import { slimPart, VERTEX_MODES } from './slim.js';
 import { applyRigMode, applyCrowd, RIG_MODES } from './rigmode.js';
 import { bakeAO, bakeTextures, png as encodePng } from './bake.js';
+import { warmPool } from './bakepool.js';
 import { atlasKey, paintedBase, paintMeta } from './template.js';
 import { paperAtlas } from './papercraft.js';
 import { decodePng } from './textures.js';
@@ -142,6 +143,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
   // textures: override settings.textures for this file ('vertex' = a preview of a baked doc with no bake)
   const mode = textures || state.settings?.textures || 'vertex', S = textureSize || state.settings?.textureSize || 1024;
   const info = { mode };
+  if (mode === 'bake') warmPool(); // (the bake threads load while the atlas is made)
   // one glTF material per surface material actually used (vertex/uv modes; shared by every LOD level)
   const table = built.materials || [], glMats = new Map(), usedNames = new Set();
   // image textures (add_material texture): loaded once, projected in the bake

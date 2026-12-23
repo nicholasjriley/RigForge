@@ -9,7 +9,7 @@
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { manifold, vertexNormals, build as buildState } from './build.js';
-import { r4 } from './math.js';
+import { r4, hyp3 } from './math.js';
 import { materialAreas, matcher } from './contract.js';
 import { hullLevel, checkHullLevel, makeHullLevel, HULL_LEVELS } from './hulllod.js';
 // (papercraft.js is loaded on first use: through template.js it imports ops.js, which imports this file)
@@ -141,7 +141,7 @@ export async function makeLods(state, built) {
   // lean parts (an axe head's bevel, a helmet rim) stay as they are instead of being halved into a different shape
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   for (const p of built.parts) for (let i = 0; i < p.positions.length; i++) { const k = i % 3; lo[k] = Math.min(lo[k], p.positions[i]); hi[k] = Math.max(hi[k], p.positions[i]); }
-  const diag = Math.hypot(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
+  const diag = hyp3(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
   const out = [], tolStart = new Map();
   const keepRes = (cfg.keep || []).map(glob), kept = (...names) => names.some((n) => n && (keepName(n) || keepRes.some((r) => r.test(n))));
   for (const L of levels) {
@@ -410,7 +410,7 @@ async function proxyLevel(state, built, L, cfg) {
     solids: prims.map((x, i) => ({ name: `proxy_${i}`, csg: { prim: x.prim }, color: '#ffffff', bone: x.bone })) };
   const b = await buildState(pstate);
   if (cards) { const axisOf = new Map(prims.map((x, i) => [`proxy_${i}`, x.axis])); b.parts = b.parts.map((p) => cardFaces(p, axisOf)); }
-  const area = (p) => { let a = 0; const P = p.positions, I = p.indices; for (let t = 0; t < I.length; t += 3) { const e1 = [0, 1, 2].map((k) => P[I[t + 1] * 3 + k] - P[I[t] * 3 + k]), e2 = [0, 1, 2].map((k) => P[I[t + 2] * 3 + k] - P[I[t] * 3 + k]); a += 0.5 * Math.hypot(e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]); } return a; };
+  const area = (p) => { let a = 0; const P = p.positions, I = p.indices; for (let t = 0; t < I.length; t += 3) { const e1 = [0, 1, 2].map((k) => P[I[t + 1] * 3 + k] - P[I[t] * 3 + k]), e2 = [0, 1, 2].map((k) => P[I[t + 2] * 3 + k] - P[I[t] * 3 + k]); a += 0.5 * hyp3(e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]); } return a; };
   // faces that touch another chunk (only seen once it breaks) share one interior texel instead of atlas space
   const boxes = b.parts.map((p) => { const mn = [Infinity, Infinity, Infinity], mx = [-Infinity, -Infinity, -Infinity]; for (let i = 0; i < p.positions.length; i++) { mn[i % 3] = Math.min(mn[i % 3], p.positions[i]); mx[i % 3] = Math.max(mx[i % 3], p.positions[i]); } return { mn, mx }; });
   for (const [pi, p] of b.parts.entries()) {
@@ -506,7 +506,7 @@ function simplifyQuadric(u, target, cap) {
   return pick;
 }
 function simplifyManifold(u, target, tol0, cap) {
-  const m = u.m, bb = m.boundingBox(), diag = Math.hypot(bb.max[0] - bb.min[0], bb.max[1] - bb.min[1], bb.max[2] - bb.min[2]);
+  const m = u.m, bb = m.boundingBox(), diag = hyp3(bb.max[0] - bb.min[0], bb.max[1] - bb.min[1], bb.max[2] - bb.min[2]);
   let tol = Math.max(tol0, diag * 2e-4), stale = 0, bestN = Infinity;
   const cands = []; // {tol, n} with n decreasing
   for (let guard = 0; guard < 60; guard++) {
@@ -563,13 +563,13 @@ function surfaceSamples(positions, indices, n, seed = 1) {
 function triArea(P, I, t) {
   const a = I[t * 3] * 3, b = I[t * 3 + 1] * 3, c = I[t * 3 + 2] * 3;
   const e1 = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], e2 = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]];
-  return 0.5 * Math.hypot(e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]);
+  return 0.5 * hyp3(e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]);
 }
 function triNormal(P, I, t, out) {
   const a = I[t * 3] * 3, b = I[t * 3 + 1] * 3, c = I[t * 3 + 2] * 3;
   const e1 = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], e2 = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]];
   out[0] = e1[1] * e2[2] - e1[2] * e2[1]; out[1] = e1[2] * e2[0] - e1[0] * e2[2]; out[2] = e1[0] * e2[1] - e1[1] * e2[0];
-  const l = Math.hypot(out[0], out[1], out[2]) || 1; out[0] /= l; out[1] /= l; out[2] /= l;
+  const l = hyp3(out[0], out[1], out[2]) || 1; out[0] /= l; out[1] /= l; out[2] /= l;
   return out;
 }
 const bvhFor = (positions, indices) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(positions, 3)); g.setIndex(new THREE.BufferAttribute(indices, 1)); return new MeshBVH(g); };
@@ -651,7 +651,7 @@ function transfer(p, src, positions, indices) {
     }
     for (let m = 0; m < morphs.length; m++) { lerp3(p.morphs[m].dp, 3, a, b, c, i, morphs[m].dp); lerp3(p.morphs[m].dn, 3, a, b, c, i, morphs[m].dn); }
   }
-  if (out.normals) for (let i = 0; i < nv; i++) { const x = out.normals[i * 3], y = out.normals[i * 3 + 1], z = out.normals[i * 3 + 2], l = Math.hypot(x, y, z) || 1; out.normals[i * 3] = x / l; out.normals[i * 3 + 1] = y / l; out.normals[i * 3 + 2] = z / l; }
+  if (out.normals) for (let i = 0; i < nv; i++) { const x = out.normals[i * 3], y = out.normals[i * 3 + 1], z = out.normals[i * 3 + 2], l = hyp3(x, y, z) || 1; out.normals[i * 3] = x / l; out.normals[i * 3 + 1] = y / l; out.normals[i * 3 + 2] = z / l; }
   if (morphs.length) out.morphs = morphs;
   delete out.dense; delete out.target; delete out.owner; delete out.near; delete out.welded;
   return p.kind === 'solid' ? unweldFlat(out) : out;

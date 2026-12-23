@@ -9,7 +9,7 @@ import { validate, replay } from '../core/ops.js';
 import { glbCheck } from './glbcheck.mjs';
 import { worldPose, clipSampler } from '../core/anim.js';
 import { sortBones } from '../core/skeleton.js';
-import { quatRotate } from '../core/math.js';
+import { quatRotate, hyp2, hyp3 } from '../core/math.js';
 process.env.RF_LOGS ||= path.resolve('out', 'test-logs'); // tests never write into the real call log
 
 let fail = 0;
@@ -49,6 +49,65 @@ if (section('examples', ['examples', 'mech'])) for (const f of fs.readdirSync('e
   // the GLB played by three.js's AnimationMixer equals rig-forge's solve on every baked key (IK, pistons, slides...)
   for (const g of await glbCheck(fg)) ok(g.maxPosErr < 1e-5 && g.maxRotDeg < 0.05, `${f} clip ${g.clip} GLB playback differs from the solve: ${g.maxPosErr} m / ${g.maxRotDeg} deg at ${JSON.stringify(g.worst)}`);
   console.log(`${f}: score ${rep.score}, ${b.stats.tris} tris, ${b.stats.bones} bones, ${root.listAnimations().length} clips, ${Date.now() - t} ms`);
+}
+// hyp2 / hyp3 must return exactly what Math.hypot returns: a last-bit difference changes saved models
+if (section('exact hypot', ['hypot'])) {
+  const f = new Float64Array(1), u = new BigUint64Array(f.buffer), bits = (x) => { f[0] = x; return u[0]; };
+  let bad = 0, s = 7; const rnd = () => ((s = (Math.imul(s, 1664525) + 1013904223) | 0) >>> 0) / 4294967296, val = () => (rnd() * 2 - 1) * 10 ** (rnd() * 12 - 9);
+  const same = (a, b, c) => { if (bits(Math.hypot(a, b, c)) !== bits(hyp3(a, b, c)) || bits(Math.hypot(a, b)) !== bits(hyp2(a, b))) bad++; };
+  for (let i = 0; i < 300000; i++) same(val(), val(), val());
+  const odd = [0, -0, 1, -1, 3, NaN, Infinity, -Infinity, 5e-324, 1e-160, 1e308];
+  for (const a of odd) for (const b of odd) for (const c of odd) same(a, b, c);
+  ok(bad === 0, `hyp2 / hyp3 differ from Math.hypot in ${bad} cases`);
+}
+// the texture bakes on worker threads (core/bakepool.js) must give the bytes that one thread gives, and give them
+// even when the threads can't do the job
+if (section('bake threads', ['threads', 'bake'])) {
+  const BP = await import('../core/bakepool.js'), SD = await import('../core/sdf.js'), { bakeTextures } = await import('../core/bake.js'), { exportGLB } = await import('../core/export.js');
+  const env = { n: process.env.RF_THREADS, strict: process.env.RF_THREADS_STRICT }, wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  const use = async (n) => { BP.stopPool(); process.env.RF_THREADS = String(n); if (n) { BP.warmPool(); await wait(1200); } }; // (loaded, so they really take tasks)
+  process.env.RF_THREADS_STRICT = '1';
+  // every shape kind, prepared again from plain data: the same field to the last bit, also after settings.settle
+  const all = [{ kind: 'sphere', center: [0, 1, 0], radius: 0.3 }, { kind: 'ellipsoid', center: [0, 1, 0], radii: [0.2, 0.3, 0.1], rotation: [10, 20, 30] }, { kind: 'capsule', from: [0, 0, 0], to: [0, 1, 0.2], radius: [0.1, 0.2] },
+    { kind: 'cone', from: [0, 0, 0], to: [0, 1, 0.2], radius: 0.2 }, { kind: 'box', center: [0, 1, 0], size: [0.3, 0.4, 0.2], rounding: 0.02, rotation: [0, 30, 0] }, { kind: 'cylinder', from: [0, 0, 0], to: [0, 1, 0.2], radius: 0.2, rounding: 0.01 },
+    { kind: 'torus', center: [0, 1, 0], radius: 0.3, thickness: 0.05 }, { kind: 'loft', from: [0, 0, 0], to: [0, 1, 0], sections: [[0, 0.1, 0.2], [1, 0.2, 0.1, 3]], folds: { count: 5, depth: 0.1 } },
+    { kind: 'loft', from: [0, 0, 0], via: [[0.2, 0.5, 0]], to: [0, 1, 0], sections: [[0, 0.1, 0.2], [1, 0.2, 0.1, 3]], camber: 0.1 }, { kind: 'sphere', center: [0, 1, 0], radius: 0.3, displace: { amp: 0.02 } }].map((s, i) => SD.prepShape({ mode: 'add', id: 's' + i, ...s }));
+  ok(Object.keys(SD.SHAPE_KINDS).every((k) => all.some((s) => s.kind === k)), 'bake threads: a shape kind has no pack test');
+  for (const dy of [null, 0.0137]) {
+    const list = dy == null ? all : all.map((s) => SD.liftShape(s, dy)), sh0 = { thickness: 0.01, pre: SD.makeField(all), from: all }, sh = dy == null ? sh0 : SD.liftShell(sh0, dy);
+    const u = SD.unpackShapes(structuredClone(SD.packShapes(list, sh))); let bad = 0;
+    for (let i = 0; i < 2000; i++) { const p = [Math.sin(i) * 0.6, 0.5 + Math.sin(i * 1.7) * 0.8, Math.cos(i * 2.3) * 0.6]; list.forEach((s, j) => { if (!Object.is(s.f(p), u.shapes[j].f(p))) bad++; }); if (!Object.is(sh.pre(p), u.shell.pre(p))) bad++; }
+    ok(bad === 0, `bake threads: packed shapes differ in ${bad} values (settle ${dy})`);
+  }
+  // a whole export: wear, grain, fur, feathers, a lined shell and settle, with and without threads
+  const doc = { ops: [{ op: 'new_skeleton', template: 'humanoid' }, { op: 'settings', textures: 'bake', textureSize: 512, settle: 0.821 },
+    { op: 'add_material', name: 'pelt', base: 'cloth', fur: true },
+    { op: 'flesh_bone', bones: ['spine', 'chest'], radius: 0.14, material: 'pelt', color: '#886644' }, { op: 'add_shape', kind: 'sphere', center: 'head.mid', radius: 0.13, material: 'plumage', color: '#cc8844' },
+    { op: 'add_shape', id: 'coat', kind: 'capsule', from: 'spine.head', to: 'chest.tail', radius: 0.2, group: 'coat', color: '#335577' }, { op: 'add_shell', group: 'coat', thickness: 0.02, lining: '#aa2222' },
+    { op: 'add_solid', name: 'plate', bone: 'chest', kind: 'box', center: [0, 1.3, 0.25], size: [0.3, 0.3, 0.05], material: 'worn_metal', color: '#668866' }, { op: 'add_solid', name: 'board', bone: 'chest', kind: 'box', center: [0, 1.3, -0.25], size: [0.1, 0.5, 0.04], material: 'wood', color: '#a07040' }] };
+  const fg = new Forge('threads', doc), built = await fg.build(), info = {};
+  const glb = async (n, settings = {}) => { await use(n); return Buffer.from(await exportGLB({ ...fg.state, settings: { ...fg.state.settings, ...settings } }, built, { name: 'threads', report: info })); };
+  ok(built.parts.some((p) => p.sdf?.shell && p.sdf.shapes.every((s) => s.dy > 0)), 'bake threads: settle did not move the test model'); // (it moves a model only a little: 0.821 is just over its lowest point)
+  const one = await glb(0), b0 = BP.poolInfo.helped, many = await glb(3);
+  ok(one.equals(many), 'bake threads: the export differs with threads'); ok(BP.poolInfo.helped > b0, 'bake threads: the workers did nothing');
+  ok(info.bake.finish?.wearTexels > 0 && info.bake.finish.grainTexels > 0 && info.bake.fur?.texels > 0 && info.bake.feathers?.texels > 0, `bake threads: the test model misses a finish: ${JSON.stringify(info.bake)}`);
+  ok((await glb(0, { aoSplit: true })).equals(await glb(3, { aoSplit: true })), 'bake threads: aoSplit differs with threads');
+  // a shape the threads can't rebuild, or can't be sent: refused, then baked right on the main thread
+  const n = 40, P = [], N = [], I = [], uv = [];
+  for (let y = 0; y <= n; y++) for (let x = 0; x <= n; x++) { P.push(x / n, y / n, 0); N.push(0, 0, 1); uv.push((x / n) * 0.9 + 0.05, (y / n) * 0.9 + 0.05); if (x < n && y < n) { const a = y * (n + 1) + x; I.push(a, a + 1, a + n + 1, a + 1, a + n + 2, a + n + 1); } }
+  const sheet = { positions: Float32Array.from(P), normals: Float32Array.from(N), indices: Uint32Array.from(I), uv: Float32Array.from(uv), colors: new Float32Array(P.length).fill(0.5) };
+  const mat = { metal: 0, rough: 0.5, emissive: [0, 0, 0], key: 'm' }, ball = SD.prepShape({ kind: 'sphere', mode: 'add', center: [0.5, 0.5, 0], radius: 0.4, rgb: [1, 0, 0], mat });
+  const bake = (s) => { try { return bakeTextures([sheet], { size: 512, sdfOf: [{ shapes: [s], shell: null, edge: 0.01, fleshMat: mat }] }).base.toString('base64'); } catch (e) { return e.message; } };
+  const odd = { ...ball, f: (q) => ball.f(q) * 1.0000001 }, unsendable = { ...ball, extra: () => 1 };
+  await use(0); const want = bake(ball), wantOdd = bake(odd);
+  await use(2); ok(/comes out different/.test(bake(odd)), 'bake threads: a changed shape was not noticed'); ok(/could not send/.test(bake(unsendable)), 'bake threads: strict mode hides a failure');
+  delete process.env.RF_THREADS_STRICT;
+  ok(bake(odd) === wantOdd && bake(unsendable) === want && bake(ball) === want, 'bake threads: the fallback gives other bytes');
+  for (const h of BP.warmPool()) h.worker.terminate();
+  ok(bake(ball) === want, 'bake threads: other bytes when the workers die');
+  await wait(200); ok(bake(ball) === want, 'bake threads: other bytes after the workers died');
+  BP.stopPool();
+  for (const [k, v] of [['RF_THREADS', env.n], ['RF_THREADS_STRICT', env.strict]]) if (v == null) delete process.env[k]; else process.env[k] = v;
 }
 // op validation gives helpful errors
 const err = (fn) => { try { fn(); return ''; } catch (e) { return e.message; } };

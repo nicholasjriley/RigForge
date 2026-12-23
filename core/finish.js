@@ -5,6 +5,7 @@
 //                     grime where the baked ambient occlusion is dark, a few scratches
 // A material gets them from add_material {grain, grainScale, grainContrast, wear, wearUnder} or a preset (wood,
 // brushed, worn_metal, chipped_paint). settings.finish false turns them off for a doc.
+import { hyp3 } from './math.js';
 import { lic, vn, clamp1, STREAK_GAIN } from './fur.js';
 
 const TEXELS = 3;
@@ -55,7 +56,7 @@ function pieceAxes(p, start) {
   for (let t = 0; t < I.length; t += 3) {
     const v = [0, 1, 2].map((k) => [P[I[t + k] * 3], P[I[t + k] * 3 + 1], P[I[t + k] * 3 + 2]]), m = [0, 1, 2].map((c) => (v[0][c] + v[1][c] + v[2][c]) / 3);
     const u = v[1].map((x, c) => x - v[0][c]), w = v[2].map((x, c) => x - v[0][c]);
-    const area = Math.hypot(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) / 2;
+    const area = hyp3(u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]) / 2;
     const r = find(I[t]);
     let s = sums.get(r);
     if (!s) sums.set(r, s = { a: 0, m: [0, 0, 0], q: new Float64Array(9) });
@@ -92,10 +93,10 @@ export function grainDirs(bones, parts) {
       else for (let k = 0; k < 4; k++) { const w = p.weights[i * 4 + k]; if (!(w > 0)) continue; const d = dir[p.joints[i * 4 + k]]; if (!d) continue; gx += w * d[0]; gy += w * d[1]; gz += w * d[2]; }
       const nx = N ? N[i * 3] : 0, ny = N ? N[i * 3 + 1] : 0, nz = N ? N[i * 3 + 2] : 1;
       let d = gx * nx + gy * ny + gz * nz; gx -= nx * d; gy -= ny * d; gz -= nz * d;
-      let l = Math.hypot(gx, gy, gz);
+      let l = hyp3(gx, gy, gz);
       if (l < 0.05) { // an end face (the grain points out of it): any direction in the face
         const a = Math.abs(nx) < 0.9 ? [1, 0, 0] : [0, 1, 0];
-        d = a[0] * nx + a[1] * ny + a[2] * nz; gx = a[0] - nx * d; gy = a[1] - ny * d; gz = a[2] - nz * d; l = Math.hypot(gx, gy, gz);
+        d = a[0] * nx + a[1] * ny + a[2] * nz; gx = a[0] - nx * d; gy = a[1] - ny * d; gz = a[2] - nz * d; l = hyp3(gx, gy, gz);
       }
       l = l || 1;
       G[i * 3] = gx / l; G[i * 3 + 1] = gy / l; G[i * 3 + 2] = gz / l;
@@ -153,7 +154,7 @@ export function wearEdges(parts, reach, angle = 35) {
     segs.forEach(([a, b], si) => {
       const c0 = [0, 1, 2].map((k) => Math.floor((Math.min(a[k], b[k]) - reach) / cell)), c1 = [0, 1, 2].map((k) => Math.floor((Math.max(a[k], b[k]) + reach) / cell));
       if ((c1[0] - c0[0] + 1) * (c1[1] - c0[1] + 1) * (c1[2] - c0[2] + 1) > 4000) { // a long edge: walk along it instead of filling its box
-        const L = Math.hypot(b[0] - a[0], b[1] - a[1], b[2] - a[2]), steps = Math.ceil(L / (cell * 0.5));
+        const L = hyp3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), steps = Math.ceil(L / (cell * 0.5));
         const done = new Set();
         for (let s = 0; s <= steps; s++) {
           const t = s / steps, c = [0, 1, 2].map((k) => Math.floor((a[k] + (b[k] - a[k]) * t) / cell));
@@ -163,25 +164,27 @@ export function wearEdges(parts, reach, angle = 35) {
       }
       for (let x = c0[0]; x <= c1[0]; x++) for (let y = c0[1]; y <= c1[1]; y++) for (let z = c0[2]; z <= c1[2]; z++) { const key = ck(x, y, z); let g = grid.get(key); if (!g) grid.set(key, g = []); g.push(si); }
     });
-    return {
-      segs: segs.length,
-      dist(x, y, z) {
-        const g = grid.get(ck(Math.floor(x / cell), Math.floor(y / cell), Math.floor(z / cell)));
+    const data = { segs, grid, cell, reach };
+    return { segs: segs.length, data, dist: edgeDist(data) };
+  });
+  out.segments = total;
+  return out;
+}
+// (plain data -> the distance function: a bake thread gets the data and makes its own)
+export function edgeDist({ segs, grid, cell, reach }) {
+  return (x, y, z) => {
+        const g = grid.get(`${Math.floor(x / cell)},${Math.floor(y / cell)},${Math.floor(z / cell)}`);
         if (!g) return Infinity;
         let best = Infinity;
         for (const si of g) {
           const [a, b] = segs[si];
           const dx = b[0] - a[0], dy = b[1] - a[1], dz = b[2] - a[2], ll = dx * dx + dy * dy + dz * dz;
           let t = ll > 0 ? ((x - a[0]) * dx + (y - a[1]) * dy + (z - a[2]) * dz) / ll : 0; t = t < 0 ? 0 : t > 1 ? 1 : t;
-          const d = Math.hypot(x - a[0] - dx * t, y - a[1] - dy * t, z - a[2] - dz * t);
+          const d = hyp3(x - a[0] - dx * t, y - a[1] - dy * t, z - a[2] - dz * t);
           if (d < best) best = d;
         }
         return best <= reach ? best : Infinity;
-      },
-    };
-  });
-  out.segments = total;
-  return out;
+  };
 }
 
 // ---------------------------------------------------------------------------------------------- wear
