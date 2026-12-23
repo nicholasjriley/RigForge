@@ -4,10 +4,15 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
-## Unreleased
+## 0.7.1 (2026-12-23)
 
 - Exports with baked textures (`textures: 'bake'`) are faster: the bakes run on up to 4 helper threads. The GLBs are the same,
   byte for byte. It costs more CPU time in total; `RF_THREADS=2` uses fewer threads, `RF_THREADS=0` turns them off.
+- `add_person`: the sweater no longer comes through the coat where a shoulder lifts or an arm comes down, which showed most at
+  few triangles. Cloth well inside a coat is left out before the cloth is simplified, the strip that stays lies deeper, and a
+  lapel is a layer of its own. Saved docs with an outer garment get a slightly different mesh from this fix.
+- The eagle's legs trail under its tail in `soar` and `flap` and swing forward from there in `stoop`; they were folded into its
+  belly. The hummingbird's feet lie along its belly; they ran up inside its chest.
 
 ## 0.7.0 (2026-12-22)
 

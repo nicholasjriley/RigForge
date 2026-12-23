@@ -6,7 +6,7 @@ import { makeBody, ancestryMix, features, rng } from './body.js';
 import { P, N, T, split, pick, normals, smooth, hem, simplify, border, area } from './mesh.js';
 import { HAIR, skull, cap, tube } from './hair.js';
 import { TOPS, OVERS, BOTTOMS, DRESSES, topRegion, pantsRegion, skirtRegion, garment, levelHem, isArm, ARM, armAt, sm } from './wear.js';
-import { settle } from './layers.js';
+import { hideUnder, settle } from './layers.js';
 import { cross, dot, sub, add, scale, norm, len } from '../math.js';
 
 // blend shapes, each a mix of MakeHuman's face units (x-<ancestry>-<unit>)
@@ -130,15 +130,17 @@ export function buildPerson(p, parse) {
   const upper = (part, spec, g, over) => {
     const o1 = { ...g, ease: g.ease * S }, reg = topRegion(o1), m = garment(suit, reg, o1, ctx, { over: over * S, drapes: drapesTop(o1), soft: g.ease > 0.02 ? 5 : 3, level: part === 'dress' ? null : g.hem, cm: s, ease: (r) => o1.ease * (isArm(r) ? 0.55 + 0.5 * armAt(r) : 1) }), list = [m], c2 = spec.trim ? col(spec.trim) : null, base = { rows: m.rows.map((r) => Float64Array.from(r)), tris: m.tris.map((t) => [...t]) };
     // collar, cuffs, placket: raised bands of the same cloth
-    const col0 = g.collar, nk = (r) => { const q = { ...g, open: null, sleeve: 9, hem: -20 }; return isArm(r) ? 9 : topRegion(q)(r); }, back = (r) => Math.max(0, 0.6 - r[8]) * 0.004;
-    if (col0 === 'shirt') list.push(trim(m, (r) => Math.min(0.36 - nk(r), Math.abs(r[6]) + Math.max(0, r[8] < 0.4 ? 1 : 0) - 0.05), (r) => 0.006 + back(r), 1, base)); else if (col0 === 'lapel' || col0 === 'stand') list.push(trim(m, (r) => (r[7] < (g.vee ?? 4.6) ? -1 : (col0 === 'lapel' ? 0.55 : 0.42) - nk(r)), 0.008, 1, base)); else if (col0 !== 'high' && col0 !== 'hood') list.push(trim(m, (r) => 0.17 - nk(r), 0.0038, 1, base)); else if (col0 === 'high') list.push(trim(m, (r) => 0.5 - nk(r), 0.007, 1, base));
+    let lapel = null; const col0 = g.collar, nk = (r) => { const q = { ...g, open: null, sleeve: 9, hem: -20 }; return isArm(r) ? 9 : topRegion(q)(r); }, back = (r) => Math.max(0, 0.6 - r[8]) * 0.004;
+    if (col0 === 'shirt') list.push(trim(m, (r) => Math.min(0.36 - nk(r), Math.abs(r[6]) + Math.max(0, r[8] < 0.4 ? 1 : 0) - 0.05), (r) => 0.006 + back(r), 1, base)); else if (col0 === 'lapel' || col0 === 'stand') lapel = (trim(m, (r) => (r[7] < (g.vee ?? 4.6) ? -1 : (col0 === 'lapel' ? 0.55 : 0.42) - nk(r)), 0.008, 1, base)); else if (col0 !== 'high' && col0 !== 'hood') list.push(trim(m, (r) => 0.17 - nk(r), 0.0038, 1, base)); else if (col0 === 'high') list.push(trim(m, (r) => 0.5 - nk(r), 0.007, 1, base));
     if (g.placket) list.push(trim(m, (r) => (r[8] < 0.3 ? -1 : 0.13 - Math.abs(r[6])), 0.0025, 1, base)); if (g.sleeve > 0.9) list.push(trim(m, (r) => (isArm(r) ? armAt(r) - g.sleeve + (g.bands ? 0.08 : 0.055) : -1), g.bands ? -0.004 : 0.0035, 1, base)); if (g.bands || part === 'dress') list.push(trim(m, (r) => (isArm(r) ? -1 : g.hem + (g.bands ? 0.42 : 0.3) - r[7]), 0.0035, 1, base));
     if (g.open != null) list.push(trim(m, (r) => (r[8] < 0 || r[7] > 6.3 || isArm(r) ? -1 : g.open * (0.35 + 0.65 * Math.max(0, Math.min(1, (4.5 - r[7]) / 4))) + 0.1 - Math.abs(r[6])), 0.003, 1, base));
     hem(m, Math.min(0.012, g.ease) * S); const all = join(list);
     if (col0 === 'hood') { const nb = joint.get('neck'), pts = [], rad = [], n = 12, on2 = o.over ? OVERS[o.over.kind].ease * S * 0.9 : 0, w = 0.105 * S * (1 + 0.25 * (o.weight > 0 ? o.weight : 0)) + on2, y0 = land(0.5, 5.5, 0.3)[1] + on2; // (a hood lies over the jacket)
       for (let i = 0; i <= n; i++) { const e = on2 ? 1.8 : 2.35, a = (-1 + (2 * i) / n) * e, f = Math.cos((a / e) * Math.PI / 2); pts.push([Math.sin(a) * w, y0 + 0.012 * S + f * 0.02 * S - (1 - f) * (on2 ? 0.02 : 0.045) * S, nb.head[2] + 0.012 * S - Math.cos(a) * w * 1.08]); rad.push(((on2 ? 0.006 : 0.016) + 0.03 * f ** 0.8) * S); } const h = tube(pts, rad, 9, skinned, { squash: 0.85 }); h.tag = h.tag.map(() => 1); put(part, h, [spec, { ...spec, color: spec.trim || spec.color }], { w: 0.6 }); }
     const lift = col0 === 'round' || col0 === 'scoop' ? 0.12 : 0.3; void c2; hides(part === 'over' ? 3 : 2, (r) => Math.min(reg(r) - (low && part !== 'over' ? 0.6 : 0.32), isArm(r) ? 9 : r[7] - g.hem - 0.85) - (isArm(r) ? 0.1 : 0) - (r[7] > 4 ? lift - 0.12 : 0));
-    put(part, all, [spec, { ...spec, color: spec.trim || spec.color, dim: spec.trim ? 0 : 0.1 }], { w: 1, layer: part === 'over' ? 3 : 2, lining: part === 'over' }); return m;
+    put(part, all, [spec, { ...spec, color: spec.trim || spec.color, dim: spec.trim ? 0 : 0.1 }], { w: 1, layer: part === 'over' ? 3 : 2, lining: part === 'over' });
+    if (lapel) put(part, lapel, [spec, { ...spec, color: spec.trim || spec.color, dim: spec.trim ? 0 : 0.1 }], { w: 1, layer: part === 'over' ? 3.1 : 2.1, lining: part === 'over', piece: 'lapel' }); // a layer of its own: it lies on the coat, whatever the triangle budget
+    return m;
   };
   const lower = (part, spec, g, over) => {
     const o1 = { ...g, ease: g.ease * S }, reg = pantsRegion(o1), m = garment(suit, reg, o1, ctx, { over: over * S, drapes: drapesLeg(o1) }); for (const r of m.rows) if (r[7] < -0.6) r[0] = r[6] > 0 ? Math.max(r[0], 0.002) : Math.min(r[0], -0.002);
@@ -244,12 +246,14 @@ export function buildPerson(p, parse) {
   }
 
   for (const q of out) if (q.layer) q.m = dress(q.m, q.layer); // an outer garment hides what it covers of the one under it
+  const worn = () => out.filter((q) => q.part === 'skin' || q.layer || q.outside).map((q) => ({ m: q.m, part: q.part + (q.piece || ''), layer: q.part === 'skin' ? 0 : q.layer || q.outside, lining: q.lining })), out3 = (r) => { const k = nearest(r); return k && [k[3], k[4], k[5]]; };
+  hideUnder(worn(), out3, 0.031 * S);
   // ---- triangles: fixed parts keep theirs, the rest share the budget by surface and importance
   const fixed = out.filter((q) => q.fixed).reduce((a, q) => a + q.m.tris.length, 0); let left = Math.max(300, o.tris - fixed), todo = out.filter((q) => !q.fixed);
   for (const q of todo) q.need = Math.max(q.min || (low ? 20 : 60), 1) && Math.sqrt(area(q.m)) * q.w; for (;;) { const sum = todo.reduce((a, q) => a + q.need, 0), done = todo.filter((q) => q.m.tris.length <= Math.max(q.min || 0, (left * q.need) / sum)); if (!done.length || done.length === todo.length) { for (const q of todo) q.quota = Math.max(q.min || (low ? 16 : 40), Math.floor((left * q.need) / sum)); break; } for (const q of done) { q.quota = q.m.tris.length; left -= q.quota; } todo = todo.filter((q) => !done.includes(q)); if (!todo.length) break; }
   // open cloth, hats and long hair get an inside: a second skin just under the first, facing in (half the budget each)
   for (const q of out) { const n = q.lining ? Math.ceil(q.quota / 2) : q.quota; if (!q.fixed && q.m.tris.length > n) q.m = simplify(q.m, n, q.focus, q.hold ?? 12); }
-  settle(out.filter((q) => q.part === 'skin' || q.layer || q.outside).map((q) => ({ m: q.m, part: q.part, layer: q.part === 'skin' ? 0 : q.layer || q.outside, lining: q.lining })), (r) => { const k = nearest(r); return k && [k[3], k[4], k[5]]; }, { gap: 0.003 * S, edge: 0.035 * S });
+  settle(worn(), out3, { gap: 0.003 * S, edge: 0.031 * S });
   for (const q of out) { if (q.lining) { const m = q.m, k = m.rows.length, t = m.tris.length; for (let i = 0; i < k; i++) { const r = Float64Array.from(m.rows[i]); for (let c = 0; c < 3; c++) { r[c] -= r[3 + c] * 0.0015; r[3 + c] *= -1; } m.rows.push(r); } for (let i = 0; i < t; i++) { const [a, b, c] = m.tris[i]; m.tris.push([a + k, c + k, b + k]); m.tag.push(m.tag[i] + 8); } q.pal = [...q.pal, ...Array.from({ length: 8 - q.pal.length }, () => null), ...q.pal.map((p) => ({ ...p, dim: 1 - (1 - (p.dim || 0)) * 0.72 }))]; } }
 
   // ---- arrays, one part per name; vertices split where the colour changes

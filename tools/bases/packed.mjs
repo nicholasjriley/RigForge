@@ -22,6 +22,50 @@ const plates = Object.fromEntries(Array.from({ length: 20 }, (_, i) => [`plate${
 const wave = (bone, amp, phase, axis = 1) => [bone, Array.from({ length: 9 }, (_, i) => { const v = [0, 0, 0]; v[axis] = r5(amp * Math.sin(i / 4 * Math.PI + phase)); return [i * 0.4, v]; })];
 const SNAKE_IDLE = { op: 'add_clip', name: 'idle', duration: 3.2, loop: true, keys: Object.fromEntries([wave('spine_1', 4, 0), wave('head', 5, 0.8), wave('spine_5', 3, 1.4), wave('spine_6', 4, 2.1), wave('spine_7', 6, 2.8), wave('spine_8', 8, 3.5)]) };
 
+// Legs of a bird in flight: carried back under the tail, feet trailing (trail: the turn of each leg bone about X, in
+// degrees). The finished model folded them up into the belly. Where a clip swings the legs to strike, the same swing now
+// starts and ends in the trailed pose.
+export function trailLegs(ops, trail) {
+  const deg = (q) => 2 * Math.atan2(q[0], q[3]) * 180 / Math.PI, turn = (a) => r5([Math.sin(a * Math.PI / 360), 0, 0, Math.cos(a * Math.PI / 360)]);
+  return ops.map((o) => {
+    if (o.op !== 'add_clip' || !o.quats) return o;
+    const quats = { ...o.quats };
+    for (const sd of ['L', 'R']) {
+      const hip = o.quats[`upperLeg.${sd}`]; if (!hip) continue;
+      const rest = deg(hip[0][1]), far = hip.map(([, q]) => deg(q)).reduce((a, b) => (Math.abs(b - rest) > Math.abs(a - rest) ? b : a)), strikes = Math.abs(far - rest) > 1, at = hip.findIndex(([, q]) => deg(q) === far);
+      for (const [bone, a] of Object.entries(trail)) {
+        const id = `${bone}.${sd}`, there = o.quats[id] ? deg(o.quats[id][at][1]) : 0;
+        quats[id] = strikes ? hip.map(([t, q]) => [t, turn(a + (there - a) * (deg(q) - rest) / (far - rest))]) : [[0, turn(a)], [o.duration, turn(a)]];
+      }
+    }
+    return { ...o, quats };
+  });
+}
+
+// A small bird's feet, tucked but in sight: the legs laid again from the hip, the foot back along the belly, the toes past
+// it (heel, foot, toes: [y, z]; back: the hind toe's length as a share of the others). The finished model's toes ran up
+// inside the chest, and only their tips showed.
+export function layFeet(ops, { heel, foot, toes, back }) {
+  const n = (y, z, l = Math.hypot(y, z)) => [y / l, z / l], d = n(toes[0] - foot[0], toes[1] - foot[1]), L = Math.hypot(toes[0] - foot[0], toes[1] - foot[1]);
+  return ops.map((o) => {
+    const [name, sd] = (o.id || o.bone || '').split('.'), at = (x, [y, z]) => r5([x, y, z]), side = sd === 'R' ? -1 : 1;
+    if (o.op === 'move_joint') {
+      const x = o.to[0], to = { 'lowerLeg tail': heel, 'foot head': heel, 'foot tail': foot, 'toes head': foot, 'toes tail': toes }[`${name} ${o.end}`];
+      return to ? { ...o, to: at(x, to) } : o;
+    }
+    if (o.op !== 'add_shape' || !/^(L|R)$/.test(sd || '')) return o;
+    const m = /^(toe|claw)(\d)$/.exec(name);
+    if (name === 'tarsus') return { ...o, from: at(o.from[0], heel), to: at(o.to[0], foot) };
+    if (name === 'heel') return { ...o, center: at(o.center[0], heel) };
+    if (name === 'tibia') { const u = n(o.from[1] - heel[0], o.from[2] - heel[1]); return { ...o, to: at(o.to[0], [heel[0] + u[0] * 0.008, heel[1] + u[1] * 0.008]) }; }
+    if (!m) return o;
+    const k = Number(m[2]), hind = k === 3, x0 = side * 0.063, l = hind ? -L * back : L, tip = hind ? [foot[0] + d[0] * l * 0.4 + d[1] * L * back, foot[1] + d[1] * l * 0.4 - d[0] * L * back] : [foot[0] + d[0] * l, foot[1] + d[1] * l], fan = hind ? 0 : side * (k - 1) * L * 0.42;
+    if (m[1] === 'toe') return { ...o, from: at(x0, foot), to: at(x0 + fan, tip) };
+    const e = n(tip[0] - foot[0], tip[1] - foot[1]); // the claw goes on the way the toe goes
+    return { ...o, from: at(x0 + fan * 0.97, [tip[0] - e[0] * 0.002, tip[1] - e[1] * 0.002]), to: at(x0 + fan * 1.2, [tip[0] + e[0] * 0.01, tip[1] + e[1] * 0.01]) };
+  });
+}
+
 const MODELS = [
   { type: 'trex', doc: 'dn_trex', height: 2.5, aliases: ['tyrannosaurus', 't_rex', 'tyrannosaurus_rex', 'dinosaur'], next: DINO,
     description: 'a Tyrannosaurus rex (7.6 m long, 2.5 m tall): scaly brown hide with dark bands, heavy skull with graded teeth, two-fingered hands; jaw on bone jaw; clips idle, walk, run, attack, roar; planted feet',
@@ -43,13 +87,13 @@ const MODELS = [
     material: ['dn_', 'dino_'], set: { crest: { color: '#b5582e' }, 'band.L': { color: '#55524b' }, 'band.R': { color: '#55524b' } }, lift: 1.6, add: [{ op: 'settings', unfold: true }] },
   { type: 'eagle', doc: 'bn_eagle', height: 2.6, aliases: ['bald_eagle', 'bird_of_prey', 'raptor_bird'], next: BIRD,
     description: 'a bald eagle in flight (built large: 12.5 m wingspan, 1 m off the ground; scale it down where you use it): white head and tail, brown wings with separate fingertip feathers, yellow hooked bill and feet; clips soar, flap, stoop (it flies: no standing clip)',
-    material: ['bn_', 'bird_'], cut: ['tag.L', 'tag.R', 'nape_white'], add: [{ op: 'settings', zfightFix: 'recess' }], lift: 1.8 },
+    material: ['bn_', 'bird_'], cut: ['tag.L', 'tag.R', 'nape_white'], add: [{ op: 'settings', zfightFix: 'recess' }], lift: 1.8, trail: { upperLeg: 60, lowerLeg: -14, foot: 86, toes: 40 } },
   { type: 'songbird', doc: 'bn_cardinal', height: 1.5, aliases: ['cardinal', 'red_bird', 'perching_bird'], next: BIRD,
     description: 'a northern cardinal (built large: 1.5 m tall, 2.1 m long; scale it down where you use it): red with a pointed crest, black mask, thick orange bill, wings that fold and open on feather blades; clips idle, hop, fly, peck',
     material: ['bn_', 'bird_'], cut: ['band.L', 'band.R'] },
   { type: 'hummingbird', doc: 'bn_hummingbird', height: 1.2, aliases: ['colibri'], next: BIRD,
     description: 'a ruby-throated hummingbird hovering (built large: 1.5 m long, 0.4 m off the ground; scale it down where you use it): shiny green back, red throat, needle bill, wings that beat inside a faint blur disc; clips hover, fly, jab (it flies: no standing clip)',
-    material: ['bn_', 'bird_'], cut: ['band.L', 'band.R'], lift: 0.8 },
+    material: ['bn_', 'bird_'], cut: ['band.L', 'band.R'], lift: 0.8, perch: { heel: [0.678, 0.044], foot: [0.6, 0.004], toes: [0.572, -0.028], back: 0.6 } },
   { type: 'kitten', offer: ['cat'], doc: 'kt_mitten', height: 1.1, aliases: ['kitty', 'cartoon_cat', 'cute_cat', 'calico_cat'],
     next: "make it act: gestures tail_swish {into:'idle'}, ear_flick {into:'idle'}, look_around, footprints {into:'walk'}; recolour the fur with edit_shape {id, set:{color}} (get_doc lists the parts).",
     description: 'a cute stylised calico kitten (1.1 m tall, toy proportions): big head, huge glossy eyes with lids that blink, pink ears on bones, whiskers, a springy tail; clips idle, walk; planted feet',
@@ -66,10 +110,10 @@ const MODELS = [
     cut: [/^goggle/, /^lens/, 'strap', 'key', /^key_/], clips: ['slither', 'yawn'], set: Object.fromEntries([1, 2, 3, 4, 5, 6].map((i) => [`band_${i}`, { color: '#8a2f1c', material: 'skin' }])), add: [SNAKE_IDLE] },
 ];
 
-for (const { type, offer = [], doc, height, aliases, description, next, ...how } of MODELS) {
+for (const { type, offer = [], doc, height, aliases, description, next, trail, perch, ...how } of MODELS) {
   if (only.length && !only.includes(type)) continue;
   if (!fs.existsSync(path.join(FROM, `${doc}.rig.json`))) { console.log(`${type}: ${doc}.rig.json is not in ${FROM}; the shipped base is left as it is`); continue; }
-  const ops = packOps(JSON.parse(fs.readFileSync(path.join(FROM, `${doc}.rig.json`), 'utf8')).ops, how), has = (c) => ops.some((o) => /clip$/.test(o.op) && o.name === c), named = (k) => next.includes(k);
+  const packed = packOps(JSON.parse(fs.readFileSync(path.join(FROM, `${doc}.rig.json`), 'utf8')).ops, how), ops = trail ? trailLegs(packed, trail) : perch ? layFeet(packed, perch) : packed, has = (c) => ops.some((o) => /clip$/.test(o.op) && o.name === c), named = (k) => next.includes(k);
   const gestures = ['footprints', 'look_around', 'breath_fog', 'engine_start', 'tail_swish', 'ear_flick', 'tongue_flick'].filter(named).map((kind) => ({ op: 'gesture', kind, ...(kind === 'footprints' ? { into: 'walk' } : /swish|ear|tongue/.test(kind) && has('idle') ? { into: 'idle' } : {}) }));
   base({ type, aliases, offer, description, next, height, ops, gestures });
 }

@@ -1,6 +1,6 @@
 {
   "name": "rig-forge",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "type": "module",
   "description": "AI-first 3D modeling + rigging tool, driven over MCP: JSON op log -> skinned, game-ready GLB",
   "license": "Apache-2.0",

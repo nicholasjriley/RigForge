@@ -64,13 +64,40 @@ export function settle(layers, away, { gap = 0.003, step = 0.01, spread = 0.035,
       move.forEach((v, i) => { if (v) for (let c = 0; c < 3; c++) rows[i][c] += v[c]; });
     }
   }
-  // what lies well inside a garment is never seen, but could come through when a joint bends: leave it out
+  hide(list, away, edge, edge / 4);
+}
+// what lies well inside a garment (more than `edge` from its nearest open edge) is never seen, but could come through when a
+// joint bends: leave it out. Also run on the fine cloth, before it is simplified: a large triangle that only starts near an
+// opening would otherwise stay, and bend differently from the coat over it.
+export function hideUnder(layers, away, edge) { hide([...layers].sort((a, b) => a.layer - b.layer).map((q) => ({ ...q, whole: q.m, m: q.layer > 0 ? faces(q.m, away) : q.m })), away, edge); }
+// does the garment end at this point of its edge? A lapel or a collar has an edge too, but it lies on the coat, which goes on all round it
+function opens(top, rows, r, reach) {
+  const n = [r[3], r[4], r[5]], u = cross(n, Math.abs(n[1]) < 0.9 ? [0, 1, 0] : [1, 0, 0]), l = Math.hypot(...u) || 1, v = cross(n, u);
+  for (let k = 0; k < 8; k++) { const a = (k * Math.PI) / 4, c = (Math.cos(a) * reach) / l, s = (Math.sin(a) * reach) / l; if (!meets(top, rows, [0, 1, 2].map((e) => r[e] + u[e] * c + v[e] * s), n, r)) return true; }
+  return false;
+}
+// how far in from a point q of an opening's edge r lies, along the cloth (a coat that hangs clear of the shirt does not make it further in)
+function inFrom(q, r, n) {
+  const x = q[0] - r[0], y = q[1] - r[1], z = q[2] - r[2], g = Math.abs(x * n[0] + y * n[1] + z * n[2]), d = Math.hypot(x, y, z);
+  return g > 2 * DEEP ? d : Math.sqrt(Math.max(0, d * d - g * g));
+}
+function hide(list, away, edge, tuck = 0) {
   for (const O of list) {
     const under = list.filter((I) => I.layer < O.layer && I.part !== O.part && I.whole.tris.length); if (!(O.layer > 0) || !under.length || !O.m.tris.length) continue;
-    const top = surface(O.m), rows = O.m.rows, rim = []; for (const [a, b] of border(O.m)) for (const t of [0, 0.5]) rim.push([0, 1, 2].map((c) => rows[a][c] + (rows[b][c] - rows[a][c]) * t));
+    const top = surface(O.m), rows = O.m.rows, rim = [];
+    for (const [a, b] of border(O.m)) { if (!opens(top, rows, rows[a], edge * 0.6) && !opens(top, rows, rows[b], edge * 0.6)) continue; for (const t of [0, 0.5]) rim.push([0, 1, 2].map((c) => rows[a][c] + (rows[b][c] - rows[a][c]) * t)); }
     for (const I of under) {
-      const seen = new Map(), hid = (i) => { if (!seen.has(i)) { const r = I.whole.rows[i], h = !collar(r) && meets(top, rows, r, [r[3], r[4], r[5]], r); seen.set(i, !!h && h.up > 0 && !rim.some((q) => (q[0] - r[0]) ** 2 + (q[1] - r[1]) ** 2 + (q[2] - r[2]) ** 2 < edge * edge)); } return seen.get(i); };
-      const keep = I.whole.tris.map((t) => !t.every(hid)); if (keep.every(Boolean)) continue;
+      const seen = new Map(), sink = [], hid = (i) => {
+        if (seen.has(i)) return seen.get(i);
+        const r = I.whole.rows[i], n = (I.m.used && !I.m.used.has(i) && away(r)) || [r[3], r[4], r[5]], h = !collar(r) && meets(top, rows, r, n, r); // (a turned-in edge faces along the cloth: look out from the body)
+        let d = 0; if (h && h.up > 0) { d = Infinity; for (const q of rim) d = Math.min(d, inFrom(q, r, n)); d = (d - 1.5 * Math.max(0, h.up - 0.015)) / edge; } // (where the coat stands off, more shows from the side)
+        if (d > 0.4 && I.layer > 0) sink.push([r, n, Math.min(1, (d - 0.4) / 0.6)]);
+        seen.set(i, d >= 1); return d >= 1;
+      };
+      const keep = I.whole.tris.map((t) => t.map(hid).includes(false));
+      // the strip that stays lies deeper the further in it goes, so it keeps clear when a shoulder lifts or an elbow bends
+      if (tuck) for (const [r, n, k] of sink) for (let c = 0; c < 3; c++) r[c] -= n[c] * tuck * k;
+      if (keep.every(Boolean)) continue;
       const W = I.whole; W.tris = W.tris.filter((_, k) => keep[k]); W.tag = W.tag.filter((_, k) => keep[k]);
     }
   }

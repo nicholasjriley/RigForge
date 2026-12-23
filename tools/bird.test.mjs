@@ -1,11 +1,13 @@
 // Tests of kit/bird.mjs (the bird species card). `npm test` calls runBirdTests(ok); it builds three birds (about 40 s).
 //   node tools/bird.test.mjs   runs it alone (through tools/lock-run.mjs on a shared machine)
+import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Forge } from '../core/forge.js';
 import { replay } from '../core/ops.js';
 import { measure, measurer, measureMove } from '../core/contract.js';
 import { quatRotate } from '../core/math.js';
+import { posed, looker } from './seen.mjs';
 import { bird, birdOps, makePoser, qAxis } from '../kit/bird.mjs';
 
 const DEG = Math.PI / 180;
@@ -88,7 +90,21 @@ export async function runBirdTests(ok) {
   const walk = measureMove(MC, { clip: 'walk', kind: 'walk', metresPerLoop: C.moves.find((m) => m.kind === 'walk')?.metresPerLoop });
   ok(walk.plantedFrames > 4 && walk.skateMm < 10, `bird: walk feet plant exactly (skate ${walk.skateMm} mm over ${walk.plantedFrames} planted frames)`);
   ok(builtC.stats.tris > 500 && C.facts.tailFan?.open === 85, `bird: the big fan-tailed card builds (${builtC.stats.tris} tris, fan ${JSON.stringify(C.facts.tailFan)})`);
+  await runFlyerTests(ok);
   return { seconds: (Date.now() - t0) / 1000, score: repA.score, spanA, spanB, hop: hop.skateMm, walk: walk.skateMm, tris: [builtA.stats.tris, builtB.stats.tris, builtC.stats.tris] };
+}
+
+// the shipped flyers: the feet are outside the body in flight (the eagle's were folded into its belly, a hummingbird's ran up into its chest)
+export async function runFlyerTests(ok) {
+  for (const [type, ...shots] of [['eagle', ['soar', 1], ['flap', 0.4], ['stoop', 0.05], ['stoop', 0.17], ['stoop', 0.4]], ['hummingbird', ['hover', 0.1], ['fly', 0.1]], ['songbird', ['fly', 0.1]]]) {
+    const m = await posed(JSON.parse(fs.readFileSync(new URL(`../bases/${type}.json`, import.meta.url), 'utf8')).ops), toes = new Set(m.bones.flatMap((b, i) => (/^toes/.test(b.name) ? [i] : [])));
+    const foot = (p, i) => [0, 1, 2, 3].reduce((s, j) => s + (toes.has(p.joints[i * 4 + j]) ? p.weights[i * 4 + j] : 0), 0) > 0.6;
+    for (const [clip, t] of shots) {
+      const parts = m.at(clip, t), look = looker(parts, (p, tri) => !tri.some((i) => foot(p, i))); let n = 0, clear = 0;
+      for (const p of parts) for (let i = 0; i < p.positions.length / 3; i++) if (foot(p, i)) { n++; if (!look([...p.positions.slice(i * 3, i * 3 + 3)], [0, -1, 0])) clear++; }
+      ok(n > 20 && clear > n * 0.75, `${type} ${clip} at ${t} s: ${clear} of ${n} points of the feet are clear of the body, seen from below`);
+    }
+  }
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

@@ -1,22 +1,29 @@
-Rig Forge is an AI-first 3D modeling and rigging tool. Your AI app builds, rigs, animates and checks models through MCP, and exports GLB files. This is the first public release.
+Rig Forge is an AI-first 3D modeling and rigging tool. Your AI app builds, rigs, animates and checks models through MCP, and exports GLB files.
 
 ## Which file do I need?
 
 | You use | Download |
 |---|---|
 | Nothing yet, I just want to look | `rig-forge-viewer.html`, then double-click it. Thirteen models with their levels of detail and animation blends, no install |
-| Claude Desktop | `rig-forge-0.7.0.mcpb`, then double-click it |
-| Windows 10/11 | `rig-forge-0.7.0-windows-x64.zip` |
-| Mac with Apple silicon (M1 and later) | `rig-forge-0.7.0-macos-arm64.zip` |
-| Intel Mac | `rig-forge-0.7.0-macos-x64.zip` |
-| Linux on x86-64 | `rig-forge-0.7.0-linux-x64.zip` |
-| Linux on ARM | `rig-forge-0.7.0-linux-arm64.zip` |
-| Gemini CLI | `rig-forge-gemini-0.7.0.zip` (needs Node.js) |
-| Google Antigravity | `rig-forge-antigravity-0.7.0.zip` (needs Node.js) |
+| Claude Desktop | `rig-forge-0.7.1.mcpb`, then double-click it |
+| Windows 10/11 | `rig-forge-0.7.1-windows-x64.zip` |
+| Mac with Apple silicon (M1 and later) | `rig-forge-0.7.1-macos-arm64.zip` |
+| Intel Mac | `rig-forge-0.7.1-macos-x64.zip` |
+| Linux on x86-64 | `rig-forge-0.7.1-linux-x64.zip` |
+| Linux on ARM | `rig-forge-0.7.1-linux-arm64.zip` |
+| Gemini CLI | `rig-forge-gemini-0.7.1.zip` (needs Node.js) |
+| Google Antigravity | `rig-forge-antigravity-0.7.1.zip` (needs Node.js) |
 
 The Windows, Mac and Linux packages bring their own Node.js. Unzip one somewhere it can stay, then double-click **Setup**. With Node.js you can also use a git clone. All the steps are in [INSTALL.md](https://github.com/nicholasjriley/RigForge/blob/main/INSTALL.md).
 
 The packages are not code-signed, so Windows or macOS may warn you the first time. `READ ME FIRST.txt` in each package says what to do. `SHA256SUMS.txt` lists the checksums.
+
+## New in 0.7.1
+
+- Clothes on people from `add_person`: a sweater no longer pokes through the coat over it when an arm or shoulder moves, which showed most at low detail. A person you saved with a coat or jacket on builds slightly differently.
+- The eagle's legs trail under its tail in flight and swing forward to strike; they were folded into its belly. The hummingbird's feet lie along its belly.
+- The light viewer has the corrected eagle and fisherman.
+- Exports with baked textures are faster, and the files are the same.
 
 ## New in 0.7.0
 

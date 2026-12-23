@@ -12,6 +12,7 @@ import { personOptions } from '../core/people/index.js';
 import { HAIR } from '../core/people/hair.js';
 import { TOPS, OVERS, BOTTOMS, DRESSES } from '../core/people/wear.js';
 import { cross, dot, sub } from '../core/math.js';
+import { posed, looker } from './seen.mjs';
 import { NodeIO } from '@gltf-transform/core';
 
 const err = (f) => { try { f(); return ''; } catch (e) { return e.message; } };
@@ -79,6 +80,23 @@ if (on('wardrobe')) for (const [lo, hi, o] of [ // worn over, never through (eac
   ['bottom', 'over', { style: 'natural', age: 16, top: 'hoodie', bottom: 'long_skirt', over: 'coat', seed: 34 }],
   ['top', 'over', { style: 'lowpoly', sex: 'male', top: 'sweater', bottom: 'jeans', over: 'coat', seed: 14 }]]) {
   const r = make({ ...o, hair: 'bald' }), u = comesThrough(r, lo, hi); ok(u.n > 40 && u.past <= u.n * 0.06, `${o.style} ${o.over} over ${lo}: ${u.past} of ${u.n} points come through`);
+}
+if (on('wardrobe')) { // the same in motion, at few triangles: cm2 of sweater seen lying on the coat, from around the shoulders
+  const person = await posed([P({ style: 'stylised', age: 62, sex: 'male', weight: 0.3, beard: 'beard', top: 'sweater', over: 'coat', bottom: 'trousers', shoes: 'boots', seed: 12, tris: 6800 }), { op: 'gesture', kind: 'shrug' }]);
+  for (const [clip, t] of [['shrug', 0.8], ['walk', 0.3], ['idle', 0]]) {
+    const look = looker(person.at(clip, t)), S = 0.004; let cm2 = 0;
+    for (const yaw of [0, 50, -50, 180]) for (let i = -75; i <= 75; i++) for (let j = -60; j <= 25; j++) {
+      const a = yaw * Math.PI / 180, q = 0.5, d = [-Math.sin(a) * Math.cos(q), -Math.sin(q), -Math.cos(a) * Math.cos(q)], c = Math.cos(a), s = Math.sin(a);
+      const h = look([c * i * S + s * Math.cos(q) * 2, 1.45 + j * S + Math.sin(q) * 2, -s * i * S + c * Math.cos(q) * 2], d); if (h?.part !== 'top' || h.back || (h.point[2] > 0.1 && Math.abs(h.point[0]) < 0.1)) continue; // (not along the open front: there it lies beside the coat's edge)
+      const u = look(h.point.map((x, k) => x + d[k] * 1e-4), d); if (u && /^over/.test(u.part) && !u.back && u.d < 0.02) cm2 += S * S * 1e4;
+    }
+    ok(cm2 < 4.5, `${clip}: ${cm2.toFixed(1)} cm2 of the sweater comes through the coat`);
+  }
+}
+if (on('wardrobe')) { // and nothing under a coat is left out that its opening shows: a vest hangs clear of the shirt below the bust
+  const look = looker((await posed([P({ style: 'natural', sex: 'female', top: 'tee', over: 'vest', bottom: 'skirt', seed: 5 })])).at()); let bare = 0, seen = 0;
+  for (const yaw of [0, 20, -20]) for (let i = -10; i <= 10; i++) for (let j = 0; j < 60; j++) { const a = yaw * Math.PI / 180, h = look([Math.sin(a) * 2 + Math.cos(a) * i * 0.004, 1.0 + j * 0.004, Math.cos(a) * 2 - Math.sin(a) * i * 0.004], [-Math.sin(a), 0, -Math.cos(a)]); if (h?.part === 'top') seen++; if (h && (h.part === 'skin' || (h.back && !/^over/.test(h.part)))) bare++; }
+  ok(seen > 300 && bare <= 3, `the opening of a vest shows the shirt (${seen}), not skin or a hole (${bare})`);
 }
 if (!on('core')) return;
 // what it refuses, and what it says
