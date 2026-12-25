@@ -5,20 +5,26 @@ Rig Forge is an AI-first 3D modeling and rigging tool. Your AI app builds, rigs,
 | You use | Download |
 |---|---|
 | Nothing yet, I just want to look | `rig-forge-viewer.html`, then double-click it. Thirteen models with their levels of detail and animation blends, no install |
-| Claude Desktop | `rig-forge-0.8.0.mcpb`, then double-click it |
-| Windows 10/11 | `rig-forge-0.8.0-windows-x64.zip` |
+| Claude Desktop | `rig-forge-0.9.0.mcpb`, then double-click it |
+| Windows 10/11 | `rig-forge-0.9.0-windows-x64.zip` |
 | Mac with Apple silicon (M1 and later) | [`rig-forge-0.7.1-macos-arm64.zip`](https://github.com/nicholasjriley/RigForge/releases/download/v0.7.1/rig-forge-0.7.1-macos-arm64.zip) |
-| Intel Mac | `rig-forge-0.8.0-macos-x64.zip` |
-| Linux on x86-64 | `rig-forge-0.8.0-linux-x64.zip` |
-| Linux on ARM | `rig-forge-0.8.0-linux-arm64.zip` |
-| Gemini CLI | `rig-forge-gemini-0.8.0.zip` (needs Node.js) |
-| Google Antigravity | `rig-forge-antigravity-0.8.0.zip` (needs Node.js) |
+| Intel Mac | `rig-forge-0.9.0-macos-x64.zip` |
+| Linux on x86-64 | `rig-forge-0.9.0-linux-x64.zip` |
+| Linux on ARM | `rig-forge-0.9.0-linux-arm64.zip` |
+| Gemini CLI | `rig-forge-gemini-0.9.0.zip` (needs Node.js) |
+| Google Antigravity | `rig-forge-antigravity-0.9.0.zip` (needs Node.js) |
 
 The Windows, Mac and Linux packages bring their own Node.js. Unzip one somewhere it can stay, then double-click **Setup**. With Node.js you can also use a git clone. All the steps are in [INSTALL.md](https://github.com/nicholasjriley/RigForge/blob/main/INSTALL.md).
 
-There is no new package for Macs with Apple silicon this time, so that link is the 0.7.1 one. For 0.8.0 on such a Mac, use a git clone or one of the extensions.
+There is no new package for Macs with Apple silicon in this release, so that link is the 0.7.1 one. For 0.9.0 on such a Mac, use a git clone or one of the extensions.
 
 The packages are not code-signed, so Windows or macOS may warn you the first time. `READ ME FIRST.txt` in each package says what to do. `SHA256SUMS.txt` lists the checksums.
+
+## New in 0.9.0
+
+- Curved blades, straps, rims, crests and capes can be one smooth piece, with no notch at each bend. `add_solid` with `kind: 'tube'` now takes a `profile`: a blade, a sword, a strap or an outline of your own. The cutting edge can have its own color, and the ends can join into a ring.
+- `check` points out a horn, blade or hoop built from straight pieces and suggests the single piece that replaces it. It does not change the score.
+- The skeleton's ribs, the minotaur's nose ring, the hag's hair, the wraith's robe and the banshee's gown are smooth single pieces. One you saved with an earlier version gets the new shapes when it is built again.
 
 ## New in 0.8.0
 

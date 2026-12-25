@@ -4,7 +4,7 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
-## Unreleased
+## 0.9.0 (2026-12-24)
 
 - `add_solid {kind: 'tube'}` makes curved blades, straps, rims, crests and capes in one skin, where a hull or box per stretch
   left a notch at every bend. `profile`: `'blade'`, `'sword'`, `'strap'`, an outline of your own, or one outline per point.
