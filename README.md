@@ -43,6 +43,24 @@ More of them, with numbers: **[docs/SHOWCASE.md](docs/SHOWCASE.md)**.
   problems come with a suggested fix. The AI also gets pictures to look at.
 - **Animation built in:** walk cycles, IK, springs, tracks, gears, destruction and a library of named gestures.
 
+## Made with Rig Forge
+
+Four asset packs, modeled and animated with Rig Forge. They are free on itch.io, as GLB files you can use in your own games,
+commercial ones too.
+
+<table>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/vend-when"><img src="docs/anim/packs/vend_when.jpg" width="400" alt="Vend When: a mummy, a snack machine and a flying saucer"></a><br><b><a href="https://nicholasjriley.itch.io/vend-when">Vend When</a></b><br>117 working vending machines, from the Stone Age to the last day on Earth, and 153 things to buy</td>
+<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/yoakashi-netcafe-capsule-kit"><img src="docs/anim/packs/yoakashi.jpg" width="400" alt="YOAKASHI 夜明かし: a net café with walls of manga, seen from above"></a><br><b><a href="https://nicholasjriley.itch.io/yoakashi-netcafe-capsule-kit">YOAKASHI 夜明かし</a></b><br>A Japanese net café and capsule hotel: 257 pieces, 126 animated, three example buildings</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/tidemark-alpha-oil-rig-kit"><img src="docs/anim/packs/tidemark_alpha.jpg" width="400" alt="TIDEMARK ALPHA: the assembled platform at sea"></a><br><b><a href="https://nicholasjriley.itch.io/tidemark-alpha-oil-rig-kit">TIDEMARK ALPHA</a></b><br>A modular oil rig: 252 pieces, 146 animated, and a whole platform built from them</td>
+<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/robot-rts-pack"><img src="docs/anim/packs/robot_rts.jpg" width="400" alt="Three-Faction Robot RTS Pack: one robot from each of the three armies"></a><br><b><a href="https://nicholasjriley.itch.io/robot-rts-pack">Three-Faction Robot RTS Pack</a></b><br>54 units and buildings, each with an upgrade: 866 clips, from construction to explosion</td>
+</tr>
+</table>
+
+More at **[nicholasjriley.itch.io](https://nicholasjriley.itch.io)**.
+
 ## Quick start
 
 1. **Install it.** Download the package for your system from the
