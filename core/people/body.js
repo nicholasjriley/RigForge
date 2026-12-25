@@ -95,12 +95,15 @@ export function makeBody(o) {
   }
   if (st.eyes) for (const s of ['l', 'r']) { D.add(Q, `${s}-eye-scale-incr`, 2.0 * st.eyes); D.add(Q, `${s}-eye-height2-incr`, 0.55 * st.eyes); }
   if (st.eyes) { D.add(Q, 'nose-scale-horiz-decr', 0.35 * st.eyes); D.add(Q, 'nose-scale-vert-decr', 0.35 * st.eyes); }
-  P.set(Q);
+  P.set(Q); o.plan?.face?.(P, D); // (a species may reshape the sculpt itself: template points, before the bones scale it)
   // per-bone thickness and length
-  const S = { head: [st.head, st.head], jaw: [st.head, st.head], neck: [1 + (st.head - 1) * 0.12, 1 - (st.head - 1) * 0.35] };
+  const S = { head: [st.head, st.head], jaw: [st.head, st.head], neck: [(1 + (st.head - 1) * 0.12) * (st.neckWidth ?? 1), (1 - (st.head - 1) * 0.35) * (st.neck ?? 1)] };
+  if (st.torso) for (const b of ['hips', 'spine', 'chest']) S[b] = [st.torso[0], st.torso[1]];
   for (const s of ['L', 'R']) {
     S[`eye.${s}`] = [st.head, st.head]; S[`hand.${s}`] = [st.hands, st.hands]; for (const f of FINGERS) for (const q of [1, 2, 3]) S[`${f}${q}.${s}`] = [st.hands * (f === 'thumb' ? 1 : 1.03), st.hands * 0.97];
     S[`foot.${s}`] = S[`toes.${s}`] = [st.feet, st.feet]; S[`upperLeg.${s}`] = [1, st.legs]; S[`lowerLeg.${s}`] = [1, st.legs];
+    if (st.arms) S[`upperArm.${s}`] = S[`lowerArm.${s}`] = [st.armWidth ?? 1, st.arms];
+    for (const f of st.noFingers || []) for (const q of [1, 2, 3]) S[`${f}${q}.${s}`] = [0.02, 0.02]; // (folded away into the knuckle)
   }
   const rot = (() => { // the turns that bring the sculpted stance to the bind pose
     const R = {}, J = (n) => at(P, n);
@@ -141,5 +144,14 @@ export function makeBody(o) {
   const put = (v) => [(v[0] - org[0]) * s, (v[1] - org[1]) * s, (v[2] - org[2]) * s];
   for (let i = 0; i < nm; i++) { const r = put([out[i * 3], out[i * 3 + 1], out[i * 3 + 2]]); out.set(r, i * 3); }
   const bones = X.map((b) => ({ name: b.n, parent: b.p, head: put(b.w), tail: put(b.wt) }));
-  return { D, P: out, T: D.pos, bones, B, s, style: st, xform: (i, d) => [0, 1, 2].map((c) => (M9[i * 9 + c * 3] * d[0] + M9[i * 9 + c * 3 + 1] * d[1] + M9[i * 9 + c * 3 + 2] * d[2]) * s) };
+  // a second pair of arms: the first pair again, lower and a little smaller, on bones of its own (upperArmB.L, handB.L, indexB1.L)
+  let arm2 = null;
+  if (st.arms2) {
+    const { drop = 0.2, size = 0.92, back = 0.02, inward = 0.02, tilt = 14 } = st.arms2, by = new Map(bones.map((b) => [b.name, b])), re = /^(shoulder|upperArm|lowerArm|hand|thumb|index|middle|ring|little)/;
+    const name = (n) => (re.test(n) ? n.replace(/^([a-zA-Z]+)(\d?)\./, '$1B$2.') : n), side = {};
+    for (const x of ['L', 'R']) { const m = x === 'L' ? 1 : -1, c = by.get(`upperArm.${x}`).head, h = o.height || 1.7; side[x] = { c, to: add(c, [-m * inward * h, -drop * h * 0.5, -back * h]), R: axisM([0, 0, 1], Math.cos(-m * tilt * DEG), Math.sin(-m * tilt * DEG)) }; }
+    arm2 = { name, turn: (x, v) => mv(side[x].R, v), at: (x, p) => add(side[x].to, scale(mv(side[x].R, sub(p, side[x].c)), size)) };
+    for (const b of [...bones]) if (re.test(b.name)) { const x = b.name.slice(-1), sh = b.name.startsWith('shoulder'); bones.push({ name: name(b.name), parent: sh ? b.parent : name(b.parent), head: sh ? add(b.head, sub(side[x].to, side[x].c)) : arm2.at(x, b.head), tail: arm2.at(x, b.tail) }); }
+  }
+  return { D, P: out, T: D.pos, arm2, bones, B, s, style: st, xform: (i, d) => [0, 1, 2].map((c) => (M9[i * 9 + c * 3] * d[0] + M9[i * 9 + c * 3 + 1] * d[1] + M9[i * 9 + c * 3 + 2] * d[2]) * s) };
 }

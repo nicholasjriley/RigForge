@@ -10,17 +10,25 @@ export const TOPS = {
   tee: { sleeve: 0.27, hem: 0.35, ease: 0.011, taper: 0.3, collar: 'round' }, longsleeve: { sleeve: 0.97, hem: 0.35, ease: 0.011, taper: 0.3, collar: 'round' }, tank: { sleeve: -0.06, hem: 0.5, ease: 0.008, taper: 0.4, collar: 'scoop' },
   shirt: { sleeve: 0.98, hem: 0.15, ease: 0.015, taper: 0.18, collar: 'shirt', placket: true }, polo: { sleeve: 0.3, hem: 0.3, ease: 0.013, taper: 0.22, collar: 'shirt' },
   sweater: { sleeve: 0.98, hem: 0.45, ease: 0.024, taper: 0.16, collar: 'round', bands: true }, turtleneck: { sleeve: 0.98, hem: 0.45, ease: 0.015, taper: 0.3, collar: 'high' }, hoodie: { sleeve: 0.98, hem: 0.3, ease: 0.03, taper: 0.1, collar: 'hood', bands: true },
+  rags: { sleeve: 0.3, hem: 0.5, ease: 0.014, taper: 0.25, collar: 'scoop', jag: 0.75 }, jerkin: { sleeve: -0.06, hem: 0.15, ease: 0.02, taper: 0.25, collar: 'round' },
   blouse: { sleeve: 0.55, hem: 0.5, ease: 0.013, taper: 0.22, collar: 'scoop' },
 };
 export const OVERS = {
   jacket: { sleeve: 0.99, hem: 0.1, ease: 0.032, taper: 0.1, collar: 'stand', open: 0.3 }, blazer: { sleeve: 0.95, hem: -0.35, ease: 0.028, taper: 0.16, collar: 'lapel', open: 0.16, vee: 2.6 }, vest: { sleeve: 0.02, hem: 0.2, ease: 0.036, taper: 0.12, collar: 'round', open: 0.22 },
   coat: { sleeve: 0.99, hem: 1.3, tail: -4.2, ease: 0.034, taper: 0.2, collar: 'lapel', open: 0.12, vee: 3.2 },
+  // formal, buttoned up: no `open`. tails: the skirt part hangs only behind, split up the middle
+  dinner_jacket: { sleeve: 0.95, hem: -0.35, ease: 0.024, taper: 0.17, collar: 'lapel', vee: 2.7, band: true }, tailcoat: { sleeve: 0.95, hem: 1.5, tail: -4.3, tails: true, ease: 0.024, taper: 0.2, collar: 'lapel', open: 0.34, vee: 2.4 },
+  tunic: { sleeve: 0.98, hem: -0.45, ease: 0.022, taper: 0.17, collar: 'stand', band: true }, frock_coat: { sleeve: 0.96, hem: 1.3, tail: -3.5, ease: 0.026, taper: 0.2, collar: 'lapel', open: 0.05, vee: 3 },
 };
 export const BOTTOMS = {
   jeans: { cuff: -7.4, waist: 1.65, ease: 0.01, taper: 0.13 }, trousers: { cuff: -7.45, waist: 1.75, ease: 0.013, taper: 0.1 }, wide: { cuff: -7.5, waist: 1.85, ease: 0.015, taper: 0.02 }, leggings: { cuff: -7.1, waist: 1.85, ease: 0.004, taper: 9 },
   shorts: { cuff: -2.9, waist: 1.7, ease: 0.015, taper: 0.04 }, skirt: { length: -3.4, waist: 1.75, ease: 0.012, flare: 0.16 }, long_skirt: { length: -6.9, waist: 1.75, ease: 0.012, flare: 0.1 },
+  // old and rough: jag = how deep the hem is torn (decimetres); flap = half the width of a loincloth's front and back
+  breeches: { cuff: -4.3, waist: 1.7, ease: 0.016, taper: 0.03, jag: 0.8 }, loincloth: { length: -3.4, waist: 1.5, ease: 0.016, flare: 0.05, flap: 0.85, jag: 0.4 }, kilt: { length: -2.7, waist: 1.7, ease: 0.016, flare: 0.16, jag: 0.3 }, tatters: { length: -4.6, waist: 1.75, ease: 0.014, flare: 0.14, jag: 1.3 },
 };
-export const DRESSES = { dress: { sleeve: 0.22, collar: 'scoop', length: -3.3, flare: 0.2, ease: 0.009, taper: 2 }, gown: { sleeve: 0.95, collar: 'round', length: -7.2, flare: 0.16, ease: 0.01, taper: 2 }, sundress: { sleeve: -0.06, collar: 'scoop', length: -3.0, flare: 0.3, ease: 0.008, taper: 2 } };
+export const DRESSES = { dress: { sleeve: 0.22, collar: 'scoop', length: -3.3, flare: 0.2, ease: 0.009, taper: 2 }, gown: { sleeve: 0.95, collar: 'round', length: -7.2, flare: 0.16, ease: 0.01, taper: 2 }, evening: { sleeve: -0.06, collar: 'scoop', length: -7.25, flare: 0.13, ease: 0.009, taper: 2 }, maid: { sleeve: 0.3, collar: 'shirt', length: -4.5, flare: 0.16, ease: 0.01, taper: 2 }, sundress: { sleeve: -0.06, collar: 'scoop', length: -3.0, flare: 0.3, ease: 0.008, taper: 2 },
+  robe: { sleeve: 0.9, collar: 'round', length: -7.1, flare: 0.19, ease: 0.02, taper: 0.4 }, shroud: { sleeve: 0.8, collar: 'round', length: -6.4, flare: 0.17, ease: 0.02, taper: 0.4, jag: 1.7 } };
+export const WAISTCOAT = { sleeve: -0.06, hem: 0.8, ease: 0.018, taper: 0.22, collar: 'lapel', vee: 3.0, band: true };
 export const SHOES = ['sneakers', 'shoes', 'boots', 'flats', 'barefoot'];
 
 const sm = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
@@ -33,10 +41,12 @@ const neckline = (kind, r, o = {}) => { // height the garment reaches at this si
   if (kind === 'scoop') return F(4.72 + x * x * 0.75, 5.62); if (kind === 'shirt') return F(5.5 + x * 0.3, 5.9); if (kind === 'lapel') return F(Math.min(5.9, (o.vee ?? 3) + x * 3.1), 5.9);
   return F(5.36 + x * 0.3, 5.74);
 };
+// a torn hem: how far the cut climbs at this side of the body (0 for whole cloth)
+const jagAt = (o, x, z, n = 9) => { if (!o.jag) return 0; const a = Math.atan2(x, z) / (2 * Math.PI) + 0.5, saw = (k, s) => { const t = (a * k + s) % 1; return Math.abs(t * 2 - 1); }; return o.jag * (0.7 * saw(n, 0.2) + 0.3 * saw(n * 2 + 1, 0.6)); };
 // > 0 inside the garment
-export const topRegion = (o) => (r) => { const arm = isArm(r), a = armAt(r); let f = neckline(o.collar, r, o) - r[7]; if (o.sleeve < 0) f = Math.min(f, arm || Math.abs(r[6]) > 1.15 ? 1.32 - Math.abs(r[6]) + Math.max(0, 4.6 - r[7]) * 0.5 : 9); else if (arm) f = Math.min(f, (o.sleeve - a) * 3.9); if (!arm) f = Math.min(f, r[7] - o.hem); if (o.open != null && r[8] > -0.2 && !arm) f = Math.min(f, Math.abs(r[6]) - o.open * (0.35 + 0.65 * Math.max(0, Math.min(1, (4.5 - r[7]) / 4)))); return f; };
-export const pantsRegion = (o) => (r) => (Math.abs(r[6]) > 2.75 && r[7] > -0.5 ? -1 : Math.min(o.waist + (r[8] < 0 ? 0.08 : 0) - r[7], r[7] - o.cuff));
-export const skirtRegion = (o) => (r) => Math.min(o.waist - r[7], r[7] - (o.length ?? -3.4), o.open != null && r[8] > 0 ? Math.abs(r[6]) - o.open : 9);
+export const topRegion = (o) => (r) => { const arm = isArm(r), a = armAt(r); let f = neckline(o.collar, r, o) - r[7]; if (o.sleeve < 0) f = Math.min(f, arm || Math.abs(r[6]) > 1.15 ? 1.32 - Math.abs(r[6]) + Math.max(0, 4.6 - r[7]) * 0.5 : 9); else if (arm) f = Math.min(f, (o.sleeve - a) * 3.9); if (!arm) f = Math.min(f, r[7] - o.hem - (o.length == null ? jagAt(o, r[6], r[8] - 0.3) : 0)); else if (o.jag && o.sleeve > 0) f = Math.min(f, (o.sleeve - a) * 3.9 - jagAt(o, r[8] - 0.4, r[7] - 4, 3) * 0.7); if (o.open != null && r[8] > -0.2 && !arm) f = Math.min(f, Math.abs(r[6]) - o.open * (0.35 + 0.65 * Math.max(0, Math.min(1, (4.5 - r[7]) / 4)))); return f; };
+export const pantsRegion = (o) => (r) => (Math.abs(r[6]) > 2.75 && r[7] > -0.5 ? -1 : Math.min(o.waist + (r[8] < 0 ? 0.08 : 0) - r[7], r[7] - o.cuff - jagAt(o, Math.abs(r[6]) - 1.5, r[8] - 0.2, 5)));
+export const skirtRegion = (o) => (r) => Math.min(o.waist - r[7], r[7] - (o.length ?? -3.4) - jagAt(o, r[6], r[8] - 0.2, 11), o.flap != null ? Math.max(o.flap - Math.abs(r[6]), r[7] - o.waist + 0.45) : 9, o.open != null && r[8] > 0 ? Math.abs(r[6]) - o.open : 9, o.tails ? Math.min(0.12 - r[8] + Math.max(0, r[7] - 1.1) * 0.5, r[8] < 0 ? Math.abs(r[6]) - 0.05 + Math.max(0, r[7] - 0.4) * 9 : 9) : 9);
 
 // Cloth hangs: each point goes out at least as far from the axis as anything above it in the same direction, less taper x the drop.
 export function drape(m, axis, taper, ok, reach = 9, side = 0) {

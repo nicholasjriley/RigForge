@@ -3,8 +3,9 @@
 // number for a bone with a hinge/slide joint (rig.js). Constraints (IK, aim, pistons) are solved in worldPose.
 // Sign cheat-sheet (character faces +Z): +X tips "up" vectors forward and "down" vectors (legs) BACKWARD,
 // so swing a leg forward with -X. For the LEFT arm (+X side) -Z lowers it, +Z raises it; mirror for the right.
-import { sub, add, quatRotate, slerp, quatMul, quatInv, quatAxisAngle, norm, cross, dot } from './math.js';
+import { sub, add, quatFromEuler, quatRotate, slerp, quatMul, quatInv, quatAxisAngle, norm, cross, dot } from './math.js';
 import { Pose, solveConstraints, footOffset, jointLocal } from './rig.js';
+import { personMotion, slackHands } from './people/motion.js';
 
 const S = (x) => Math.sin(x);
 
@@ -443,8 +444,11 @@ function layerPose(b, o, ownIk = false) {
   if (o.carryScale) r.carryScale = true;
   return r;
 }
-export function clipSampler(clip, boneNames) {
-  const s = sampleClip(clip, boneNames), hide = resting(clip, boneNames);
+// hands: false = leave out what a person's hands do by themselves (for writing a new clip over this one: they are laid under it again)
+export function clipSampler(clip, boneNames, { hands = true } = {}) {
+  let s = sampleClip(clip, boneNames); const hide = resting(clip, boneNames);
+  if (!hands && clip.motion === 2) { const own = s.fn, mine = boneNames.filter((b) => b?.slack || /^hand\.[LR]$/.test(b?.name)).map((b) => b.name); s = { ...s, fn: (t) => { const p = own(t), rot = { ...(p.rot || {}) }, quats = { ...(p.quats || {}) }; for (const n of mine) { delete rot[n]; delete quats[n]; } return { ...p, rot, quats }; } }; }
+  else if (hands && boneNames.some((b) => b?.slack)) { const own = s.fn; s = { ...s, fn: (t) => slackHands(boneNames, own(t), quatFromEuler, clip.hand) }; } // (add_person: hands hang slack in every clip that leaves them alone)
   if (!hide.length) return s;
   return { ...s, fn: (t) => { const p = s.fn(t), scales = { ...(p.scales || {}) }; for (const n of hide) scales[n] = [0, 0, 0]; return { ...p, scales }; } };
 }
@@ -473,6 +477,10 @@ function sampleClip(clip, boneNames) {
   const names = new Set(boneNames.map((b) => (typeof b === 'string' ? b : b.name)));
   if (clip.procedural) {
     const geo = boneNames.length && typeof boneNames[0] === 'object' ? new Map(boneNames.map((b) => [b.name, b])) : null;
+    const own = clip.motion === 2 && geo ? personMotion(clip.procedural, geo, clip) : null;
+    // (keys laid into it by hand_clip play on top)
+    const laid = own && Object.entries(clip.keys || {}).filter(([b, k]) => names.has(b) && okKeys(k, 'rot')), over = (p, t) => { if (!laid.length) return p; const rot = { ...p.rot }, quats = { ...(p.quats || {}) }; for (const [b, k] of laid) { rot[b] = interpKeys(k, ((t % own.duration) + own.duration) % own.duration, 'smooth', true, own.duration); delete quats[b]; } return { ...p, rot, quats }; };
+    if (own) return { fn: (t) => ({ ...over(own.fn(t), t), solve: 'pistons' }), duration: own.duration, stride: own.stride, speed: own.speed };
     const r = proceduralFn(clip.procedural, clip.speed || 1, clip.amount ?? 1, names, geo, clip.armsDown ?? 40, !!clip.planted, clip.spread ? { spread: clip.spread, spreadPose: clip.spreadPose } : {});
     const f = r.fn;
     return { fn: (t) => ({ ...f(t), solve: clip.ik === false || r.fk ? 'pistons' : true }), duration: r.duration };

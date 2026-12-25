@@ -1,7 +1,8 @@
 // Build stand-alone Rig Forge packages to hand to testers: one zip per OS/CPU, each with its own Node runtime, so
 // nothing needs installing first. Unzip, double-click Setup, use it from Claude Desktop / Cursor / LM Studio /
 // Claude Code, then double-click Feedback and send the zip it makes.
-//   node tools/make-portable.mjs [windows-x64 macos-arm64 ...]      (npm run portable)  default: all targets
+//   node tools/make-portable.mjs [windows-x64 macos-arm64 ...]      (npm run portable)
+// Default: every target but macos-arm64 (Apple silicon), which is built only when named.
 // Output: dist/share/rig-forge-<version>-<target>.zip (+ the Claude Desktop .mcpb when dist/ has one).
 // Works on any OS: Node runtimes come from nodejs.org (SHA-256 checked, cached in dist/cache); the zips are written
 // by core/zip.js with Unix modes, so node and the launchers stay executable on macOS and Linux.
@@ -26,7 +27,7 @@ const TARGETS = {
 };
 const want = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 for (const t of want) if (!TARGETS[t]) throw new Error(`unknown target ${t}: ${Object.keys(TARGETS).join(', ')}`);
-const targets = want.length ? want : Object.keys(TARGETS);
+const targets = want.length ? want : Object.keys(TARGETS).filter((t) => t !== 'macos-arm64');
 const sha256 = (b) => createHash('sha256').update(b).digest('hex');
 
 async function fetchBuf(url) {

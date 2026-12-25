@@ -9,7 +9,8 @@ import { SOCKET_OPS } from './sockets.js';
 import { LOD_OPS } from './lod.js';
 import { HAND_OPS } from './hands.js';
 import { HEAD_OPS } from './heads.js';
-import { PEOPLE_OPS, usePeopleColors } from './people/index.js';
+import { PEOPLE_OPS, usePeopleColors, usePeopleOps, motionClip, PERSON_WAYS, PERSON_MOVES } from './people/index.js';
+import { checkTube } from './tube.js';
 import { INCLUDE_OPS, setReplay } from './include.js';
 import { BUILDING_OPS } from './building.js';
 import { DESTRUCT_OPS } from './destruct-ops.js';
@@ -57,9 +58,9 @@ const matParams = {
   material: { type: 'string', desc: 'Surface: a preset (' + Object.keys(MATERIAL_PRESETS).join(', ') + ') or a name from add_material. Default flesh (rough skin-like) / hard (solids).' },
   metal: { type: 'number', desc: 'Override metalness 0..1.' },
   rough: { type: 'number', desc: 'Override roughness 0..1 (0 = mirror, 1 = chalk).' },
-  emissive: { type: 'color', desc: "Glow colour, or 'self' = this shape's own colour (lights, eyes, screens)." },
+  emissive: { type: 'color', desc: "Glow colour; 'self' = the shape's own colour (lights, eyes, screens)." },
   glow: { type: 'number', desc: 'Emissive strength (default 1 when emissive is set; 0 = off). Above 1 a plain GLB clamps each channel at 1, so the colour washes toward white (#27e0c8 x 1.3 exports #33ffff; check glow-washed): keep glow <= 1 and pick a brighter colour, or set settings {glowStrength: true} to keep the hue (KHR_materials_emissive_strength).' },
-  opacity: { type: 'number', desc: 'Below 1 the surface is see-through (glTF alpha blend): canopies, visors, windows. Give glass a shell (boolean out the inside) so what is behind it is not inside it. Not in settings.textures "bake", which has one opaque material.' },
+  opacity: { type: 'number', desc: 'Below 1 = see-through (glTF alpha blend): canopies, visors, windows. Give glass a shell (boolean out the inside) so what is behind it is not inside it. Not in settings.textures "bake", which has one opaque material.' },
 };
 
 const shapeParams = {
@@ -83,16 +84,16 @@ const shapeParams = {
   camber: { type: 'number', desc: 'loft: a thin sheet (small rz) bows across its width: the middle of each section sits camber x its half-width rx toward front (negative = away), the side edges stay put. A sail, a wing panel, a cupped leaf or a curved plate without shifting stations. -1 to 1.' },
   displace: { type: 'object', desc: 'Push the surface in and out with noise: {amp (m), scale (m, default 4 x amp), octaves, stretch:[x,y,z], seed}: fur clumps, rumpled cloth, rough rock.' },
   mode: { type: 'enum', enum: ['add', 'subtract', 'intersect', 'paint'], default: 'add', desc: 'add = smooth-union flesh; subtract = carve (eye sockets, mouth); intersect; paint = colour and/or material only (bands, spots, a glowing panel), no geometry change.' },
-  blend: { type: 'number', desc: 'Smooth-blend radius in metres (default 0.02 whatever the size; 0.05+ for soft organic joins). A shape smaller than its blend melts into its neighbours: give small parts (eyes, buttons, thin rods) about 0.4 x their radius (check warns blend-melts).' },
+  blend: { type: 'number', desc: 'Smooth-blend radius in metres (default 0.02 at any size; 0.05+ for soft organic joins). A shape smaller than its blend melts into its neighbours: give small parts (eyes, buttons, thin rods) about 0.4 x their radius (check warns blend-melts).' },
   color: P.color,
   ...matParams,
   bone: { type: 'string', desc: "Bone that owns this flesh (skinning hint: where a nearer bone pulls harder, the heat weights may still give it the skin, and check warns skin-not-own-bone; bones:['head'] pins it). Auto = nearest bone; a loft without bone is skinned by whichever bones it passes (a coat body over hips, spine and chest)." },
   bones: { type: 'strings', desc: 'For a shape that spans several bones (a loft coat body: ["hips","spine","chest","upperLeg.L","upperLeg.R"]): each bit of its skin follows the nearest of these bones. Use instead of bone.' },
-  rigid: { type: 'bool', desc: 'Mechanical part: the mesh moves 100% with `bone` (no blended skin at joints). Rigid shapes default to their own group per bone ("rigid_<bone>"), so each bone gets its own watertight part.' },
+  rigid: { type: 'bool', desc: 'Mechanical part: the mesh moves 100% with `bone` (no blended skin). Rigid shapes default to their own group per bone ("rigid_<bone>"), so each bone gets its own watertight part.' },
   group: { type: 'string', desc: 'Mesh group (default "body", or "rigid_<bone>" for rigid shapes); each group polygonises to its own watertight mesh (e.g. "body", "hair").' },
   mesh: { type: 'enum', enum: ['sdf', 'solid'], desc: "straight loft + rigid only (no via: a curved loft is refused; for a coil use add_solid kind 'helix'). solid = mesh this loft straight from its sections (segments round, rings between stations, flat ends) instead of through voxels: a thin plate (a wing panel, a tail feather, a blade) keeps its exact outline at a few dozen triangles, where voxels cannot hold it under ~700. Every add shape of its group must be such a loft (they are unioned; paint still colours them); otherwise check warns (mesh-solid) and the group is voxel-meshed as before." },
-  segments: { type: 'number', desc: 'mesh solid: points round each cross-section (default 12; 8 for a flat plate).' },
-  rings: { type: 'number', desc: 'mesh solid: rings between each pair of stations (default 3; more = smoother along the axis).' },
+  segments: { type: 'number', desc: 'mesh: points round a section (default 12; 8 for a flat plate).' },
+  rings: { type: 'number', desc: 'mesh: rings between stations (default 3; more = smoother along the axis).' },
   facet: { type: 'any', desc: "settings.style 'faceted' only: this shape's own detail, {sides (points per ring), rings (rings along it), over (how far a limb end is pushed past its joint, in radii; default 0.5)}, instead of what the budget gives it; false = leave it out of the faceted model." },
   mirror: P.mirror,
 };
@@ -135,10 +136,10 @@ function checkShapeExtras(p) {
   if (p.front != null && !(typeof p.front === 'string' ? ['x', 'y', 'z', '-x', '-y', '-z'].includes(p.front) : Array.isArray(p.front) && p.front.length === 3)) throw new Error('front: [x,y,z] or an axis "x".."-z"');
 }
 // required fields per solid kind (add_solid and edit_solid)
-const SOLID_NEED = { torus: ['center', 'radius', 'thickness'], box: ['center', 'size'], sphere: ['center', 'radius'], cylinder: ['from', 'to', 'radius'], cone: ['from', 'to', 'radius'], extrude: ['center', 'profile', 'depth'], revolve: ['from', 'to', 'profile'], hull: [], text: ['center', 'text', 'height', 'depth'], helix: ['from', 'to', 'radius', 'thickness'] };
+const SOLID_NEED = { torus: ['center', 'radius', 'thickness'], box: ['center', 'size'], sphere: ['center', 'radius'], cylinder: ['from', 'to', 'radius'], cone: ['from', 'to', 'radius'], extrude: ['center', 'profile', 'depth'], revolve: ['from', 'to', 'profile'], hull: [], text: ['center', 'text', 'height', 'depth'], helix: ['from', 'to', 'radius', 'thickness'], tube: ['points', 'radii'] };
 const solidParams = {
   name: { type: 'string', required: true, desc: 'Unique solid name, e.g. "sword", "helmet".' },
-  kind: { type: 'enum', enum: ['box', 'sphere', 'cylinder', 'cone', 'torus', 'extrude', 'revolve', 'hull', 'helix'], required: true, desc: 'box/sphere/cylinder/cone primitives; torus = a ring {center, radius (ring), thickness (tube radius), rotation} lying flat in XZ (rings, hooks, tyres, grommets); helix = a coil of round wire round the from->to axis {from, to, radius (coil, to the wire centre), thickness (wire radius), turns or pitch (m per turn), segments (points per turn, default 16), tubeSegments (round the wire, default 8)}: springs, coiled cables, screw threads, a spiral stair rail (stacked tori read as washers); extrude = a 2D outline (profile) given thickness (depth): plates, brackets, armour panels; revolve = a [radius, height] profile spun round the from->to axis: caps, wheels, piston glands; hull = the convex hull of points (sharp) or of spheres of radius at them (rounded): armour spanning joints. Shortcut: kind "crystal" {center (or from/to), length, radius, sides?} becomes the hull of a faceted gem/shard.' },
+  kind: { type: 'enum', enum: ['box', 'sphere', 'cylinder', 'cone', 'torus', 'extrude', 'revolve', 'hull', 'helix', 'tube'], required: true, desc: 'box/sphere/cylinder/cone primitives; tube = ONE closed skin along a smooth curve {points: [root .. tip], radii: [one per point; 0 at the end = a sharp tip], sides, rings, bone, or bones: [a chain] to bend with it}: horns, tusks, tails, tentacles, hoses, straps (a cone or hull per stretch looks segmented); torus = a ring {center, radius (ring), thickness (tube radius), rotation} lying flat in XZ (rings, hooks, tyres, grommets); helix = a coil of round wire round the from->to axis {from, to, radius (coil, to the wire centre), thickness (wire radius), turns or pitch (m per turn), segments (points per turn, default 16), tubeSegments (round the wire, default 8)}: springs, coiled cables, screw threads, a spiral stair rail (stacked tori read as washers); extrude = a 2D outline (profile) given thickness (depth): plates, brackets, armour panels; revolve = a [radius, height] profile spun round the from->to axis: caps, wheels, piston glands; hull = the convex hull of points (sharp) or of spheres of radius at them (rounded): armour spanning joints. Shortcut: kind "crystal" {center (or from/to), length, radius, sides?} becomes the hull of a faceted gem/shard.' },
   center: P.point('Centre (box, sphere).'),
   size: { type: 'vec3', desc: 'Box full size [x,y,z].' },
   from: P.point('Cylinder/cone start.'),
@@ -158,10 +159,14 @@ const solidParams = {
   depth: { type: 'number', desc: 'extrude: thickness along local Z (m).' },
   taper: { type: 'number', desc: 'extrude: scale of the far face (0.8 = 20% smaller: a wedge / tapered plate).' },
   degrees: { type: 'number', desc: 'revolve / torus: sweep angle (default 360). A torus arc starts at +X and turns toward -Z, before rotation.' },
-  points: { type: 'array', desc: 'hull: the points (joint refs or [x,y,z]) to wrap; with radius, spheres at them (rounded hull). A plain hull of V points is 2V - 4 triangles; radius costs 10-20 times that (a sphere of segments at every point: 8 points went from 12 to ~240 tris), so keep it for a few hero parts, with low segments, or use round on a box / extrude.' },
+  radii: { type: 'array', desc: 'tube: the radius at each point of the path, a number or [side, front] for a flat one; 0 for the last = a sharp tip.' },
+  rings: { type: 'number', desc: 'tube: rings per stretch of the path (default 2): more = a rounder curve; triangles = about 2 x sides x rings x stretches.' },
+  tipColor: { type: 'color', desc: 'tube: the colour of the last part (a dark horn tip), on the same skin.' }, tipFrom: { type: 'number', desc: 'tube: how far along tipColor starts, 0..1 (default 0.7).' },
+  bones: { type: 'array', desc: "tube: a chain of bones, root first, in place of bone: ['tail_1', 'tail_2', 'tail_3']. The skin is weighted from one to the next, so the whole tube bends as one piece. Give the path the chain's joints (first head .. last tail) as its points." },
+  points: { type: 'array', desc: 'tube: the path, root to tip (joint refs or [x,y,z]). hull: the points (joint refs or [x,y,z]) to wrap; with radius, spheres at them (rounded hull). A plain hull of V points is 2V - 4 triangles; radius costs 10-20 times that (a sphere of segments at every point: 8 points went from 12 to ~240 tris), so keep it for a few hero parts, with low segments, or use round on a box / extrude.' },
   along: { type: 'string', desc: "hull with sections: the axis is this bone, head to tail (and the solid rides it unless bone says otherwise). Or give from + to." },
   sections: { type: 'array', desc: "hull: rings of points across the axis (along, or from -> to), the ultra-low-poly way to write a body part: [[t, rx, rz?, power?, ox?, oz?], ...] as a loft's sections. t = fraction along the axis (may run past 0..1 to push a limb end past its joint, so a bend never opens a gap), rx / rz = half-widths to the side / to the front (rz defaults to rx), power 2 = ellipse (4+ boxy), ox / oz shift the centre. A section with radius 0 is ONE point on the axis (a crown, a muzzle tip). Each ring has `sides` points; a hull of V points is exactly 2V - 4 triangles. A limb: {kind:'hull', along:'upperLeg.L', sections:[[-0.1, 0.09], [1.1, 0.066]], sides: 6} = 20 tris. Mix in points for anything else. The hull is CONVEX: a ring narrower than the rings on both sides of it (a waist, a neck between two bulges) is swallowed and the gap filled straight (check hull-dropped says how deep); make each bulge its own hull, or use a loft." },
-  sides: { type: 'any', desc: 'hull sections: points per ring (default 6), or one number per section (a head: [6, 8, 8, 8, 1]).' },
+  sides: { type: 'any', desc: 'tube: points round it, 3..64 (default 6). hull sections: points per ring (default 6), or one number per section (a head: [6, 8, 8, 8, 1]).' },
   phase: { type: 'any', desc: 'hull sections: turn each ring by this fraction of a turn (0.5 / sides = a flat face where a vertex was), or one per section.' },
   front: { type: 'dir', desc: 'hull sections: which way rz points, [x,y,z] or "z", "-x"... (default +Z, the character\'s front; +Y when the axis runs along Z, as a loft).' },
   pattern: { type: 'object', desc: 'Copies, unioned: {count, step:[dx,dy,dz]} in a row, or {count, axis:"x"|"y"|"z"|[x,y,z], center: point, degrees: 360} round an axis (bolt circles, vents, rivet rows). split:true (a row only) makes each copy its own solid name_1..name_N instead, on bone "<row>_*" -> <row>_1..<row>_N (a row of bones from add_bone pattern): parts that move one by one.' },
@@ -240,7 +245,7 @@ function mirrorParams(p) {
   if (Array.isArray(o.sections)) o.sections = o.sections.map((q) => (q.length > 4 ? [q[0], q[1], q[2], q[3], -q[4], ...(q.length > 5 ? [q[5]] : [])] : q));
   if (o.facing != null) o.facing = Array.isArray(o.facing) ? [-o.facing[0], o.facing[1], o.facing[2]] : ({ x: '-x', '-x': 'x' }[o.facing] || o.facing);
   if (o.front != null) o.front = Array.isArray(o.front) ? [-o.front[0], o.front[1], o.front[2]] : ({ x: '-x', '-x': 'x' }[o.front] || o.front);
-  if (Array.isArray(o.points) && o.kind === 'hull') o.points = o.points.map(mp);
+  if (Array.isArray(o.points) && (o.kind === 'hull' || o.kind === 'tube')) o.points = o.points.map(mp);
   if (Array.isArray(o.via)) o.via = o.via.map(mp);
   // a ring hull's mirror keeps the .L sections and front and reflects the finished points (core/facet.js), so an
   // odd-sided ring is an exact mirror image (reflected sections would turn it the other way)
@@ -814,13 +819,20 @@ export const OPS = {
       const need = SOLID_NEED[p.kind];
       for (const k of need) if (p[k] == null) throw new Error(`${p.kind} solid needs '${k}'`);
       if (p.kind === 'hull' && p.points == null && p.sections == null) throw new Error('hull solid needs points, or sections (rings across an axis: along a bone, or from + to)');
-      checkRingHull(p);
+      if (p.kind !== 'tube') checkRingHull(p); checkTube(p);
+      if (p.bones != null) {
+        if (p.kind !== 'tube') throw new Error(`bones is for tube solids: a ${p.kind} rides one bone (bone)`);
+        if (p.bone != null) throw new Error('tube: bone (it rides one, a horn) or bones (it bends along a chain, a tail), not both');
+        if (!Array.isArray(p.bones) || !p.bones.length) throw new Error('tube.bones: a list of bone names, root first');
+        for (const b of p.bones) req(state, b);
+        if (p.pose != null || p.pattern || p.switchable) throw new Error('tube: bones does not go with pose, pattern or switchable');
+      }
       if (p.along != null) { req(state, p.along); if (p.bone == null) p.bone = p.along; } // a ring hull along a bone rides it
       if (p.profile != null && (!Array.isArray(p.profile) || p.profile.length < 3 || p.profile.some((q) => !Array.isArray(q) || q.length !== 2 || q.some((v) => typeof v !== 'number')))) throw new Error(`${p.kind}.profile: at least 3 [x,y] number pairs`);
       if (p.kind === 'revolve' && p.profile.some((q) => q[0] < 0)) throw new Error('revolve.profile: radii (first numbers) must be >= 0');
       if (p.tubeSegments != null && (!['torus', 'helix'].includes(p.kind) || !(p.tubeSegments >= 3 && p.tubeSegments <= 64))) throw new Error(!['torus', 'helix'].includes(p.kind) ? `tubeSegments is for torus and helix solids (a ${p.kind} has no tube)` : `${p.kind} ${p.name}: tubeSegments 3 to 64`);
       if (p.kind === 'torus' && !(p.thickness > 0 && p.thickness < p.radius)) throw new Error(`torus ${p.name}: thickness (tube radius) must be > 0 and under radius (${p.radius})`);
-      if (p.points != null) { if (!Array.isArray(p.points) || p.points.length < (p.sections ? 0 : p.radius ? 2 : 4)) throw new Error(`hull.points: at least ${p.radius ? 2 : 4} points (or joint refs)`); for (const q of p.points) checkRef(state, q); }
+      if (p.points != null) { if (p.kind !== 'tube') if (!Array.isArray(p.points) || p.points.length < (p.sections ? 0 : p.radius ? 2 : 4)) throw new Error(`hull.points: at least ${p.radius ? 2 : 4} points (or joint refs)`); for (const q of p.points) checkRef(state, q); }
       // a coordinate computed from a missing value (NaN, saved as null) built an EMPTY solid with no error: refuse it
       const bad = (q) => Array.isArray(q) && q.some((v) => v == null || !Number.isFinite(Number(v)));
       for (const k of ['center', 'from', 'to', 'size']) if (bad(p[k])) throw new Error(`${p.kind}.${k}: finite numbers, got ${JSON.stringify(p[k])} (a value computed from something missing?)`);
@@ -855,12 +867,12 @@ export const OPS = {
         lamp = { bone, off: p.off ?? darkOf(p.color) };
         state.bones.push({ name: bone, parent: p.bone, head: at, tail: [at[0], at[1] + 0.02, at[2]], hideAtRest: true });
       }
-      const prim = { ...p }; delete prim.mirror; delete prim.op; delete prim.bone; delete prim.name; delete prim.color; delete prim.switchable; delete prim.off; delete prim.grainFit;
+      const prim = { ...p }; delete prim.mirror; delete prim.op; delete prim.bone; delete prim.bones; delete prim.name; delete prim.color; delete prim.switchable; delete prim.off; delete prim.grainFit;
       if (p.pose != null) prim.poseBone = p.bone;
       for (const k of MATERIAL_FIELDS) delete prim[k];
       delete prim.smooth;
       const mat = Object.fromEntries(MATERIAL_FIELDS.filter((k) => p[k] != null).map((k) => [k, p[k]]));
-      state.solids.push({ name: p.name, csg: { prim }, color: p.color, bone: p.bone || null, ...mat, ...(p.smooth ? { smooth: true } : {}), ...(lamp ? { lamp } : {}), ...(p.grainFit ? { grainFit: true } : {}) });
+      state.solids.push({ name: p.name, csg: { prim }, color: p.color, bone: p.bone || null, ...(p.bones ? { bones: p.bones } : {}), ...mat, ...(p.smooth ? { smooth: true } : {}), ...(lamp ? { lamp } : {}), ...(p.grainFit ? { grainFit: true } : {}) });
     }),
   },
   add_pose: {
@@ -994,6 +1006,7 @@ export const OPS = {
     apply: withMirror((state, p) => {
       req(state, p.target, 'solid'); req(state, p.tool, 'solid');
       const t = state.solids.find((s) => s.name === p.target), u = state.solids.find((s) => s.name === p.tool);
+      for (const s of [t, u]) if (s.bones) throw new Error(`boolean: '${s.name}' is a tube that bends along bones, which cannot be combined with another solid. Give it one bone, or let the two overlap`);
       const posed = (n, f) => { if (n.prim) { if (n.prim.pose != null) f(n.prim); } else for (const c of Object.values(n)[0]) posed(c, f); };
       for (const n of [t.csg, u.csg]) posed(n, (q) => { if (q.poseBone !== t.bone) throw new Error(`boolean: '${p.tool}' or '${p.target}' was authored in pose '${q.pose}' on bone '${q.poseBone}', but the result rides '${t.bone}'. Author both on the same bone`); });
       // paint 'tool': note the tool's own colour / material on its primitives (a nested boolean keeps what it has)
@@ -1051,7 +1064,7 @@ export const OPS = {
       req(state, p.name, 'solid');
       if (!p.set && !p.translate) throw new Error('edit_solid needs set and/or translate');
       const s = state.solids.find((x) => x.name === p.name);
-      const geo = ['center', 'size', 'from', 'to', 'radius', 'tipRadius', 'rotation', 'chamfer', 'round', 'profile', 'depth', 'taper', 'degrees', 'points', 'pattern', 'text', 'height', 'weight', 'spacing', 'align', 'facing', 'along', 'sections', 'sides', 'phase', 'front', 'edges', 'turns', 'pitch', 'thickness'];
+      const geo = ['center', 'size', 'from', 'to', 'radius', 'tipRadius', 'rotation', 'chamfer', 'round', 'profile', 'depth', 'taper', 'degrees', 'points', 'pattern', 'text', 'height', 'weight', 'spacing', 'align', 'facing', 'along', 'sections', 'sides', 'phase', 'front', 'edges', 'turns', 'pitch', 'thickness', 'radii', 'rings', 'tipColor', 'tipFrom'];
       const prims = [];
       const walk = (n) => { if (n.prim) prims.push(n.prim); else for (const c of Object.values(n)[0]) walk(c); };
       walk(s.csg);
@@ -1063,8 +1076,9 @@ export const OPS = {
         else if (k === 'bone') {
           if (v != null) req(state, v);
           if (prims.some((q) => q.pose != null)) { if (!v) throw new Error(`solid '${p.name}' is authored in a pose, so it needs a bone`); for (const q of prims) if (q.pose != null) q.poseBone = v; }
-          s.bone = v || null;
+          s.bone = v || null; if (v) delete s.bones;
         }
+        else if (k === 'bones') { if (s.csg.prim?.kind !== 'tube') throw new Error('bones is for tube solids'); if (v == null) delete s.bones; else { for (const b of v) req(state, b); s.bones = v; s.bone = null; } }
         else if (k === 'segments') { for (const q of prims) if (v == null) delete q.segments; else q.segments = v; }
         else if (k === 'grainFit') { if (v) s.grainFit = true; else delete s.grainFit; }
         else if (k === 'smooth') { if (v) s.smooth = true; else delete s.smooth; }
@@ -1093,7 +1107,7 @@ export const OPS = {
       if (s.csg.prim) {
         for (const k of SOLID_NEED[s.csg.prim.kind] || []) if (s.csg.prim[k] == null) throw new Error(`${s.csg.prim.kind} solid needs '${k}'`);
         if (s.csg.prim.kind === 'hull' && s.csg.prim.points == null && s.csg.prim.sections == null) throw new Error('hull solid needs points or sections');
-        checkRingHull(s.csg.prim);
+        if (s.csg.prim.kind !== 'tube') checkRingHull(s.csg.prim); checkTube(s.csg.prim);
         if (s.csg.prim.kind === 'text') checkTextPrim(s.csg.prim);
         else { checkBevel(s.csg.prim); checkHelix(s.csg.prim, state); }
         const q = s.csg.prim; if (q.kind === 'torus' && !(q.thickness > 0 && q.thickness < q.radius)) throw new Error(`torus ${p.name}: thickness (tube radius) must be > 0 and under radius (${q.radius})`);
@@ -1470,7 +1484,8 @@ export const OPS = {
     summary: 'Generate a standard clip from the skeleton template: idle, walk, run, wave (humanoid), trot (quadruped), wag (any tail_ chain), slither (serpent spine), swim (fish), flap (wing_1..3; spread:"auto" opens wings modelled folded before they beat), undulate (tentacles), scuttle (arthropod legs, FK; for planted feet use ik + gait_clip).',
     params: {
       name: { type: 'string', desc: 'Clip name (default = kind).' },
-      kind: { type: 'enum', enum: ['idle', 'walk', 'run', 'wave', 'trot', 'wag', 'slither', 'swim', 'flap', 'undulate', 'scuttle'], required: true, desc: 'Clip kind.' },
+      kind: { type: 'enum', enum: ['idle', 'walk', 'run', 'wave', 'trot', 'wag', 'slither', 'swim', 'flap', 'undulate', 'scuttle', 'stroll', 'turn'], required: true, desc: 'Clip kind. stroll (slow walk) and turn (stepping on the spot) are for add_person bodies.' },
+      way: { type: 'enum', enum: Object.keys(PERSON_WAYS), desc: 'add_person bodies: how this clip is walked, when not the person\'s own way.' },
       speed: { type: 'number', default: 1, desc: 'Tempo multiplier.' },
       amount: { type: 'number', default: 1, desc: 'Motion amplitude multiplier.' },
       armsDown: { type: 'number', desc: 'idle / walk / run / wave: degrees the upper arms drop from the bind pose (default 40). Give 0 when they are drawn where they should stay: arms already hanging (armAngle over 50, which 40 more drives into the trunk) or a staff held upright.' },
@@ -1484,6 +1499,8 @@ export const OPS = {
         if (!state.bones.some((b) => /^wing_1\.[LR]$/.test(b.name))) throw new Error('procedural_clip.spread: no wing_1.L / wing_1.R bones (the bird and wing templates make wing_1..3)');
         if (p.spread !== 'auto' && !state.poses[p.spread]) { const h = closestName(String(p.spread), Object.keys(state.poses)); throw new Error(`procedural_clip.spread: 'auto' or a pose name; no pose '${p.spread}'${h ? `; did you mean '${h}'?` : ''} (add_pose {name, joints:{'wing_1.L': [...], ...}} with the wings open, or use 'auto')`); }
       }
+      if (state.person?.motion === 2 && PERSON_MOVES.includes(p.kind)) { const c = motionClip(state, p); state.clips = [...state.clips.filter((x) => x.name !== c.name), c]; return { clip: c.name, way: c.way, ...(c.ground.stride ? { metresPerCycle: c.ground.stride, metresPerSecond: c.ground.speed, note: 'move the model forward at metresPerSecond and the feet neither slide nor stick' } : {}) }; }
+      if (p.way || p.kind === 'stroll' || p.kind === 'turn') throw new Error(`procedural_clip: ${p.way ? 'way' : `'${p.kind}'`} is for add_person bodies with motion: 2`);
       const missing = proceduralCoverage(state, p.kind); // throws if the skeleton has none of the bones this kind moves
       state.clips = state.clips.filter((c) => c.name !== (p.name || p.kind));
       state.clips.push({ name: p.name || p.kind, procedural: p.kind, speed: p.speed, amount: p.amount, loop: true, ...(p.planted ? { planted: true } : {}), ...(p.armsDown != null ? { armsDown: p.armsDown } : {}), ...(p.ik === false ? { ik: false } : {}), ...(p.spread != null ? { spread: p.spread === 'auto' ? 'auto' : 'pose', ...(p.spread !== 'auto' ? { spreadPose: spreadPose(state.bones, state.clips, state.poses[p.spread]) } : {}) } : {}) });
@@ -1512,7 +1529,7 @@ export const OPS = {
   ...CITY_OPS, // add_rubble, add_prop, add_vehicle (core/city.js)
   ...CONTRACT_OPS, // contract (core/contract.js)
 };
-usePeopleColors(parseColor);
+usePeopleColors(parseColor); usePeopleOps((state, op) => OPS[op.op].apply(state, validate(op.op, op)));
 // whichever of ops.js / gestures/index.js finishes loading second adds the gesture op (an import cycle)
 try { Object.assign(OPS, BEAT_OPS); } catch { /* beats.js is still loading: it adds itself */ }
 try { Object.assign(OPS, GESTURE_OPS); } catch { /* gestures/index.js is still loading: it adds itself */ }
@@ -1577,7 +1594,7 @@ function dropOrphans(state, old) {
   const refs = (c) => ['keys', 'quats', 'moves', 'positions', 'scales'].flatMap((f) => Object.keys(c?.[f] || {}));
   const mine = new Set(refs(old)), used = new Set(state.clips.flatMap(refs));
   const gone = new Set(state.bones.filter((b) => b.fx && mine.has(b.name) && !used.has(b.name)).map((b) => b.name));
-  const holds = new Set([...state.solids, ...state.shapes].map((x) => x.bone));
+  const holds = new Set([...state.solids, ...state.shapes].flatMap((x) => [x.bone, ...(x.bones || [])]));
   for (let again = true; again;) {
     again = false;
     for (const b of state.bones) {

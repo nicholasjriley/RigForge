@@ -15,6 +15,7 @@ import { mergeChains } from './chains.js';
 import { add, lerp, sub, len, cross, norm, dist, segClosest, quatFromEuler, quatInv, quatRotate, quatMul, hyp2, hyp3 } from './math.js';
 import { worldPose, clipSampler } from './anim.js';
 import { textPolygons, textQuat, facingVec } from './font.js';
+import { tubeMesh, tubeParam, tubeWeights } from './tube.js';
 import { splitAtPaint, decal, loftMesh, directReason, outsideFilter, helixMesh } from './marks.js';
 import { componentSizes, realPieces, meshVolume, sliverShare, rawOwnership, paintReach, hullDropped, farFromMesh, regionWidth } from './account.js';
 import { ringHullPoints, ringHullCount, facetPlan, facePaint, hullTris } from './facet.js';
@@ -326,6 +327,9 @@ function solidManifold(W, node, byName, trash, poseOf, log = null, looks = null)
       const a = R(p.from), b = R(p.to);
       m = keep(keep(W.CrossSection.ofPolygons([p.profile], 'NonZero')).revolve(seg, p.degrees || 360));
       m = keep(m.transform(mat4FromQuatPos(quatZTo(sub(b, a)), a)));
+    } else if (p.kind === 'tube') { // one skin along a curve (core/tube.js), meshed directly
+      const g = tubeMesh({ ...p, points: p.points.map(R) }, p._skinned); if (looks) looks.tube = g;
+      m = keep(new W.Manifold(new W.Mesh({ numProp: 3, vertProperties: g.vertProperties, triVerts: g.triVerts })));
     } else if (p.kind === 'hull') {
       // ring hulls (sections across an axis, core/facet.js) plus any authored points
       const own = (p.points || []).map(R), pts = p.sections ? [...own, ...ringHullPoints(p, R)] : own;
@@ -1066,7 +1070,8 @@ export async function build(state0, opts = {}) {
     const trash = [];
     try {
       const hullLog = [], looks = new Map();
-      const m = solidManifold(W, s.csg, byName, trash, poseOf, s._facet ? null : hullLog, looks);
+      const chain = s.bones?.filter((b) => index.has(b)), tubed = s.csg.prim?.kind === 'tube' && s.csg.prim;
+      const m = solidManifold(W, chain?.length ? { prim: { ...s.csg.prim, _skinned: true } } : s.csg, byName, trash, poseOf, s._facet ? null : hullLog, looks);
       for (const h of hullLog) hullDrops.push({ name: s.name, ...h });
       const mesh = m.getMesh();
       const np = mesh.numProp, nv = mesh.vertProperties.length / np;
@@ -1085,7 +1090,12 @@ export async function build(state0, opts = {}) {
         const own = { ...s, ...look }, c = parseColor(own.color, '#9aa0a6'), lm = resolveMaterial(state, own, 'hard', parseColor);
         return { colors: c, pbr: [lm.metal, lm.rough], emis: lm.emissive, mats: [matIndex(lm)] };
       }));
-      parts.push({ name: s.name, kind: 'solid', bone: s.bone, ...data, normals: vertexNormals(data.positions, indices), indices, ...(s._facet ? { facet: { ...s._facet } } : {}), ...(s.smooth ? { smooth: true } : {}), ...(s.grainFit ? { grainFit: true } : {}) });
+      if (tubed?.tipColor && looks.tube) { // the tip's own colour: whole bands of faces, their corners doubled at the line
+        const at = tubeParam(looks.tube), us = looks.tube.us, want = (tubed.tipFrom ?? 0.7) * looks.tube.n, from = us.reduce((a, u) => (Math.abs(u - want) < Math.abs(a - want) ? u : a), us[1]), tip = parseColor(tubed.tipColor, '#9aa0a6'), U = Array.from({ length: data.positions.length / 3 }, (_, i) => at(data.positions[i * 3], data.positions[i * 3 + 1], data.positions[i * 3 + 2])), two = new Map(), src = U.map((_, i) => i), idx = Uint32Array.from(indices);
+        for (let t = 0; t < idx.length; t += 3) if (Math.min(U[idx[t]], U[idx[t + 1]], U[idx[t + 2]]) > from - 1e-6) for (let k = 0; k < 3; k++) { const v = idx[t + k]; if (!two.has(v)) { two.set(v, src.length); src.push(v); } idx[t + k] = two.get(v); }
+        const w = { positions: 3, colors: 3, pbr: 2, emis: 3, mats: 1 }; data = Object.fromEntries(Object.entries(data).map(([k, a]) => { const o = new a.constructor(src.length * w[k]); src.forEach((v, i) => { for (let c = 0; c < w[k]; c++) o[i * w[k] + c] = k === 'colors' && i >= U.length ? tip[c] : a[v * w[k] + c]; }); return [k, o]; })); indices = idx;
+      }
+      parts.push({ name: s.name, kind: 'solid', bone: chain?.length ? null : s.bone ?? null, ...(chain?.length ? { chain: { bones: chain, at: tubeParam(looks.tube), n: looks.tube.n } } : {}), ...data, normals: vertexNormals(data.positions, indices), indices, ...(s._facet ? { facet: { ...s._facet } } : {}), ...(s.smooth ? { smooth: true } : {}), ...(s.grainFit ? { grainFit: true } : {}) });
       await tick({ stage: 'solid', i: si, n: solidQueue.length, name: s.name, bone: s.bone, positions, indices, rgb });
     } finally { for (const m of trash) m.delete(); }
   }
@@ -1132,6 +1142,12 @@ export async function build(state0, opts = {}) {
         part.joints = new Uint16Array(n * 4); part.weights = new Float32Array(n * 4);
         for (let i = 0; i < n; i++) { part.joints[i * 4] = j; part.weights[i * 4] = 1; }
         part.rigid = part.bone;
+        continue;
+      }
+      if (part.chain) { // a tube along a chain of bones: each ring between the two it lies between
+        const { bones: ch, at, n: N } = part.chain, id = ch.map((b) => index.get(b)); delete part.chain;
+        part.joints = new Uint16Array(n * 4); part.weights = new Float32Array(n * 4);
+        for (let i = 0; i < n; i++) tubeWeights(at(part.positions[i * 3], part.positions[i * 3 + 1], part.positions[i * 3 + 2]), N, id.length).forEach(([b, w], q) => { part.joints[i * 4 + q] = id[b]; part.weights[i * 4 + q] = w; });
         continue;
       }
       if (part.rigidShapes?.length) {

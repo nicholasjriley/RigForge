@@ -562,6 +562,9 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
     if (beads.length) P('info', 'beaded-chain', `${beads.slice(0, 6).map((c) => `${c[0].bone.name}..${c.at(-1).bone.name} (${c.length} pieces)`).join(', ')}${beads.length > 6 ? ` +${beads.length - 6} more` : ''} ${beads.length > 1 ? 'are' : 'is'} fleshed one capsule per bone: it swells at every joint and reads as a string of balls. Fix: settings {smoothChains: true} meshes each as one smooth curve; the shapes stay as they are.`, { op: 'settings', smoothChains: true });
   }
 
+  // a person from before the walks on its own legs (saved docs keep the old ones until asked)
+  if (state.person && state.person.motion !== 2 && state.clips.some((c) => /^(idle|walk)$/.test(c.procedural || ''))) P('info', 'person-motion', "This person has the plain idle and walk: straight fingers, still tail, ears and wings, and a walk that is not fitted to its legs. Add motion: 2 to its add_person op for the newer ones (heel to toe, slack hands, moving parts).", "set_ops: the same add_person with motion: 2", { cost: 0 });
+
   // Feet that slide: a walk, trot or run whose planted feet wander reads as skating (or, at a negative speed, as
   // walking backwards on the spot), and nothing else here sees it. A warning that costs no score.
   {
@@ -611,12 +614,13 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
   if (fields.length) {
     const field = (q) => Math.min(...fields.map((f) => f(q)));
     for (const [j, b] of bones.entries()) {
+      if (state.person && !b.name.startsWith('sp_')) continue; // (add_person's own bones lie inside its body, which is a mesh and not one of these shapes)
       if (!skinnedBones.has(j) || b.fx || b.noSkin) continue; // a bone that only carries rigid parts (robot limb, piston) has no skin to tear; fx bones float
       const out = [0.5].map((t) => field(lerp(b.head, b.tail, t))).filter((d) => d > 0.01);
       if (!out.length) continue;
       // a bone that carries solids and that no flesh shape names (an axle, a crest, a hat) got its skin only by being
       // near flesh: take it out of skinning, do not grow a blob of flesh round it
-      const named = state.shapes.some((s) => s.bone === b.name || (s.bones || []).includes(b.name)), carries = state.solids.some((s) => s.bone === b.name);
+      const named = state.shapes.some((s) => s.bone === b.name || (s.bones || []).includes(b.name)), carries = state.solids.some((s) => s.bone === b.name || s.bones?.includes(b.name));
       if (carries && !named) P('warn', 'bone-outside', `Bone '${b.name}' carries only solids, but nearby flesh took skin weight from it, so moving it stretches that skin (its middle is ${r4(out[0])} m outside the flesh). Take it out of skinning: weight_edit {bone:'${b.name}', mode:'release'} (or add_bone deform:false).`, { op: 'weight_edit', bone: b.name, mode: 'release' });
       else P('warn', 'bone-outside', `Bone '${b.name}' middle is ${r4(out[0])} m outside the body flesh.`, { op: 'flesh_bone', bones: [b.name], radius: 0.04 });
     }

@@ -5,18 +5,29 @@ Rig Forge is an AI-first 3D modeling and rigging tool. Your AI app builds, rigs,
 | You use | Download |
 |---|---|
 | Nothing yet, I just want to look | `rig-forge-viewer.html`, then double-click it. Thirteen models with their levels of detail and animation blends, no install |
-| Claude Desktop | `rig-forge-0.7.1.mcpb`, then double-click it |
-| Windows 10/11 | `rig-forge-0.7.1-windows-x64.zip` |
-| Mac with Apple silicon (M1 and later) | `rig-forge-0.7.1-macos-arm64.zip` |
-| Intel Mac | `rig-forge-0.7.1-macos-x64.zip` |
-| Linux on x86-64 | `rig-forge-0.7.1-linux-x64.zip` |
-| Linux on ARM | `rig-forge-0.7.1-linux-arm64.zip` |
-| Gemini CLI | `rig-forge-gemini-0.7.1.zip` (needs Node.js) |
-| Google Antigravity | `rig-forge-antigravity-0.7.1.zip` (needs Node.js) |
+| Claude Desktop | `rig-forge-0.8.0.mcpb`, then double-click it |
+| Windows 10/11 | `rig-forge-0.8.0-windows-x64.zip` |
+| Mac with Apple silicon (M1 and later) | [`rig-forge-0.7.1-macos-arm64.zip`](https://github.com/nicholasjriley/RigForge/releases/download/v0.7.1/rig-forge-0.7.1-macos-arm64.zip) |
+| Intel Mac | `rig-forge-0.8.0-macos-x64.zip` |
+| Linux on x86-64 | `rig-forge-0.8.0-linux-x64.zip` |
+| Linux on ARM | `rig-forge-0.8.0-linux-arm64.zip` |
+| Gemini CLI | `rig-forge-gemini-0.8.0.zip` (needs Node.js) |
+| Google Antigravity | `rig-forge-antigravity-0.8.0.zip` (needs Node.js) |
 
 The Windows, Mac and Linux packages bring their own Node.js. Unzip one somewhere it can stay, then double-click **Setup**. With Node.js you can also use a git clone. All the steps are in [INSTALL.md](https://github.com/nicholasjriley/RigForge/blob/main/INSTALL.md).
 
+There is no new package for Macs with Apple silicon this time, so that link is the 0.7.1 one. For 0.8.0 on such a Mac, use a git clone or one of the extensions.
+
 The packages are not code-signed, so Windows or macOS may warn you the first time. `READ ME FIRST.txt` in each package says what to do. `SHA256SUMS.txt` lists the checksums.
+
+## New in 0.8.0
+
+- `add_person` makes more than humans: `species` puts 8 kinds of alien and 31 fantasy monsters (goblins, orcs, trolls, skeletons, demons and more) on the same body, clothes and skeleton.
+- Formal wear and uniforms: tailcoat, tunic, waistcoat, gloves, tall hats and 15 trims such as medals, a bow tie or an apron.
+- New people walk better. Feet roll from heel to toe, arms hang clear of the hips, and there are 12 manners of walking, picked from age, build and species. They can also run, stroll and turn on the spot. Tails, ears, trunks, wings and tentacles move along.
+- Hands hang relaxed instead of flat, take the right shape in gestures, and can close round a handle of any thickness (`hand_clip` with `pose: 'grip'`).
+- Tails, horns and hoses can be one smooth skin along a curve (`add_solid` with `kind: 'tube'`).
+- Models you saved with an earlier version keep their old clips.
 
 ## New in 0.7.1
 

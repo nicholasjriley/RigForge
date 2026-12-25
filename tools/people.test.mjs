@@ -1,6 +1,6 @@
 // add_person: every style, age, garment and hairstyle builds a clean, skinned, animated person.
-// Part of `npm test` (--only=people). Alone, three parts that can run at the same time (about 20 s each):
-//   node tools/people.test.mjs core | hair | wardrobe      (no word: all)
+// Part of `npm test` (--only=people). Alone, six parts that can run at the same time (four together: about a minute):
+//   node tools/people.test.mjs core | hair | wardrobe | species | monsters | motion      (no word: all)
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { replay, OPS, validate, parseColor } from '../core/ops.js';
 import { build } from '../core/build.js';
@@ -11,7 +11,11 @@ import { buildPerson, FACE_NAMES } from '../core/people/person.js';
 import { personOptions } from '../core/people/index.js';
 import { HAIR } from '../core/people/hair.js';
 import { TOPS, OVERS, BOTTOMS, DRESSES } from '../core/people/wear.js';
-import { cross, dot, sub } from '../core/math.js';
+import { TRIMS, HATS_TALL } from '../core/people/formal.js';
+import { SPECIES, SPECIES_NAMES } from '../core/people/species.js';
+import { cross, dot, quatRotate, sub } from '../core/math.js';
+import { clipSampler, worldPose } from '../core/anim.js';
+import { newDefaults } from '../core/defaults.js';
 import { posed, looker } from './seen.mjs';
 import { NodeIO } from '@gltf-transform/core';
 
@@ -75,6 +79,39 @@ if (on('wardrobe')) {
   for (const dress of Object.keys(DRESSES)) sound(make({ dress, seed: 7, tris: 4000 }), `dress ${dress}`);
   for (const over of Object.keys(OVERS)) sound(make({ over, seed: 8, tris: 4000 }), `over ${over}`);
 }
+if (on('species')) {
+  // formal wear: every trim and tall hat adds something, on both sexes; a wrong name lists the right one
+  const plain = Object.fromEntries(['female', 'male'].map((sex) => [sex, make({ sex, seed: 12, tris: 4000, top: 'shirt', over: 'tailcoat', bottom: 'trousers', hair: 'short' })]));
+  for (const sex of ['female', 'male']) for (const t of Object.keys(TRIMS)) { const r = make({ sex, seed: 12, tris: 4000, top: 'shirt', over: 'tailcoat', bottom: 'trousers', hair: 'short', trims: [t] }); sound(r, `trim ${t} ${sex}`); ok(r.parts.length > plain[sex].parts.length, `trim ${t} ${sex} is there`); }
+  for (const hat of Object.keys(HATS_TALL)) sound(make({ hat, seed: 13, tris: 4000, hair: 'long' }), `hat ${hat}`);
+  sound(make({ sex: 'male', seed: 14, waistcoat: '#f4f2ea', gloves: '#ffffff', over: 'tailcoat' }), 'waistcoat and gloves'); sound(make({ sex: 'female', seed: 14, dress: 'evening', gloves: '#ffffff', longGloves: true }), 'long gloves');
+  ok(/did you mean 'bow_tie'/.test(err(() => make({ trims: ['bowtie'] }))), 'a wrong trim says the close one');
+}
+if (on('species') || on('monsters')) {
+  // species: each builds clean on both sexes, keeps the person's skeleton and clips, and is replaced whole when the op is run again
+  for (const [i, species] of SPECIES_NAMES.entries()) { if (part && (i < SPECIES_NAMES.length / 2) !== (part === 'species')) continue;
+    const sex = i % 2 ? 'male' : 'female', fg = new Forge(`sp_${species}`, { ops: [P({ species, sex, seed: 20 + i })] }), c = await fg.check({ flex: false });
+    ok(!c.problems.some((p) => p.level === 'error' || p.code === 'z-fight-faces'), `species ${species} ${sex}: ${c.problems.map((p) => `${p.code} ${p.msg.slice(0, 160)}`).join(' | ')}`);
+    const s = replay([P({ species, sex: sex === 'male' ? 'female' : 'male', seed: 40 + i })]).state, names = JSON.stringify(s.bones); ok(['hips', 'chest', 'head', 'hand.L', 'hand.R', 'foot.L'].every((b) => names.includes(`"${b}"`)), `species ${species}: the person's bones`);
+    const again = replay([P({ species, seed: 3 }), P({ seed: 3 })]).state; ok(!again.solids.some((q) => q.name.startsWith('sp_')) && !again.shapes.some((q) => String(q.id).startsWith('sp_')), `species ${species} to human leaves no parts behind`);
+    ok(SPECIES[species].about.length > 20, `species ${species} says what it is`);
+  }
+}
+if (on('monsters')) {
+  // horns and tails are one skin each, not a stack of pieces; a tail's skin rides its whole chain of bones
+  for (const [species, horns, tail] of [['demon', 2, true], ['minotaur', 2, true], ['imp', 2, true], ['kobold', 2, true], ['gnoll', 0, true], ['satyr', 2, true]]) {
+    const { solids } = replay([P({ species, style: 'lowpoly', seed: 5 })]).state, tubes = solids.filter((q) => q.csg.prim?.kind === 'tube'), t = tubes.filter((q) => /tail/.test(q.name)), h = tubes.filter((q) => /horn/.test(q.name) && !/ring/.test(q.name));
+    if (tail) ok(t.length === 1 && t[0].bones?.length >= 2, `${species}: one skin for the whole tail (${t.length} parts)`); ok(h.length >= horns, `${species}: a horn is one tube (${h.length})`);
+  }
+  // hands: four fingers and a thumb each, skinned along their own bones, so they can close round a handle
+  for (const species of ['goblin', 'orc', 'ogre', 'kobold', 'demon', 'ghoul', 'troll']) { const { solids } = replay([P({ species, style: 'lowpoly', seed: 5 })]).state; for (const sd of ['L', 'R']) { const d = solids.filter((q) => q.csg.prim?.kind === 'tube' && new RegExp(`digit_(index|middle|ring|little|thumb).*${sd}$`).test(q.name)); ok(d.length === 5 && d.every((q) => q.bones?.length === 3), `${species}: five digits on hand ${sd} (${d.length})`); } }
+  // the tube itself: closed, bends as one piece, and says what is wrong
+  { const bones = [1, 2, 3].map((i) => ({ op: 'add_bone', name: `t${i}`, head: [0, 0, (i - 1) * 0.2], tail: [0, 0, i * 0.2], parent: i > 1 ? `t${i - 1}` : undefined })), T = (x = {}) => ({ op: 'add_solid', name: 'tail', kind: 'tube', points: ['t1.head', 't2.head', 't3.head', 't3.tail'], radii: [0.05, 0.04, 0.03, 0], bones: ['t1', 't2', 't3'], color: '#884422', ...x });
+    const fg = new Forge('tube', { ops: [...bones, T()] }), c = await fg.check({ flex: false }); ok(!c.problems.some((p) => p.level === 'error'), `a tube on three bones builds clean: ${c.problems.map((p) => p.code).join(' ')}`);
+    for (const [x, re] of [[{ radii: [0.05, 0.04] }, /one per point/], [{ radii: [0.05, 0, 0.03, 0] }, /only the last/], [{ sides: 2 }, /3\.\.64/], [{ tipFrom: 0.5 }, /goes with tipColor/], [{ kind: 'sphere', center: [0, 0, 0], points: undefined, radius: 0.1, bones: undefined, bone: 't1' }, /tube solids/]]) ok(re.test(err(() => replay([...bones, T(x)]))), `tube: ${JSON.stringify(x).slice(0, 60)} is explained: ${err(() => replay([...bones, T(x)])).slice(0, 120)}`); }
+  ok(/did you mean 'fungal'/.test(err(() => replay([P({ species: 'fungle' })]))) || /one of human/.test(err(() => replay([P({ species: 'fungle' })]))), 'a wrong species lists the names');
+  ok(/adult/.test(err(() => replay([P({ species: 'moth', age: 9 })]))), 'species are adults');
+}
 if (on('wardrobe')) for (const [lo, hi, o] of [ // worn over, never through (each of these came through before layers.js)
   ['top', 'over', { style: 'natural', sex: 'male', top: 'hoodie', bottom: 'shorts', over: 'jacket', weight: -1, seed: 25 }],
   ['bottom', 'over', { style: 'natural', age: 16, top: 'hoodie', bottom: 'long_skirt', over: 'coat', seed: 34 }],
@@ -97,6 +134,34 @@ if (on('wardrobe')) { // and nothing under a coat is left out that its opening s
   const look = looker((await posed([P({ style: 'natural', sex: 'female', top: 'tee', over: 'vest', bottom: 'skirt', seed: 5 })])).at()); let bare = 0, seen = 0;
   for (const yaw of [0, 20, -20]) for (let i = -10; i <= 10; i++) for (let j = 0; j < 60; j++) { const a = yaw * Math.PI / 180, h = look([Math.sin(a) * 2 + Math.cos(a) * i * 0.004, 1.0 + j * 0.004, Math.cos(a) * 2 - Math.sin(a) * i * 0.004], [-Math.sin(a), 0, -Math.cos(a)]); if (h?.part === 'top') seen++; if (h && (h.part === 'skin' || (h.back && !/^over/.test(h.part)))) bare++; }
   ok(seen > 300 && bare <= 3, `the opening of a vest shows the shirt (${seen}), not skin or a hole (${bare})`);
+}
+if (on('motion')) {
+  // (the foot is planted while it lies flat; after that it peels up over its toes)
+  const KINDS = ['idle', 'walk', 'run', 'stroll', 'turn'];
+  ok(newDefaults([P()])[0].motion === 2 && newDefaults([P({ motion: 1 })])[0].motion === 1, 'new people get motion 2');
+  for (const o of [{ age: 30 }, { age: 30, sex: 'male', weight: 0.9 }, { age: 6 }, { age: 80 }, ...SPECIES_NAMES.map((species) => ({ age: 30, species }))]) {
+    const { state } = replay([P({ seed: 3, motion: 2, clips: KINDS, ...o })]), by = new Map(state.bones.map((b) => [b.name, b])), who = o.species || JSON.stringify(o), bad = [];
+    for (const c of state.clips) {
+      const s = clipSampler(c, state.bones), N = 40, moved = new Set(), last = {}, v = (c.ground?.speed || 0) * s.duration / N; let low = 9, slip = 0, gap = 0, first;
+      for (let i = 0; i <= N; i++) {
+        const pose = s.fn((s.duration * i) / N), W = worldPose(state.bones, pose); first ||= W; for (const [n, q] of [...Object.entries(pose.rot), ...Object.entries(pose.quats || {})]) if ([q].flat().slice(0, 3).some((x) => Math.abs(x) > 1e-4)) moved.add(n);
+        if (i === N) for (const [n, q] of W) gap = Math.max(gap, Math.hypot(...sub(q.p, first.get(n).p)));
+        for (const sd of ['L', 'R']) { const f = by.get(`foot.${sd}`), t = by.get(`toes.${sd}`), at = (b, p) => { const w = W.get(b.name); return quatRotate(w.q, sub(p, b.head)).map((x, k) => x + w.p[k]); };
+          for (const [k, p] of [['heel', at(f, [f.head[0], 0, f.head[2] - 0.5 * (t.head[2] - f.head[2])])], ['ball', at(f, [t.head[0], 0, t.head[2]])]]) { low = Math.min(low, p[1]); const was = last[sd + k]; if (was && was[1] < 0.0015 && p[1] < 0.0015 && c.name !== 'turn' && (k === 'heel' || last[`${sd}heel`][1] < 0.0015)) slip = Math.max(slip, Math.abs(p[2] - was[2] + v)); last[sd + k] = p; } }
+      }
+      const parts = state.bones.filter((b) => b.name.startsWith('sp_') && b.role), still = [...parts, ...state.bones.filter((b) => b.role === 'finger')].filter((b) => !moved.has(b.name)).map((b) => b.name);
+      if (low < -0.002) bad.push(`${c.name}: a sole ${Math.round(-low * 1000)} mm under the floor`); if (slip > 0.001) bad.push(`${c.name}: a planted foot slides ${(slip * 1000).toFixed(1)} mm a frame`); if (gap > 1e-4) bad.push(`${c.name}: the loop jumps ${(gap * 1000).toFixed(1)} mm`); if (still.length) bad.push(`${c.name}: ${still.slice(0, 4).join(', ')} never move`);
+    }
+    ok(!bad.length, `${who} moves: ${bad.join('; ')}`);
+  }
+  // hands: slack when they hang, a pointing finger when raised, closed round a handle
+  { const s = replay([P({ motion: 2 }), { op: 'gesture', kind: 'point', name: 'pt' }, { op: 'hand_clip', into: 'walk', pose: 'grip', radius: 0.015, hands: ['hand.R'] }]).state, at = (n, t) => { const c = s.clips.find((x) => x.name === n), m = clipSampler(c, s.bones); return m.fn(m.duration * t).rot; };
+    const a = at('pt', 0.5), z = at('pt', 0), g = at('walk', 0.3); ok(a['index1.R'] < -5 && a['middle2.R'] > 60 && z['middle2.R'] > 20 && z['middle2.R'] < 50, `point: index ${a['index1.R']}, middle ${a['middle2.R']}, at ease ${z['middle2.R']}`);
+    ok(g['middle2.R'] > 45 && Math.abs(g['middle2.L'] - 33) < 15 && s.sockets.some((q) => q.name === 'grip.R'), `grip in the walk: ${g['middle2.R']}, other hand ${g['middle2.L']}`);
+    const f = (r) => replay([P({ motion: 2 }), { op: 'hand_clip', name: 'g', pose: 'grip', radius: r }]).state.clips.find((c) => c.name === 'g').keys['middle2.R'][0][1]; ok(f(0.01) > f(0.03) + 10, `a thin handle closes the hand further: ${f(0.01)}, ${f(0.03)}`); }
+  // a saved person stays as it was
+  { const s = replay([P({ seed: 3 })]).state; ok(!s.bones.some((b) => b.slack) && s.clips.every((c) => c.motion == null && c.amount === (c.name === 'walk' ? 0.74 : 1)), 'without motion the old clips stay'); }
+  ok(/no clip 'jog'/.test(err(() => replay([P({ motion: 2, clips: ['jog'] })]))), 'an unknown clip is named');
 }
 if (!on('core')) return;
 // what it refuses, and what it says

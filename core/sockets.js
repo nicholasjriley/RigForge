@@ -31,7 +31,7 @@ function frameQuat(x, y, z) { // columns (x, y, z) -> quaternion [x, y, z, w]
 }
 
 // ---------------------------------------------------------------- ops
-function addSocket(state, p) {
+export function addSocket(state, p) {
   state.sockets ||= [];
   const names = state.bones.map((b) => b.name), byName = new Map(state.bones.map((b) => [b.name, b]));
   if (!/^[\w.-]+$/.test(p.name)) throw new Error(`add_socket: name '${p.name}' may use letters, digits, _ . - only`);

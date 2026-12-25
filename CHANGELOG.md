@@ -4,6 +4,19 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
+## 0.8.0 (2026-12-24)
+
+- `add_person {species}`: 8 alien guests and 31 fantasy monsters on the same body, clothes and skeleton, each with its own
+  head, skin and extra parts. Formal wear and uniforms: tailcoat, tunic, waistcoat, gloves, tall hats and 15 trims.
+- People walk better. New people get `motion: 2`: feet roll from heel to toe on the body's own legs, arms hang clear of the
+  hips, and `way` sets the manner (12 of them, picked from age, build and species). Also `run`, `stroll` and `turn`, and each
+  clip's ground speed. Tails, ears, trunks, wings, tentacles, snakes, hair and hems move. Saved docs keep their old clips.
+- Hands hang half curled instead of flat, in every clip. Gestures on a person start from standing at ease, and the raised
+  hand takes the right shape: `point` points, `fist_shake` makes a fist.
+- `hand_clip {pose: 'grip', radius}` closes a hand round a handle of that thickness and puts the `grip` socket there.
+- Fixed: `hand_clip {into}` on a procedural clip did nothing and said nothing. On a person it now plays; elsewhere it warns.
+- `add_solid {kind: 'tube'}`: one smooth skin along a curve, for tails, horns and hoses.
+
 ## 0.7.1 (2026-12-23)
 
 - Exports with baked textures (`textures: 'bake'`) are faster: the bakes run on up to 4 helper threads. The GLBs are the same,

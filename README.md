@@ -203,7 +203,7 @@ A bone with a `set_joint` hinge or slide is keyed with one number instead (degre
 | `core/inspect.js` | `inspect`: parts (bbox per part and per bone's skin), probe (surface, thickness vs voxel, owners), gap (shape/bone/part distance + webbing verdict), render focus |
 | `core/render.js` | Headless-Chrome screenshot of the viewer (camera: view, pitch, zoom, focus, quad) |
 | `core/creatures.js` | Creature templates (arthropod styles, bird, serpent, fish, tentacled), wings/tails for humanoid + quadruped, starter flesh for every template, IK leg lists, bone roles |
-| `core/people/` | `add_person`: believable humans. `human.bin` (MakeHuman's CC0 body, sliders and skin weights, packed by `tools/bake-human.mjs`), `body.js` (sliders to a body and its skeleton), `mesh.js` (cutting, hems, simplifying), `hair.js`, `wear.js` (clothes cut from the body surface), `layers.js` (what is worn over stays over), `person.js` (face, eyes, blend shapes, assembly), `index.js` (the op) |
+| `core/people/` | `add_person`: believable humans. `human.bin` (MakeHuman's CC0 body, sliders and skin weights, packed by `tools/bake-human.mjs`), `body.js` (sliders to a body and its skeleton), `mesh.js` (cutting, hems, simplifying), `hair.js`, `wear.js` (clothes cut from the body surface), `layers.js` (what is worn over stays over), `person.js` (face, eyes, blend shapes, assembly), `formal.js` (tall hats and trims), `species.js` (people who are not human), `index.js` (the op) |
 | `core/morphs.js` | Blend shapes: `add_morph` / `remove_morph`, shape edits, per-vertex morph targets (carry with moved shapes, settle on the edited surface) |
 | `core/retarget.js` | Retargeting: loads .glb/.gltf/.fbx/.bvh (three.js loaders in Node) or another doc, matches bones by meaning, world-space pose matching, root-motion scaling, facing detection; `import_clips` |
 | `tools/fixtures/walk.bvh` | A small CMU/Mixamo-style mocap walk (T-pose, cm) for tests; regenerate with `node tools/make-bvh-fixture.mjs` |
@@ -1226,7 +1226,12 @@ bottom: 'jeans', shoes: 'boots', expression: 'smile', seed: 7}` (or `new_model {
 - **Limits:** one person per model. Clothes and hair are whole meshes: run `add_person` again to change them, `edit_shape`
   does not reach them. Cloth does not simulate. Shape settings such as `voxel`, `detail` and paint shapes do not apply to
   the person, only to flesh you add. Under-18s are always clothed, and `bust`, `buttocks-volume` and `stomach-pregnant` are refused for them.
-- Test: `npm test -- --only=people`, or `node tools/people.test.mjs core|hair|wardrobe` side by side.
+- **Formal wear (Dec 23):** tailcoat, dinner jacket, frock coat, tunic, waistcoat, gloves, tall hats and 15 `trims` (bow tie, medals, apron...).
+- **Species (Dec 23):** `species` puts eight kinds of alien on the same body, clothes and skeleton (`core/people/species.js`).
+- **Monsters (Dec 24):** 31 fantasy monsters work the same way, best with `style: 'lowpoly'` (`core/people/monsters.js`).
+- **Movement (Dec 24):** heel-to-toe walks in 12 manners (`way`), `run`, `stroll`, `turn`, relaxed hands and moving tails, ears and wings
+  (`core/people/motion.js`). New people get it (`motion: 2`); saved docs keep their old clips.
+- Test: `npm test -- --only=people`, or `node tools/people.test.mjs core|hair|wardrobe|species|monsters|motion` side by side.
 
 ### Humanoid and quadruped starters, and planted walks (Dec 12)
 

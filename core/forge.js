@@ -252,7 +252,7 @@ export class Forge {
       ...(this.state.sockets?.length ? { sockets: resolveSockets(this.state, bones, this._build?.hash === this.hash() ? this._build.result.parts : null).map((x) => ({ name: x.name, bone: x.bone, position: x.position, rotation: x.rotation, ...(x.notes ? { notes: x.notes } : {}) })) } : {}),
       clips: this.state.clips.map((c) => c.name),
       // each clip's length and loop (a procedural clip stores no duration: its kind and speed give it)
-      clipInfo: this.state.clips.map((c) => { let d = c.duration; try { d ??= clipSampler(c, bones).duration; } catch { /* reported by the build */ } return { name: c.name, duration: d == null ? null : +d.toFixed(4), loop: c.loop !== false, ...(c.procedural ? { procedural: c.procedural } : {}) }; }),
+      clipInfo: this.state.clips.map((c) => { let d = c.duration; try { d ??= clipSampler(c, bones).duration; } catch { /* reported by the build */ } return { name: c.name, duration: d == null ? null : +d.toFixed(4), loop: c.loop !== false, ...(c.procedural ? { procedural: c.procedural } : {}), ...(c.ground?.speed ? { way: c.way, metresPerSecond: c.ground.speed } : {}) }; }),
       weightEdits: this.state.weightEdits.length,
       settings: this.state.settings,
     };

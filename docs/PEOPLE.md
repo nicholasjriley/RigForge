@@ -1,7 +1,8 @@
 # People: `add_person`
 
 One op makes a whole human: body, face, hands, hair, clothes, shoes, skeleton, skin weights, an idle and a walk, and
-face blend shapes. Use it for any person. Goblins, robots, toys and animals on two legs still start from
+face blend shapes. Use it for any person, and for the classic fantasy monsters ([below](#monsters)). Robots, toys and other
+things on two legs still start from
 `new_skeleton {template: 'humanoid'}` or a [base](BASES.md).
 
 ![Fourteen people, one op each](people.png)
@@ -56,21 +57,97 @@ new_model { doc: 'ann', type: 'person' }     // also human, man, woman, boy, gir
 | `beard` | none, stubble, moustache, goatee, beard, long (age 16 and up) | `beardColor` |
 | `top` | none, tee, longsleeve, tank, shirt, polo, sweater, turtleneck, hoodie, blouse | `topColor`, `topTrim`, `sleeve`, `tucked` |
 | `bottom` | none, jeans, trousers, wide, leggings, shorts, skirt, long_skirt | `bottomColor`, `legLength`, `belt` |
-| `dress` | dress, gown, sundress (in place of top and bottom) | `dressColor`, `legLength` |
-| `over` | none, jacket, blazer, vest, coat (worn open) | `overColor`, `overTrim` |
+| `dress` | dress, gown, sundress, evening, maid (in place of top and bottom) | `dressColor`, `legLength` |
+| `over` | none, jacket, blazer, vest, coat (worn open), dinner_jacket, tailcoat, frock_coat, tunic | `overColor`, `overTrim` |
+| `waistcoat` | #rrggbb: a waistcoat of that colour, under the jacket | |
 | `shoes` | sneakers, shoes, boots, flats, barefoot | `shoeColor`, `soleColor` |
-| `hat` | none, cap, beanie, hard_hat, wide_brim, bucket | `hatColor` |
+| `hat` | none, cap, beanie, hard_hat, wide_brim, bucket, top_hat, bowler, peaked_cap, toque, pillbox | `hatColor`, `hatTrim` (band) |
+| `gloves` | #rrggbb | `longGloves` (above the elbow) |
+| `trims` | the [formal details](#formal-wear-and-uniforms) below | |
 | `glasses` | none, round, square, thin, shades | `glassesColor` |
 
 `hairColor` is #rrggbb or black, dark, brown, chestnut, auburn, ginger, blond, platinum, grey, white. Clothes are cut from the
 body's own surface, so they fit every body and bend with it.
+
+## Formal wear and uniforms
+
+`trims` lays small details on the finished clothes, so they sit right on every body. Give a list, or `{name: '#colour'}`:
+bow_tie, tie, cravat, buttons, double_buttons, epaulettes, aiguillette, medals, pocket_square, sash, pearls, brooch,
+name_badge, cuff_rings, apron.
+
+```js
+// white tie
+{ op: 'add_person', sex: 'male', age: 58, top: 'shirt', topColor: '#f7f5ee', over: 'tailcoat', overColor: '#15161c',
+  waistcoat: '#f4f2ea', bottom: 'trousers', bottomColor: '#15161c', shoes: 'shoes', hat: 'top_hat', trims: ['bow_tie', 'buttons', 'pocket_square'], seed: 3 }
+// a ship's officer
+{ op: 'add_person', over: 'tunic', overColor: '#f2f0ea', hat: 'peaked_cap', trims: { buttons: '#d8b36c', epaulettes: '#1c2440', medals: true }, seed: 9 }
+// evening dress
+{ op: 'add_person', sex: 'female', dress: 'evening', dressColor: '#0f6b66', gloves: '#f4f2ea', longGloves: true, trims: ['pearls'], seed: 5 }
+```
+
+## Species
+
+`species` keeps the body, hands, clothes, skeleton and clips of a person and changes the rest. Leave it out for a human.
+
+| species | what it is |
+|---|---|
+| `elephantine` | 2.5 m and massive: fan ears, a trunk, capped tusks |
+| `cephalopod` | an octopus head: a swept-back mantle, golden eyes, a beard of tentacles, a water collar |
+| `avian` | a crested bird: hooked beak, feathered neck and hands, taloned feet, tail feathers |
+| `stone` | slabs of basalt over a molten core that glows through the seams |
+| `moth` | dark eyes, feathered antennae, a fur ruff, patterned wings folded like a cloak |
+| `four_armed` | tall, four arms, a long neck, two horns; a human face with all its expressions |
+| `scaled` | a small pangolin: long snout, overlapping scales down to the tail tip |
+| `fungal` | a pale stalk with a mild face under a broad spotted cap, and a frilled collar |
+
+- `skin` is the main colour and `accent` the second one (crest, wings, cap). Every clothing option and trim works.
+- Hair, beard, hats and glasses are for human heads (`four_armed` can wear hair and glasses).
+- Expressions and mouth blend shapes work on human faces and on `four_armed`.
+- The parts it adds are named `sp_...`; running `add_person` again replaces them. Species are adults.
+- `four_armed` has `upperArmB`, `lowerArmB` and `handB` (`.L`, `.R`) for the lower pair: animate them with `add_clip`.
+
+### Monsters
+
+The same option makes 31 humanoid fantasy monsters. They were drawn for `style: 'lowpoly'`, and that is where they look best:
+
+```json
+{ "op": "add_person", "species": "ogre", "style": "lowpoly", "seed": 4 }
+```
+
+| kind | species |
+|---|---|
+| goblins | `goblin`, `hobgoblin`, `bugbear` |
+| orcs and giants | `orc`, `ogre`, `troll`, `cyclops` |
+| beast folk | `kobold`, `lizardfolk`, `gnoll`, `minotaur`, `werewolf`, `ratfolk`, `deep_one`, `satyr` |
+| nearly human | `dark_elf`, `vampire`, `hag`, `gorgon` |
+| undead | `zombie`, `ghoul`, `mummy`, `skeleton`, `lich`, `wraith`, `banshee` |
+| fiends and constructs | `demon`, `imp`, `gargoyle`, `stone_golem`, `flesh_golem` |
+
+- Each one sets its own build, height, clothes and colours. Anything you give (`height`, `weight`, `muscle`, `skin`, `top`,
+  `bottom`, `dress`) wins, so three orcs are three seeds and three outfits.
+- `skin` recolours the creature and `accent` its second colour (mane, moss, horns, wings).
+- Horns and tails are one closed skin each (`add_solid` kind `tube`), so a tail bends as a curve.
+- Hands have four separate fingers and a thumb on the usual finger bones, so they can close round a handle. Only `stone_golem`
+  has fists, and `skeleton`, `lich` and the other bony ones have finger bones instead of flesh.
+- Some add bones to animate: tails (`sp_tail1` and on), wings, snakes, a wraith's hem, a banshee's hair. `info` lists them.
+- Weapons and armour go on as solids on the hand, chest and head bones.
 
 ## Expressions, clips and gestures
 
 - **At rest:** `expression: 'smile'`, or a mix such as `{smile: 0.5, browsUp: 0.3}`.
 - **Animated:** the same names are blend shapes for `add_clip {morphs}` and `render {morphs}`, and they are in the GLB:
   blink.L, blink.R, jawOpen, smile, frown, browsUp, browsDown, squint, surprised, mouthO, mouthE.
-- **Clips:** `idle` and `walk` come with the person and both blink (`clips: false` leaves them out).
+- **Clips:** `idle` and `walk` come with the person and both blink (`clips: false` leaves them out). A list picks them:
+  `clips: ['idle', 'walk', 'run', 'stroll', 'turn']`; `procedural_clip` adds one later (`speed`, `amount`, `way`).
+- **Way of walking:** `way` is `easy`, `child`, `brisk`, `spring`, `narrow`, `gentle`, `stout`, `smooth`, `heavy`, `prowl`, `stiff`
+  or `waddle`. Left out, it follows the age, the build and the species: an ogre is heavy, a golem stiff, a goblin springs.
+  The feet roll from heel to toe on this body's own leg length, and the arms hang clear of its own hips and belly.
+- **Ground speed:** `info` gives each walk's speed in metres per second. Move the model that fast and no foot slides.
+- **Moving parts:** tails, ears, trunks, wings, tentacles, snakes, long hair and hems move in all of these clips.
+- **Hands:** fingers hang half curled under every clip that leaves them alone, and a gesture shapes the hand it raises.
+- **Holding things:** `hand_clip {into: 'walk', pose: 'grip', radius: 0.015, hands: ['hand.R']}` closes the fingers until they
+  touch a handle of that radius and moves the `grip.R` socket to it. Do it for each clip that carries the thing.
+- **Saved models** keep their old clips. `motion: 2` on the `add_person` op gives them these; new people get it by themselves.
 - **Gestures** find everything they need: `{op: 'gesture', kind: 'wave'}`, talk, nod, facepalm... ([GESTURES.md](GESTURES.md)).
   `hand_clip`, `template_sockets`, `add_ik` and `add_colliders` work as on any humanoid.
 - For levels of detail, build the same person again with a smaller `tris` (12000, 9000, 6800) rather than `add_lods`: the

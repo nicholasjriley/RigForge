@@ -621,7 +621,7 @@ function mechCheckInner(state, built, P, opts = {}) {
 
   // solids with no bone get heat weights like flesh: on a mechanical rig that bends a hard part at the joint
   for (const p of built.parts) {
-    if (p.kind !== 'solid' || p.rigid) continue;
+    if (p.kind !== 'solid' || p.rigid || (state.person && p.name.startsWith('sp_'))) continue; // (a species' own skin pieces bend on purpose)
     const n = p.positions.length / 3;
     let soft = 0; const owners = new Map();
     for (let i = 0; i < n; i++) {
@@ -675,7 +675,7 @@ function mechCheckInner(state, built, P, opts = {}) {
   // settings.overlapNeighbours (default on with style 'faceted'): the joint overlaps a low-poly rig is built on are
   // allowed without an allow_overlap per pair (core/facet.js neighbourOverlaps); the doc's own entries match first
   const autoOv = (state.settings.overlapNeighbours ?? state.settings.style === 'faceted') ? neighbourOverlaps(built.bones, built.unmerged || built.parts) : [];
-  const ctx = clashCtx(built, [...(state.overlaps || []), ...autoOv], state.audit?.clash || [], state.audit?.free || []);
+  const ctx = clashCtx(built, [...(state.overlaps || []), ...(state.person ? [{ a: 'sp_*', b: 'sp_*', why: 'a species\' own claws, palm, tusks and tail' }] : []), ...autoOv], state.audit?.clash || [], state.audit?.free || []);
   // add_pose limits:true: the end of a joint's range that a pose leans toward is tested with the rig in that pose
   const limitPoses = Object.entries(state.poses || {}).filter(([, q]) => q.limits && q.joints).map(([name, q]) => ({ ...q, name }));
   const baseFor = (b, lim) => {

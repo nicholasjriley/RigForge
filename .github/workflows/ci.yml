@@ -1,10 +1,17 @@
 # Proves the package works on all three systems: install the packed tarball like a user would, then drive it.
+# macOS means an Intel Mac here. GitHub is often out of Apple silicon machines, so those jobs run only when asked for:
+# Actions > ci > Run workflow > "Also test on Apple silicon".
 name: ci
 on:
   push:
     branches: ['**'] # a tag runs release.yml instead
   pull_request:
   workflow_dispatch:
+    inputs:
+      apple_silicon:
+        description: Also test on Apple silicon
+        type: boolean
+        default: false
 concurrency: # a newer push to the same branch replaces the run in progress
   group: ci-${{ github.ref }}
   cancel-in-progress: true
@@ -13,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: ${{ fromJSON(inputs.apple_silicon && '["ubuntu-latest", "macos-15-intel", "macos-latest", "windows-latest"]' || '["ubuntu-latest", "macos-15-intel", "windows-latest"]') }}
         node: [20, 22]
     runs-on: ${{ matrix.os }}
     steps:
@@ -28,16 +35,13 @@ jobs:
       - run: node tools/pack-test.mjs
       - run: node tools/pack-test.mjs --lite --no-render
 
-  # Build this runner's portable package, unzip it, and drive it with only its own Node (macos-latest = Apple silicon)
+  # Build this runner's portable package, unzip it, and drive it with only its own Node
   portable:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { os: ubuntu-latest, target: linux-x64 }
-          - { os: macos-latest, target: macos-arm64 }
-          - { os: windows-latest, target: windows-x64 }
-    runs-on: ${{ matrix.os }}
+        target: ${{ fromJSON(inputs.apple_silicon && '["linux-x64", "macos-x64", "macos-arm64", "windows-x64"]' || '["linux-x64", "macos-x64", "windows-x64"]') }}
+    runs-on: ${{ fromJSON('{"linux-x64":"ubuntu-latest","macos-x64":"macos-15-intel","macos-arm64":"macos-latest","windows-x64":"windows-latest"}')[matrix.target] }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5

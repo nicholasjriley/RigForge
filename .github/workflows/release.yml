@@ -1,5 +1,8 @@
 # A version tag (v0.7.0) builds every download, tests them on all three systems, then publishes a GitHub Release.
 # Run by hand, or by a change to the packaging on main, it builds and tests the same files but publishes nothing.
+# No Apple silicon package unless asked for: GitHub is often out of those machines, and one missing test stops a release.
+# .github/apple-silicon-version names the last release that has one, and the docs link to it. To make a new one, put the
+# version being tagged in that file and in the links; to try it first, use Run workflow > "Also build for Apple silicon".
 name: release
 on:
   push:
@@ -7,16 +10,28 @@ on:
     branches: [main]
     paths: [.github/workflows/release.yml, 'tools/make-*.mjs', 'tools/viewer/**', tools/viewer-test.mjs, tools/portable-test.mjs, tools/pack-test.mjs] # (tags ignore this list)
   workflow_dispatch:
+    inputs:
+      apple_silicon:
+        description: Also build for Apple silicon
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      targets: ${{ steps.plan.outputs.targets }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+      - name: which packages (Apple silicon only when asked for)
+        id: plan
+        run: node tools/release-plan.mjs >> "$GITHUB_OUTPUT"
+        env:
+          APPLE_SILICON: ${{ inputs.apple_silicon }}
       - name: the tag matches package.json
         if: github.ref_type == 'tag'
         run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./package.json').version")"
@@ -27,7 +42,7 @@ jobs:
       - run: npm run bundle
       - run: npm run gemini
       - run: npm run antigravity
-      - run: npm run portable
+      - run: npm run portable -- ${{ join(fromJSON(steps.plan.outputs.targets), ' ') }}
       - run: npm run viewer:light
       - run: npm run test:viewer
       - name: gather
@@ -35,7 +50,7 @@ jobs:
           V=$(node -p "require('./package.json').version")
           mkdir release
           cp dist/share/rig-forge-$V-*.zip dist/rig-forge-$V.mcpb dist/rig-forge-gemini-$V.zip dist/rig-forge-antigravity-$V.zip dist/rig-forge-viewer.html release/
-          test "$(ls release | wc -l)" = 9
+          test "$(ls release | wc -l)" = ${{ steps.plan.outputs.files }}
           cd release && sha256sum * > SHA256SUMS.txt && ls -l && cat SHA256SUMS.txt
       - uses: actions/upload-artifact@v4
         with:
@@ -49,13 +64,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { os: ubuntu-latest, targets: linux-x64 }
-          - { os: ubuntu-24.04-arm, targets: linux-arm64 }
-          - { os: windows-latest, targets: windows-x64 }
-          - { os: macos-latest, targets: macos-arm64 }
-          - { os: macos-15-intel, targets: macos-x64 } # a real Intel Mac: through Rosetta, Chrome's software drawing timed out
-    runs-on: ${{ matrix.os }}
+        target: ${{ fromJSON(needs.build.outputs.targets) }}
+    # macos-15-intel is a real Intel Mac: through Rosetta, Chrome's software drawing timed out
+    runs-on: ${{ fromJSON('{"linux-x64":"ubuntu-latest","linux-arm64":"ubuntu-24.04-arm","windows-x64":"windows-latest","macos-x64":"macos-15-intel","macos-arm64":"macos-latest"}')[matrix.target] }}
     defaults:
       run:
         shell: bash
@@ -69,15 +80,13 @@ jobs:
           name: release
           path: release
       # there is no Chrome for Linux on ARM, so that job skips the pictures
-      - name: portable packages, with only their own Node
+      - name: portable package, with only its own Node
         run: |
-          for T in ${{ matrix.targets }}; do
-            mkdir -p "try/$T"
-            if [ "$RUNNER_OS" = Windows ]; then /c/Windows/System32/tar.exe -xf release/*-$T.zip -C "try/$T"; else unzip -q release/*-$T.zip -d "try/$T"; fi
-            D=$(ls -d "$PWD"/try/$T/rig-forge-*)
-            N="$D/node/node"; [ "$RUNNER_OS" = Windows ] && N="$D/node/node.exe"
-            "$N" tools/portable-test.mjs "$D" ${{ matrix.os == 'ubuntu-24.04-arm' && '--no-render' || '' }}
-          done
+          mkdir try
+          if [ "$RUNNER_OS" = Windows ]; then /c/Windows/System32/tar.exe -xf release/*-${{ matrix.target }}.zip -C try; else unzip -q release/*-${{ matrix.target }}.zip -d try; fi
+          D=$(ls -d "$PWD"/try/rig-forge-*)
+          N="$D/node/node"; [ "$RUNNER_OS" = Windows ] && N="$D/node/node.exe"
+          "$N" tools/portable-test.mjs "$D" ${{ matrix.target == 'linux-arm64' && '--no-render' || '' }}
       - name: connectors (Claude Desktop, Gemini, Antigravity)
         run: |
           for F in release/*.mcpb release/*gemini*.zip release/*antigravity*.zip; do

@@ -110,7 +110,7 @@ export function compileBeats(state, p) {
   if (p.base != null) {
     const bc = state.clips.find((c) => c.name === p.base);
     if (!bc) { const h = closestName(p.base, state.clips.map((c) => c.name)); throw new Error(`beat_clip.base: no clip '${p.base}'${h ? `; did you mean '${h}'?` : state.clips.length ? `. Clips: ${state.clips.map((c) => c.name).join(', ')}` : ' (make the base clip first)'}`); }
-    const s = clipSampler(bc, bones);
+    const s = clipSampler(bc, bones, { hands: false });
     base = { clip: bc, fn: s.fn, D: s.duration, loop: bc.loop !== false };
   }
   let baseCarry = false; // the base clip carries children with its scales (add_clip scaleChildren)

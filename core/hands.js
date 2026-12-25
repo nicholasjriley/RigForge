@@ -6,6 +6,8 @@
 // (No import of ops.js: ops imports this file. rig.js and math.js only.)
 import { add, sub, scale, dot, cross, norm, len, lerp, mirrorName, closestName, segClosest, DEG, r4, quatMul, quatAxisAngle } from './math.js';
 import { quatToEuler } from './rig.js';
+import { clipSampler } from './anim.js';
+import { addSocket } from './sockets.js';
 
 const AX = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], '-x': [-1, 0, 0], '-y': [0, -1, 0], '-z': [0, 0, -1] };
 const toDir = (v) => (typeof v === 'string' ? AX[v] : v ? norm(v) : null);
@@ -147,6 +149,23 @@ const POSES = { // [MCP, PIP, DIP] per finger and [CMC, MCP, IP] for the thumb, 
   claw: { finger: [-10, 75, 70], thumb: [10, 40, 50] },
   splay: { finger: [-6, 0, -2], thumb: [-8, -4, -4] }, // straight; the fan comes from hand_clip splay (default 22 deg)
 };
+// The curl that closes a hand round a handle of radius r lying across the palm at the finger roots: each joint in turn bends
+// until its bone (flesh and all) touches the handle, as real fingers do, so a thin sword and a thick club both sit in the fist.
+function gripCurl(byName, h, r) {
+  const hand = byName.get(h.name), B = (f) => (h.fingers[f] || []).map((n) => byName.get(n)).filter(Boolean), I = B('index'), L = B('little'), M = B('middle'); if (!I.length || !L.length) throw new Error(`hand_clip grip: ${h.name} needs index and little fingers`);
+  const axisOf = (b) => (b.joint?.type === 'ball' ? b.joint.curl : b.joint?.axis), ax = axisOf((M[0] ? M : I)[0]); if (!ax) throw new Error(`hand_clip grip: ${h.name}'s fingers have no hinge joints`);
+  const along = norm(sub(hand.tail, hand.head)), Y = norm(sub(I[0].head, L[0].head)), palm = (() => { const n = norm(cross(along, Y)), d = norm(sub(I[0].tail, I[0].head)); return dot(rot(d, ax, 60), n) > dot(d, n) ? n : scale(n, -1); })();
+  const fat = 0.2 * len(sub(I[0].tail, I[0].head)), C = add(lerp(I[0].head, L[0].head, 0.4), add(scale(palm, r + fat * 1.25), scale(along, -Math.min(r, fat) * 0.3)));
+  const off = (q) => { const v = sub(q, C); return len(sub(v, scale(Y, dot(v, Y)))); }, bends = {};
+  for (const [f, chain] of Object.entries(h.fingers)) {
+    // all three joints close together; where a bone meets the handle, the joints up to it stop and the ones beyond close on
+    const lim = f === 'thumb' ? [34, 40, 46] : [86, 98, 66], bones = chain.map((n) => byName.get(n)).filter(Boolean), axes = bones.map((b) => axisOf(b) || ax), d = bones.map(() => 0), R = r + fat * (f === 'thumb' ? 1 : 0.85);
+    const touch = () => { let j = bones[0].head; for (let i = 0; i < bones.length; i++) { let v = sub(bones[i].tail, bones[i].head); for (let k = i; k >= 0; k--) v = rot(v, axes[k], d[k]); for (const u of [0.35, 0.65, 0.95]) if (off(add(j, scale(v, u))) < R) return i; j = add(j, v); } return -1; };
+    let from = 0; for (let n = 0; n < 60 && from < bones.length; n++) { for (let i = from; i < bones.length; i++) d[i] = Math.min(lim[i], d[i] + lim[i] / 45); const hit = touch(); if (hit >= from) { for (let i = from; i < bones.length; i++) d[i] -= i <= hit ? lim[i] / 45 : 0; from = hit + 1; } }
+    bends[f] = d.map((x) => Math.round(Math.max(0, x)));
+  }
+  return { bends, at: C, up: Y, forward: palm };
+}
 function addHand(state, p) {
   const byName = new Map(state.bones.map((b) => [b.name, b]));
   const existing = byName.get(p.name);
@@ -253,10 +272,11 @@ export const HAND_OPS = {
   },
   hand_clip: {
     group: 'hands',
-    summary: 'Animate add_hand hands: fist, point, grab (holding a bar), claw, open (stretched back), splay (fingers fanned wide), or wiggle (fingers ripple in turn); splay:degrees fans the fingers in any pose (needs add_hand splay:true). Writes an ordinary clip of joint keys you can edit or copy.',
+    summary: 'Animate add_hand hands: fist, point, grab (holding a bar), grip (closed round a handle of the given radius until the fingers touch it), claw, open (stretched back), splay (fingers fanned wide), or wiggle (fingers ripple in turn); splay:degrees fans the fingers in any pose (needs add_hand splay:true). Writes an ordinary clip of joint keys you can edit or copy.',
     params: {
       name: { type: 'string', desc: 'Clip name (required unless into).' },
-      pose: { type: 'enum', enum: ['fist', 'point', 'grab', 'claw', 'open', 'splay', 'wiggle'], required: true, desc: 'The pose (from the rest curl). splay = fingers straight and fanned wide (needs add_hand splay:true).' },
+      pose: { type: 'enum', enum: ['fist', 'point', 'grab', 'grip', 'claw', 'open', 'splay', 'wiggle'], required: true, desc: 'The pose (from the rest curl). splay = fingers straight and fanned wide (needs add_hand splay:true).' },
+      radius: { type: 'number', desc: 'pose grip: the handle\'s radius in metres (a sword hilt 0.014, a broom 0.012, a club 0.022). Also moves the grip.L / grip.R socket to where the handle lies: a prop with its handle along +Y and its origin at the grip sits in the fist.' },
       splay: { type: 'number', desc: 'Degrees the fingers fan apart at the knuckles on top of the pose (index toward the thumb, ring and little the other way, thumb out; pose splay defaults to 22; negative squeezes them together). Needs the hand made with add_hand splay:true.' },
       hands: { type: 'strings', desc: 'Palm bones (default every add_hand hand).' },
       duration: { type: 'number', default: 1.2, desc: 'Seconds.' },
@@ -274,7 +294,9 @@ export const HAND_OPS = {
       const pick = p.hands ? p.hands.map((n) => { const h = all.find((x) => x.name === n); if (!h) { const c = closestName(n, all.map((x) => x.name)); throw new Error(`hand_clip: no hand '${n}'${c ? `; did you mean '${c}'?` : ''} (hands: ${all.map((x) => x.name).join(', ')})`); } return h; }) : all;
       const host = p.into != null ? state.clips.find((c) => c.name === p.into) : null;
       if (p.into != null && !host) { const c = closestName(p.into, state.clips.map((x) => x.name)); throw new Error(`hand_clip: no clip '${p.into}' to merge into${c ? `; did you mean '${c}'?` : ''}`); }
-      const D = host ? host.duration : p.duration, keys = {};
+      const D = host ? host.duration ?? clipSampler(host, state.bones).duration : p.duration, keys = {}, sockets = [];
+      if (p.pose === 'grip' && !(p.radius > 0)) throw new Error('hand_clip grip: give radius, half the thickness of the handle in metres (e.g. 0.015)'); if (p.radius != null && p.pose !== 'grip') throw new Error("hand_clip.radius goes with pose:'grip'");
+      const still = p.hold || p.pose === 'grip';
       const ok = new Set(state.bones.map((b) => b.name)), byName = new Map(state.bones.map((b) => [b.name, b]));
       const spr = p.splay ?? (p.pose === 'splay' ? 22 : 0);
       if (!Number.isFinite(spr)) throw new Error('hand_clip.splay: degrees (a number)');
@@ -287,6 +309,7 @@ export const HAND_OPS = {
         const q = quatMul(quatAxisAngle(J.splay, splayDeg * FAN[f] * DEG), quatAxisAngle(J.curl, curlDeg * DEG));
         return quatToEuler(q).map((x) => Math.round(x * 100) / 100);
       };
+      const grips = new Map(); if (p.pose === 'grip') for (const h of pick) { const g = gripCurl(byName, h, p.radius); grips.set(h.name, g); const n = `grip${h.name.replace(/^hand/, '')}`; addSocket(state, { name: n, at: rv5(g.at), bone: h.name, up: rv5(g.up), forward: rv5(g.forward), keep: 'up' }); sockets.push(n); }
       for (const h of pick) for (const [f, chain] of Object.entries(h.fingers)) {
         const fi = FINGER_NAMES.indexOf(f);
         chain.forEach((bn, i) => {
@@ -296,15 +319,15 @@ export const HAND_OPS = {
             keys[bn] = Array.from({ length: N + 1 }, (_, k) => { const t = (k / N) * D, ph = (k / N + (p.phase || 0)) * 2 * Math.PI - (fi === 0 ? 4 : fi - 1) * 0.9; return [r4(t), keyOf(bn, f, r4(base * (0.5 - 0.5 * Math.cos(ph))), i === 0 ? spr * p.amount : 0)]; });
             return;
           }
-          const P = POSES[p.pose], tgt = ((f === 'thumb' ? P.thumb : P[f] || P.finger)[i]) * p.amount, sp = i === 0 ? spr * p.amount : 0;
+          const P = POSES[p.pose], tgt = (P ? (f === 'thumb' ? P.thumb : P[f] || P.finger)[i] : grips.get(h.name).bends[f][i]) * p.amount, sp = i === 0 ? spr * p.amount : 0;
           const on = keyOf(bn, f, tgt, sp), off = keyOf(bn, f, 0, 0);
-          keys[bn] = p.hold ? [[0, on], [D, on]] : [[0, off], [r4(D * 0.4), on], [r4(D * 0.6), on], [D, off]];
+          keys[bn] = still ? [[0, on], [D, on]] : [[0, off], [r4(D * 0.4), on], [r4(D * 0.6), on], [D, off]];
         });
       }
-      if (host) { host.keys = { ...(host.keys || {}), ...keys }; return { clip: host.name, merged: Object.keys(keys).length }; }
+      if (host) { host.keys = { ...(host.keys || {}), ...keys }; return { clip: host.name, merged: Object.keys(keys).length, ...(sockets.length ? { sockets } : {}), ...(host.procedural && host.motion !== 2 ? { warn: `'${host.name}' is a procedural clip, which plays no keys of its own: the fingers will not move in it. Make a clip over it instead: beat_clip {base:'${host.name}'}, then hand_clip into that` } : {}) }; }
       state.clips = state.clips.filter((c) => c.name !== p.name);
       state.clips.push({ name: p.name, duration: D, loop: p.loop, keys, root: null, interp: 'smooth' });
-      return { clip: p.name, bones: Object.keys(keys).length };
+      return { clip: p.name, bones: Object.keys(keys).length, ...(sockets.length ? { sockets } : {}) };
     },
   },
 };

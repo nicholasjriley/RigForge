@@ -346,7 +346,7 @@ function perform(ctx, { body = [], arms = {}, extra = [], order = null }) {
     clip1 = ctx.clip(nm);
     ctx.state.clips = ctx.state.clips.filter((c) => c !== clip1);
   }
-  const sb = sortBones(ctx.state.bones), fn1 = clip1 ? clipSampler(clip1, sb).fn : () => ({});
+  const sb = sortBones(ctx.state.bones), fn1 = clip1 ? clipSampler(clip1, sb, { hands: false }).fn : () => ({});
   const W1 = (t) => worldPose(sb, { ...fn1(t), solve: false });
   const Ws = times.map((t) => W1(t));
   const beats = [...body, ...extra], ikHands = [], solved = {}, F = trunkFlesh(ctx), loop = !!ctx.loop;

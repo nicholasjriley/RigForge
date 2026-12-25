@@ -53,12 +53,15 @@ through it.
 | Package | For |
 |---|---|
 | `rig-forge-<v>-windows-x64.zip` | Windows 10/11 |
-| `rig-forge-<v>-macos-arm64.zip` | Macs with Apple silicon (M1 and later) |
+| [`rig-forge-0.7.1-macos-arm64.zip`](https://github.com/nicholasjriley/RigForge/releases/download/v0.7.1/rig-forge-0.7.1-macos-arm64.zip) | Macs with Apple silicon (M1 and later) |
 | `rig-forge-<v>-macos-x64.zip` | Intel Macs |
 | `rig-forge-<v>-linux-x64.zip` | Linux on x86-64 |
 | `rig-forge-<v>-linux-arm64.zip` | Linux on ARM (Raspberry Pi 4/5 with a 64-bit OS, ARM servers) |
 
-Build them from a clone with `npm run portable` (on any OS). `node tools/portable-test.mjs <unzipped folder>` tests
+The Apple silicon package is not made for every release, so that link stays on the last version that has one. For the
+newest version on such a Mac, use a git clone or one of the extensions.
+
+Build them from a clone with `npm run portable` (on any OS); for Apple silicon, `npm run portable -- macos-arm64`. `node tools/portable-test.mjs <unzipped folder>` tests
 one using only what is inside it.
 
 ### Claude Desktop extension
@@ -202,7 +205,7 @@ instead. A copy installed from npm will keep its work in `~/RigForge`, and `conf
   - The macOS zips (0.6.0) were checked for the right Node binary, executable launchers and image library, but not run.
 - The 0.6.0 Claude Desktop, Gemini and Antigravity extensions each started their server and built, checked and
   exported a model, outside the apps themselves.
-- macOS has not been tried by hand yet. `.github/workflows/ci.yml` runs the install test on macOS, Ubuntu and Windows.
+- macOS has not been tried by hand yet. `.github/workflows/ci.yml` runs the install test on macOS (Intel), Ubuntu and Windows.
 
 ## License
 Apache License 2.0. See [LICENSE](LICENSE) and [NOTICE](NOTICE).

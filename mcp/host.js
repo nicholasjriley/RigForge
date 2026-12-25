@@ -113,6 +113,9 @@ segmented scorpion tail). For a shaped neck or tail (thick root, crop, flat padd
 joints and remove_shape the pieces:
   {op:'add_shape', id:'tail', kind:'loft', from:'tail_1.head', via:['tail_2.head','tail_3.head'], to:'tail_3.tail',
    bones:['tail_1','tail_2','tail_3'], sections:[[0,0.06,0.06],[1,0.02,0.02]], rounding:0.007, blend:0.03}
+Low poly, or hard (a horn, tusk, claw, hose, a finger, a segment-free tail): ONE add_solid kind 'tube', never a cone or
+cylinder per piece: {op:'add_solid', name:'tail', kind:'tube', points:['tail_1.head','tail_2.head','tail_3.head','tail_3.tail'],
+radii:[0.05,0.04,0.025,0], bones:['tail_1','tail_2','tail_3'], tipColor:'#333333'}. With bones it bends as one skin; with bone it is rigid.
 sections = [t along the way, half-width, half-height, ...]; for a level neck or tail give front:[0,1,0], so the third
 number is its height. (Not under style 'faceted', where a loft becomes one hull.) add_chain makes the bones in one op;
 settings.chainRings (default 2) keeps bends smooth. inspect {what:'neck'} measures a bird's neck and beak.
@@ -143,7 +146,29 @@ and blend shapes blink.L/R, jawOpen, smile, frown, browsUp, browsDown, squint, s
 add_clip {morphs} and render {morphs}. gesture (nod, wave, talk, facepalm...), hand_clip, template_sockets and add_ik work
 as on any humanoid. To change the person, run add_person again with other params (edit_shape does not reach it). Gear
 goes on as solids or includes on its bones: helmet, armour, tool belt, backpack, badge. Use new_skeleton humanoid for
-what is NOT human: goblins, robots, animals on two legs, toys.
+what is NOT human or a monster below: robots, animals on two legs, toys.
+HOW PEOPLE MOVE: clips ['idle','walk','run','stroll','turn'] picks the built-in ones; way sets the manner (easy, child, brisk,
+spring, narrow, gentle, stout, smooth, heavy, prowl, stiff, waddle; picked from age, build and species when left out). Tails,
+ears, trunks, wings, tentacles, snakes and hems move by themselves. info gives each walk's ground speed: move the model
+that fast and the feet do not slide. Hands hang half curled in every clip that leaves them alone; do not key fingers for that.
+A gesture on a person starts from standing at ease and shapes its raised hand itself (point points, fist_shake is a fist).
+To HOLD something: hand_clip {into:'walk', pose:'grip', radius:0.015, hands:['hand.R']} (half the handle's thickness) closes
+the fingers until they touch it and moves socket grip.R there; then include the prop with socket:'grip.R' (its handle along
++Y, its origin at the grip). Once per clip that carries it.
+FORMAL and UNIFORM: over 'tailcoat'|'dinner_jacket'|'frock_coat'|'tunic', waistcoat '#colour', dress 'evening'|'maid', gloves
+'#colour' (longGloves), hat 'top_hat'|'bowler'|'peaked_cap'|'toque'|'pillbox', and trims, a list of details laid on the
+finished clothes: bow_tie, tie, cravat, buttons, double_buttons, epaulettes, aiguillette, medals, pocket_square, sash,
+pearls, brooch, name_badge, cuff_rings, apron. Never model these by hand. White tie: {over:'tailcoat', waistcoat:'#f4f2ea',
+trims:['bow_tie','buttons']}. Chef: {hat:'toque', trims:['double_buttons','apron']}.
+ALIEN GUESTS, beast folk in clothes: add_person {species} keeps the human body, hands, clothes, clips and skeleton and
+swaps the rest: elephantine, cephalopod, avian, stone, moth, four_armed, scaled, fungal; accent is its second colour.
+Mouth and brow blend shapes are for human faces (and four_armed).
+FANTASY MONSTERS (humanoid): one op each, add_person {species:'ogre', style:'lowpoly', seed}. goblin hobgoblin bugbear orc
+ogre troll cyclops kobold lizardfolk gnoll minotaur werewolf ratfolk deep_one satyr dark_elf vampire hag gorgon zombie
+ghoul mummy skeleton lich wraith banshee demon imp gargoyle stone_golem flesh_golem. Each sets its own build, clothes and
+colours; skin, accent, height, weight, muscle, top, bottom, dress override them. Do not model these from capsules or from a
+base. Tails, wings, snakes and hems have bones of their own (info lists them); horns and tails are one skin each; hands have
+separate fingers and a thumb to curl round a handle (index1..3, middle, ring, little, thumb: .L .R; stone_golem has fists). Weapons and armour: solids on hand.R, chest...
 
 HUMANOID and QUADRUPED starters (new_skeleton flesh:true gives body 2): shaped torso, a face or muzzle, hands or paws,
 flat feet, and the clips idle + walk (quadruped also trot) already made: do not add them again. Shape ids: humanoid

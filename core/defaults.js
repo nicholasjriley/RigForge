@@ -3,6 +3,7 @@
 //   new_skeleton (a fleshed starter or species card): smooth: true, and for humanoid / quadruped flesh body: 2
 //   new_skeleton quadruped flesh body 2: neckTaper: true (the neck loft ends in a small cap buried in the head, not a flat
 //     one whose corner pokes out behind it)
+//   add_person: motion: 2 (heel-to-toe walks on the body's own legs, slack hands in every clip, tails, ears and wings move)
 //   procedural_clip walk / trot / run / idle: planted: true (feet stay where they are put)
 //   gesture of the air and fluid families (they add solids): detail: 'game' (effect parts within a game budget), at
 //     game detail a particle limit, and rest (parts hidden while no clip plays the effect); flame / smoke at game detail
@@ -74,6 +75,7 @@ export function newDefaults(ops, { body = true, glow = true } = {}) {
       return { ...o, ...(o.smooth === undefined ? { smooth: true } : {}), ...(body && bodied(o) && o.body === undefined ? { body: 2 } : {}),
         ...(body && bodied(o) && o.template === 'quadruped' && o.neckTaper === undefined && (o.body ?? 2) >= 2 ? { neckTaper: true } : {}) };
     }
+    if (o?.op === 'add_person' && o.motion === undefined) return { ...o, motion: 2 };
     if (o?.op === 'procedural_clip' && o.planted === undefined && PLANTED.includes(o.kind)) return { ...o, planted: true };
     if (o?.op === 'gesture' && o.kind === 'hop' && o.planted === undefined) return { ...o, planted: true };
     if (o?.op === 'gesture' && EFFECTS.includes(GESTURES[o.kind]?.family)) return effect(o);

@@ -11,6 +11,7 @@
 // Common params every kind takes (added here): name, into, base, duration, amount, speed, loop, seed, detail,
 // particles, rest, start, stop.
 // build() uses the ctx helpers below and ends with ctx.beats([...]) (or returns nothing if it only added parts).
+import { FROM_IDLE, GESTURE_HAND } from '../people/motion.js';
 import { sortBones } from '../skeleton.js';
 import { worldPose, clipSampler, interpKeys } from '../anim.js';
 import * as OPSMOD from '../ops.js'; // (a cycle: ops.js imports this file, so ops is only used at call time)
@@ -270,7 +271,7 @@ function makeCtx(state, kind, def, p) {
     contacts(c, ref, { height = null, speed = null, fps = 60 } = {}) {
       const clip = typeof c === 'string' ? ctx.clip(c) : c;
       if (!clip) return [];
-      const bs = sortBones(state.bones), { fn, duration: D } = clipSampler(clip, bs), n = Math.max(8, Math.round(D * fps));
+      const bs = sortBones(state.bones), { fn, duration: D } = clipSampler(clip, bs, { hands: false }), n = Math.max(8, Math.round(D * fps));
       const pt = typeof ref === 'string' && ctx.has(ref) ? `${ref}.tail` : ref;
       const P = [], F = [];
       const bn = ctx.refBone(pt);
@@ -595,7 +596,9 @@ export const GESTURE_OPS = {
       for (const n of partNotes) ctx.note(`${kind}.${n}`);
       const into = p.into ? state.clips.find((c) => c.name === p.into) : null;
       if (p.into && !into) { const h = closestName(p.into, state.clips.map((c) => c.name)); throw new Error(`gesture ${kind}.into: no clip '${p.into}'${h ? `; did you mean '${h}'?` : state.clips.length ? `. Clips: ${state.clips.map((c) => c.name).join(', ')}` : ' (make that clip first)'}`); }
-      const base = p.base ? state.clips.find((c) => c.name === p.base) : null;
+      // a person (add_person, motion 2) gestures from standing at ease, for as long as the gesture takes
+      const ease = !p.base && !into && state.person?.motion === 2 && FROM_IDLE.has(kind) ? state.clips.find((c) => c.procedural === 'idle' && c.motion === 2 && c.name !== (p.name ?? kind)) : null;
+      const base = p.base ? state.clips.find((c) => c.name === p.base) : ease || null;
       if (p.base && !base) { const h = closestName(p.base, state.clips.map((c) => c.name)); throw new Error(`gesture ${kind}.base: no clip '${p.base}'${h ? `; did you mean '${h}'?` : ''}`); }
       const clipLen = (c) => { if (c.duration) return c.duration; const bs = sortBones(state.bones); return clipSampler(c, bs).duration; };
       // a one-off given a start happens then: its clip holds the wait as well as the effect
@@ -609,7 +612,7 @@ export const GESTURE_OPS = {
         // a one-shot laid into a loop gets whole loops of it that hold the gesture (wave into walk = 2 walk cycles);
         // a looping effect keeps the clip's own length
         if (into) { const L = clipLen(into); D = into.loop !== false && (def.loop === false || p.loop === false) ? loops(L, own) : L; }
-        else if (base && base.loop !== false) D = loops(clipLen(base), own);
+        else if (base && base.loop !== false && !(ease && (p.loop ?? def.loop) === false)) D = loops(clipLen(base), own);
         else D = late + own / p.speed;
         // (say so when the clip laid into changes length: a 3 s idle that becomes 6 s is easy to miss)
         if (into && Math.abs(D - clipLen(into)) > 1e-6) { const n = `duration: '${into.name}' ran ${r4(clipLen(into))} s and now runs ${r4(D)} s (${Math.round(D / clipLen(into))} loops of it) to hold the ${kind}${late ? ` from start ${late}` : ''}; give duration (whole loops of ${r4(clipLen(into))} s) to choose`; partNotes.push(n); ctx.note(`${kind}.${n}`); }
@@ -669,6 +672,7 @@ export const GESTURE_OPS = {
       const reused = p.reuse && ctx.made.parts.length ? reuseEffects(state, ctx.made, ctx.clipName) : {}, twice = Object.keys(reused).length;
       if (twice) ctx.note(`${kind}: ${twice} effect bones are the ones an earlier gesture made (the same effect in another clip): their tracks went on those`);
       const out = state.clips.find((c) => c.name === ctx.clipName);
+      if (out && state.person?.motion === 2 && GESTURE_HAND[kind]) out.hand = GESTURE_HAND[kind];
       const effects = ctx.made.parts.length ? seenEffects(state, ctx.made.parts, ctx.clipName) : [];
       // (timed: the kind's lines for its effect bones describe births that are no longer there)
       if (twice && rep?.timeline) rep.timeline = rep.timeline.filter((l) => !reused[l.slice(0, l.indexOf(':'))]);

@@ -48,7 +48,7 @@ export function loadDoc(name) {
 // scale every length of a shape / solid primitive by k (points are handled by `pt`)
 function scaleDims(q, k) {
   for (const f of ['radius', 'radii', 'size', 'thickness', 'rounding', 'blend', 'tipRadius', 'chamfer', 'round', 'depth'])
-    if (q[f] != null) q[f] = Array.isArray(q[f]) ? q[f].map((v) => r5(v * k)) : r5(q[f] * k);
+    if (q[f] != null) q[f] = Array.isArray(q[f]) ? q[f].map((v) => (Array.isArray(v) ? v.map((x) => r5(x * k)) : r5(v * k))) : r5(q[f] * k);
   if (q.sections) q.sections = q.sections.map((s) => s.map((v, i) => (i === 1 || i === 2 || i === 4 || i === 5 ? r5(v * k) : v)));
   if (q.profile) q.profile = q.profile.map((s) => s.map((v) => r5(v * k)));
   if (q.displace) q.displace = { ...q.displace, amp: r5(q.displace.amp * k), ...(q.displace.scale != null ? { scale: r5(q.displace.scale * k) } : {}) };
@@ -160,7 +160,8 @@ function include(state, p) {
       }
     });
     d.color = recolor(d.color); if (d.material) d.material = mat(d.material);
-    if (prop) d.bone = propBone;
+    if (prop) { d.bone = propBone; delete d.bones; }
+    else if (d.bones?.some((b) => !host.has(b))) throw new Error(`include: solid '${d0.name}' of '${p.doc}' bends along ${d0.bones.join(', ')}, which this skeleton does not all have`);
     else if (d.bone && !host.has(d.bone)) throw new Error(`include: solid '${d0.name}' of '${p.doc}' is on bone '${d0.bone}', which this skeleton does not have`);
     state.solids.push(d); nSolids++;
   }
