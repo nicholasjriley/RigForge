@@ -15,7 +15,7 @@ import { mergeChains } from './chains.js';
 import { add, lerp, sub, len, cross, norm, dist, segClosest, quatFromEuler, quatInv, quatRotate, quatMul, hyp2, hyp3 } from './math.js';
 import { worldPose, clipSampler } from './anim.js';
 import { textPolygons, textQuat, facingVec } from './font.js';
-import { tubeMesh, tubeParam, tubeWeights } from './tube.js';
+import { tubeMesh, tubeVertex, tubeParam, tubeSides, tubeSideOf, tubeWeights } from './tube.js';
 import { splitAtPaint, decal, loftMesh, directReason, outsideFilter, helixMesh } from './marks.js';
 import { componentSizes, realPieces, meshVolume, sliverShare, rawOwnership, paintReach, hullDropped, farFromMesh, regionWidth } from './account.js';
 import { ringHullPoints, ringHullCount, facetPlan, facePaint, hullTris } from './facet.js';
@@ -1090,10 +1090,18 @@ export async function build(state0, opts = {}) {
         const own = { ...s, ...look }, c = parseColor(own.color, '#9aa0a6'), lm = resolveMaterial(state, own, 'hard', parseColor);
         return { colors: c, pbr: [lm.metal, lm.rough], emis: lm.emissive, mats: [matIndex(lm)] };
       }));
-      if (tubed?.tipColor && looks.tube) { // the tip's own colour: whole bands of faces, their corners doubled at the line
-        const at = tubeParam(looks.tube), us = looks.tube.us, want = (tubed.tipFrom ?? 0.7) * looks.tube.n, from = us.reduce((a, u) => (Math.abs(u - want) < Math.abs(a - want) ? u : a), us[1]), tip = parseColor(tubed.tipColor, '#9aa0a6'), U = Array.from({ length: data.positions.length / 3 }, (_, i) => at(data.positions[i * 3], data.positions[i * 3 + 1], data.positions[i * 3 + 2])), two = new Map(), src = U.map((_, i) => i), idx = Uint32Array.from(indices);
-        for (let t = 0; t < idx.length; t += 3) if (Math.min(U[idx[t]], U[idx[t + 1]], U[idx[t + 2]]) > from - 1e-6) for (let k = 0; k < 3; k++) { const v = idx[t + k]; if (!two.has(v)) { two.set(v, src.length); src.push(v); } idx[t + k] = two.get(v); }
-        const w = { positions: 3, colors: 3, pbr: 2, emis: 3, mats: 1 }; data = Object.fromEntries(Object.entries(data).map(([k, a]) => { const o = new a.constructor(src.length * w[k]); src.forEach((v, i) => { for (let c = 0; c < w[k]; c++) o[i * w[k] + c] = k === 'colors' && i >= U.length ? tip[c] : a[v * w[k] + c]; }); return [k, o]; })); indices = idx;
+      const paints = tubed && looks.tube ? tubeSides(tubed) : null;
+      if (looks.tube && (tubed?.tipColor || paints)) { // the tip's own colour, a side's own (a blade's edge): whole faces, their corners doubled at the line
+        const g = looks.tube, at = tubeVertex(g), us = g.us, want = (tubed.tipFrom ?? 0.7) * g.n, from = tubed.tipColor ? us.reduce((a, u) => (Math.abs(u - want) < Math.abs(a - want) ? u : a), us[1]) : Infinity, src = Array.from({ length: data.positions.length / 3 }, (_, i) => i);
+        const U = src.map((i) => at(data.positions[i * 3], data.positions[i * 3 + 1], data.positions[i * 3 + 2])), two = new Map(), inks = [], idx = Uint32Array.from(indices);
+        for (let t = 0; t < idx.length; t += 3) {
+          const q = [U[idx[t]], U[idx[t + 1]], U[idx[t + 2]]], ink = Math.min(q[0].u, q[1].u, q[2].u) > from - 1e-6 ? tubed.tipColor : paints?.[tubeSideOf(...q, g.sides)]; if (ink == null) continue;
+          for (let k = 0; k < 3; k++) { const v = idx[t + k], key = `${v}:${ink}`; if (!two.has(key)) { two.set(key, src.length); src.push(v); inks.push(parseColor(ink, '#9aa0a6')); } idx[t + k] = two.get(key); }
+        }
+        const w = { positions: 3, colors: 3, pbr: 2, emis: 3, mats: 1 }; data = Object.fromEntries(Object.entries(data).map(([k, a]) => { const o = new a.constructor(src.length * w[k]); src.forEach((v, i) => { for (let c = 0; c < w[k]; c++) o[i * w[k] + c] = k === 'colors' && i >= U.length ? inks[i - U.length][c] : a[v * w[k] + c]; }); return [k, o]; })); indices = idx;
+      } else if (looks.tube && !tubed) { // a tube cut or joined by a boolean is painted in one colour
+        const lost = []; (function walk(n) { if (n.prim) { for (const k of ['tipColor', 'edgeColor', 'sideColors']) if (n.prim.kind === 'tube' && n.prim[k] != null) lost.push(k); } else for (const c of Object.values(n)[0]) walk(c); })(s.csg);
+        if (lost.length) warnings.push(`solid '${s.name}': ${[...new Set(lost)].join(', ')} of its tube is not drawn once a boolean cuts or joins it (one colour for the whole solid)`);
       }
       parts.push({ name: s.name, kind: 'solid', bone: chain?.length ? null : s.bone ?? null, ...(chain?.length ? { chain: { bones: chain, at: tubeParam(looks.tube), n: looks.tube.n } } : {}), ...data, normals: vertexNormals(data.positions, indices), indices, ...(s._facet ? { facet: { ...s._facet } } : {}), ...(s.smooth ? { smooth: true } : {}), ...(s.grainFit ? { grainFit: true } : {}) });
       await tick({ stage: 'solid', i: si, n: solidQueue.length, name: s.name, bone: s.bone, positions, indices, rgb });
@@ -1147,7 +1155,7 @@ export async function build(state0, opts = {}) {
       if (part.chain) { // a tube along a chain of bones: each ring between the two it lies between
         const { bones: ch, at, n: N } = part.chain, id = ch.map((b) => index.get(b)); delete part.chain;
         part.joints = new Uint16Array(n * 4); part.weights = new Float32Array(n * 4);
-        for (let i = 0; i < n; i++) tubeWeights(at(part.positions[i * 3], part.positions[i * 3 + 1], part.positions[i * 3 + 2]), N, id.length).forEach(([b, w], q) => { part.joints[i * 4 + q] = id[b]; part.weights[i * 4 + q] = w; });
+        for (let i = 0; i < n; i++) tubeWeights(at(part.positions[i * 3], part.positions[i * 3 + 1], part.positions[i * 3 + 2]), N, id.length).forEach(([b, w], q, all) => { if (q && id[b] === id[all[0][0]]) { part.weights[i * 4] += w; return; } part.joints[i * 4 + q] = id[b]; part.weights[i * 4 + q] = w; }); // (a chain may come back to a bone)
         continue;
       }
       if (part.rigidShapes?.length) {

@@ -10,7 +10,7 @@ import { LOD_OPS } from './lod.js';
 import { HAND_OPS } from './hands.js';
 import { HEAD_OPS } from './heads.js';
 import { PEOPLE_OPS, usePeopleColors, usePeopleOps, motionClip, PERSON_WAYS, PERSON_MOVES } from './people/index.js';
-import { checkTube } from './tube.js';
+import { checkTube, mirrorTube } from './tube.js';
 import { INCLUDE_OPS, setReplay } from './include.js';
 import { BUILDING_OPS } from './building.js';
 import { DESTRUCT_OPS } from './destruct-ops.js';
@@ -136,10 +136,10 @@ function checkShapeExtras(p) {
   if (p.front != null && !(typeof p.front === 'string' ? ['x', 'y', 'z', '-x', '-y', '-z'].includes(p.front) : Array.isArray(p.front) && p.front.length === 3)) throw new Error('front: [x,y,z] or an axis "x".."-z"');
 }
 // required fields per solid kind (add_solid and edit_solid)
-const SOLID_NEED = { torus: ['center', 'radius', 'thickness'], box: ['center', 'size'], sphere: ['center', 'radius'], cylinder: ['from', 'to', 'radius'], cone: ['from', 'to', 'radius'], extrude: ['center', 'profile', 'depth'], revolve: ['from', 'to', 'profile'], hull: [], text: ['center', 'text', 'height', 'depth'], helix: ['from', 'to', 'radius', 'thickness'], tube: ['points', 'radii'] };
+const SOLID_NEED = { torus: ['center', 'radius', 'thickness'], box: ['center', 'size'], sphere: ['center', 'radius'], cylinder: ['from', 'to', 'radius'], cone: ['from', 'to', 'radius'], extrude: ['center', 'profile', 'depth'], revolve: ['from', 'to', 'profile'], hull: [], text: ['center', 'text', 'height', 'depth'], helix: ['from', 'to', 'radius', 'thickness'], tube: ['points'] };
 const solidParams = {
   name: { type: 'string', required: true, desc: 'Unique solid name, e.g. "sword", "helmet".' },
-  kind: { type: 'enum', enum: ['box', 'sphere', 'cylinder', 'cone', 'torus', 'extrude', 'revolve', 'hull', 'helix', 'tube'], required: true, desc: 'box/sphere/cylinder/cone primitives; tube = ONE closed skin along a smooth curve {points: [root .. tip], radii: [one per point; 0 at the end = a sharp tip], sides, rings, bone, or bones: [a chain] to bend with it}: horns, tusks, tails, tentacles, hoses, straps (a cone or hull per stretch looks segmented); torus = a ring {center, radius (ring), thickness (tube radius), rotation} lying flat in XZ (rings, hooks, tyres, grommets); helix = a coil of round wire round the from->to axis {from, to, radius (coil, to the wire centre), thickness (wire radius), turns or pitch (m per turn), segments (points per turn, default 16), tubeSegments (round the wire, default 8)}: springs, coiled cables, screw threads, a spiral stair rail (stacked tori read as washers); extrude = a 2D outline (profile) given thickness (depth): plates, brackets, armour panels; revolve = a [radius, height] profile spun round the from->to axis: caps, wheels, piston glands; hull = the convex hull of points (sharp) or of spheres of radius at them (rounded): armour spanning joints. Shortcut: kind "crystal" {center (or from/to), length, radius, sides?} becomes the hull of a faceted gem/shard.' },
+  kind: { type: 'enum', enum: ['box', 'sphere', 'cylinder', 'cone', 'torus', 'extrude', 'revolve', 'hull', 'helix', 'tube'], required: true, desc: 'box/sphere/cylinder/cone primitives; tube = ONE closed skin along a smooth curve {points: [root .. tip], radii: [one per point; 0 at the end = a sharp tip], sides, rings, bone, or bones: [a chain] to bend with it}: horns, tusks, tails, tentacles, hoses; with profile "blade" | "sword" | "strap" (or an outline of your own) a curved blade, a scythe, a belt, a crest, a cape; with closed:true a rim or a ring of any shape (a cone, box or hull per stretch of a curve looks segmented, with notches at the bends); torus = a ring {center, radius (ring), thickness (tube radius), rotation} lying flat in XZ (rings, hooks, tyres, grommets); helix = a coil of round wire round the from->to axis {from, to, radius (coil, to the wire centre), thickness (wire radius), turns or pitch (m per turn), segments (points per turn, default 16), tubeSegments (round the wire, default 8)}: springs, coiled cables, screw threads, a spiral stair rail (stacked tori read as washers); extrude = a 2D outline (profile) given thickness (depth): plates, brackets, armour panels; revolve = a [radius, height] profile spun round the from->to axis: caps, wheels, piston glands; hull = the convex hull of points (sharp) or of spheres of radius at them (rounded): armour spanning joints. Shortcut: kind "crystal" {center (or from/to), length, radius, sides?} becomes the hull of a faceted gem/shard.' },
   center: P.point('Centre (box, sphere).'),
   size: { type: 'vec3', desc: 'Box full size [x,y,z].' },
   from: P.point('Cylinder/cone start.'),
@@ -155,20 +155,22 @@ const solidParams = {
   chamfer: { type: 'any', desc: 'Bevel the edges by this many metres at 45 deg: box = all 12 edges (or the edges filter); extrude = every corner of the outline, or a list with one size per profile corner (0 = sharp). The hard-surface look.' },
   round: { type: 'any', desc: 'Round the edges by this radius: box = all edges (or only those the edges filter names); extrude = every corner of the outline (convex and concave), or a list with one radius per profile corner, 0 = sharp: round:[0, 0, 0.01, 0.01] rounds only the top two corners of a 4-point outline.' },
   edges: { type: 'any', desc: "box chamfer / round: which edges, 'top' | 'bottom' | 'vertical' (the 4 along Y) or a list of them, in the box's own frame (before rotation). Default all 12. A table top rounded only on top: {kind:'box', round:0.01, edges:'top'}." },
-  profile: { type: 'array', desc: 'extrude: [[x,y],...] outline in the solid\'s local XY plane (centre = origin; rotation turns it), extruded along local Z, centred. revolve: [[radius, height],...] measured from `from` along from->to. The outline is closed by a straight edge from the last point back to the first: start and end it on the axis (radius 0) for a solid body ([[0,0],[0.3,0],[0.1,0.8],[0,0.8]]); a profile that ends off the axis spins that closing edge into a hollow cone or sleeve.' },
+  profile: { type: 'any', desc: 'tube: its cross-section. "blade" = one cutting edge: the path runs along its back, the edge lies one width toward front, edgeColor paints the bevel; "sword" = both edges sharp, the path down the middle; "strap" = flat, one thickness high off the path toward front; or an outline of your own [[side, front], ...] in units of radii (a third number slides that point along the path: a ragged hem), or a list of outlines, one per point of the path, all with as many points (a cape that widens; leave out radii and they are metres). extrude: [[x,y],...] outline in the solid\'s local XY plane (centre = origin; rotation turns it), extruded along local Z, centred. revolve: [[radius, height],...] measured from `from` along from->to. The outline is closed by a straight edge from the last point back to the first: start and end it on the axis (radius 0) for a solid body ([[0,0],[0.3,0],[0.1,0.8],[0,0.8]]); a profile that ends off the axis spins that closing edge into a hollow cone or sleeve.' },
   depth: { type: 'number', desc: 'extrude: thickness along local Z (m).' },
   taper: { type: 'number', desc: 'extrude: scale of the far face (0.8 = 20% smaller: a wedge / tapered plate).' },
   degrees: { type: 'number', desc: 'revolve / torus: sweep angle (default 360). A torus arc starts at +X and turns toward -Z, before rotation.' },
-  radii: { type: 'array', desc: 'tube: the radius at each point of the path, a number or [side, front] for a flat one; 0 for the last = a sharp tip.' },
+  radii: { type: 'array', desc: 'tube: the radius at each point of the path, a number or [side, front] for a flat one ([half the thickness, width] for a blade or strap profile); 0 for the last (or the first too: a crescent) = a sharp tip.' },
   rings: { type: 'number', desc: 'tube: rings per stretch of the path (default 2): more = a rounder curve; triangles = about 2 x sides x rings x stretches.' },
   tipColor: { type: 'color', desc: 'tube: the colour of the last part (a dark horn tip), on the same skin.' }, tipFrom: { type: 'number', desc: 'tube: how far along tipColor starts, 0..1 (default 0.7).' },
-  bones: { type: 'array', desc: "tube: a chain of bones, root first, in place of bone: ['tail_1', 'tail_2', 'tail_3']. The skin is weighted from one to the next, so the whole tube bends as one piece. Give the path the chain's joints (first head .. last tail) as its points." },
+  edgeColor: { type: 'color', desc: "tube with profile 'blade' or 'sword': the colour of the ground edge, on the same skin." }, sideColors: { type: 'array', desc: 'tube: a colour per side, null for its own color: side i runs from point i of the profile to the next (a striped tail, a lined cape).' },
+  closed: { type: 'bool', desc: 'tube: join the last point to the first (a shield rim, a hoop, a chain link, a belt that is not round). Do not repeat the first point.' },
+  bones: { type: 'array', desc: "tube: a chain of bones, root first, in place of bone: ['tail_1', 'tail_2', 'tail_3']. A bone may come twice (a strap up the front and down the back). The skin is weighted from one to the next, so the whole tube bends as one piece. Give the path the chain's joints (first head .. last tail) as its points." },
   points: { type: 'array', desc: 'tube: the path, root to tip (joint refs or [x,y,z]). hull: the points (joint refs or [x,y,z]) to wrap; with radius, spheres at them (rounded hull). A plain hull of V points is 2V - 4 triangles; radius costs 10-20 times that (a sphere of segments at every point: 8 points went from 12 to ~240 tris), so keep it for a few hero parts, with low segments, or use round on a box / extrude.' },
   along: { type: 'string', desc: "hull with sections: the axis is this bone, head to tail (and the solid rides it unless bone says otherwise). Or give from + to." },
   sections: { type: 'array', desc: "hull: rings of points across the axis (along, or from -> to), the ultra-low-poly way to write a body part: [[t, rx, rz?, power?, ox?, oz?], ...] as a loft's sections. t = fraction along the axis (may run past 0..1 to push a limb end past its joint, so a bend never opens a gap), rx / rz = half-widths to the side / to the front (rz defaults to rx), power 2 = ellipse (4+ boxy), ox / oz shift the centre. A section with radius 0 is ONE point on the axis (a crown, a muzzle tip). Each ring has `sides` points; a hull of V points is exactly 2V - 4 triangles. A limb: {kind:'hull', along:'upperLeg.L', sections:[[-0.1, 0.09], [1.1, 0.066]], sides: 6} = 20 tris. Mix in points for anything else. The hull is CONVEX: a ring narrower than the rings on both sides of it (a waist, a neck between two bulges) is swallowed and the gap filled straight (check hull-dropped says how deep); make each bulge its own hull, or use a loft." },
   sides: { type: 'any', desc: 'tube: points round it, 3..64 (default 6). hull sections: points per ring (default 6), or one number per section (a head: [6, 8, 8, 8, 1]).' },
   phase: { type: 'any', desc: 'hull sections: turn each ring by this fraction of a turn (0.5 / sides = a flat face where a vertex was), or one per section.' },
-  front: { type: 'dir', desc: 'hull sections: which way rz points, [x,y,z] or "z", "-x"... (default +Z, the character\'s front; +Y when the axis runs along Z, as a loft).' },
+  front: { type: 'dir', desc: 'tube: which way "front" of its radii and profile points at the root (a blade\'s cutting edge); it is carried along the curve without twisting. Or a list, one per point of the path: a strap that lies flat on the body under it. hull sections: which way rz points, [x,y,z] or "z", "-x"... (default +Z, the character\'s front; +Y when the axis runs along Z, as a loft).' },
   pattern: { type: 'object', desc: 'Copies, unioned: {count, step:[dx,dy,dz]} in a row, or {count, axis:"x"|"y"|"z"|[x,y,z], center: point, degrees: 360} round an axis (bolt circles, vents, rivet rows). split:true (a row only) makes each copy its own solid name_1..name_N instead, on bone "<row>_*" -> <row>_1..<row>_N (a row of bones from add_bone pattern): parts that move one by one.' },
   rotation: { type: 'vec3', desc: 'Euler XYZ degrees (about centre).' },
   color: P.color,
@@ -242,9 +244,11 @@ function mirrorParams(p) {
   if (Array.isArray(o.bones)) o.bones = o.bones.map(mirrorName);
   if (o.rotation) o.rotation = [o.rotation[0], -o.rotation[1], -o.rotation[2]];
   if (Array.isArray(o.profile) && o.kind === 'extrude') o.profile = o.profile.map(([x, y]) => [-x, y]);
+  if (o.kind === 'tube') mirrorTube(o, o.__own);
   if (Array.isArray(o.sections)) o.sections = o.sections.map((q) => (q.length > 4 ? [q[0], q[1], q[2], q[3], -q[4], ...(q.length > 5 ? [q[5]] : [])] : q));
   if (o.facing != null) o.facing = Array.isArray(o.facing) ? [-o.facing[0], o.facing[1], o.facing[2]] : ({ x: '-x', '-x': 'x' }[o.facing] || o.facing);
-  if (o.front != null) o.front = Array.isArray(o.front) ? [-o.front[0], o.front[1], o.front[2]] : ({ x: '-x', '-x': 'x' }[o.front] || o.front);
+  const mf = (f) => (Array.isArray(f) ? [-f[0], f[1], f[2]] : ({ x: '-x', '-x': 'x' }[f] || f));
+  if (o.front != null) o.front = o.kind === 'tube' && Array.isArray(o.front) && typeof o.front[0] !== 'number' ? o.front.map(mf) : mf(o.front); // (a tube's: maybe one per point)
   if (Array.isArray(o.points) && (o.kind === 'hull' || o.kind === 'tube')) o.points = o.points.map(mp);
   if (Array.isArray(o.via)) o.via = o.via.map(mp);
   // a ring hull's mirror keeps the .L sections and front and reflects the finished points (core/facet.js), so an
@@ -252,7 +256,7 @@ function mirrorParams(p) {
   if (o.kind === 'hull' && p.sections != null) { o.sections = p.sections; if (p.front === undefined) delete o.front; else o.front = p.front; o._mirror = !p._mirror; }
   if (o.pattern) o.pattern = { ...o.pattern, ...(o.pattern.step ? { step: [-o.pattern.step[0], o.pattern.step[1], o.pattern.step[2]] } : {}), ...(Array.isArray(o.pattern.axis) ? { axis: [o.pattern.axis[0], -o.pattern.axis[1], -o.pattern.axis[2]] } : {}), ...(o.pattern.center != null ? { center: mp(o.pattern.center) } : {}) };
   // (edit_solid passes the solid's kind as set.__kind, so a mirrored hull's points and an extrude's outline flip too)
-  if (o.set) { const { __kind, ...rest } = o.set; o.set = mirrorParams(__kind ? { ...rest, kind: __kind } : rest); if (__kind && !('kind' in rest)) delete o.set.kind; }
+  if (o.set) { const { __kind, ...rest } = o.set; o.set = mirrorParams(__kind ? { ...rest, kind: __kind } : rest); if (__kind && !('kind' in rest)) delete o.set.kind; delete o.set.__own; }
   if (o.id) o.id = mirrorName(o.id) !== o.id ? mirrorName(o.id) : o.id.endsWith('~m') ? o.id.slice(0, -2) : o.id + '~m';
   return o;
 }
@@ -268,8 +272,8 @@ function partNames(state) {
 }
 // edit_solid mirror: tell mirrorParams the solid's kind (set.__kind), so set.points / set.profile flip with x
 const withSolidKind = (fn) => (state, p) => {
-  const kind = p.mirror && p.set ? state.solids.find((x) => x.name === p.name)?.csg?.prim?.kind : null;
-  return fn(state, kind ? { ...p, set: { ...p.set, __kind: kind } } : p);
+  const prim = p.mirror && p.set ? state.solids.find((x) => x.name === p.name)?.csg?.prim : null, kind = prim?.kind;
+  return fn(state, kind ? { ...p, set: { ...p.set, __kind: kind, ...(kind === 'tube' ? { __own: { profile: prim.profile } } : {}) } } : p);
 };
 function withMirror(fn) {
   return (state, p) => {
@@ -828,7 +832,7 @@ export const OPS = {
         if (p.pose != null || p.pattern || p.switchable) throw new Error('tube: bones does not go with pose, pattern or switchable');
       }
       if (p.along != null) { req(state, p.along); if (p.bone == null) p.bone = p.along; } // a ring hull along a bone rides it
-      if (p.profile != null && (!Array.isArray(p.profile) || p.profile.length < 3 || p.profile.some((q) => !Array.isArray(q) || q.length !== 2 || q.some((v) => typeof v !== 'number')))) throw new Error(`${p.kind}.profile: at least 3 [x,y] number pairs`);
+      if (p.profile != null && p.kind !== 'tube' && (!Array.isArray(p.profile) || p.profile.length < 3 || p.profile.some((q) => !Array.isArray(q) || q.length !== 2 || q.some((v) => typeof v !== 'number')))) throw new Error(`${p.kind}.profile: at least 3 [x,y] number pairs`);
       if (p.kind === 'revolve' && p.profile.some((q) => q[0] < 0)) throw new Error('revolve.profile: radii (first numbers) must be >= 0');
       if (p.tubeSegments != null && (!['torus', 'helix'].includes(p.kind) || !(p.tubeSegments >= 3 && p.tubeSegments <= 64))) throw new Error(!['torus', 'helix'].includes(p.kind) ? `tubeSegments is for torus and helix solids (a ${p.kind} has no tube)` : `${p.kind} ${p.name}: tubeSegments 3 to 64`);
       if (p.kind === 'torus' && !(p.thickness > 0 && p.thickness < p.radius)) throw new Error(`torus ${p.name}: thickness (tube radius) must be > 0 and under radius (${p.radius})`);
@@ -836,7 +840,7 @@ export const OPS = {
       // a coordinate computed from a missing value (NaN, saved as null) built an EMPTY solid with no error: refuse it
       const bad = (q) => Array.isArray(q) && q.some((v) => v == null || !Number.isFinite(Number(v)));
       for (const k of ['center', 'from', 'to', 'size']) if (bad(p[k])) throw new Error(`${p.kind}.${k}: finite numbers, got ${JSON.stringify(p[k])} (a value computed from something missing?)`);
-      if (Array.isArray(p.points) && p.points.some(bad)) throw new Error(`hull.points: finite numbers, got ${JSON.stringify(p.points.find(bad))} (a point computed from something missing?)`);
+      if (Array.isArray(p.points) && p.points.some(bad)) throw new Error(`${p.kind}.points: finite numbers, got ${JSON.stringify(p.points.find(bad))} (a point computed from something missing?)`);
       checkBevel(p);
       for (const k of ['chamfer', 'round', 'depth']) if (p[k] != null && !Array.isArray(p[k]) && !(p[k] > 0)) throw new Error(`${p.kind}.${k} must be > 0`);
       if (p.chamfer && p.round) throw new Error(`${p.kind}: chamfer or round, not both`);
@@ -850,7 +854,7 @@ export const OPS = {
         if (q.count > 1 && !q.step && !q.axis) throw new Error('pattern: give step:[dx,dy,dz] (a row) or axis + center (round an axis)');
         if (q.center != null) checkRef(state, q.center);
       }
-      parseColor(p.color);
+      for (const c of [p.color, p.tipColor, p.edgeColor, ...(p.sideColors || [])]) if (c != null) parseColor(c);
       checkMaterialFields(state, p, parseColor);
       if (p.pose != null) {
         if (!p.bone) throw new Error(`solid '${p.name}': pose needs a bone (the part that carries it back to the bind pose)`);
@@ -1064,12 +1068,12 @@ export const OPS = {
       req(state, p.name, 'solid');
       if (!p.set && !p.translate) throw new Error('edit_solid needs set and/or translate');
       const s = state.solids.find((x) => x.name === p.name);
-      const geo = ['center', 'size', 'from', 'to', 'radius', 'tipRadius', 'rotation', 'chamfer', 'round', 'profile', 'depth', 'taper', 'degrees', 'points', 'pattern', 'text', 'height', 'weight', 'spacing', 'align', 'facing', 'along', 'sections', 'sides', 'phase', 'front', 'edges', 'turns', 'pitch', 'thickness', 'radii', 'rings', 'tipColor', 'tipFrom'];
+      const geo = ['center', 'size', 'from', 'to', 'radius', 'tipRadius', 'rotation', 'chamfer', 'round', 'profile', 'depth', 'taper', 'degrees', 'points', 'pattern', 'text', 'height', 'weight', 'spacing', 'align', 'facing', 'along', 'sections', 'sides', 'phase', 'front', 'edges', 'turns', 'pitch', 'thickness', 'radii', 'rings', 'tipColor', 'tipFrom', 'edgeColor', 'sideColors', 'closed'];
       const prims = [];
       const walk = (n) => { if (n.prim) prims.push(n.prim); else for (const c of Object.values(n)[0]) walk(c); };
       walk(s.csg);
       for (const [k, v] of Object.entries(p.set || {})) {
-        if (k === '__kind') continue;
+        if (k === '__kind' || k === '__own') continue;
         if (k === '_mirror') { if (s.csg.prim) { if (v) s.csg.prim._mirror = true; else delete s.csg.prim._mirror; } continue; } // (mirror:true on a ring hull's sections)
         if (k === 'color') { if (v != null) parseColor(v); s.color = v; }
         else if (MATERIAL_FIELDS.includes(k)) { if (v == null) delete s[k]; else s[k] = v; checkMaterialFields(state, s, parseColor); }
@@ -1107,7 +1111,7 @@ export const OPS = {
       if (s.csg.prim) {
         for (const k of SOLID_NEED[s.csg.prim.kind] || []) if (s.csg.prim[k] == null) throw new Error(`${s.csg.prim.kind} solid needs '${k}'`);
         if (s.csg.prim.kind === 'hull' && s.csg.prim.points == null && s.csg.prim.sections == null) throw new Error('hull solid needs points or sections');
-        if (s.csg.prim.kind !== 'tube') checkRingHull(s.csg.prim); checkTube(s.csg.prim);
+        if (s.csg.prim.kind !== 'tube') checkRingHull(s.csg.prim); checkTube({ ...s.csg.prim, bones: s.bones }); for (const c of [s.csg.prim.tipColor, s.csg.prim.edgeColor, ...(s.csg.prim.sideColors || [])]) if (c != null) parseColor(c);
         if (s.csg.prim.kind === 'text') checkTextPrim(s.csg.prim);
         else { checkBevel(s.csg.prim); checkHelix(s.csg.prim, state); }
         const q = s.csg.prim; if (q.kind === 'torus' && !(q.thickness > 0 && q.thickness < q.radius)) throw new Error(`torus ${p.name}: thickness (tube radius) must be > 0 and under radius (${q.radius})`);

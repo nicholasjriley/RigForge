@@ -45,6 +45,9 @@ function primBounds(byName, node) {
   } else if (p.kind === 'hull') {
     const r = p.radius || 0;
     for (const q of p.points) boxCorners(pt(byName, q), [r, r, r]);
+  } else if (p.kind === 'tube') {
+    const o = Array.isArray(p.profile) ? Math.max(...p.profile.flat(2).map(Math.abs)) : 1;
+    p.points.forEach((q, i) => { const r = Math.max(...[p.radii?.[i] ?? 1].flat()) * o; boxCorners(pt(byName, q), [r, r, r]); });
   } else { // cylinder / cone / revolve: the two ends +- the largest radius
     const r = p.kind === 'revolve' ? Math.max(...p.profile.map((q) => q[0])) : Math.max(p.radius || 0, p.tipRadius || 0);
     boxCorners(pt(byName, p.from), [r, r, r]); boxCorners(pt(byName, p.to), [r, r, r]);

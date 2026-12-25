@@ -4,6 +4,17 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
+## Unreleased
+
+- `add_solid {kind: 'tube'}` makes curved blades, straps, rims, crests and capes in one skin, where a hull or box per stretch
+  left a notch at every bend. `profile`: `'blade'`, `'sword'`, `'strap'`, an outline of your own, or one outline per point.
+  `edgeColor` paints the ground edge and `sideColors` any side; `closed: true` joins the ends; `front` can be one direction per
+  point; radius 0 at both ends makes a crescent; a bone may come twice in `bones`. Plain round tubes are unchanged, byte for byte.
+- `check` reports `segmented-curve` (info, no score): a horn, blade or hoop built of straight solids end to end, with the one
+  tube that replaces it.
+- Monsters: each skeleton rib, the minotaur's nose ring, each lock of the hag's hair, the wraith's robe and the banshee's gown
+  are one skin. A saved doc with one of these gets the new shapes when it is built again.
+
 ## 0.8.0 (2026-12-24)
 
 - `add_person {species}`: 8 alien guests and 31 fantasy monsters on the same body, clothes and skeleton, each with its own

@@ -84,7 +84,8 @@ WORKFLOW
    - weight-leak: a bone dragging skin where neither its flesh nor its parent's/child's is.
    - A problem's fix op was SIMULATED before it was offered: 'predicted' is the stretch after applying it. Apply it as is.
      If the message says no weight edit helps, it is geometry (joint placement / flesh shape), not weights.
-   - Read the info lines too: beaded-chain = a neck or tail built as a string of balls, with the op that fixes it.
+   - Read the info lines too: beaded-chain = a neck or tail built as a string of balls, segmented-curve = a horn, blade or
+     hoop built of straight pieces; each comes with the op that fixes it.
 6. procedural_clip (idle/walk/run/wave/trot/wag; bipeds and quadrupeds keep their feet planted). gesture {kind} FIRST for anything with a name: ${Object.keys(GESTURES).length} finished
    motions and effects fitted to this rig by role (acting: nod/wave/shrug/tip_hat/talk...; magic: hover/orbit/spin; goblin fidgets; mech:
    strut_flex/piston_pump/gear_spin...; ground: footprints/shoe_squash/dust_puff/mud_splat...; fluids: drip/boil/
@@ -116,6 +117,13 @@ joints and remove_shape the pieces:
 Low poly, or hard (a horn, tusk, claw, hose, a finger, a segment-free tail): ONE add_solid kind 'tube', never a cone or
 cylinder per piece: {op:'add_solid', name:'tail', kind:'tube', points:['tail_1.head','tail_2.head','tail_3.head','tail_3.tail'],
 radii:[0.05,0.04,0.025,0], bones:['tail_1','tail_2','tail_3'], tipColor:'#333333'}. With bones it bends as one skin; with bone it is rigid.
+CURVED BLADES, STRAPS, RIMS, CAPES: the same tube with a profile, never a hull or box per stretch (they notch at each bend).
+  scythe: {op:'add_solid', name:'blade', kind:'tube', profile:'blade', points:[[0,0.84,0],[0,0.88,0.2],[0,0.86,0.4],[0,0.76,0.58],[0,0.6,0.72]],
+   radii:[[0.009,0.08],[0.009,0.075],[0.009,0.06],[0.009,0.04],0], front:'-y', color:'#787f8d', edgeColor:'#cfe4ee', bone:'root'}
+'blade': the path is the back, the edge lies one width toward front, radii [half the thickness, width]. 'sword': both edges
+sharp, the path down the middle. 'strap': flat, lying on the path; a list of fronts, one per point, turns it with the body
+under it. closed:true joins the ends (a shield rim). An outline of your own [[side,front],...], or one per point, makes the
+rest: a crest, a cape (sideColors: a lining). radii 0 at both ends = a crescent.
 sections = [t along the way, half-width, half-height, ...]; for a level neck or tail give front:[0,1,0], so the third
 number is its height. (Not under style 'faceted', where a loft becomes one hull.) add_chain makes the bones in one op;
 settings.chainRings (default 2) keeps bends smooth. inspect {what:'neck'} measures a bird's neck and beak.

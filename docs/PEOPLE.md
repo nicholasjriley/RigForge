@@ -126,7 +126,8 @@ The same option makes 31 humanoid fantasy monsters. They were drawn for `style: 
 - Each one sets its own build, height, clothes and colours. Anything you give (`height`, `weight`, `muscle`, `skin`, `top`,
   `bottom`, `dress`) wins, so three orcs are three seeds and three outfits.
 - `skin` recolours the creature and `accent` its second colour (mane, moss, horns, wings).
-- Horns and tails are one closed skin each (`add_solid` kind `tube`), so a tail bends as a curve.
+- Horns, tails, ribs, hair strands and gowns are one closed skin each (`add_solid` kind `tube`), so they bend as curves.
+  Make their gear the same way: `profile: 'blade' | 'sword' | 'strap'`, or an outline of your own, on one path.
 - Hands have four separate fingers and a thumb on the usual finger bones, so they can close round a handle. Only `stone_golem`
   has fists, and `skeleton`, `lich` and the other bony ones have finger bones instead of flesh.
 - Some add bones to animate: tails (`sp_tail1` and on), wings, snakes, a wraith's hem, a banshee's hair. `info` lists them.

@@ -646,7 +646,8 @@ export function normalizeOps(ops, solids = [], materials = [], { strict = LITE }
     }
     if (o.op === 'add_solid' && /^(cylinder|cone|sphere|tube|pipe|rod|disc|disk|ball|orb)$/i.test(String(o.kind))) for (const k of ['chamfer', 'round']) if (o[k] != null) { notes.push(`op #${i}: ${k} dropped (round solids have no straight edges to bevel)`); delete o[k]; }
     if (o.op === 'add_solid') {
-      if (typeof o.kind === 'string') { const kk = o.kind.toLowerCase(), m = KIND_ALIASES[kk] || kk; if (m !== o.kind) { notes.push(`op #${i}: kind '${o.kind}' -> '${m}'`); o.kind = m; } }
+      if (typeof o.kind === 'string') { const kk = o.kind.toLowerCase(), m = kk === 'tube' && Array.isArray(o.points) ? kk : KIND_ALIASES[kk] || kk; // (a tube with a path is the real one)
+        if (m !== o.kind) { notes.push(`op #${i}: kind '${o.kind}' -> '${m}'`); o.kind = m; } }
       if (o.kind === 'box' && typeof o.size === 'number') { o.size = [o.size, o.size, o.size]; notes.push(`op #${i}: size ${o.size[0]} -> a cube [s, s, s]`); }
       if (o.kind === 'box' && o.center == null && o.at != null && !params.at) { o.center = o.at; delete o.at; }
       // a cylinder given a box's size: the long side is its length, the short ones its diameter

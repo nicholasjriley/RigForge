@@ -21,6 +21,7 @@ import { evaluate as evalContract, measurer, measureMove } from './contract.js';
 import { sub, norm, perpFrame, quatAxisAngle, quatFromEuler, quatRotate, mirrorName, lerp, dist, segClosest, r4, hyp3 } from './math.js';
 import { farFromMesh } from './account.js';
 import { softChains } from './chains.js';
+import { segmentedReport } from './segmented.js';
 import { layerClashes } from './layers.js';
 
 // ---------- thresholds ----------
@@ -552,6 +553,9 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
       P('warn', 'thin-sheet', `${holed.length} flat shape${holed.length > 1 ? 's are' : ' is'} thinner than the voxel and meshed with holes: ${holed.slice(0, 8).map((h) => `${h.id} (${r4(h.thickness)} m thick, voxel ${r4(h.voxel)} m, ${Math.round(h.lost * 100)}% missing)`).join(', ')}${holed.length > 8 ? ` +${holed.length - 8} more` : ''}. For a membrane, fin, flag or sail use add_solid (extrude or hull: exact at any thickness), or thicken it past the voxel, or give its group a finer voxel: settings ${JSON.stringify({ groupDetail: need })} (more triangles: raise settings.maxTris if the rest must not shrink).`, { op: 'settings', groupDetail: need }, { cost: 0 });
     }
   }
+
+  // A horn, blade or hoop of straight solids end to end (info: it costs no score)
+  { const byN = new Map(bones.map((b) => [b.name, b])), seg = segmentedReport(state.solids, (q) => resolvePoint(byN, q)); if (seg) P('info', 'segmented-curve', seg.msg, seg.fix, { cost: 0 }); }
 
   // A neck or tail fleshed one capsule per bone reads as a string of balls, and nothing else says so
   // (info, so it costs no score: docs that passed before still do)

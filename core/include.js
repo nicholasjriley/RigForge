@@ -11,6 +11,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { MODELS } from './paths.js';
+import { tubeFront } from './tube.js';
 import { add, sub, scale, dot, len, lerp, closestName, quatMul, quatRotate, quatFromEuler } from './math.js';
 import { quatToEuler } from './rig.js';
 import { resolveSockets } from './sockets.js';
@@ -50,7 +51,7 @@ function scaleDims(q, k) {
   for (const f of ['radius', 'radii', 'size', 'thickness', 'rounding', 'blend', 'tipRadius', 'chamfer', 'round', 'depth'])
     if (q[f] != null) q[f] = Array.isArray(q[f]) ? q[f].map((v) => (Array.isArray(v) ? v.map((x) => r5(x * k)) : r5(v * k))) : r5(q[f] * k);
   if (q.sections) q.sections = q.sections.map((s) => s.map((v, i) => (i === 1 || i === 2 || i === 4 || i === 5 ? r5(v * k) : v)));
-  if (q.profile) q.profile = q.profile.map((s) => s.map((v) => r5(v * k)));
+  if (q.profile && (q.kind !== 'tube' || (!q.radii && Array.isArray(q.profile)))) q.profile = Array.isArray(q.profile[0][0]) ? q.profile.map((o) => o.map((s) => s.map((v) => r5(v * k)))) : q.profile.map((s) => s.map((v) => r5(v * k)));
   if (q.displace) q.displace = { ...q.displace, amp: r5(q.displace.amp * k), ...(q.displace.scale != null ? { scale: r5(q.displace.scale * k) } : {}) };
   if (q.pattern?.step) q.pattern = { ...q.pattern, step: q.pattern.step.map((v) => r5(v * k)) };
 }
@@ -150,9 +151,16 @@ function include(state, p) {
     walk(d.csg, (q) => {
       if (q.pose != null) throw new Error(`include: solid '${d0.name}' of '${p.doc}' is authored in pose '${q.pose}'. Posed solids can't be included yet (the pose belongs to that doc's skeleton)`);
       for (const f of ['center', 'from', 'to']) if (q[f] != null) q[f] = pt(q[f], d0.bone);
+      const f0 = q.kind === 'tube' && prop ? q.front ?? tubeFront(q.points.slice(0, 2).map((a) => resolve(sb, a))) : null;
       if (q.points) q.points = q.points.map((a) => pt(a, d0.bone));
       if (q.pattern?.center != null) q.pattern = { ...q.pattern, center: pt(q.pattern.center, d0.bone) };
       scaleDims(q, k);
+      for (const f of ['tipColor', 'edgeColor']) if (q[f] != null) q[f] = recolor(q[f]);
+      if (q.sideColors) q.sideColors = q.sideColors.map(recolor);
+      if (f0) {
+        const AX = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], '-x': [-1, 0, 0], '-y': [0, -1, 0], '-z': [0, 0, -1] }, turn = (f) => vec(typeof f === 'string' ? AX[f] : f);
+        q.front = Array.isArray(f0) && typeof f0[0] !== 'number' ? f0.map(turn) : turn(f0);
+      }
       if (prop) {
         if (q.rotation || ['box', 'extrude'].includes(q.kind)) q.rotation = rotOf(q.rotation);
         if (q.pattern?.step) q.pattern = { ...q.pattern, step: vec(q.pattern.step) };
