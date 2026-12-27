@@ -68,19 +68,19 @@ function include(state, p) {
   // ---- where each source point goes
   let pt, k, rotOf = null, vec = null, propBone = null;
   if (prop) {
-    let O, q;
+    let O, q, grown = 1; // (a socket's own scale)
     if (p.socket != null) {
       const all = resolveSockets(state, state.bones, null), sk = all.find((x) => x.name === p.socket);
       if (!sk) { const h = closestName(p.socket, all.map((x) => x.name)); throw new Error(`include: no socket '${p.socket}'${h ? `; did you mean '${h}'?` : all.length ? ` (sockets: ${all.map((x) => x.name).join(', ')})` : ' (add_socket or template_sockets first)'}`); }
       if (state.sockets.find((x) => x.name === p.socket).surface) notes.push(`socket '${p.socket}' sits on the skin, which is only known after a build: the prop is placed at its joint point (give the socket an explicit at/offset for a baked-in prop)`);
-      O = sk.position; q = sk.rotation; propBone = sk.bone;
+      O = sk.position; q = sk.rotation; propBone = sk.bone; grown = sk.scale || 1;
     } else {
       if (!host.has(p.bone)) { const h = closestName(p.bone, [...host.keys()]); throw new Error(`include: unknown bone '${p.bone}'${h ? `; did you mean '${h}'?` : ''}`); }
       propBone = p.bone; O = p.at != null ? resolve(host, p.at) : host.get(p.bone).head; q = [0, 0, 0, 1];
     }
     if (p.rotation) q = quatMul(q, quatFromEuler(p.rotation));
     if (p.offset) O = add(O, quatRotate(q, p.offset));
-    k = p.scale || 1;
+    k = (p.scale || 1) * grown;
     const bh = host.get(propBone).head;
     pt = (a) => ({ at: `${propBone}.head`, offset: sub(add(O, quatRotate(q, scale(resolve(sb, a), k))), bh).map(r5) });
     rotOf = (e) => quatToEuler(quatMul(q, quatFromEuler(e || [0, 0, 0]))).map((v) => Math.round(v * 100) / 100);

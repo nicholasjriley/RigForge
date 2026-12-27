@@ -124,7 +124,7 @@
       "add_solid",
       "add_clip"
     ],
-    "text": "A lamp or screen that turns on: add_solid {switchable:true, bone} (dark at rest), then add_clip {lights:{name:[[0,0],[0.4,1]]}}. A glow colour on its own is on in every pose.",
+    "text": "A lamp or screen that turns on: add_solid {switchable:true, bone} (dark at rest), then add_clip {lights:{name:[[0,0],[0.4,1]]}}. A glow colour alone is on in every pose.",
     "profile": "both"
   },
   {
@@ -197,5 +197,36 @@
       "add_solid"
     ],
     "text": "A bone carrying only solids (axle, crest, hat, effect) still pulls skin from flesh near it. Give add_bone deform:false, or weight_edit {bone, mode:'release'} for an existing bone, so moving it stretches nothing."
+  },
+  {
+    "date": "2026-12-26",
+    "run": "asset kit: animals (34 species, 323 models)",
+    "title": "Models that float in your scene: the shadow bias",
+    "text": "Feet at y 0 but the model seems to hover in your own three.js page? shadow.bias is a share of the light's near-far range: -0.0003 over 250 m moves a shadow 7.5 cm. Try -0.00005 and a small normalBias.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-26",
+    "run": "asset kit: animals (34 species, 323 models)",
+    "title": "Look at an open mouth from low in front",
+    "ops": ["mark", "add_morph"],
+    "text": "A mouth patch set too near the chin stretches into a spike as the jaw opens, and teeth behind it vanish. Render the open pose with view:'front', pitch:-20, zoom on the head; put teeth in front of the patch.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-26",
+    "run": "asset kit: animals (34 species, 323 models)",
+    "title": "One hat fits a whole cast: add_socket scale",
+    "ops": ["add_socket", "template_sockets"],
+    "text": "Model a hat, scarf or pack once, for one head width, and give each character's socket scale: its own width / that width. Parented at position 0, scale 1, it fits every one of them.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-26",
+    "run": "asset kit: animals (34 species, 323 models)",
+    "title": "Say which way a ring faces: torus facing",
+    "ops": ["add_solid", "edit_solid"],
+    "text": "A torus lies flat. Use facing:'x' for a tyre, 'z' for a ring seen from the front, or its hinge's axis. A y turn does nothing: [0,90,0] still lies flat, [90,90,0] = [90,0,0]. check says ring-turned.",
+    "profile": "full"
   }
 ]

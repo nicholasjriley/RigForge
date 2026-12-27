@@ -383,7 +383,9 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
   const sockets = resolveSockets(state, bones, socketParts || built.parts);
   for (const s of sockets) {
     const bone = bones.find((x) => x.name === s.bone);
-    nodes.get(s.bone).addChild(doc.createNode(`socket_${s.name}`).setTranslation(sub(s.position, bone.head)).setRotation(s.rotation).setExtras({ socket: { name: s.name, bone: s.bone } }));
+    const node = doc.createNode(`socket_${s.name}`).setTranslation(sub(s.position, bone.head)).setRotation(s.rotation).setExtras({ socket: { name: s.name, bone: s.bone } });
+    if (s.scale) node.setScale([s.scale, s.scale, s.scale]);
+    nodes.get(s.bone).addChild(node);
   }
   if (sockets.length) info.sockets = sockets.map((s) => ({ name: s.name, bone: s.bone, position: s.position, ...(s.notes ? { notes: s.notes } : {}) }));
   info.materials = baked ? [baked.getName()] : [...glMats.values()].map((g) => g.getName());

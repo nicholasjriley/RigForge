@@ -44,6 +44,7 @@ export function addSocket(state, p) {
   const s = { name: p.name, at: p.at, ...(bone ? { bone } : {}) };
   for (const k of ['surface', 'out', 'up', 'forward', 'rotate']) if (p[k] != null) s[k] = p[k];
   if (p.keep === 'forward') s.keep = 'forward';
+  if (p.scale != null) { if (!(p.scale > 0 && Number.isFinite(p.scale))) throw new Error(`add_socket ${p.name}: scale is a number above 0`); if (p.scale !== 1) s.scale = p.scale; }
   const i = state.sockets.findIndex((x) => x.name === s.name);
   if (i >= 0) state.sockets[i] = s; else state.sockets.push(s); // same name = replace (handy while tuning)
   return { socket: s.name, ...(i >= 0 ? { replaced: true } : {}) };
@@ -86,6 +87,7 @@ export const SOCKET_OPS = {
       forward: { type: 'dir', default: 'z', desc: 'World direction the prop\'s +Z (its front) faces; made perpendicular to up (or keep:"forward").' },
       keep: { type: 'enum', enum: ['up', 'forward'], default: 'up', desc: 'Which direction stays exact; the other is tilted to be perpendicular. forward = aim the prop exactly, e.g. a gun barrel along the hand: forward:"bone", up:"y", keep:"forward".' },
       rotate: { type: 'vec3', desc: 'Extra euler degrees XYZ in the socket\'s own frame (fine-tuning after a render with attach).' },
+      scale: { type: 'number', desc: 'Whatever is parented here is drawn at this size (default 1), so ONE hat, scarf or pack fits a whole cast: model it for a head of a set width, and give each character its own head width / that width.' },
       mirror: { type: 'bool', default: false, desc: 'Also add the mirrored socket (.L <-> .R, x -> -x).' },
     },
     example: { op: 'add_socket', name: 'grip.R', at: 'hand.R@0.55', up: 'z', forward: 'y', mirror: true },
@@ -179,7 +181,7 @@ export function resolveSockets(state, bones, parts = null) {
     if (s.keep === 'forward') up = fix(fw, up); else fw = fix(up, fw);
     let q = frameQuat(cross(up, fw), up, fw);
     if (s.rotate) q = quatMul(q, quatFromEuler(s.rotate));
-    return { name: s.name, bone, position: pos.map(r4), rotation: q.map(r4), ...(hit ? { surface: r4(hit.t) } : {}), ...(notes.length ? { notes } : {}) };
+    return { name: s.name, bone, position: pos.map(r4), rotation: q.map(r4), ...(s.scale ? { scale: s.scale } : {}), ...(hit ? { surface: r4(hit.t) } : {}), ...(notes.length ? { notes } : {}) };
   });
 }
 // Where a ray from inside the body leaves the skin. Hits are walked in order; the socket goes to the first EXIT

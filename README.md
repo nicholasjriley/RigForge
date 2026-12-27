@@ -230,6 +230,7 @@ A bone with a `set_joint` hinge or slide is keyed with one number instead (degre
 | `core/uv.js` | UV atlas: cube-face charts (smoothed borders, star charts split at bone borders, rotated to tight boxes), skyline packing into one atlas, seam vertices duplicated |
 | `core/bake.js` | Bakes base colour / ORM (AO, roughness, metalness) / emissive into the atlas; per-vertex ray-cast AO (three-mesh-bvh); edge dilation; built-in PNG encoder |
 | `core/colliders.js` | Physics colliders: `add_colliders` / `remove_colliders`, per-bone capsule/sphere/box fits (mirror-pooled pairs, props, volume-true masses), controller, ragdoll joints + ignore pairs, OMI/KHR GLB patch, sidecar JSON |
+| `core/rings.js` | Rings turned the wrong way (check code `ring-turned`): against their hinge and spokes, the rod they go round, or with a y turn that does nothing |
 | `core/sockets.js` | Sockets: `add_socket` / `remove_socket` / `template_sockets`, bind-pose frames (up/forward, rotate), surface placement by ray to the skin, mirror |
 | `core/gestures/` | The gesture library: `gesture {kind}` (index.js: the op, common params, role finder, the `ctx` API a kind builds with) and seven families of kinds (acting, goblin, mech, ground, fluids, organic, air; 134 kinds). See `docs/GESTURES.md`; writing kinds: `docs/gestures/AUTHORING.md`; tests `node tools/gestures/run.mjs [family]` |
 | `core/beats.js` | `beat_clip`: a clip written as beats (rotate / value / move / reach a point on another bone and hold on / carry / back, eased, layered on a `base` clip), compiled to a plain sampled clip by solving the real pose each frame; reports the timeline, how well each reach held, and loops that don't close |
@@ -1416,7 +1417,7 @@ mesh, so it follows any later edit.
 
 ## Sockets (Nov 2026)
 
-`add_socket {name, at, bone?, up, forward, keep?, surface?, out?, rotate?, mirror?}` is a named attach point, for weapons,
+`add_socket {name, at, bone?, up, forward, keep?, surface?, out?, rotate?, scale?, mirror?}` is a named attach point, for weapons,
 hats, riders and effect origins. `remove_socket {name: 'grip.*'}` removes sockets. `template_sockets {only?, skip?}`
 adds the standard sockets for the bones the skeleton has:
 - humanoid: `grip.L/R`, `head_top`, `back`, `hip.L/R`, `chest_front`;
@@ -1432,6 +1433,8 @@ adds the standard sockets for the bones the skeleton has:
     parented to the socket.
   - Grips point a held item's +Y forward out of the fist, matching the goblin's dagger.
   - `rotate` (euler degrees in the socket frame) fine-tunes, e.g. `[0,0,180]` hangs a back sword blade-down.
+- **One hat for a whole cast:** `scale` is the size anything parented to the socket is drawn at. Model the hat for a head
+  0.2 m wide and give each character's `head_top` its own head width / 0.2. `include {socket}` uses it too.
 - **Surface sockets:** `surface: [0,0,-1]` casts a ray from `at` onto the built skin and `out` adds a standoff. The
   socket stops at the first exit followed by open air, so a hip socket lands on the hip, not on the hand hanging
   beside it. A ray that finds no skin leaves the socket at its joint, and check says so.
@@ -1778,7 +1781,10 @@ on the frames the GLB carries (30 fps), reporting the worst frame.
 - **Mirroring:** `edit_solid {mirror}` flips `set.points` (hulls) and `set.profile` (extrudes) to the other side, as
   `add_solid` mirror does; a side tag mid-name mirrors (`legF_hip.L_drum` -> `legF_hip.R_drum`).
 - **`pattern {count: 1}`** is the one solid (generators compute counts from sizes). **`add_solid {kind:'torus', center,
-  radius, thickness, rotation}`**, flat in XZ. An unknown enum value (`kind:'tor'`) is reported before any unknown
+  radius, thickness, facing | rotation}`**, flat in XZ until turned: `facing: 'x'` is a tyre, `'z'` a ring seen from the
+  front, `[x,y,z]` the axis of its hinge or column. (As a rotation: `[0,0,90]`, `[90,0,0]`; a y turn does nothing, so
+  `[90,90,0]` faces the front too.) `check` says `ring-turned` (`core/rings.js`, no score) when a ring lies across the
+  spokes on its hinge, a wheel wobbles on it, or a y turn was lost. An unknown enum value (`kind:'tor'`) is reported before any unknown
   param, with the valid values and a prefix-aware did-you-mean.
 - **`add_clip {onto: 'wave'}`** layers keyed tracks onto any clip (a gesture, a procedural walk, a gait_clip): a bone
   this clip keys follows these keys, every other bone plays the base; root keys add; morphs, scales and disabled

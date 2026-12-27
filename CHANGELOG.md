@@ -4,6 +4,15 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
+## Unreleased
+
+- `add_solid {kind: 'torus', facing}`: say which way a ring faces (`'x'` = a tyre, `'z'` = seen from the front, or `[x,y,z]`) in
+  place of working out a rotation. `edit_solid` takes it too. Rings with a `rotation` build as before.
+- `check` reports `ring-turned` (a warning, no score): a tyre lying flat round its spokes, a steering rim across its column, a
+  wheel that wobbles on its hinge, and a ring whose y turn does nothing (`[90, 90, 0]` faces the front like `[90, 0, 0]`, so a
+  chain written that way never crosses its links). Most come with the op that fixes them.
+- `add_socket {scale}`: what hangs there is drawn at that size, so one hat or pack fits a whole cast. `include` uses it too.
+
 ## 0.9.0 (2026-12-24)
 
 - `add_solid {kind: 'tube'}` makes curved blades, straps, rims, crests and capes in one skin, where a hull or box per stretch

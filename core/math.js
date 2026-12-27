@@ -42,6 +42,13 @@ export function quatFromEuler(deg) {
     c1 * c2 * c3 - s1 * s2 * s3,
   ];
 }
+// Which way a flat ring faces (it lies in XZ, facing +Y) after a rotation in degrees, and the rotation that makes it face a
+// direction. A turn about y alone, or after one about x, only spins the ring in its own plane.
+export const ringFacing = (rotation) => quatRotate(quatFromEuler(rotation || [0, 0, 0]), [0, 1, 0]);
+export function ringRotation(dir) {
+  const n = norm(dir), z = Math.asin(clamp(-n[0], -1, 1));
+  return [Math.cos(z) < 1e-6 ? 0 : Math.atan2(n[2], n[1]) / DEG, 0, z / DEG].map((v) => r4(v) + 0);
+}
 export function quatMul(a, b) {
   return [
     a[3] * b[0] + a[0] * b[3] + a[1] * b[2] - a[2] * b[1],

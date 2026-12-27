@@ -4149,6 +4149,49 @@ if (section('render-looks', ['render', 'fix', 'fx-looks'])) {
   }
 }
 
+// a kit scored 100 with its tyres lying flat round their spokes and steering rims across their columns
+if (section('rings', ['fix', 'rings'])) {
+  const { ringRotation, ringFacing, dot, norm } = await import('../core/math.js');
+  for (const v of [[1, 0, 0], [0, 1, 0], [0, 0, 1], [0, 0.766, -0.643], [-0.5, 0.3, 0.8], [-1, 0, 0], [0.2, -0.9, 0.1]]) ok(dot(ringFacing(ringRotation(v)), norm(v)) > 0.99999, `a ring is turned to face ${v}`);
+  const root = { op: 'add_bone', name: 'root', head: [0, 0, 0], tail: [0, 0.1, 0] };
+  const ring = (more, op = 'add_solid') => ({ op, name: 'tyre', kind: 'torus', center: [0, 0.3, 0], radius: 0.25, thickness: 0.03, bone: 'wheel', ...more });
+  const wheel = (axis, spokes, ...more) => [root, { op: 'add_bone', name: 'wheel', parent: 'root', head: [0, 0.3, 0], tail: [0, 0.4, 0] }, { op: 'set_joint', bone: 'wheel', type: 'hinge', axis }, ...spokes, ...more];
+  const spoke = [0, 1, 2].map((i) => ({ op: 'add_solid', name: `spoke_${i}`, kind: 'cylinder', from: [0, 0.3 - 0.24 * Math.cos(i), -0.24 * Math.sin(i)], to: [0, 0.3 + 0.24 * Math.cos(i), 0.24 * Math.sin(i)], radius: 0.01, bone: 'wheel' }));
+  const said = async (ops) => { const f = new Forge('ring', { ops }), r = await f.check({ flex: false }); return { p: r.problems.find((q) => q.code === 'ring-turned'), score: r.score, f }; };
+  const flat = await said(wheel('x', spoke, ring({ rotation: [0, 90, 0] }))), right = await said(wheel('x', spoke, ring({ facing: 'x' })));
+  ok(flat.p?.severity === 'warn' && /'tyre' lies 90 degrees off square to its hinge 'wheel'/.test(flat.p.msg) && flat.p.fix?.set.facing === 'x', `check: a tyre lying flat round its spokes: ${flat.p?.msg.slice(0, 120)}`);
+  ok(!right.p && right.score === flat.score, `facing 'x' is right, and the warning costs no score (${flat.score}, ${right.score})`);
+  ok(!(await said([...wheel('x', spoke, ring({ rotation: [0, 90, 0] })), flat.p.fix])).p, 'its fix op makes it quiet');
+  const col = [0, 0.866, -0.5], bar = { op: 'add_solid', name: 'bar', kind: 'box', center: [0, 0.3, 0], size: [0.48, 0.02, 0.03], rotation: [-30, 0, 0], bone: 'wheel' }, bar2 = { ...bar, name: 'bar2', size: [0.03, 0.02, 0.48] };
+  const steer = await said(wheel(col, [bar, bar2], ring({ rotation: [30, 0, 0] })));
+  ok(steer.p && !(await said(wheel(col, [bar, bar2], ring({ facing: col })))).p, `a steering rim across its column: ${steer.p?.msg.slice(0, 130)}`);
+  const wob = await said(wheel('y', [bar, bar2], ring({ rotation: [-30, 0, 0] })));
+  ok(/wobbles/.test(wob.p?.msg || '') && !wob.p.fix, `a wheel tilted against its hinge as a whole: ${wob.p?.msg.slice(0, 130)}`);
+  const links = await said([root, ...[0, 1, 2, 3].map((i) => ring({ name: `link_${i}`, bone: 'root', center: [0, 0.2 + i * 0.04, 0], radius: 0.02, thickness: 0.004, rotation: i % 2 ? [90, 90, 0] : [90, 0, 0] }))]);
+  ok(/2 rings turned/.test(links.p?.msg || '') && links.p.fix.set.facing === 'x', `a chain whose links never cross: ${links.p?.msg.slice(0, 130)}`);
+  const drum = (r) => [root, { op: 'add_solid', name: 'drum', kind: 'cylinder', from: [0, 0, 0], to: [0, 0.6, 0], radius: r, bone: 'root' }, ring({ bone: 'root', facing: 'x' })];
+  ok(/goes round/.test((await said(drum(0.23))).p?.msg || '') && !(await said(drum(0.19))).p, 'a hoop that lies across its barrel is named; a yoke that stands clear of its lamp is not');
+  // left alone: a key's bow on the key's own hinge, the rim of a coin that spins on its edge, a flat ring's yaw, an arc
+  ok(!(await said(wheel('y', [{ op: 'add_solid', name: 'shaft', kind: 'cylinder', from: [0, 0.05, 0], to: [0, 0.3, 0], radius: 0.02, bone: 'wheel' }], ring({ facing: 'z' })))).p, 'a key on its hinge is left alone');
+  ok(!(await said(wheel('y', [{ op: 'add_solid', name: 'coin', kind: 'cylinder', from: [0, 0.3, -0.02], to: [0, 0.3, 0.02], radius: 0.25, bone: 'wheel' }], ring({ facing: 'z' })))).p, 'a coin that spins on its edge is left alone');
+  ok(!(await said([root, ring({ bone: 'root', rotation: [0, 35, 0] })])).p && !(await said([root, ring({ bone: 'root', rotation: [90, 90, 0], degrees: 180 })])).p, 'a flat ring turned about y, and an arc, are left alone');
+  const rot = (ops, name) => replay(ops).state.solids.find((s) => s.name === name).csg.prim, two = replay([root, ring({ name: 'hoop.L', bone: 'root', center: [0.3, 0.3, 0], facing: [1, 1, 0], mirror: true })]).state.solids.map((s) => ringFacing(s.csg.prim.rotation));
+  ok(two.length === 2 && Math.abs(Math.abs(dot(two[1], norm([-1, 1, 0]))) - 1) < 1e-5, 'facing is mirrored with mirror:true');
+  const ed = rot([root, ring({ bone: 'root', rotation: [10, 20, 30] }), { op: 'edit_solid', name: 'tyre', set: { facing: 'z' } }], 'tyre'); ok(ed.rotation.join() === '90,0,0' && !('facing' in ed), 'edit_solid sets facing in place of the rotation');
+  const err = (f) => { try { f(); return ''; } catch (e) { return e.message; } };
+  ok(/not both/.test(err(() => replay([root, ring({ bone: 'root', facing: 'x', rotation: [0, 0, 90] })]))) && /facing is/.test(err(() => replay([root, ring({ bone: 'root', facing: 'left' })]))) && /for torus/.test(err(() => replay([root, { op: 'add_solid', name: 'b', kind: 'box', center: [0, 0, 0], size: [1, 1, 1], facing: 'x' }]))), 'facing: its errors are explained');
+}
+
+// one hat for a whole cast: a socket carries the size of what hangs on it
+if (section('socket-scale', ['fix', 'rings', 'sockets'])) {
+  const root = { op: 'add_bone', name: 'root', head: [0, 0, 0], tail: [0, 0.1, 0] }, box = { op: 'add_solid', name: 'body', kind: 'box', center: [0, 0.2, 0], size: [0.2, 0.4, 0.2], bone: 'root' };
+  const glb = async (scale) => { const b = Buffer.from(await new Forge('sock', { ops: [root, box, { op: 'add_socket', name: 'top.L', at: [0.1, 0.4, 0], bone: 'root', ...(scale ? { scale } : {}), mirror: true }] }).glb()); return { b, nodes: JSON.parse(b.subarray(20, 20 + b.readUInt32LE(12)).toString()).nodes.filter((n) => /^socket_/.test(n.name)) }; };
+  const big = await glb(1.5), one = await glb(1), none = await glb();
+  ok(big.nodes.length === 2 && big.nodes.every((n) => n.scale?.every((v) => Math.abs(v - 1.5) < 1e-6)), `a socket's scale is in the file, on both sides: ${JSON.stringify(big.nodes.map((n) => n.scale))}`);
+  ok(Buffer.compare(one.b, none.b) === 0 && none.nodes.every((n) => !n.scale), 'without it, or at 1, the file is as before');
+  let err = ''; try { replay([root, { op: 'add_socket', name: 'a', at: 'root.tail', scale: 0 }]); } catch (e) { err = e.message; } ok(/above 0/.test(err), `scale 0 is refused: ${err}`);
+}
+
 // an unreadable learned.json reads as "no lessons" at run time, so the file itself is checked here
 if (section('learned-file', ['fix', 'fx-learned'])) {
   const { FILE, validateLearned } = await import('../mcp/learned.js');

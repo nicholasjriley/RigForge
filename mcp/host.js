@@ -85,7 +85,8 @@ WORKFLOW
    - A problem's fix op was SIMULATED before it was offered: 'predicted' is the stretch after applying it. Apply it as is.
      If the message says no weight edit helps, it is geometry (joint placement / flesh shape), not weights.
    - Read the info lines too: beaded-chain = a neck or tail built as a string of balls, segmented-curve = a horn, blade or
-     hoop built of straight pieces; each comes with the op that fixes it.
+     hoop built of straight pieces; each comes with the op that fixes it. ring-turned (a warning at no cost to the score) =
+     a tyre, rim or chain link facing the wrong way: a score of 100 does not mean every part is turned right, so look too.
 6. procedural_clip (idle/walk/run/wave/trot/wag; bipeds and quadrupeds keep their feet planted). gesture {kind} FIRST for anything with a name: ${Object.keys(GESTURES).length} finished
    motions and effects fitted to this rig by role (acting: nod/wave/shrug/tip_hat/talk...; magic: hover/orbit/spin; goblin fidgets; mech:
    strut_flex/piston_pump/gear_spin...; ground: footprints/shoe_squash/dust_puff/mud_splat...; fluids: drip/boil/
@@ -259,7 +260,7 @@ carries them as nodes collider_<bone> under each bone (they follow every clip) w
 extensions; export_glb also writes <out>.colliders.json: bodies, ragdoll joints (hinge/slide limits from set_joint,
 cones from the bone roles), and the overlapping pairs a ragdoll must not collide. render mode:'colliders' draws them.
 
-SOCKETS: add_socket {name, at, up, forward, keep?, surface?, out?, rotate?, mirror?} is a named attach point exported as an
+SOCKETS: add_socket {name, at, up, forward, keep?, surface?, out?, rotate?, scale?, mirror?} is a named attach point exported as an
 empty node socket_<name> under its bone (Godot: BoneAttachment3D; three.js/Unity: a transform). A prop modelled in
 these conventions (+Y up, front +Z, origin at its grip/base) lines up when parented to it: up = where the prop's +Y
 points at bind pose, forward = where its +Z faces (keep:'forward' keeps forward exact: a gun barrel along the hand is
@@ -267,6 +268,12 @@ forward:'bone', up:'y', keep:'forward'). surface:[0,0,-1] slides the socket out 
 template_sockets adds the standard ones the skeleton has bones for (grip.L/R point a held item forward, head_top,
 back, hip.L/R, chest_front; saddle, mouth, tail_tip on quadrupeds; top on creatures). Check placement with render
 attach:{"grip.R":"sword"} (any other doc) in any clip; mode:'bones' draws socket axes (x red, y green, z blue).
+scale lets one hat, scarf or pack fit a whole cast: model it for a head 0.2 m wide, give each head_top scale: its width / 0.2.
+
+RINGS (tyres, rims, hoops, chain links): add_solid torus {center, radius, thickness, facing}. It lies flat until turned, so
+say which way it faces: facing:'x' = a tyre on a car or bike that drives toward +Z, 'z' = seen from the front, or the axis
+of its hinge or column as [x,y,z]. As a rotation that is [0,0,90] and [90,0,0]; a y turn does nothing: [0,90,0] still lies
+flat, and [90,90,0] faces the front like [90,0,0], so a chain written that way never crosses its links.
 
 HARD SURFACE: add_solid box {chamfer: 0.01} or {round: 0.02} bevels all 12 edges; kind 'extrude' {center, rotation,
 profile:[[x,y],...], depth, chamfer|round (outline corners), taper} makes plates/brackets/panels; 'revolve' {from, to,

@@ -22,6 +22,7 @@ import { sub, norm, perpFrame, quatAxisAngle, quatFromEuler, quatRotate, mirrorN
 import { farFromMesh } from './account.js';
 import { softChains } from './chains.js';
 import { segmentedReport } from './segmented.js';
+import { ringReport } from './rings.js';
 import { layerClashes } from './layers.js';
 
 // ---------- thresholds ----------
@@ -555,7 +556,9 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
   }
 
   // A horn, blade or hoop of straight solids end to end (info: it costs no score)
-  { const byN = new Map(bones.map((b) => [b.name, b])), seg = segmentedReport(state.solids, (q) => resolvePoint(byN, q)); if (seg) P('info', 'segmented-curve', seg.msg, seg.fix, { cost: 0 }); }
+  { const byN = new Map(bones.map((b) => [b.name, b])), seg = segmentedReport(state.solids, (q) => resolvePoint(byN, q)); if (seg) P('info', 'segmented-curve', seg.msg, seg.fix, { cost: 0 });
+    // A tyre lying flat round its spokes, a steering rim across its column, a chain whose links all face one way
+    const ring = ringReport(state.solids, bones, (q) => resolvePoint(byN, q)); if (ring) P('warn', 'ring-turned', ring.msg, ring.fix, { cost: 0 }); }
 
   // A neck or tail fleshed one capsule per bone reads as a string of balls, and nothing else says so
   // (info, so it costs no score: docs that passed before still do)

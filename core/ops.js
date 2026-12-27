@@ -18,7 +18,7 @@ import { CITY_OPS } from './city.js';
 import { BEAT_OPS } from './beats.js';
 import { GESTURE_OPS, gestureDocs } from './gestures/index.js';
 import { SHAPE_KINDS } from './sdf.js';
-import { mirrorName, closestName, add, lerp, dist } from './math.js';
+import { mirrorName, closestName, add, lerp, dist, ringRotation } from './math.js';
 import { MECH_OPS, clipReport, checkClipKeys, proceduralCoverage } from './mech.js';
 import { clipSampler, spreadPose } from './anim.js';
 import { applyVisible } from './visibility.js';
@@ -139,7 +139,7 @@ function checkShapeExtras(p) {
 const SOLID_NEED = { torus: ['center', 'radius', 'thickness'], box: ['center', 'size'], sphere: ['center', 'radius'], cylinder: ['from', 'to', 'radius'], cone: ['from', 'to', 'radius'], extrude: ['center', 'profile', 'depth'], revolve: ['from', 'to', 'profile'], hull: [], text: ['center', 'text', 'height', 'depth'], helix: ['from', 'to', 'radius', 'thickness'], tube: ['points'] };
 const solidParams = {
   name: { type: 'string', required: true, desc: 'Unique solid name, e.g. "sword", "helmet".' },
-  kind: { type: 'enum', enum: ['box', 'sphere', 'cylinder', 'cone', 'torus', 'extrude', 'revolve', 'hull', 'helix', 'tube'], required: true, desc: 'box/sphere/cylinder/cone primitives; tube = ONE closed skin along a smooth curve {points: [root .. tip], radii: [one per point; 0 at the end = a sharp tip], sides, rings, bone, or bones: [a chain] to bend with it}: horns, tusks, tails, tentacles, hoses; with profile "blade" | "sword" | "strap" (or an outline of your own) a curved blade, a scythe, a belt, a crest, a cape; with closed:true a rim or a ring of any shape (a cone, box or hull per stretch of a curve looks segmented, with notches at the bends); torus = a ring {center, radius (ring), thickness (tube radius), rotation} lying flat in XZ (rings, hooks, tyres, grommets); helix = a coil of round wire round the from->to axis {from, to, radius (coil, to the wire centre), thickness (wire radius), turns or pitch (m per turn), segments (points per turn, default 16), tubeSegments (round the wire, default 8)}: springs, coiled cables, screw threads, a spiral stair rail (stacked tori read as washers); extrude = a 2D outline (profile) given thickness (depth): plates, brackets, armour panels; revolve = a [radius, height] profile spun round the from->to axis: caps, wheels, piston glands; hull = the convex hull of points (sharp) or of spheres of radius at them (rounded): armour spanning joints. Shortcut: kind "crystal" {center (or from/to), length, radius, sides?} becomes the hull of a faceted gem/shard.' },
+  kind: { type: 'enum', enum: ['box', 'sphere', 'cylinder', 'cone', 'torus', 'extrude', 'revolve', 'hull', 'helix', 'tube'], required: true, desc: 'box/sphere/cylinder/cone primitives; tube = ONE closed skin along a smooth curve {points: [root .. tip], radii: [one per point; 0 at the end = a sharp tip], sides, rings, bone, or bones: [a chain] to bend with it}: horns, tusks, tails, tentacles, hoses; with profile "blade" | "sword" | "strap" (or an outline of your own) a curved blade, a scythe, a belt, a crest, a cape; with closed:true a rim or a ring of any shape (a cone, box or hull per stretch of a curve looks segmented, with notches at the bends); torus = a ring {center, radius (ring), thickness (tube radius), facing} (rings, hooks, tyres, grommets): it lies flat in XZ until turned, so give facing: "x" = a tyre or the rim of a wheel, seen from the side; "z" = seen from the front; helix = a coil of round wire round the from->to axis {from, to, radius (coil, to the wire centre), thickness (wire radius), turns or pitch (m per turn), segments (points per turn, default 16), tubeSegments (round the wire, default 8)}: springs, coiled cables, screw threads, a spiral stair rail (stacked tori read as washers); extrude = a 2D outline (profile) given thickness (depth): plates, brackets, armour panels; revolve = a [radius, height] profile spun round the from->to axis: caps, wheels, piston glands; hull = the convex hull of points (sharp) or of spheres of radius at them (rounded): armour spanning joints. Shortcut: kind "crystal" {center (or from/to), length, radius, sides?} becomes the hull of a faceted gem/shard.' },
   center: P.point('Centre (box, sphere).'),
   size: { type: 'vec3', desc: 'Box full size [x,y,z].' },
   from: P.point('Cylinder/cone start.'),
@@ -172,7 +172,8 @@ const solidParams = {
   phase: { type: 'any', desc: 'hull sections: turn each ring by this fraction of a turn (0.5 / sides = a flat face where a vertex was), or one per section.' },
   front: { type: 'dir', desc: 'tube: which way "front" of its radii and profile points at the root (a blade\'s cutting edge); it is carried along the curve without twisting. Or a list, one per point of the path: a strap that lies flat on the body under it. hull sections: which way rz points, [x,y,z] or "z", "-x"... (default +Z, the character\'s front; +Y when the axis runs along Z, as a loft).' },
   pattern: { type: 'object', desc: 'Copies, unioned: {count, step:[dx,dy,dz]} in a row, or {count, axis:"x"|"y"|"z"|[x,y,z], center: point, degrees: 360} round an axis (bolt circles, vents, rivet rows). split:true (a row only) makes each copy its own solid name_1..name_N instead, on bone "<row>_*" -> <row>_1..<row>_N (a row of bones from add_bone pattern): parts that move one by one.' },
-  rotation: { type: 'vec3', desc: 'Euler XYZ degrees (about centre).' },
+  facing: { type: 'dir', desc: 'torus: the way the ring faces (its axle, the line through its hole), "x" | "y" | "z" or [x,y,z], in place of rotation: a tyre faces along its hinge, a steering rim along its column, a hoop along its barrel.' },
+  rotation: { type: 'vec3', desc: 'Euler XYZ degrees (about centre). A torus starts flat, facing up: [0,0,90] faces the side, [90,0,0] the front, and its y turn alone does nothing (use facing).' },
   color: P.color,
   ...matParams,
   bone: { type: 'string', desc: 'Rigidly attach to this bone (weapons, armour plates). Omit = auto-skin like flesh.' },
@@ -269,6 +270,13 @@ function partNames(state) {
   if (state.settings.style === 'faceted') for (const s of state.shapes) if ((s.mode || 'add') === 'add') { out.add(s.id); out.add(`${s.id}_hull`); }
   for (const m of state.marks || []) out.add(`mark_${m.id}`);
   return out;
+}
+// a torus says which way it faces; the state keeps the rotation that does it
+function ringTurn(p, name) {
+  if (p.rotation != null) throw new Error(`torus ${name}: facing or rotation, not both`);
+  const AX = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], '-x': [1, 0, 0], '-y': [0, 1, 0], '-z': [0, 0, 1] }, f = p.facing, v = typeof f === 'string' ? AX[f] : f;
+  if (!Array.isArray(v) || v.length !== 3 || !v.every(Number.isFinite) || !v.some((q) => q !== 0)) throw new Error(`torus ${name}: facing is "x", "y", "z" or [x,y,z], got ${JSON.stringify(f)}`);
+  return ringRotation(v);
 }
 // edit_solid mirror: tell mirrorParams the solid's kind (set.__kind), so set.points / set.profile flip with x
 const withSolidKind = (fn) => (state, p) => {
@@ -820,6 +828,10 @@ export const OPS = {
       if (state.solids.some((s) => s.name === p.name)) throw new Error(`solid '${p.name}' already exists`);
       for (const k of ['center', 'from', 'to']) if (p[k] != null) checkRef(state, p[k]);
       if (p.bone) req(state, p.bone);
+      if (p.facing != null) {
+        if (p.kind !== 'torus') throw new Error(`facing is for torus solids (and add_text): turn a ${p.kind} with ${SOLID_NEED[p.kind].includes('from') ? 'from and to' : 'rotation'}`);
+        p = { ...p, rotation: ringTurn(p, p.name) }; delete p.facing;
+      }
       const need = SOLID_NEED[p.kind];
       for (const k of need) if (p[k] == null) throw new Error(`${p.kind} solid needs '${k}'`);
       if (p.kind === 'hull' && p.points == null && p.sections == null) throw new Error('hull solid needs points, or sections (rings across an axis: along a bone, or from + to)');
@@ -1068,6 +1080,7 @@ export const OPS = {
       req(state, p.name, 'solid');
       if (!p.set && !p.translate) throw new Error('edit_solid needs set and/or translate');
       const s = state.solids.find((x) => x.name === p.name);
+      if (s.csg.prim?.kind === 'torus' && p.set?.facing != null) { p = { ...p, set: { ...p.set, rotation: ringTurn(p.set, p.name) } }; delete p.set.facing; }
       const geo = ['center', 'size', 'from', 'to', 'radius', 'tipRadius', 'rotation', 'chamfer', 'round', 'profile', 'depth', 'taper', 'degrees', 'points', 'pattern', 'text', 'height', 'weight', 'spacing', 'align', 'facing', 'along', 'sections', 'sides', 'phase', 'front', 'edges', 'turns', 'pitch', 'thickness', 'radii', 'rings', 'tipColor', 'tipFrom', 'edgeColor', 'sideColors', 'closed'];
       const prims = [];
       const walk = (n) => { if (n.prim) prims.push(n.prim); else for (const c of Object.values(n)[0]) walk(c); };
