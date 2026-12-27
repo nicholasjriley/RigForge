@@ -39,6 +39,8 @@ STEPS - one small step per call. Every reply has the score, the problems that ma
            {op:'add_bone', name:'body', parent:'root', head:[0,0.6,0], tail:[0,0.6,0.5]}]}
   Creature: apply_ops {doc:'wolf', ops:[{op:'new_skeleton', template:'quadruped', flesh:true}]} gives bones AND a body.
            templates: ${Object.keys(TEMPLATES).join(', ')}.
+  A head with a mouth, teeth, eyes and lids: {op:'add_creature_head', kind:'dragon'} (dog, cat, bear, frog, trex...).
+  The finished animal again: {op:'copy_body', from:'hips', as:'b', move:[1,0,0], scale:0.7}.
 2 SHAPE. Machines: add_solid on a bone, e.g. {op:'add_solid', name:'hull', kind:'box', center:[0,0.8,0],
   size:[1.2,0.5,2.4], bone:'body', chamfer:0.03}. kinds: box {center,size}, cylinder {from,to,radius},
   sphere {center,radius}, cone {from,to,radius}, hull {points:[[x,y,z],...]} wraps points (sloped armour, cabs),

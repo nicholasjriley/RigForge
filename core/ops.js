@@ -12,6 +12,8 @@ import { HEAD_OPS } from './heads.js';
 import { PEOPLE_OPS, usePeopleColors, usePeopleOps, motionClip, PERSON_WAYS, PERSON_MOVES } from './people/index.js';
 import { checkTube, mirrorTube } from './tube.js';
 import { INCLUDE_OPS, setReplay } from './include.js';
+import { makeCopyOps } from './copybody.js';
+import { makeCreatureHeadOps } from './creaturehead.js';
 import { BUILDING_OPS } from './building.js';
 import { DESTRUCT_OPS } from './destruct-ops.js';
 import { CITY_OPS } from './city.js';
@@ -1293,6 +1295,8 @@ export const OPS = {
     params: {
       textures: { type: 'enum', enum: ['vertex', 'uv', 'bake'], desc: "GLB surface: vertex = vertex colours + one material per surface type (default, small, fast); uv = the same plus a UV atlas (TEXCOORD_0) for painting textures yourself; bake = UV atlas + baked textures (base colour, metal/rough + ambient occlusion, emissive) in ONE material: works in every engine, including ones that ignore vertex colours." },
       textureSize: { type: 'number', desc: 'Baked texture size in pixels (default 1024; 512-4096).' },
+      textureFormat: { type: 'enum', enum: ['png', 'jpeg'], desc: "Baked textures in the GLB: png (exact, the default) or jpeg (about a third to a fifth of the size, no visible difference; every engine reads it). Only the file changes. export_glb {textureFormat} sets it for one file." },
+      textureQuality: { type: 'number', desc: 'jpeg quality 30..100 (default 88).' },
       ao: { type: 'number', desc: 'Baked ambient-occlusion strength 0..1 (default 1; 0 = none). bake only. add_material {ao} sets it per material.' },
       aoSplit: { type: 'bool', desc: "bake only: parts on bones that move apart (a wheel and its body, a door and its frame, a jaw and the head) cast no baked AO on each other, so a moving part does not carry the other's shadow with it. A new settings op with textures 'bake' gets aoSplit true; false/missing = AO from every part (older docs)." },
       normalMap: { type: 'bool', desc: 'bake only: also bake a detail normal map (default true): the fine relief of the SDF that the mesh is too coarse to hold (seams, cords, facial detail, fur lumps) plus material bump. false = none.' },
@@ -1318,10 +1322,10 @@ export const OPS = {
       hideScale: { type: 'number', desc: "For engines that dislike singular matrices (Godot's 'det == 0' errors, NaN normals, zero-size colliders): export writes any scale under this value (a clip's zero-scale step that hides a part, a bone with rest 'hidden' at rest) as this value instead of 0, e.g. 1e-4 (at most 0.01). The part still vanishes (a 1 m part becomes a 0.1 mm speck at its bone's head). Bounds and culling are as with 0: a skinned mesh's bounds are its bind pose in most engines (three.js, Unity's imported bounds), so a part hidden by scale still counts in them either way, and an engine that measures the animated pose sees a speck at the bone head instead of a point. Only the GLB changes; check and render treat it as hidden. Default 0 (as keyed); check zero-scale (info) names the keys." },
       springs: { type: 'bool', desc: 'false = bake every clip without secondary motion (spring bones follow the animation rigidly). Default true.' },
       groupDetail: { type: 'object', desc: 'Per-group voxel size in metres, e.g. {fine: 0.002}: a group of tiny parts (antennae, feeders, fingers) gets a finer mesh without slowing the whole body. Merged with earlier groupDetail settings; null for a group removes it.' },
-      groupTris: { type: 'object', desc: 'Reserve a triangle budget for a group, e.g. {head: 8000}: a face needs more density than its share of maxTris by area gives it. The reservation comes OFF maxTris: every other group shares what is left, so it gets less (the build notes say how much); raise maxTris by as much to keep their share. Merged; null removes. The simplifier may not reach it on a fine voxel: check then warns (tri-cap) with the voxel that would; groupTrisHard makes it a cap.' },
+      groupTris: { type: 'object', desc: 'Reserve a triangle budget for a group, e.g. {head: 8000}: a face needs more density than its share of maxTris by area gives it. The reservation comes OFF maxTris: every other group shares what is left, so it gets less (the build notes say how much); raise maxTris by as much to keep their share. Merged; null removes. The simplifier may not reach it on a fine voxel: check then warns (tri-cap) with the voxel that would; groupTrisHard makes it a cap. For ONE cap on the whole model use contract {budget: {tris: N}}.' },
       paintEdges: { type: 'any', desc: "true (every group) or a list of group names (['body', 'wing.L']: only those) = colour-aware meshing: after each group is simplified its triangles are cut along every paint shape's edge, so bands, bars and spots keep their outline in vertex colours however coarse the mesh is (a paint in the middle of a simplified panel otherwise all but vanishes or washes the whole panel). Costs the triangles the cuts add (check.geometry paintTris; capped at the group's own count). Default false: existing docs build the same triangles. A coarser detail does not remove these triangles: list only the groups whose paint must stay crisp, or use mark for a few identifying marks." },
       unfold: { type: 'bool', desc: "true = after simplifying, long triangles laid back over their neighbours (dark hairlines on cloth and other smooth flesh: check 'fold-over') are opened by flipping an edge, or else split (a few extra triangles). Default false: existing docs build the same triangles." },
-      groupTrisHard: { type: 'bool', desc: 'true = every groupTris is a hard cap: a group that cannot simplify down to it is meshed again on coarser voxels (x1.25 a step, best result kept) until it fits. Default false (groupTris is a reservation; an unmet one is a tri-cap warning). Thin rigid flesh (a blade, a fin, a panel) melts or breaks on a coarser voxel: make such parts smooth solids or mesh:\'solid\' lofts instead.' },
+      groupTrisHard: { type: 'bool', desc: 'true = each number in groupTris is a hard cap ON THAT GROUP: it caps no group that groupTris does not name, and never the whole model (that is contract {budget: {tris: N}}, which counts solids too). A group that cannot simplify down to it is meshed again on coarser voxels (x1.25 a step, best result kept) until it fits. Default false (groupTris is a reservation; an unmet one is a tri-cap warning). Thin rigid flesh (a blade, a fin, a panel) melts or breaks on a coarser voxel: make such parts smooth solids or mesh:\'solid\' lofts instead.' },
       hardSafe: { type: 'bool', desc: 'With groupTrisHard: stop coarsening a group at the last voxel that keeps 90% of its volume and its piece count (thin rigid flesh otherwise melts away or breaks in two), and say so in tri-cap. Written for you on new ops.' },
       detail: { type: 'number', desc: 'Voxel edge length in metres for flesh (default height/90). Smaller = finer, slower.' },
       settle: { type: 'any', desc: "true = after meshing, move the whole mesh up or down so its lowest bind point sits exactly on the ground (y = 0, or the contract's ground.y); a number = that height. The voxel grid puts the lowest point a few mm off the authored floor, and moving the model moves it non-linearly, so this ends trial-and-error offsets. Only the mesh moves (bones and clips stay), so every part sits that shift off its bone: a clip that turns a part moves it up to 2x the shift, one that scales a part by s moves it (s - 1) x the shift (the build warns, settle-drift); it corrects meshing error, so a shift over 2 voxels (min 2 cm) is refused with a note. Default off." },
@@ -1344,6 +1348,7 @@ export const OPS = {
     apply(state, p) {
       for (const k of Object.keys(p)) {
         if (k === 'op' || p[k] == null) continue;
+        if (k === 'textureQuality' && !(p[k] >= 30 && p[k] <= 100)) throw new Error('settings.textureQuality: 30 to 100');
         if (k === 'groupDetail') { // merge, so a template's {fine: ...} survives a later {hair: ...}
           const gd = { ...(state.settings.groupDetail || {}) };
           for (const [g, v] of Object.entries(p.groupDetail)) { if (v == null) delete gd[g]; else if (!(v > 0)) throw new Error(`groupDetail.${g} must be a positive voxel size in metres`); else gd[g] = v; }
@@ -1540,7 +1545,9 @@ export const OPS = {
   ...HAND_OPS, // add_hand, hand_clip (core/hands.js)
   ...PEOPLE_OPS, // add_person (core/people/)
   ...HEAD_OPS, // add_head (core/heads.js)
+  ...makeCreatureHeadOps((state, op) => OPS[op.op].apply(state, validate(op.op, op)), (c) => parseColor(c)), // add_creature_head (core/creaturehead.js)
   ...INCLUDE_OPS, // include (core/include.js)
+  ...makeCopyOps((c) => parseColor(c)), // copy_body (core/copybody.js)
   ...BUILDING_OPS, // add_building (core/building.js)
   ...DESTRUCT_OPS, // destruction_clip, destruction_set (core/destruct-ops.js)
   ...CITY_OPS, // add_rubble, add_prop, add_vehicle (core/city.js)

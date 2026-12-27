@@ -6156,6 +6156,8 @@ if (section('est-zfight', ['issues', 'est-zfight'])) {
 }
 // ---------- add_person: styles, ages, wardrobe, the refusals, the GLB ----------
 if (section('people', ['people'])) { const { runPeopleTests } = await import('./people.test.mjs'); await runPeopleTests(ok); }
+// ---------- the seven gaps the dragon pack found: see-through crowds, sinking clips, jaws and lids, copies, export finish, heads
+if (section('dragons7', ['dragons7'])) { const { runSevenTests } = await import('./seven.test.mjs'); await runSevenTests(ok); }
 section('end', []);
 console.log(`sections${ONLY.length ? ` (--only=${ONLY.join(',')})` : ''}: ` + sectionTimes.map(([s, ms]) => `${s} ${(ms / 1000).toFixed(1)}s`).join(', '));
 console.log(fail ? `${fail} FAILED` : 'all ok');

@@ -247,6 +247,12 @@ A bone with a `set_joint` hinge or slide is keyed with one number instead (degre
 | `core/finish.js` | Wood grain, brushed metal and wear for baked exports: the direction along each part, sharp-edge finder, per-texel wear (edges, grime, scratches) |
 | `core/normals.js` | Normal-map bake: per-vertex tangents, SDF-gradient detail + material bump (grain, weave, fur, hair, ribs, leather, noise, or an image's brightness), tangent-space PNG |
 | `core/heads.js` | `add_head`: anatomical head and face in head units, separate glossy eyes, painted brows / lashes / rouge, `smile` |
+| `core/creaturehead.js` | `add_creature_head`: an animal or monster head on any neck (mouth, teeth, eyes, lids, ears, horns), nine kinds |
+| `core/copybody.js` | `copy_body`: a finished body again (bones, flesh, solids, joints, sockets, every clip), moved, turned, scaled, recoloured |
+| `core/jointkinds.js` | `set_joint {kind: 'mouth' \| 'lid'}`: which overlaps a jaw or an eyelid is allowed |
+| `core/sinks.js` | check `clip-sinks`: a clip that goes under the floor, and the op that lifts it |
+| `core/pace.js` | the speed at which each walk's feet stay put, for the export reply |
+| `core/exportfinish.js`, `core/jpeg.js` | `export_glb {scale, textureFormat}`: the GLB at another size, baked textures as JPEG |
 | `core/include.js` | `include`: wear a garment doc (refitted by bone names, scaled) or place a prop doc at a socket or bone; change detection for included files |
 | `tools/mcp-reload-test.mjs` | `npm run test:mcp`: hot reload, load-error recovery, inspect, new camera renders through the real MCP front |
 | `tools/selftest.mjs`, `mcp/learned.js`, `mcp/learned.json` | Self-test runs (measure a fresh AI's build, compare rounds, ledger) and the lessons they leave, shown at startup and in `guide`. See "Self-test runs" |
@@ -2050,7 +2056,8 @@ found in a render, or shipped. The build now measures every flesh group before a
 | `morph-torn` | warn | over 5% of the triangles a morph moves fold or stretch threefold | a bone and a rigid group, or a smaller change |
 | `morph-weak` | warn | a morph moves the shipped mesh under half as far as its edit moves the surface (the group was simplified too far: a blink that no longer closes) | `settings.groupTris` for that group (the fix op), or its own group |
 
-- **`settings.groupTrisHard: true`** makes every `groupTris` a cap: a group that cannot simplify down to it is meshed
+- **`settings.groupTrisHard: true`** makes each number in `groupTris` a cap on that group (not on groups it does not
+  name, and never on the whole model: that is `contract {budget: {tris: N}}`, solids included). A group that cannot simplify down to it is meshed
   again on voxels 1.25x coarser a step (up to 6x) and the best result is kept. Off by default, so existing docs build
   the same triangles as before.
 - **Fixed:** `apply_ops` no longer "repairs" a material name the doc defines itself (`add_material {name:'timber'}`
@@ -2849,6 +2856,27 @@ rewritten. Records are kept in `selftest/` (not in git).
 **Lessons at startup:** `mcp/learned.json` holds one line per thing an AI would not guess. The MCP server's startup
 instructions name the newest three, `guide {}` lists the newest 12, and `guide {ops:[...]}` repeats those about the ops
 asked for (`mcp/learned.js`; the lite profile shows only lessons marked `lite` or `both`).
+
+## Seven gaps the dragon pack found (Dec 27)
+
+Fifty dragons built in Rig Forge needed the same scripts again and again. Each of these is now in the tool. Tests:
+`node tools/test.mjs --only=dragons7` (`tools/seven.test.mjs`).
+
+- **`add_creature_head {kind, parent | bone, as, size, front, color, ...}`**. The skull and snout are flesh in group `skull`,
+  the jaw in group `jaw_flesh` on bone `jaw` (hinge at the back of the lip line, kind `mouth`). The jaw takes the skull's own
+  underside, so a closed mouth has no gap. Eyes: `eye.L` turns to look; `lid.L` 118 and `lidlow.L` 62 degrees meet across it.
+  The reply has these as ready keys. `bone` replaces a template's starter head; `as: 'h2'` puts `h2_` before every name.
+- **`copy_body {from, as, move, turn, scale, parent, delay, clips, recolor}`** bakes the copied motion into every clip, so IK
+  and procedural clips come out the same. A shape is copied when at least half of its bones are. The mesh detail is held at
+  what the model had, and is finer for a smaller copy.
+- **Joint kinds** (`core/jointkinds.js`) allow a jaw or lid to overlap its parent bone and what is fixed to that, nothing else.
+- **`clip-sinks`** is quiet for a doc with a contract (which measures the ground itself), for effects, for destruction clips and
+  for a model that does not stand on the floor. Meant to go under: `contract {ground: {bind: false, clips: {dive: false}}}`.
+- **`export_glb {scale}`** scales the finished document (vertices, bones, keys, sockets, colliders); the saved doc stays as it is.
+  A doc with destruction or building data is refused, because its chunk facts are in metres.
+- **`textureFormat: 'jpeg'`** writes 4:4:4 baseline JPEG (quality 88) with the empty atlas space filled from its neighbours. An
+  atlas with alpha stays PNG.
+- **`pace`** in the export reply follows the soles while they are down. A walk whose feet skate by themselves gets no number.
 
 ## Roadmap (from the Nov 2026 library survey)
 

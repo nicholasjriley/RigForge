@@ -103,14 +103,17 @@ if (cmd === 'mcp') {
   const t1 = Date.now();
   const rep = await forge.check({ flex: !flag('--no-flex') });
   const t2 = Date.now();
-  const info = {}, glb = await forge.glb(info);
+  // --scale 2.5: the finished model at another size; --textures-as jpeg: smaller baked textures (as export_glb)
+  const ro = { ...(opt('--scale') != null ? { scale: Number(opt('--scale')) } : {}), ...(opt('--textures-as') ? { textureFormat: opt('--textures-as') } : {}) };
+  const info = {}, glb = await forge.glb(info, ro);
   fs.writeFileSync(path.join(out, `${name}.glb`), glb);
   fs.writeFileSync(path.join(out, `${name}.check.json`), JSON.stringify(rep, null, 1));
   if (info.destruction) fs.writeFileSync(path.join(out, `${name}.chunks.json`), JSON.stringify(info.destruction, null, 1));
   // the measured game metadata: with a contract (the GLB carries it too), or on request (--meta)
   if (rep.meta || flag('--meta')) fs.writeFileSync(path.join(out, `${name}.meta.json`), JSON.stringify(rep.meta || await forge.meta(), null, 1));
-  if (forge.state.lods && forge.state.lods.files !== false) for (let n = 1; n <= forge.state.lods.levels.length; n++) fs.writeFileSync(path.join(out, `${name}_LOD${n}.glb`), await forge.lodGlb(n));
-  console.log(JSON.stringify({ name, build_ms: t1 - t0, check_ms: t2 - t1, glb_kb: Math.round(glb.byteLength / 1024), score: rep.score, ...(rep.contract ? { contract: { pass: rep.contract.pass, passed: rep.contract.passed, total: rep.contract.total, fails: rep.contract.lines.filter((l) => !l.pass) } } : {}), stats: built.stats, ...(rep.lowpoly ? { lowpoly: { ...rep.lowpoly, parts: undefined } } : {}), problems: rep.problems, flexTop: rep.flex?.slice(0, 5) }, null, 1));
+  if (forge.state.lods && forge.state.lods.files !== false) for (let n = 1; n <= forge.state.lods.levels.length; n++) fs.writeFileSync(path.join(out, `${name}_LOD${n}.glb`), await forge.lodGlb(n, null, ro));
+  const pace = await forge.pace(ro.scale ?? 1).catch(() => ({}));
+  console.log(JSON.stringify({ name, ...(Object.keys(pace).length ? { pace } : {}), build_ms: t1 - t0, check_ms: t2 - t1, glb_kb: Math.round(glb.byteLength / 1024), score: rep.score, ...(rep.contract ? { contract: { pass: rep.contract.pass, passed: rep.contract.passed, total: rep.contract.total, fails: rep.contract.lines.filter((l) => !l.pass) } } : {}), stats: built.stats, ...(rep.lowpoly ? { lowpoly: { ...rep.lowpoly, parts: undefined } } : {}), problems: rep.problems, flexTop: rep.flex?.slice(0, 5) }, null, 1));
 } else if (cmd === 'deconstruct') {
   // a finished mesh -> the ops that rebuild it (core/deconstruct.js)
   const { deconstructDoc } = await import('./core/deconstruct.js');

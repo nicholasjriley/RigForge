@@ -13,7 +13,7 @@
 // LOD_PIECES); hull levels (convex hulls grown into each other by design) and proxy levels (boxes) are not.
 import { clashCtx, boxPairs, posedPart, hiddenIn, pairOverlap } from './mech-check.js';
 import { worldPose, clipSampler } from './anim.js';
-import { neighbourOverlaps } from './facet.js';
+import { autoOverlaps } from './jointkinds.js';
 import { r4 } from './math.js';
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
@@ -70,7 +70,7 @@ function added(AN, BN, A0, B0, world) {
 // -> { levels: [{level, kind, tested, depthMm, clashes: [{parts, clip, t, cm3, depthMm, lod0Cm3}], contacts}], skipped, samples, poses, ms }
 export function lodClash(state, built, levels, opts = {}) {
   const t0 = Date.now(), o = { ...LOD_CLASH, ...opts }, bones = built.bones;
-  const autoOv = (state.settings.overlapNeighbours ?? state.settings.style === 'faceted') ? neighbourOverlaps(bones, built.parts) : [];
+  const autoOv = autoOverlaps(state, bones, built.parts);
   const allowed = [...(state.overlaps || []), ...autoOv], forced = state.audit?.clash || [], free = state.audit?.free || [];
   // poses: bind, then each clip (destruction clips fly debris through debris by design) at rate samples a second
   const poses = [{ clip: null, t: null, world: new Map(bones.map((b) => [b.name, { q: [0, 0, 0, 1], p: b.head }])) }];

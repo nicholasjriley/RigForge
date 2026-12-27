@@ -15,6 +15,7 @@ import { sub, quatMul, quatInv, quatRotate } from './math.js';
 import { unwrapAtlas } from './uv.js';
 import { slimPart, VERTEX_MODES } from './slim.js';
 import { applyRigMode, applyCrowd, RIG_MODES } from './rigmode.js';
+import { scaleDocument, scaleFit, jpegTextures, TEXTURE_FORMATS } from './exportfinish.js';
 import { bakeAO, bakeTextures, png as encodePng } from './bake.js';
 import { warmPool } from './bakepool.js';
 import { atlasKey, paintedBase, paintMeta } from './template.js';
@@ -104,7 +105,12 @@ function splitAO(parts, groupOf) {
 // rig / skipClips (else settings.rig / settings.skipClips): how the file carries the rig and which clips it leaves out
 // (core/rigmode.js): skinned (default), rigid (one-bone meshes as plain children of their bones), static (bind pose
 // baked, no bones or clips).
-export async function exportGLB(state, built, { name = 'model', fps = null, report = null, lods = true, fit: fitIn = null, socketParts = null, textureSize = null, textureDir = null, rig = null, skipClips = null, vertices = null, meta = null, textures = null, single = null, tint = null } = {}) {
+export async function exportGLB(state, built, { name = 'model', fps = null, report = null, lods = true, fit: fitIn = null, socketParts = null, textureSize = null, textureDir = null, rig = null, skipClips = null, vertices = null, meta = null, textures = null, single = null, tint = null, scale = null, textureFormat = null, textureQuality = null } = {}) {
+  const k = scale ?? 1, fmt = textureFormat || state.settings?.textureFormat || 'png', quality = textureQuality ?? state.settings?.textureQuality ?? 88;
+  if (!(k > 0 && Number.isFinite(k))) throw new Error(`export scale: a number above 0, got ${JSON.stringify(scale)}`);
+  if (!TEXTURE_FORMATS.includes(fmt)) throw new Error(`textureFormat: ${TEXTURE_FORMATS.join(' | ')}, not '${fmt}'`);
+  if (!(quality >= 30 && quality <= 100)) throw new Error(`textureQuality: 30 to 100, got ${quality}`);
+  if (k !== 1 && (state.destruction && Object.keys(state.destruction).length || state.buildings?.length)) throw new Error('export scale: this doc carries destruction or building data (chunks, blast origins, floors) in metres, which is not rescaled. Export at 1 and scale the scene node in the engine, or build it at the size you want');
   const rigMode = rig || state.settings?.rig || 'skinned', skip = skipClips || state.settings?.skipClips || [];
   // crowd export (core/rigmode.js applyCrowd): one skinned mesh per agent and a _TINT channel per material
   const crowdSingle = single ?? state.settings?.single ?? false, crowdTint = tint ?? state.settings?.tint ?? null;
@@ -493,6 +499,13 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
   if (lgr) {
     scene.setExtras({ ...(scene.getExtras() || {}), animationLayers: lgr }); info.layers = lgr;
     for (const [L, cs] of Object.entries(lgr.groups)) for (const a of anims) if (cs.includes(a.getName())) a.setExtras({ ...(a.getExtras() || {}), layer: L });
+  }
+  if (fmt === 'jpeg') { const j = jpegTextures(doc, quality); info.jpeg = j.length ? { quality, kb: j } : { note: "nothing to do: textures are only written with settings.textures 'bake'" }; }
+  if (k !== 1) {
+    scaleDocument(doc, k); info.scale = k;
+    if (fit) { fit = scaleFit(fit, k); info.physics = fit; info.colliders.totalMass = fit.totalMass; }
+    if (info.sockets) info.sockets = info.sockets.map((s) => ({ ...s, position: s.position.map((v) => +(v * k).toFixed(5)) }));
+    if (meta) scene.setExtras({ ...scene.getExtras(), rigforge: { ...meta, exportScale: k } }), info.meta = { ...meta, exportScale: k };
   }
   if (report) Object.assign(report, info);
   let bytes = await new NodeIO().registerExtensions([KHRMaterialsSheen, KHRMaterialsEmissiveStrength]).setVertexLayout(VertexLayout.SEPARATE).writeBinary(doc);

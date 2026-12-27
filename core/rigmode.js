@@ -196,7 +196,9 @@ function invert(m) {
 //   single  every skinned part reachable from the scene (no blend shapes) joined into ONE mesh on one node: a 'base'
 //           primitive (everything lit by its vertex colours) and a 'glow' one (emissive parts: lamps, eyes), so an agent
 //           is one or two draw calls (25 for the flow person before). A material with textures (a baked model) stays as
-//           it is: its triangles are a 'baked' primitive of their own. Parts with blend shapes stay their own meshes.
+//           it is: its triangles are a 'baked' primitive of their own. See-through parts (add_material opacity) are one
+//           primitive per opacity ('clear_20', 'clear_80_glow'), written after the solid ones: joined with the rest they
+//           all took one opacity, or came out solid. Parts with blend shapes stay their own meshes.
 //   tint    a _TINT vertex attribute (SCALAR float): 0 = keep the colour, 1-4 = a recolourable channel, mapped from the
 //           material each triangle was made with, so a crowd shader varies colours per instance.
 // Works on the finished document (after rig modes, before writing), so vertex packing (settings.vertices) is kept.
@@ -240,7 +242,9 @@ export function applyCrowd(doc, { single = false, tint = null, name = 'model', a
   // a material with textures (settings.textures 'bake', a texture atlas) holds the look itself: its triangles stay together
   // under that same material (class 'baked'), or the joined mesh would come out white
   const textured = (m) => !!m && !!(m.getBaseColorTexture() || m.getEmissiveTexture() || m.getMetallicRoughnessTexture() || m.getNormalTexture() || m.getOcclusionTexture());
-  const baked = [], classOf = (m) => { if (!textured(m)) return glowOf(m) ? 'glow' : 'base'; if (!baked.includes(m)) baked.push(m); const i = baked.indexOf(m); return i ? `baked_${i + 1}` : 'baked'; };
+  // (one material holds one opacity: every see-through opacity, and alpha mode, is a class of its own)
+  const clearOf = (m) => (!m || m.getAlphaMode() === 'OPAQUE' ? null : `${m.getAlphaMode() === 'MASK' ? 'cut' : 'clear'}_${+(m.getAlpha() * 100).toFixed(1)}`.replace('.', '_'));
+  const baked = [], classOf = (m) => { if (!textured(m)) { const c = clearOf(m); return c ? `${c}${glowOf(m) ? '_glow' : ''}` : glowOf(m) ? 'glow' : 'base'; } if (!baked.includes(m)) baked.push(m); const i = baked.indexOf(m); return i ? `baked_${i + 1}` : 'baked'; };
   // which attributes every primitive of a class has (one missing anywhere is left out of the joined mesh, e.g. NORMAL dropped from
   // flat parts by vertices:'flat' while smooth parts keep it)
   const prims = skinned.flatMap((n) => n.getMesh().listPrimitives().map((p) => ({ n, p })));
@@ -257,8 +261,8 @@ export function applyCrowd(doc, { single = false, tint = null, name = 'model', a
     C.tris += ix.length / 3;
     const m = p.getMaterial(); C.mats.set(m, (C.mats.get(m) || 0) + ix.length / 3);
   }
-  const mesh = doc.createMesh(name), report = {}, partial = [];
-  for (const [k, C] of Object.entries(cls)) {
+  const mesh = doc.createMesh(name), report = {}, partial = [], seeThrough = [], seen = (k) => /^(clear|cut)_/.test(k);
+  for (const [k, C] of Object.entries(cls).sort(([a], [b]) => seen(a) - seen(b))) { // (see-through last: drawn over what is behind them)
     if (!C.idx.length) continue;
     const blocks = [...C.blocks.values()], nv = blocks.reduce((a, b) => a + b.count, 0);
     const prim = doc.createPrimitive();
@@ -277,8 +281,9 @@ export function applyCrowd(doc, { single = false, tint = null, name = 'model', a
     // the look is in the vertex colours: one material per class, the factors of the one most of its triangles used
     const dom = [...C.mats.entries()].sort((a, b) => b[1] - a[1])[0][0];
     const mat = C.keep || doc.createMaterial(`${name}_${k}`).setBaseColorFactor([1, 1, 1, 1]).setMetallicFactor(dom?.getMetallicFactor() ?? 0).setRoughnessFactor(dom?.getRoughnessFactor() ?? 0.8);
+    if (seen(k)) seeThrough.push({ primitive: k, opacity: +(C.keep || dom).getAlpha().toFixed(3), materials: [...C.mats.keys()].map((m) => m?.getName()).filter(Boolean), tris: C.tris });
     if (C.keep) { prim.setMaterial(mat).setExtras({ part: name, kind: 'single', class: k, materials: [mat.getName()].filter(Boolean) }); mesh.addPrimitive(prim); report[k] = C.tris; continue; }
-    if (k === 'glow' && dom) mat.setEmissiveFactor(dom.getEmissiveFactor());
+    if (/(^|_)glow$/.test(k) && dom) mat.setEmissiveFactor(dom.getEmissiveFactor());
     if (dom && dom.getAlphaMode() !== 'OPAQUE') mat.setAlphaMode(dom.getAlphaMode()).setAlpha(dom.getAlpha());
     prim.setMaterial(mat).setExtras({ part: name, kind: 'single', class: k, materials: [...C.mats.keys()].map((m) => m?.getName()).filter(Boolean) });
     mesh.addPrimitive(prim);
@@ -290,7 +295,7 @@ export function applyCrowd(doc, { single = false, tint = null, name = 'model', a
   const joined = skinned.map((n) => n.getName());
   // (a disposed mesh leaves its primitives behind holding the old vertex data: dispose them too, so prune drops it)
   for (const n of skinned) { const m = n.getMesh(); n.dispose(); if (m && !m.listParents().some((x) => x.propertyType === 'Node')) { for (const p of m.listPrimitives()) p.dispose(); m.dispose(); } }
-  Object.assign(out, { single: true, parts: joined.length, primitives: Object.keys(report).length, tris: report, ...(partial.length ? { dropped: partial } : {}), ...(kept.length ? { kept } : {}) });
+  Object.assign(out, { single: true, parts: joined.length, primitives: Object.keys(report).length, tris: report, ...(seeThrough.length ? { seeThrough } : {}), ...(partial.length ? { dropped: partial } : {}), ...(kept.length ? { kept } : {}) });
   if (tint) { out.tint = T; const unused = Object.keys(T).filter((k) => !used.has(k)); if (unused.length) out.unusedTint = unused; }
   return out;
 }

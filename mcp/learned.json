@@ -228,5 +228,29 @@
     "ops": ["add_solid", "edit_solid"],
     "text": "A torus lies flat. Use facing:'x' for a tyre, 'z' for a ring seen from the front, or its hinge's axis. A y turn does nothing: [0,90,0] still lies flat, [90,90,0] = [90,0,0]. check says ring-turned.",
     "profile": "full"
+  },
+  {
+    "date": "2026-12-27",
+    "run": "asset pack: 50 eccentric dragons",
+    "title": "A head with a mouth that opens: add_creature_head",
+    "ops": ["add_creature_head"],
+    "text": "Don't carve a mouth by hand: add_creature_head {kind, parent:'neck'} gives jaw, teeth, tongue, eyes, lids and ears, and its reply has keys for open_mouth and blink. bone:'head' replaces a template's starter head.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-27",
+    "run": "asset pack: 50 eccentric dragons",
+    "title": "More of the same animal: copy_body",
+    "ops": ["copy_body"],
+    "text": "A herd, a litter or a second head: finish one with all its clips, then copy_body {from:'root', as:'b', move:[1,0,0], turn:20, scale:0.8, delay:0.3}. Copy last: later changes to the original do not reach the copy.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-27",
+    "run": "asset pack: 50 eccentric dragons",
+    "title": "A jaw or an eyelid: say so in set_joint kind",
+    "ops": ["set_joint"],
+    "text": "A jaw or a lid turns inside its head, and check calls that a clash. set_joint {type:'hinge', kind:'mouth'} (or 'lid') allows just that; allow_overlap with '*' would hide real collisions too.",
+    "profile": "full"
   }
 ]

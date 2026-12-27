@@ -22,7 +22,8 @@ export const setReplay = (fn) => { replayFn = fn; };
 const stack = [];
 const r5 = (x) => Math.round(x * 1e5) / 1e5;
 const REF = /^(.+)\.(head|tail|mid)$|^(.+)@(-?[\d.]+)$/;
-const refBone = (a) => { const m = typeof a === 'string' && REF.exec(a); return m ? m[1] || m[3] : null; };
+export const refBone = (a) => { const m = typeof a === 'string' && REF.exec(a); return m ? m[1] || m[3] : null; };
+export { resolve as resolveRef };
 function resolve(byName, a) {
   if (Array.isArray(a)) return a.map(Number);
   if (a && typeof a === 'object') return add(resolve(byName, a.at), a.offset || [0, 0, 0]);
@@ -47,7 +48,7 @@ export function loadDoc(name) {
 }
 
 // scale every length of a shape / solid primitive by k (points are handled by `pt`)
-function scaleDims(q, k) {
+export function scaleDims(q, k) {
   for (const f of ['radius', 'radii', 'size', 'thickness', 'rounding', 'blend', 'tipRadius', 'chamfer', 'round', 'depth'])
     if (q[f] != null) q[f] = Array.isArray(q[f]) ? q[f].map((v) => (Array.isArray(v) ? v.map((x) => r5(x * k)) : r5(v * k))) : r5(q[f] * k);
   if (q.sections) q.sections = q.sections.map((s) => s.map((v, i) => (i === 1 || i === 2 || i === 4 || i === 5 ? r5(v * k) : v)));

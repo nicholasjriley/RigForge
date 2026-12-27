@@ -17,6 +17,7 @@ import { evaluate as evalContract } from './contract.js';
 import { BuildWatch } from './watch.js';
 
 import { ROOT, MODELS, HOME, ensureModels } from './paths.js';
+import { paces } from './pace.js';
 export { ROOT, MODELS, HOME };
 export const events = new EventEmitter();
 const safe = (n) => { if (!/^[\w.-]{1,64}$/.test(n)) throw new Error(`bad doc name '${n}' (letters, digits, _ . - only)`); return n; };
@@ -43,7 +44,7 @@ export function spliceOps(list, ops, at, remove = 1) {
 }
 
 // cache key part for a GLB variant (export_glb / viewer overrides); '' = the doc's own settings
-const variantKey = (o = {}) => (o.textureSize ? `|ts${o.textureSize}` : '') + (o.rig || o.skipClips?.length || o.vertices || o.textures || o.single != null || o.tint ? '|' + JSON.stringify([o.rig || null, o.skipClips || null, o.vertices || null, ...(o.textures ? [o.textures] : []), ...(o.single != null || o.tint ? [o.single ?? null, o.tint || null] : [])]) : '');
+const variantKey = (o = {}) => (o.textureSize ? `|ts${o.textureSize}` : '') + ((o.scale != null && o.scale !== 1) || o.textureFormat || o.textureQuality != null ? `|fin${JSON.stringify([o.scale ?? 1, o.textureFormat || null, o.textureQuality ?? null])}` : '') + (o.rig || o.skipClips?.length || o.vertices || o.textures || o.single != null || o.tint ? '|' + JSON.stringify([o.rig || null, o.skipClips || null, o.vertices || null, ...(o.textures ? [o.textures] : []), ...(o.single != null || o.tint ? [o.single ?? null, o.tint || null] : [])]) : '');
 
 const cache = new Map(); // name -> {mtime, forge}
 export function openDoc(name, { create = false } = {}) {
@@ -185,7 +186,7 @@ export class Forge {
       const meta = this.state.contract ? await this.meta() : null;
       const built = await this.build();
       this.watcher().note({ t: 'export', clips: this.state.clips.length, bake: (this.state.settings.textures || 'vertex') === 'bake' && opts.textures !== 'vertex' });
-      g = { bytes: await exportGLB(this.state, built, { name: this.name, report: info, textureDir: path.join(MODELS, 'textures'), rig: opts.rig || null, skipClips: opts.skipClips || null, vertices: opts.vertices || null, textures: opts.textures || null, textureSize: opts.textureSize || null, single: opts.single ?? null, tint: opts.tint || null, meta }), info };
+      g = { bytes: await exportGLB(this.state, built, { name: this.name, report: info, textureDir: path.join(MODELS, 'textures'), rig: opts.rig || null, skipClips: opts.skipClips || null, vertices: opts.vertices || null, textures: opts.textures || null, textureSize: opts.textureSize || null, single: opts.single ?? null, tint: opts.tint || null, scale: opts.scale ?? null, textureFormat: opts.textureFormat || null, textureQuality: opts.textureQuality ?? null, meta }), info };
       for (const k of this._glbs.keys()) if (!k.startsWith(this.hash())) this._glbs.delete(k); // an older op list's files
       if (this._glbs.size >= 8) this._glbs.delete(this._glbs.keys().next().value);
       this._glbs.set(h, g);
@@ -193,6 +194,8 @@ export class Forge {
     if (report) Object.assign(report, g.info);
     return g.bytes;
   }
+  // The ground speed of each walk, run and trot (core/pace.js), at an export scale: export_glb reports it
+  async pace(scale = 1) { return paces(this.state, await this.build(), scale); }
   // One LOD level (add_lods) as a complete GLB of its own: same skeleton, clips, morphs, sockets and colliders as LOD0
   // (both taken from the full mesh, so every file agrees), textures at half size per level. Cached per op hash.
   async lodGlb(n, report = null, opts = {}) {
@@ -206,7 +209,7 @@ export class Forge {
       const built = await this.build(), info0 = {};
       await this.glb(info0); // LOD0 first: its collider fit is reused
       const info = {};
-      const bytes = await exportGLB(this.state, { ...built, parts: L.parts }, { name: `${this.name}_LOD${n}`, report: info, lods: false, fit: info0.physics || null, socketParts: built.parts, textureSize: Math.max(256, (this.state.settings.textureSize || 1024) >> n), textureDir: path.join(MODELS, 'textures'), rig: opts.rig || null, skipClips: opts.skipClips || null, vertices: opts.vertices || null, single: opts.single ?? null, tint: opts.tint || null });
+      const bytes = await exportGLB(this.state, { ...built, parts: L.parts }, { name: `${this.name}_LOD${n}`, report: info, lods: false, fit: info0.physics || null, socketParts: built.parts, textureSize: Math.max(256, (this.state.settings.textureSize || 1024) >> n), textureDir: path.join(MODELS, 'textures'), rig: opts.rig || null, skipClips: opts.skipClips || null, vertices: opts.vertices || null, single: opts.single ?? null, tint: opts.tint || null, scale: opts.scale ?? null, textureFormat: opts.textureFormat || null, textureQuality: opts.textureQuality ?? null });
       this._lodGlb.files.set(key, { bytes, info: { ...info, level: n, tris: L.tris, ...(L.hull ? { hull: L.hull, verts: L.verts } : {}), deviation: L.dev, ...(L.proxy ? { proxy: L.shape === 'cards' ? 'cards' : L.alpha ? 'alpha' : true } : {}) } });
     }
     const f = this._lodGlb.files.get(key);

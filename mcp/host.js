@@ -15,6 +15,7 @@ import { romFor, briefReport } from '../core/check.js';
 import { inspect } from '../core/inspect.js';
 import { importClips } from '../core/retarget.js';
 import { sidecar } from '../core/colliders.js';
+import { paceNote } from '../core/pace.js';
 import { closestName } from '../core/math.js';
 import { importTexture } from '../core/textures.js';
 import { writeTemplate, writeColoring, importPaint, adjustPaint } from '../core/template.js';
@@ -249,6 +250,21 @@ projects it on every surface of that material (no UVs needed). Default mode 'det
 colour (sepia fur print -> brown fur); textureMode 'color' uses the image's colours. Needs settings.textures 'bake'.
 settings.groupTris {group: tris} reserves triangles for a small group that matters (a face). It comes off maxTris, so
 the other groups get less: raise maxTris by as much to keep their share.
+Smaller files: export_glb {textureFormat:'jpeg'} (or settings) writes baked textures at a third to a fifth of the size.
+Another size: export_glb {scale: 2.5} scales the finished model (bones, clips, sockets, colliders); never put a scale on
+the root bone or rescale a whole doc by hand. The export reply gives each walk's real speed in metres a second.
+
+A CREATURE'S HEAD: add_creature_head {kind:'dragon'|'lizard'|'crocodile'|'trex'|'dog'|'cat'|'bear'|'frog'|'horse',
+parent:'neck', color} is skull, snout, a mouth that opens, tongue, teeth, eyes, lids, ears and horns in one op, on any neck;
+bone:'head' replaces a template's starter head. The reply carries keys for open_mouth and blink: paste them into add_clip.
+A second head: another one with as:'h2', or copy_body {from:'neck', as:'h2', move} for neck and head with their clips.
+A WHOLE BODY AGAIN: copy_body {from:'root', as:'b', move:[1,0,0], turn:30, scale:0.8, delay:0.3, recolor} copies the
+bones below from, with flesh, solids, joints, springs, sockets and every clip (a herd, a litter, twins, a second arm).
+JAWS AND EYELIDS turn INSIDE the head on purpose: set_joint {bone:'jaw', type:'hinge', axis:'x', min:0, max:60,
+kind:'mouth'} (or kind:'lid') stops the clash reports against the head they sit in, and only those: a jaw that goes
+through the chest is still reported. add_creature_head sets it for you.
+A CLIP THAT SINKS INTO THE FLOOR: check says clip-sinks with how deep and when, and a ready fix op that lifts the body by
+just that much. Meant to go under (a swimmer, a burrow)? contract {ground:{bind:false, clips:{dive:false}}}.
 
 PHYSICS COLLIDERS: add_colliders fits a capsule / sphere / box to the skin each bone drives (hitboxes, ragdoll
 bodies; rigid parts get boxes, a .L/.R pair comes out as exact mirrors), one box per bone around its props (helmet,
@@ -432,8 +448,8 @@ _elephant... 16 in all, animated; guide {topic:'bases'}). guide {topic:'lowpoly'
 
 NOTHING IS LOST SILENTLY: check.geometry lists each flesh group's triangles at full detail -> shipped, volume kept,
 separate pieces before/after and shapes that vanished. Problems name the knob: geometry-loss (fix: settings.groupTris
-{group: n}), tri-cap (a reserved groupTris not met: fix groupDetail, or settings.groupTrisHard true = a hard cap, meshed
-coarser until it fits), paint-miss (a paint shape that touches no surface of its own group: fix edit_shape group),
+{group: n}), tri-cap (a reserved groupTris not met: fix groupDetail, or settings.groupTrisHard true = a hard cap on each group
+that groupTris names, meshed coarser until it fits; a cap on the WHOLE model is contract {budget:{tris}}), paint-miss (a paint shape that touches no surface of its own group: fix edit_shape group),
 paint-lost (paint smaller than the simplified triangles: bake, more triangles, or a mark), slivers, name-clash (a part
 named like a bone: the GLB renames its mesh node <name>_mesh), hull-dropped (a hull swallowed an authored point),
 grain-lost (wood grain and wear need settings {textures:'bake'}), fold-over (simplifying laid a long triangle
@@ -626,8 +642,8 @@ const FULL_TOOLS = [
       keepLines: { type: 'boolean', default: false, description: 'Keep lines and names that match the template (painted on purpose)' },
       mirror: { type: 'string', enum: ['L', 'R', 'none'], description: "Copy one painted side onto the other: 'L' = the left (+x, .L) side is the painted one, 'R' = the right; 'none' = no mirror even if the template asked for it. Default: the template's own mirror" },
     } } },
-  { name: 'export_glb', description: 'Write the GLB (skinned and animated unless settings or rig say otherwise). Default path out/<doc>.glb inside rig-forge. rig: skinned (default) | rigid (one-bone parts as plain meshes under their bones, no skinning) | static (bind pose baked: no bones, no clips; set dressing, far LODs). skipClips: clip names left out (e.g. ["collapse"]). single: true = crowd export, ONE skinned mesh (one primitive lit by vertex colour, one for glowing parts) instead of a mesh per part; tint: {material: channel 1-4} adds a _TINT vertex attribute a crowd shader recolours by. All override settings.rig / skipClips / single / tint for this file. A doc with a contract op also gets <out>.meta.json (and the same numbers in the GLB scene extras.rigforge): sizes, per-clip extents, moveRate, skate, muzzle/door/dock points.',
-    inputSchema: { type: 'object', required: ['doc'], properties: { doc: { type: 'string' }, path: { type: 'string' }, rig: { type: 'string', enum: ['skinned', 'rigid', 'static'] }, skipClips: { type: 'array', items: { type: 'string' } }, single: { type: 'boolean', description: 'crowd export: ONE skinned mesh (a base primitive + a glow one) instead of a mesh per part' }, tint: { type: 'object', description: 'crowd export: {materialName: channel 1-4} -> a _TINT vertex attribute (0 = keep the colour)' } } } },
+  { name: 'export_glb', description: 'Write the GLB (skinned and animated unless settings or rig say otherwise). Default path out/<doc>.glb inside rig-forge. rig: skinned (default) | rigid (one-bone parts as plain meshes under their bones, no skinning) | static (bind pose baked: no bones, no clips; set dressing, far LODs). skipClips: clip names left out (e.g. ["collapse"]). scale: 2.5 = the finished model 2.5 times the size (bones, clips, sockets, colliders and all). textureFormat: "jpeg" = baked textures at a third to a fifth of the size. The pace in the reply gives the speed of each walk and run in metres a second. single: true = crowd export, ONE skinned mesh (one primitive lit by vertex colour, one for glowing parts, one per see-through material) instead of a mesh per part; tint: {material: channel 1-4} adds a _TINT vertex attribute a crowd shader recolours by. All override settings.rig / skipClips / single / tint for this file. A doc with a contract op also gets <out>.meta.json (and the same numbers in the GLB scene extras.rigforge): sizes, per-clip extents, moveRate, skate, muzzle/door/dock points.',
+    inputSchema: { type: 'object', required: ['doc'], properties: { doc: { type: 'string' }, path: { type: 'string' }, rig: { type: 'string', enum: ['skinned', 'rigid', 'static'] }, skipClips: { type: 'array', items: { type: 'string' } }, scale: { type: 'number', description: 'size multiplier for this file (default 1)' }, textureFormat: { type: 'string', enum: ['png', 'jpeg'] }, textureQuality: { type: 'number', description: 'jpeg 30..100 (default 88)' }, single: { type: 'boolean', description: 'crowd export: ONE skinned mesh (a base primitive + a glow one) instead of a mesh per part' }, tint: { type: 'object', description: 'crowd export: {materialName: channel 1-4} -> a _TINT vertex attribute (0 = keep the colour)' } } } },
   { name: 'add_part', description: `Add a kit machine part (kit/*.mjs) as ordinary ops, all-or-nothing: ${PARTS_SUMMARY}. Place it ON a named part's real surface (on, side: left|right|top|bottom|front|back, uv [0..1, 0..1] across that side; a ray finds the point and normal, so sloped and lofted faces work) or at [x,y,z]. mirror:true builds both sides (.L/.R). Wheels get a stub axle and a strut to the parent when the body is above them. Moving parts make their own bone + joint. guide {parts:[names]} lists params. Returns what it made + notes + the check summary.`,
     inputSchema: { type: 'object', required: ['doc', 'part', 'name'], additionalProperties: true, properties: { doc: { type: 'string' }, part: { type: 'string' }, name: { type: 'string' }, on: { type: 'string' }, side: { type: 'string' }, uv: { type: 'array', items: { type: 'number' } }, at: { type: 'array', items: { type: 'number' } }, parent: { type: 'string' }, mirror: { type: 'boolean' } } } },
   { name: 'deconstruct', description: 'Take a finished mesh file (.stl, .glb/.gltf, .obj, .ply, .fbx) apart into Rig Forge ops: it is voxelised, split into parts (at necks, then by plane cuts where one primitive fits badly), each part fitted with the best sphere / ellipsoid / capsule / cylinder / box / loft (boxy faceted parts become solids), what is still missing found and filled, over-fill carved back (mode subtract), left/right pairs emitted once with mirror:true, and a skeleton made (the rig in the file when it has one, else one bone per main part joined where parts touch, or rig:"none" for one root bone). Writes the doc (all ops, editable like any other) and returns: an account of each part (shape, size, colour, fit, bone), the steps, the fidelity (voxel IoU of the ops against the mesh) and a silhouette diff image (grey = both, red = missing, blue = extra). Units and up axis are guessed (STL = Z-up millimetres; a tiny model is scaled to 1 m tall): override with unit/up/height. More parts = closer but less editable.',
@@ -814,8 +830,8 @@ async function callLite(name, a) {
         const block = r.problems.filter((p) => p.severity === 'error' || (EXPORT_BLOCKERS.includes(p.code) && p.severity !== 'info' && !clipOnlyLow(p)));
         if (r.score < EXPORT_MIN_SCORE || block.length) return text(liteReply(fg, r, `not exported: '${a.doc}' ${r.score < EXPORT_MIN_SCORE ? `scores ${r.score} (needs ${EXPORT_MIN_SCORE}+)` : `has ${block.map((p) => p.code).join(', ')} (visible in the model)`}. Fix the parts the problems name (move, resize or re-key them), then export again; ${block.some((p) => p.severity === 'error') ? 'undo only takes back a step that broke something' : 'do not undo: these are warnings about parts you can adjust in place'}.`));
       }
-      const res = await call('export_glb', { doc: a.doc, ...(a.rig ? { rig: a.rig } : {}), ...(a.skipClips ? { skipClips: a.skipClips } : {}) }, true), j = JSON.parse(res.content[0].text);
-      return text(`exported ${j.path} (${j.kb} KB, ${j.tris} tris, ${j.bones} bones, clips: ${j.clips.join(', ') || 'none'})\nbefore you finish: compare the model with the task (get_doc lists what is there); add anything it asked for that is missing, then export again${j.clips.length ? '' : '\nnote: it has no animation; add_clip and export again if it should move'}${j.clips.length && unanimated(fg.state).length ? `\nnote: no clip moves ${unanimated(fg.state).slice(0, 4).map((b) => `'${b.name}'`).join(', ')}; if the task asked for that motion, add_clip and export again` : ''}`);
+      const res = await call('export_glb', { doc: a.doc, ...(a.rig ? { rig: a.rig } : {}), ...(a.skipClips ? { skipClips: a.skipClips } : {}), ...(a.scale != null ? { scale: a.scale } : {}), ...(a.textureFormat ? { textureFormat: a.textureFormat } : {}) }, true), j = JSON.parse(res.content[0].text);
+      return text(`exported ${j.path} (${j.kb} KB, ${j.tris} tris, ${j.bones} bones, clips: ${j.clips.join(', ') || 'none'})${j.surface?.pace?.note ? `\n${j.surface.pace.note}` : ''}\nbefore you finish: compare the model with the task (get_doc lists what is there); add anything it asked for that is missing, then export again${j.clips.length ? '' : '\nnote: it has no animation; add_clip and export again if it should move'}${j.clips.length && unanimated(fg.state).length ? `\nnote: no clip moves ${unanimated(fg.state).slice(0, 4).map((b) => `'${b.name}'`).join(', ')}; if the task asked for that motion, add_clip and export again` : ''}`);
     }
     default: return null;
   }
@@ -1054,7 +1070,7 @@ doc '${r.name}' written (${r.ops.length} ops): render it, edit it like any doc (
       const fg = openDoc(a.doc);
       const out = path.resolve(HOME, a.path || path.join('out', `${a.doc}.glb`)); // relative paths land in the work folder
       fs.mkdirSync(path.dirname(out), { recursive: true });
-      const surface = {}, ro = { rig: a.rig || null, skipClips: a.skipClips || null, ...(a.single != null ? { single: a.single } : {}), ...(a.tint ? { tint: a.tint } : {}) };
+      const surface = {}, ro = { ...(a.scale != null ? { scale: a.scale } : {}), ...(a.textureFormat ? { textureFormat: a.textureFormat } : {}), ...(a.textureQuality != null ? { textureQuality: a.textureQuality } : {}), rig: a.rig || null, skipClips: a.skipClips || null, ...(a.single != null ? { single: a.single } : {}), ...(a.tint ? { tint: a.tint } : {}) };
       const glb = await fg.glb(surface, ro);
       fs.writeFileSync(out, glb);
       const b = await fg.build();
@@ -1087,6 +1103,8 @@ doc '${r.name}' written (${r.ops.length} ops): render it, edit it like any doc (
       // the clip names the written GLB carries (a clip that moves nothing has no channels and is not in the file)
       const shipped = rigInfo?.rig === 'static' ? [] : rest.clips || fg.state.clips.map((c) => c.name).filter((n) => !(rigInfo?.skippedClips || []).includes(n));
       const empty = rest.emptyClips; delete rest.clips; delete rest.emptyClips;
+      // how fast the game must move it so that the feet stay put (core/pace.js); never a reason for an export to fail
+      if (rigInfo?.rig !== 'static') try { const P = await fg.pace(a.scale ?? 1), on = Object.fromEntries(Object.entries(P).filter(([n]) => shipped.includes(n))), say = paceNote(on); if (say) rest.pace = { ...on, note: say }; } catch {}
       return text({ ok: true, path: out, kb: Math.round(glb.byteLength / 1024), tris: b.stats.tris, bones: rigInfo?.rig === 'static' ? 0 : b.stats.bones, clips: shipped, ...(empty?.length ? { warning: `clip${empty.length > 1 ? 's' : ''} ${empty.map((n) => `'${n}'`).join(', ')} move${empty.length > 1 ? '' : 's'} nothing (no bone, scale or blend-shape channel), so the GLB does not carry ${empty.length > 1 ? 'them' : 'it'}. Key a bone that moves, or remove_clip ${empty.length > 1 ? 'them' : 'it'}.` } : {}), ...(rigInfo ? { rig: rigInfo } : {}), surface: rest, ...(colliders ? { colliders } : {}), ...(lods ? { lods } : {}), ...(sockets ? { sockets } : {}) });
     }
     default: throw new Error(`unknown tool ${name}`);

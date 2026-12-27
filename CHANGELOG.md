@@ -12,6 +12,18 @@ version replay unchanged: new behaviour only goes into new ops (core/defaults.js
   wheel that wobbles on its hinge, and a ring whose y turn does nothing (`[90, 90, 0]` faces the front like `[90, 0, 0]`, so a
   chain written that way never crosses its links). Most come with the op that fixes them.
 - `add_socket {scale}`: what hangs there is drawn at that size, so one hat or pack fits a whole cast. `include` uses it too.
+- `add_creature_head {kind, parent}`: a finished head on any neck in one op: a mouth that opens, tongue, teeth, eyes that look,
+  eyelids that shut, ears that turn, horns. Dragon, lizard, crocodile, trex, dog, cat, bear, frog, horse; `as: 'h2'` for a second.
+- `copy_body {from, as, move, turn, scale, delay, recolor}`: a finished body again with its flesh, solids, joints, sockets and
+  every clip: a herd, twins, a second head.
+- `set_joint {kind: 'mouth' | 'lid'}`: a jaw or an eyelid turns inside its head on purpose. `check` no longer reports that, still
+  reports everything else the part goes through, and offers the kind when it sees one without it.
+- `check` reports `clip-sinks` (no score): a clip that takes the body under the floor, how deep and when, with the op that
+  lifts it by just that much (tried first). It used to need a contract.
+- `export_glb {scale, textureFormat: 'jpeg'}` (`rig-forge build --scale 2.5 --textures-as jpeg`): the finished model at another
+  size, and baked textures at a third to a fifth of the bytes. The reply gives each walk's speed in metres a second.
+- Fixed: `single: true` gave every see-through part the opacity of one of them. Each opacity now has its own primitive.
+- The help for `groupTrisHard` says that it caps each group `groupTris` names, not the model (`contract {budget: {tris}}` does).
 
 ## 0.9.0 (2026-12-24)
 

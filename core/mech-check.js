@@ -8,7 +8,7 @@ import { clipFrames } from './springs.js';
 import { clipReport } from './mech.js';
 import { quatRotate, quatInv, quatMul, quatAxisAngle, sub, add, dist, r4, DEG, mirrorName, cross, dot, scale, norm } from './math.js';
 import { runAudit } from './mech-audit.js';
-import { neighbourOverlaps } from './facet.js';
+import { autoOverlaps, kindFix, kindSay } from './jointkinds.js';
 
 const W = await manifold();
 export const MECH_LIMITS = { clashFrac: 0.04, clashAbs: 2e-6 }; // extra overlap > 4% of the smaller part (and > 2 cm^3)
@@ -674,7 +674,9 @@ function mechCheckInner(state, built, P, opts = {}) {
   // clashes between rigid parts: each limited joint at its ends, then every clip
   // settings.overlapNeighbours (default on with style 'faceted'): the joint overlaps a low-poly rig is built on are
   // allowed without an allow_overlap per pair (core/facet.js neighbourOverlaps); the doc's own entries match first
-  const autoOv = (state.settings.overlapNeighbours ?? state.settings.style === 'faceted') ? neighbourOverlaps(built.bones, built.unmerged || built.parts) : [];
+  // set_joint kind 'mouth' / 'lid' excuses the pairs that belong to that joint (core/jointkinds.js)
+  const autoOv = autoOverlaps(state, built.bones, built.unmerged || built.parts);
+  const kindOf = (pr) => kindFix(built.bones, built.unmerged || built.parts, pr.A.bone.name, pr.B.bone.name);
   const ctx = clashCtx(built, [...(state.overlaps || []), ...(state.person ? [{ a: 'sp_*', b: 'sp_*', why: 'a species\' own claws, palm, tusks and tail' }] : []), ...autoOv], state.audit?.clash || [], state.audit?.free || []);
   // add_pose limits:true: the end of a joint's range that a pose leans toward is tested with the rig in that pose
   const limitPoses = Object.entries(state.poses || {}).filter(([, q]) => q.limits && q.joints).map(([name, q]) => ({ ...q, name }));
@@ -787,6 +789,8 @@ function mechCheckInner(state, built, P, opts = {}) {
               : `move or trim '${w.pr.A.name}' / '${w.pr.B.name}' on the side the joint folds toward (a notch, a slimmer plate, or the part further from the joint), then check again.`);
           }
           if (enabled) c.with = enable;
+          const asKind = kindOf(w.pr);
+          if (asKind) { P('warn', 'clash', `At its ${end} (${lim}${unit})${whenNote} '${b.name}' drives '${w.pr.A.name}' ${pctTxt(w.frac)} into '${w.pr.B.name}' (${c.cm3} cm^3 more overlap than bind). ${kindSay(asKind)} If not: ${end} ${fixV}${unit} stays clear.`, asKind, { alt: limitFix, altKeeps: `${keptPct}% of the travel` }, { key: `clash|${end}`, name: b.name }); continue; }
           P('warn', 'clash', `At its ${end} (${lim}${unit})${whenNote} '${b.name}' drives '${w.pr.A.name}' ${pctTxt(w.frac)} into '${w.pr.B.name}' (${w.pr.allow ? allowHow(w, base ? `pose '${base.name}'` : enabled ? 'the gated start' : null) : `${c.cm3} cm^3 more overlap than ${base ? `bind or pose '${base.name}', where the test starts` : 'bind'}`}). ${gate ? `Simulated: gating it (set_joint when '${gate.entry.bone}' ${gate.entry.below != null ? `below ${gate.entry.below}` : `above ${gate.entry.above}`}) keeps ${end} ${gate.to}${unit} clear while it is in that zone (posed with '${gate.entry.bone}' at 5 values across the zone; clips are not re-run, so check again), where narrowing the limit alone keeps ${keptPct}% of the travel` : pivot ? `The parts meet ${pivot.atLine} mm from the hinge line, within the ${pivot.thick} mm thickness of '${pivot.part}': the pivot sits inside the part. Simulated: moving the pivot ${Math.abs(pivot.mm)} mm across it (move_joint {bone: '${b.name}', end: 'both', by: [${pivot.by}]}; the parts stay put) keeps all the travel clear, where narrowing the limit to ${fixV}${unit} keeps ${keptPct}%. Check again after: the clips swing about the new pivot` : `Simulated: ${end} ${fixV}${unit} stays clear, ${advice}`}`,
             gate ? gateFix : pivot ? moveFix : limitFix,
             gate ? { predicted: 'clear', keeps: '100% of the travel outside the clash zone', alt: limitFix, altKeeps: `${keptPct}% of the travel` } : pivot ? { predicted: 'clear', keeps: '100% of the travel', alt: limitFix, altKeeps: `${keptPct}% of the travel` } : { predicted: 'clear', keeps: `${keptPct}% of the travel` }, { key: `clash|${end}`, name: b.name });
@@ -830,7 +834,8 @@ function mechCheckInner(state, built, P, opts = {}) {
           (out.clipPairs ||= []).push({ clip: clip.name, total: all.length, pairs: all.slice(0, 20).map((x) => ({ parts: x.parts, t: x.where, cm3: x.cm3, pct: Math.round(x.frac * 100), ...(x.declared != null ? { declared: x.declared } : {}) })) });
           const others = all.slice(1).map((x) => `'${x.parts[0]}'/'${x.parts[1]}' t=${x.where}s`);
           const how = worst.pr.allow ? `(${allowHow(worst)})` : `(${c.cm3} cm^3 more overlap than bind)`;
-          P('warn', 'clip-clash', `Clip '${clip.name}' at t=${c.t}s pushes '${c.parts[0]}' ${pctTxt(worst.frac)} into '${c.parts[1]}' ${how}.${others.length ? ` ${others.length} more pair${others.length > 1 ? 's' : ''} clash in this clip: ${others.slice(0, 5).join(', ')}${others.length > 5 ? ' ...' : ''} (all in mech.clipPairs).` : ''} Render it (clip, t) and change the keys/targets, the joint limits, or the part shapes.${Math.abs(built.settle || 0) >= 0.001 ? ` (settings.settle moved the mesh ${+(Math.abs(built.settle) * 1000).toFixed(1)} mm ${built.settle > 0 ? 'up' : 'down'} but not the bone pivots: a part that turns about its own centre is off it by that much; move_joint its bone by [0, ${+built.settle.toFixed(4)}, 0], or drop settle.)` : ''}`);
+          const asKind = kindOf(worst.pr);
+          P('warn', 'clip-clash', `Clip '${clip.name}' at t=${c.t}s pushes '${c.parts[0]}' ${pctTxt(worst.frac)} into '${c.parts[1]}' ${how}.${others.length ? ` ${others.length} more pair${others.length > 1 ? 's' : ''} clash in this clip: ${others.slice(0, 5).join(', ')}${others.length > 5 ? ' ...' : ''} (all in mech.clipPairs).` : ''} ${asKind ? `${kindSay(asKind)} Otherwise render` : 'Render'} it (clip, t) and change the keys/targets, the joint limits, or the part shapes.${Math.abs(built.settle || 0) >= 0.001 ? ` (settings.settle moved the mesh ${+(Math.abs(built.settle) * 1000).toFixed(1)} mm ${built.settle > 0 ? 'up' : 'down'} but not the bone pivots: a part that turns about its own centre is off it by that much; move_joint its bone by [0, ${+built.settle.toFixed(4)}, 0], or drop settle.)` : ''}`, asKind || undefined);
         }
       }
       for (const p of pistons) {

@@ -8,7 +8,7 @@ import { clipFrames, hasSprings } from './springs.js';
 import { softClashes } from './softclash.js';
 import { foldedSkin } from './foldcheck.js';
 import { prepShape, makeField } from './sdf.js';
-import { resolvePoint, parseColor } from './ops.js';
+import { OPS, resolvePoint, parseColor } from './ops.js';
 import { applyWeightEdits } from './build.js';
 import { jointMotions, mechCheck } from './mech-check.js';
 import { zfightCheck } from './zfight.js';
@@ -24,6 +24,7 @@ import { softChains } from './chains.js';
 import { segmentedReport } from './segmented.js';
 import { ringReport } from './rings.js';
 import { layerClashes } from './layers.js';
+import { sinkProblems } from './sinks.js';
 
 // ---------- thresholds ----------
 export const LIMITS = {
@@ -594,10 +595,18 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
   }
 
   // ground contact
+  let sinkMs = 0;
   let minY = Infinity, maxY = -Infinity;
   const unshown = new Set(bones.filter((b) => b.hideAtRest).map((b) => b.name)), atRest = parts.filter((p) => !(p.rigid && unshown.has(p.rigid)));
   for (const p of atRest.length ? atRest : parts) for (let i = 1; i < p.positions.length; i += 3) { minY = Math.min(minY, p.positions[i]); maxY = Math.max(maxY, p.positions[i]); }
   if (parts.length && (minY < -0.02 || minY > 0.05)) P('info', 'ground', `Lowest point is y=${r4(minY)} (feet usually rest on y=0).`);
+
+  // a clip that takes the model under the floor it stands on (a doc with a contract has its own line for this)
+  if (bones.length && parts.length) {
+    const t0 = Date.now();
+    sinkProblems(state, built, P, { layered: (op) => { const s = { ...state, clips: [...state.clips] }; OPS.add_clip.apply(s, { ...op, interp: 'linear', keys: {} }); return s.clips.at(-1); } });
+    sinkMs = Date.now() - t0;
+  }
 
   // bones inside flesh (skin tears / weird weights when a bone pokes outside the body)
   const byName = new Map(bones.map((b) => [b.name, b]));
@@ -714,7 +723,7 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
 
   // symmetry of sided bones
   for (const b of bones) {
-    if (!/\.L$/.test(b.name)) continue;
+    if (!/\.L$/.test(b.name) || b.turned) continue; // (turned: a copy_body turned away from the axes)
     const m = byName.get(mirrorName(b.name));
     if (!m) { P('warn', 'symmetry', `'${b.name}' has no '${mirrorName(b.name)}' partner.`); continue; }
     const err = (cx) => Math.max(dist(b.head, [2 * cx - m.head[0], m.head[1], m.head[2]]), dist(b.tail, [2 * cx - m.tail[0], m.tail[1], m.tail[2]]));
@@ -740,7 +749,7 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
   }
 
   let flexRes = null, leaks = null, clips = null, mech = null;
-  const ms = {}; // where check's time went (flex = leak + flex tests, clips = clip stretch, mech = mechanical + audit)
+  const ms = sinkMs > 50 ? { ground: sinkMs } : {}; // where check's time went (flex = leak + flex tests, clips = clip stretch, mech = mechanical + audit)
   if (flex && bones.length && parts.length) {
     const ctx = makeCtx(built, state);
 

@@ -5,6 +5,7 @@ import { resolvePoint, parseRef, parseColor, primsOf, shiftPrims } from './ops.j
 import { sortBones } from './skeleton.js';
 import { worldPose, clipSampler, proceduralBones } from './anim.js';
 import { AXIS_NAMES, axisOf, mirrorAxis, mirrorLimits, GAITS, gaitPhases, jointType, trackPath, trackLinks } from './rig.js';
+import { JOINT_KINDS } from './jointkinds.js';
 import { mirrorName, closestName, add, sub, lerp, dist, norm, cross, dot, scale, r4, rv, quatMul, quatInv, DEG } from './math.js';
 
 const POINT = 'Point: [x,y,z] metres, a joint ref "bone.head|tail|mid" / "bone@0.3", or {at: ref, offset:[x,y,z]}.';
@@ -272,6 +273,7 @@ export const MECH_OPS = {
       interlock: { type: 'object', desc: "{otherBone: value, ...} joints that must already be at these values before this one may travel (a locking collar slid clear before the barrel halves part, a latch open before its clamp moves). check's limit test poses them there; clip-clash still tests the real sequence." },
       period: { type: 'number', desc: 'Slide or hinge: the travel after which the mechanism looks the same again, in metres for a slide (a conveyor belt moving one cassette pitch, a chain one link) and in degrees for a hinge (a wheel with 8 identical bolts = 45, a sprocket = one tooth). Looping clips may then end a whole number of periods from where they start: the loop test (mech_audit loops) treats the joint as cyclic, so no snap-back key is needed. The GLB still plays the keys as given.' },
       follow: { type: 'object', desc: "{bone, ratio = 1, offset = 0}: this hinge or slide is geared to another hinge or slide: value = ratio x that joint's value + offset, in every clip and at the leader's limits. Keys on this joint add a trim on top. Units are this joint's per the leader's (degrees per degree, metres per metre, or mixed: a rack is metres per degree). Counter-rotating pylons (ratio -1), two-stage telescopes (0.5), gear trains, doors linked to a strut. The leader may be IK-solved. curve: [[leader, follower], ...] instead of ratio/offset: a schedule, interpolated linearly between points and held past the ends (a gear door that stays open until the leg is nearly up, then shuts; a swivel nozzle's non-linear bearings)." },
+      kind: { type: 'enum', enum: JOINT_KINDS, desc: "What the joint is, so check does not call it a clash when it works: 'mouth' = a jaw (it, its tongue and its teeth may turn inside the head they hang from), 'lid' = an eyelid (it may slide over its eyeball, the other lid and the head). Nothing else is excused: a jaw through the neck is still reported. Use it instead of allow_overlap with '*'. Hinge or ball joints." },
       mirror: MIRROR,
     },
     example: { op: 'set_joint', bone: 'lowerArm.L', type: 'hinge', axis: 'x', min: -150, max: 0, mirror: true },
@@ -293,6 +295,10 @@ export const MECH_OPS = {
         if (p.type !== 'ball') throw new Error('set_joint: limits {x,y,z} are for ball joints (hinge/slide use min/max)');
         for (const [k, r] of Object.entries(p.limits)) if (!'xyz'.includes(k) || k.length !== 1 || !Array.isArray(r) || r.length !== 2 || r[0] > r[1]) throw new Error(`set_joint.limits.${k}: expected [min,max] for x, y or z`);
         j.limits = p.limits;
+      }
+      if (p.kind != null) {
+        if (p.type !== 'hinge' && p.type !== 'ball') throw new Error("set_joint.kind: for hinge and ball joints (a jaw, an eyelid)");
+        j.kind = p.kind;
       }
       if (p.period != null) {
         if (p.type !== 'slide' && p.type !== 'hinge') throw new Error('set_joint.period: for slide and hinge joints');
