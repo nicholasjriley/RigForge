@@ -4,7 +4,7 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
-## Unreleased
+## 0.10.0 (2026-12-27)
 
 - `add_solid {kind: 'torus', facing}`: say which way a ring faces (`'x'` = a tyre, `'z'` = seen from the front, or `[x,y,z]`) in
   place of working out a rotation. `edit_solid` takes it too. Rings with a `rotation` build as before.
@@ -15,13 +15,16 @@ version replay unchanged: new behaviour only goes into new ops (core/defaults.js
 - `add_creature_head {kind, parent}`: a finished head on any neck in one op: a mouth that opens, tongue, teeth, eyes that look,
   eyelids that shut, ears that turn, horns. Dragon, lizard, crocodile, trex, dog, cat, bear, frog, horse; `as: 'h2'` for a second.
 - `copy_body {from, as, move, turn, scale, delay, recolor}`: a finished body again with its flesh, solids, joints, sockets and
-  every clip: a herd, twins, a second head.
+  every clip: a herd, twins, a second head. Gears, interlocks, conditional limits and pistons work on the copy too.
 - `set_joint {kind: 'mouth' | 'lid'}`: a jaw or an eyelid turns inside its head on purpose. `check` no longer reports that, still
   reports everything else the part goes through, and offers the kind when it sees one without it.
 - `check` reports `clip-sinks` (no score): a clip that takes the body under the floor, how deep and when, with the op that
   lifts it by just that much (tried first). It used to need a contract.
 - `export_glb {scale, textureFormat: 'jpeg'}` (`rig-forge build --scale 2.5 --textures-as jpeg`): the finished model at another
   size, and baked textures at a third to a fifth of the bytes. The reply gives each walk's speed in metres a second.
+- 14 of the stock models no longer dip under the floor in a clip: the crocodile sweeps its tail from side to side, the witch and
+  the wizard hold broom and staff higher, six animals and the mimic stay up, the bush sways less, and the pieces of the three
+  robot units land on the ground when they fall apart. The rowboat's contract says that its oars dip on purpose.
 - Fixed: `single: true` gave every see-through part the opacity of one of them. Each opacity now has its own primitive.
 - The help for `groupTrisHard` says that it caps each group `groupTris` names, not the model (`contract {budget: {tris}}` does).
 

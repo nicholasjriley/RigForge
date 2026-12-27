@@ -5,20 +5,31 @@ Rig Forge is an AI-first 3D modeling and rigging tool. Your AI app builds, rigs,
 | You use | Download |
 |---|---|
 | Nothing yet, I just want to look | `rig-forge-viewer.html`, then double-click it. Thirteen models with their levels of detail and animation blends, no install |
-| Claude Desktop | `rig-forge-0.9.0.mcpb`, then double-click it |
-| Windows 10/11 | `rig-forge-0.9.0-windows-x64.zip` |
+| Claude Desktop | `rig-forge-0.10.0.mcpb`, then double-click it |
+| Windows 10/11 | `rig-forge-0.10.0-windows-x64.zip` |
 | Mac with Apple silicon (M1 and later) | [`rig-forge-0.7.1-macos-arm64.zip`](https://github.com/nicholasjriley/RigForge/releases/download/v0.7.1/rig-forge-0.7.1-macos-arm64.zip) |
-| Intel Mac | `rig-forge-0.9.0-macos-x64.zip` |
-| Linux on x86-64 | `rig-forge-0.9.0-linux-x64.zip` |
-| Linux on ARM | `rig-forge-0.9.0-linux-arm64.zip` |
-| Gemini CLI | `rig-forge-gemini-0.9.0.zip` (needs Node.js) |
-| Google Antigravity | `rig-forge-antigravity-0.9.0.zip` (needs Node.js) |
+| Intel Mac | `rig-forge-0.10.0-macos-x64.zip` |
+| Linux on x86-64 | `rig-forge-0.10.0-linux-x64.zip` |
+| Linux on ARM | `rig-forge-0.10.0-linux-arm64.zip` |
+| Gemini CLI | `rig-forge-gemini-0.10.0.zip` (needs Node.js) |
+| Google Antigravity | `rig-forge-antigravity-0.10.0.zip` (needs Node.js) |
 
 The Windows, Mac and Linux packages bring their own Node.js. Unzip one somewhere it can stay, then double-click **Setup**. With Node.js you can also use a git clone. All the steps are in [INSTALL.md](https://github.com/nicholasjriley/RigForge/blob/main/INSTALL.md).
 
-There is no new package for Macs with Apple silicon in this release, so that link is the 0.7.1 one. For 0.9.0 on such a Mac, use a git clone or one of the extensions.
+There is no new package for Macs with Apple silicon in this release, so that link is the 0.7.1 one. For 0.10.0 on such a Mac, use a git clone or one of the extensions.
 
 The packages are not code-signed, so Windows or macOS may warn you the first time. `READ ME FIRST.txt` in each package says what to do. `SHA256SUMS.txt` lists the checksums.
+
+## New in 0.10.0
+
+- Creature heads in one step: `add_creature_head` puts a finished dragon, lizard, crocodile, T. rex, dog, cat, bear, frog or horse head on any neck. The mouth opens and has teeth and a tongue, the eyes look around, the eyelids shut and the ears turn. A body can have two.
+- `copy_body` repeats a finished body with its skin, joints, sockets and every clip: a herd, twins, a second head. Copies can be moved, turned, scaled, delayed and recolored.
+- Exports can be scaled to the size you want, and baked textures can be saved as JPEG at a third to a fifth of the size. The reply also gives each walk's real speed, so feet don't slide in your game.
+- `check` now notices a clip that takes a model under the floor, and a tire or steering wheel that faces the wrong way. Most come with the fix.
+- Jaws and eyelids can be marked as such, so `check` no longer calls it a clash when they turn inside the head.
+- One hat fits a whole cast: `add_socket` has a `scale`.
+- 14 of the ready-made models and examples no longer dip under the floor in their clips.
+- Fixed: a model exported as one mesh gave all its see-through parts the same opacity.
 
 ## New in 0.9.0
 
