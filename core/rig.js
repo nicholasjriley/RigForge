@@ -125,8 +125,10 @@ export class Pose {
       this.lo[i] = add(this.rest[i], off);
     }
     // joints that follow another joint (set_joint follow): their own keys are a trim on top
+    // (a copy_body clip holds their solved motion: 'solved:<bone>' in pose.off, and nothing is added to it)
+    this.solved = null; for (const n of pose.off || []) if (n.startsWith('solved:')) (this.solved ||= new Set()).add(n.slice(7));
     this.followers = [];
-    bones.forEach((b, i) => { if (b.joint?.follow && this.idx.has(b.joint.follow.bone) && (b.joint.type === 'hinge' || b.joint.type === 'slide')) this.followers.push({ i, L: this.idx.get(b.joint.follow.bone), trim: this.jv[i] ?? 0 }); });
+    bones.forEach((b, i) => { if (b.joint?.follow && !this.solved?.has(b.name) && this.idx.has(b.joint.follow.bone) && (b.joint.type === 'hinge' || b.joint.type === 'slide')) this.followers.push({ i, L: this.idx.get(b.joint.follow.bone), trim: this.jv[i] ?? 0 }); });
     if (this.followers.length) this.syncFollowers(true);
     this.applyWhen();
     this.fk(0);
@@ -136,7 +138,7 @@ export class Pose {
     const { bones } = this;
     for (let i = 0; i < bones.length; i++) {
       const b = bones[i], J = b.joint;
-      if (!J?.when || (J.type !== 'hinge' && J.type !== 'slide')) continue;
+      if (!J?.when || this.solved?.has(b.name) || (J.type !== 'hinge' && J.type !== 'slide')) continue;
       let [lo, hi] = rangeOf(J);
       for (const w of J.when) {
         const k = this.idx.get(w.bone); if (k == null) continue;

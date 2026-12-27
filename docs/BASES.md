@@ -55,6 +55,12 @@ its gestures and writes the JSON, and a contact-sheet renderer. Five older bases
 jellyfish) come from earlier scripts named in their `from` field. `rich.mjs` moves an op list written for the plain
 starter body onto the current one; `lowpoly.mjs` packs the crowd models from their docs.
 
+## Under the floor (2026-12-27)
+`check` now reports a clip that takes a model under the floor (`clip-sinks`), and eleven bases had one the way `new_model` gives
+them. Crocodile: its tail swung up and down in the walk, now it sweeps from side to side. Witch and wizard: broom and staff are
+held higher. Bush: it sways less. Owl, duck, chicken and turkey (`flap`), seal, penguin and mimic: the body is lifted by what
+each moment needs. The rowboat has a contract that says its hull and oars dip under y = 0 on purpose.
+
 ## Review (2026-12-19)
 All 117 bases were rebuilt the way `new_model` gives them (the ops plus the tools' defaults for new ops), then
 checked with flex on, built and exported, each in a fresh process: 233 s for the whole library, 0.1-15 s each. Every

@@ -1,6 +1,7 @@
 // copy_body: another one of a finished body, its rig and all its clips: a flock of penguins on one skeleton, a second head on
 // the same neck, a row of candles, three bees round a hive. It took a script that typed every op again under other names.
-//   What is copied: the bones under `from` (effect bones and switchable lamps too), joints with their limits, springs, the
+//   What is copied: the bones under `from` (effect bones and switchable lamps too), joints with their limits and their links
+//   to one another (gears, interlocks, conditional limits), pistons and aims wholly inside the copy, springs, the
 //   solids and flesh on them, paint, weight edits, marks, sockets, allow_overlap rules, mesh settings; and in every clip
 //   the motion of those bones as it plays (IK, procedural walks, gestures solved), a little later when `delay` says so.
 //   Placed by move / turn / scale about the point on the floor under the first bone.
@@ -55,15 +56,31 @@ function copyBody(state, p, parseColor) {
   const dress = (o) => { for (const f of ['color', 'lining', 'tipColor', 'edgeColor', 'emissive']) if (o[f] != null) o[f] = color(o[f]); if (o.sideColors) o.sideColors = o.sideColors.map(color); for (const f of ['material', 'liningMaterial']) if (o[f] != null) o[f] = mat(o[f]); if (o.look) { o.look = { ...o.look }; dress(o.look); } };
 
   // ---- bones
+  // links between joints (gears, conditional limits, interlocks) go to the copies of the joints they name; one that is not
+  // copied is still the one meant. Degrees stay, metres are scaled. The copied clips hold the solved motion already, so a
+  // 'solved:<bone>' in their disable list keeps the solver from moving such a joint a second time (core/rig.js).
+  const linked = [], left = [], unit = (n) => (set.has(n) && by.get(n).joint?.type === 'slide' ? k : 1), to = (n) => (set.has(n) ? nm(n) : n);
+  const relink = (b, c) => {
+    const j = c.joint, u = unit(b.name);
+    if (j.follow) { const f = j.follow, l = unit(f.bone); j.follow = { ...f, bone: to(f.bone), ratio: (f.ratio ?? 1) * u / l, offset: (f.offset ?? 0) * u, ...(f.curve ? { curve: f.curve.map(([x, y]) => [x * l, y * u]) } : {}) }; }
+    if (j.when) j.when = j.when.map((w) => { const l = unit(w.bone), o = { ...w, bone: to(w.bone) }; for (const f of ['above', 'below']) if (o[f] != null) o[f] *= l; for (const f of ['min', 'max']) if (o[f] != null) o[f] *= u; return o; });
+    if (j.interlock) j.interlock = Object.fromEntries(Object.entries(j.interlock).map(([n, v]) => [to(n), v * unit(n)]));
+    if (j.period != null) j.period *= u;
+    if (j.follow || j.when) linked.push(`solved:${c.name}`);
+  };
   const bones = [];
   for (const b of state.bones) if (set.has(b.name)) {
     const c = structuredClone(b);
-    for (const f of ['ik', 'aim', 'track', 'piston']) delete c[f]; // (solved in the original; the copy plays the result)
+    // a piston or an aim wholly inside the copy works there too; IK and tracks are solved in the original, the copy plays the result
+    const live = b.aim && [...b.aim.chain, b.aim.target].every((n) => set.has(n));
+    for (const f of ['ik', 'track', ...(live ? [] : ['aim']), ...(live && b.piston && set.has(b.piston.rod) ? [] : ['piston'])]) { if (c[f]?.name) left.push(c[f].name); delete c[f]; }
+    if (live) { c.aim = { ...c.aim, name: nm(b.aim.name), chain: b.aim.chain.map(nm), target: nm(b.aim.target), ...(b.aim.axis ? { axis: turnVec(b.aim.axis) } : {}) }; linked.push(c.aim.name); }
+    if (c.piston) { c.piston = { ...c.piston, rod: nm(b.piston.rod) }; for (const f of ['cylLength', 'rodLength']) if (c.piston[f] != null) c.piston[f] *= k; }
     if (turn) c.turned = true; // (check: a turned body is not mirrored about x)
     c.copyOf = b.name; c.name = nm(b.name); c.head = T(b.head); c.tail = T(b.tail);
     c.parent = p.from.includes(b.name) && !(b.parent && set.has(b.parent)) ? p.parent ?? b.parent : nm(b.parent);
     if (c.joint) {
-      const j = c.joint; for (const f of ['follow', 'interlock', 'when', 'period']) delete j[f];
+      const j = c.joint; relink(b, c);
       if (turn && j.type !== 'ball' && j.type !== 'fixed' && !/roll$/.test(j.axis || '')) j.axis = turnVec(axisOf(b));
       if (j.type === 'slide') { if (j.min > 0 || j.max < 0) { delete j.min; delete j.max; } for (const f of ['min', 'max']) if (j[f] != null) j[f] = r5(j[f] * k); }
       if (turn && j.limits) delete j.limits;
@@ -173,6 +190,7 @@ function copyBody(state, p, parseColor) {
   const adds = state.shapes.filter((s) => s.mode === 'add' && !S.groupTris?.[gOf(s)]), share = adds.length ? adds.filter((s) => mine.get(s) === true).length / adds.length : 0;
   const extra = Math.round((S.maxTris || 0) * share) + Object.values(tris).reduce((a, b) => a + b, 0);
   if (extra && S.maxTris) { notes.push(`settings.maxTris raised from ${S.maxTris} to ${S.maxTris + extra}, so the original keeps its triangles`); S.maxTris += extra; }
+  if (left.length) notes.push(`not solved on the copy: ${left.slice(0, 6).join(', ')}${left.length > 6 ? ` and ${left.length - 6} more` : ''} (IK, look-at and tracks). The clips so far play their result; in a clip added after this op key the copy's own joints, or add_ik on ${as}_... bones`);
   const morphs = (state.morphs || []).length; if (morphs) notes.push(`${morphs} morphs were not copied (blend shapes belong to the original's flesh)`);
   if ((state.hands || []).some((h) => set.has(h.name))) notes.push('hand_clip works on the original\'s hands only (its clips made before this op are copied)');
   if (joined.size) notes.push(`flesh on ${[...joined].map((g) => `'${g}'`).join(', ')} was copied into the same mesh group (the rest of that group is not part of the copy), so it blends with it`);
@@ -206,7 +224,7 @@ function copyBody(state, p, parseColor) {
       if (rq) quats[nm(b.name)] = Q; if (rm) moves[nm(b.name)] = M; if (rs) scales[nm(b.name)] = Sc;
     }
     played.push(clip.name);
-    const own1 = (c) => ({ quats: { ...(c.quats || {}), ...quats }, moves: { ...(c.moves || {}), ...moves }, ...(c.scales || Object.keys(scales).length ? { scales: { ...(c.scales || {}), ...scales } } : {}) });
+    const own1 = (c) => ({ ...(linked.length ? { disable: [...new Set([...(c.disable || []), ...linked])] } : {}), quats: { ...(c.quats || {}), ...quats }, moves: { ...(c.moves || {}), ...moves }, ...(c.scales || Object.keys(scales).length ? { scales: { ...(c.scales || {}), ...scales } } : {}) });
     if (!clip.procedural) return { ...clip, ...own1(clip) };
     const { name, fps, layer, springs } = clip; // (a procedural clip has no keys: the copy's motion is laid over it)
     return { name, duration: D, loop, keys: {}, root: null, ...own1({}), ...(fps != null ? { fps } : {}), ...(layer != null ? { layer } : {}), ...(springs != null ? { springs } : {}), layerOn: clip };
@@ -221,7 +239,7 @@ function copyBody(state, p, parseColor) {
 export const makeCopyOps = (parseColor) => ({
   copy_body: {
     group: 'compose',
-    summary: 'Another one of a finished body, rig and clips included: a flock or a family in one model, a second head on the same shoulders, a row of candles, three bees round a hive. Copies the bones under `from` with their joints, springs, solids, flesh, paint, sockets and overlap rules, and how they move in every clip so far (IK and procedural walks solved), delay seconds later if you like, so the group does not move in step. Everything is named <as>_<name>. Put it AFTER the body and its clips; clips added later key the copy by its own bone names.',
+    summary: 'Another one of a finished body, rig and clips included: a flock or a family in one model, a second head on the same shoulders, a row of candles, three bees round a hive. Copies the bones under `from` with their joints (gears and pistons keep working in clips you add later), springs, solids, flesh, paint, sockets and overlap rules, and how they move in every clip so far (IK and procedural walks solved), delay seconds later if you like, so the group does not move in step. Everything is named <as>_<name>. Put it AFTER the body and its clips; clips added later key the copy by its own bone names.',
     params: {
       from: { type: 'strings', required: true, desc: "The bone (or bones) to copy, with everything under them: 'hips' = a whole body, 'neck' = a second neck and head. Not the control targets of its IK: the copy plays the solved motion." },
       as: { type: 'string', required: true, desc: "Goes in front of every name: 'b2' makes b2_hips, b2_jaw, b2_eye.L." },

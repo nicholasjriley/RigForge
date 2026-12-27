@@ -839,6 +839,7 @@ function mechCheckInner(state, built, P, opts = {}) {
         }
       }
       for (const p of pistons) {
+        const twin = byName.get(p.cyl)?.copyOf; if (twin && pistons.some((o) => o.cyl === twin && !!o.out === !!p.out && !!o.short === !!p.short)) continue; // (copy_body: said once, on the original)
         if (p.out) P('warn', 'piston-travel', `Piston '${p.name}' pulls apart: at ${p.out.where} its pins are ${r4(-p.out.v * 1000)} mm further apart than cylinder + rod reach. Raise cylLength / rodLength or limit the joint.`, null, null, { key: 'piston-out', name: p.name });
         if (p.short) P('warn', 'piston-travel', `Piston '${p.name}' bottoms out: at ${p.short.where} its longer half runs ${r4(-p.short.v * 1000)} mm past the far pin. Shorten cylLength / rodLength or move the pins apart.`, null, null, { key: 'piston-short', name: p.name });
       }

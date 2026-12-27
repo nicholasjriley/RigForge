@@ -166,7 +166,7 @@ const WATER = look('#3d8fc4', 'gloss', { rough: 0.05 });
     allow('clump_*', '*', 'leafy clumps grow into one another'),
     allow('berry_*', '*', 'berries sit in the leaves'),
     allow('twig_*', '*', 'twigs run up into the leaves'),
-    { op: 'gesture', kind: 'sway', name: 'idle', wind: [1, 0, 0.3], amount: 0.6 },
+    { op: 'gesture', kind: 'sway', name: 'idle', wind: [1, 0, 0.3], amount: 0.3 },
   ];
   base({ type: 'bush', aliases: ['shrub', 'berry_bush', 'shrubbery'], height: 0.8,
     description: 'a round leafy bush (0.8 m tall, 1.1 m across) with red berries: seven leaf clumps, six on bones leaf_1..leaf_6 (they flutter) and the top one on bone foliage, on a two-bone stem (stem_1, stem_2) with twigs; clip idle (the bush rustles in the wind)',

@@ -7,6 +7,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { Forge } from '../../core/forge.js';
 import { pack } from '../bases/pack.mjs';
+import { landPieces } from './floor.mjs';
 
 process.chdir(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..'));
 const arg = (k) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3), FROM = arg('from') || 'models', only = arg('only')?.split(',');
@@ -24,6 +25,7 @@ for (const [name, [doc, how]] of Object.entries(LIST)) {
   let ops = pack(JSON.parse(fs.readFileSync(from, 'utf8')).ops, how);
   // these robots build themselves out of loose pieces, and come apart again: in those clips the pieces pass through each
   // other on purpose. Each such pair is declared; a clash in any other clip stops the build.
+  if (how.pieces) ops = (await landPieces(name, ops)).ops; // (they land on the floor, not under it)
   if (how.pieces) for (let turn = 0; turn < 4; turn++) {
     const c = await new Forge(name, { ops }).check({ flex: true }), all = (c.mech?.clipPairs || []).flatMap((x) => x.pairs.map((p) => ({ clip: x.clip, ...p })));
     const bad = all.filter((h) => !/^(spawn|construct|death|explode|deplete)$/.test(h.clip)); if (bad.length) throw new Error(`${name}: ${bad[0].clip} clashes: ${bad[0].parts.join(' / ')}`);

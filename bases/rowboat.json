@@ -1923,6 +1923,16 @@
      ]
     ]
    }
+  },
+  {
+   "op": "contract",
+   "ground": {
+    "bind": false,
+    "clips": {
+     "row": false,
+     "rock": false
+    }
+   }
   }
  ]
 }

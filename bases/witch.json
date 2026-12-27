@@ -2006,6 +2006,38 @@
   {
    "op": "settings",
    "unfold": true
+  },
+  {
+   "op": "edit_solid",
+   "name": "broom_shaft",
+   "set": {
+    "from": {
+     "at": "hand.R.mid",
+     "offset": [
+      0,
+      -0.4,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "op": "edit_solid",
+   "name": "broom_bristles",
+   "translate": [
+    0,
+    0.2,
+    0
+   ]
+  },
+  {
+   "op": "edit_solid",
+   "name": "broom_tie",
+   "translate": [
+    0,
+    0.2,
+    0
+   ]
   }
  ]
 }

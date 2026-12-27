@@ -1,5 +1,8 @@
 // Tests of the seven gaps the dragon pack found (npm test -- --only=dragons7): see-through parts of a crowd export, clips that
 // sink into the floor, jaws and eyelids, triangle-cap wording, copy_body, export scale / jpeg / pace, add_creature_head.
+import fs from 'node:fs';
+import { clipSampler, worldPose } from '../core/anim.js';
+import { quatRotate, sub } from '../core/math.js';
 import { NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { Forge } from '../core/forge.js';
@@ -48,6 +51,25 @@ export async function runSevenTests(ok) {
   }
   // 4. the words say whose cap it is
   ok(/ON THAT GROUP/.test(OPS.settings.params.groupTrisHard.desc) && /budget: \{tris/.test(OPS.settings.params.groupTrisHard.desc), 'S7-4 groupTrisHard says it caps a group, not the model');
+  // 5a. copy_body keeps the links between joints: a gear, a conditional limit, an interlock, a piston; and the copied clip is not driven twice
+  {
+    const ops = [{ op: 'add_bone', name: 'root', head: [0, 0, 0], tail: [0, 0.1, 0] },
+      { op: 'add_bone', name: 'arm', parent: 'root', head: [0, 0.3, 0], tail: [0, 0.6, 0] }, { op: 'add_bone', name: 'gear', parent: 'root', head: [0.3, 0.3, 0], tail: [0.3, 0.5, 0] },
+      { op: 'add_bone', name: 'rod', parent: 'root', head: [-0.3, 0.3, 0], tail: [-0.3, 0.5, 0] }, { op: 'add_bone', name: 'lock', parent: 'root', head: [0, 0.3, 0.3], tail: [0, 0.5, 0.3] },
+      { op: 'add_solid', name: 'a', kind: 'box', bone: 'arm', center: [0, 0.45, 0], size: [0.05, 0.3, 0.05] }, { op: 'add_solid', name: 'g', kind: 'box', bone: 'gear', center: [0.3, 0.4, 0], size: [0.05, 0.2, 0.05] },
+      { op: 'set_joint', bone: 'arm', type: 'hinge', axis: 'x', min: -90, max: 90 }, { op: 'set_joint', bone: 'gear', type: 'hinge', axis: 'x', min: -90, max: 90, follow: { bone: 'arm', ratio: -0.5, offset: 5 } },
+      { op: 'set_joint', bone: 'rod', type: 'slide', axis: 'y', min: 0, max: 0.2, follow: { bone: 'arm', ratio: 0.002 } },
+      { op: 'set_joint', bone: 'lock', type: 'hinge', axis: 'x', min: 0, max: 90, when: [{ bone: 'rod', above: 0.05, max: 10 }], interlock: { rod: 0.04 } },
+      { op: 'add_clip', name: 'turn', duration: 1, loop: false, keys: { arm: [[0, 0], [1, 60]] } }];
+    const F1 = F('s7_links', [...ops, { op: 'copy_body', from: 'root', as: 'c', move: [2, 0, 0], turn: 90, scale: 0.5 }]), B = F1.state.bones, J = (n) => B.find((b) => b.name === n).joint;
+    ok(J('c_gear').follow?.bone === 'c_arm' && J('c_gear').follow.offset === 5 && Math.abs(J('c_rod').follow.ratio - 0.001) < 1e-9 && J('c_lock').when[0].bone === 'c_rod' && Math.abs(J('c_lock').when[0].above - 0.025) < 1e-9 && Math.abs(J('c_lock').interlock.c_rod - 0.02) < 1e-9, `S7-5a links go to the copies, metres scaled: ${JSON.stringify([J('c_gear').follow, J('c_rod').follow, J('c_lock').when, J('c_lock').interlock])}`);
+    const s = clipSampler(F1.state.clips[0], B), tip = (W, n) => { const b = B.find((x) => x.name === n), w = W.get(n), v = quatRotate(w.q, sub(b.tail, b.head)); return [Math.hypot(v[0], v[2]), v[1], w.p[1]]; };
+    const same = (W) => Math.max(...['arm', 'gear', 'rod', 'lock'].flatMap((n) => { const a = tip(W, n), b = tip(W, `c_${n}`); return a.map((v, i) => Math.abs(v * 0.5 - b[i])); }));
+    ok(same(worldPose(B, s.fn(1))) < 1e-4, `S7-5a the copied clip is not driven twice: ${same(worldPose(B, s.fn(1)))}`);
+    ok(same(worldPose(B, { rot: { arm: 40, c_arm: 40, lock: 50, c_lock: 50 }, solve: true })) < 1e-4, 'S7-5a in a new pose the gear, the slide and the limit follow on the copy too');
+    const dog = JSON.parse(fs.readFileSync(new URL('../examples/cyber_dog.rig.json', import.meta.url))).ops, D = F('s7_dog', [...dog, { op: 'copy_body', from: 'hips', as: 'd', move: [5, 0, 0] }]), cyl = D.state.bones.find((b) => b.name === 'd_knee_f_cyl.L');
+    ok(cyl?.aim?.target === 'd_knee_f_rod.L' && cyl.piston?.rod === 'd_knee_f_rod.L', `S7-5a a piston comes along: ${JSON.stringify([cyl?.aim, cyl?.piston])}`);
+  }
   // 5. copy_body: the copy moves as the original does, moved, turned and scaled
   {
     const base = [{ op: 'new_skeleton', template: 'quadruped', flesh: true }, { op: 'add_socket', name: 'back', at: 'chest.mid' }, { op: 'procedural_clip', kind: 'walk' }];

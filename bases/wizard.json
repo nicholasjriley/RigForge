@@ -1866,6 +1866,20 @@
    "kind": "walk",
    "amount": 0.6,
    "planted": true
+  },
+  {
+   "op": "edit_solid",
+   "name": "staff_shaft",
+   "set": {
+    "from": {
+     "at": "hand.R.mid",
+     "offset": [
+      0,
+      -0.7,
+      0
+     ]
+    }
+   }
   }
  ]
 }
