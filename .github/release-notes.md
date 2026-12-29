@@ -5,20 +5,29 @@ Rig Forge is an AI-first 3D modeling and rigging tool. Your AI app builds, rigs,
 | You use | Download |
 |---|---|
 | Nothing yet, I just want to look | `rig-forge-viewer.html`, then double-click it. Thirteen models with their levels of detail and animation blends, no install |
-| Claude Desktop | `rig-forge-0.10.0.mcpb`, then double-click it |
-| Windows 10/11 | `rig-forge-0.10.0-windows-x64.zip` |
+| Claude Desktop | `rig-forge-0.11.0.mcpb`, then double-click it |
+| Windows 10/11 | `rig-forge-0.11.0-windows-x64.zip` |
 | Mac with Apple silicon (M1 and later) | [`rig-forge-0.7.1-macos-arm64.zip`](https://github.com/nicholasjriley/RigForge/releases/download/v0.7.1/rig-forge-0.7.1-macos-arm64.zip) |
-| Intel Mac | `rig-forge-0.10.0-macos-x64.zip` |
-| Linux on x86-64 | `rig-forge-0.10.0-linux-x64.zip` |
-| Linux on ARM | `rig-forge-0.10.0-linux-arm64.zip` |
-| Gemini CLI | `rig-forge-gemini-0.10.0.zip` (needs Node.js) |
-| Google Antigravity | `rig-forge-antigravity-0.10.0.zip` (needs Node.js) |
+| Intel Mac | `rig-forge-0.11.0-macos-x64.zip` |
+| Linux on x86-64 | `rig-forge-0.11.0-linux-x64.zip` |
+| Linux on ARM | `rig-forge-0.11.0-linux-arm64.zip` |
+| Gemini CLI | `rig-forge-gemini-0.11.0.zip` (needs Node.js) |
+| Google Antigravity | `rig-forge-antigravity-0.11.0.zip` (needs Node.js) |
 
 The Windows, Mac and Linux packages bring their own Node.js. Unzip one somewhere it can stay, then double-click **Setup**. With Node.js you can also use a git clone. All the steps are in [INSTALL.md](https://github.com/nicholasjriley/RigForge/blob/main/INSTALL.md).
 
-There is no new package for Macs with Apple silicon in this release, so that link is the 0.7.1 one. For 0.10.0 on such a Mac, use a git clone or one of the extensions.
+There is no new package for Macs with Apple silicon in this release, so that link is the 0.7.1 one. For 0.11.0 on such a Mac, use a git clone or one of the extensions.
 
 The packages are not code-signed, so Windows or macOS may warn you the first time. `READ ME FIRST.txt` in each package says what to do. `SHA256SUMS.txt` lists the checksums.
+
+## New in 0.11.0
+
+- The most lifelike people yet: `add_person` with `style: 'real'` has pores, freckles, stubble, strands of hair, woven cloth and stitched hems. In a three.js game, copy the two files that `export_glb` names; other engines show the same person in plain colors.
+- A clip that only brings parts back to rest, such as a door shut or a lamp off, is now in the exported file. It used to be left out. `check` points out older clips that still need it (`holdRest: true`).
+- `check` warns, with the fix, when a joint limit cuts off much of a move, such as a fan that stops after one turn. It no longer lists misses that are only rounding.
+- `set_joint` with `kind: 'hinge'` now tells you that `hinge` is a `type`.
+- Fixed: a contract's layering rules counted hidden parts as animated in clips that never touch them.
+- Models you saved with an earlier version export the same shapes and motion. For some models with a contract, the list of animated bones in the file is corrected.
 
 ## New in 0.10.0
 
