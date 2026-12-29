@@ -10,7 +10,7 @@ import { sortBones } from './skeleton.js';
 import { heatWeights, smoothWeights, packWeights, adjacency, capReach } from './weights.js';
 import { resolveMaterial, hasMaterialFields } from './material.js';
 import { computeMorphs } from './morphs.js';
-import { personParts, withoutPerson } from './people/index.js';
+import { personParts, personLevel, withoutPerson } from './people/index.js';
 import { mergeChains } from './chains.js';
 import { add, lerp, sub, len, cross, norm, dist, segClosest, quatFromEuler, quatInv, quatRotate, quatMul, hyp2, hyp3 } from './math.js';
 import { worldPose, clipSampler } from './anim.js';
@@ -46,6 +46,14 @@ function resolveShape(s, byName) {
 function unionRegion(list) {
   const lo = [0, 1, 2].map((k) => Math.min(...list.map((s) => s.aabb[0][k]))), hi = [0, 1, 2].map((k) => Math.max(...list.map((s) => s.aabb[1][k])));
   return { ...list[0], f: (q) => { let d = Infinity; for (const s of list) { const x = s.f(q); if (x < d) d = x; } return d; }, aabb: [lo, hi], span: Math.min(...list.map((s) => regionWidth(s))) };
+}
+
+// add_person at one level of detail, on this build's bones, materials and ground (core/lod.js)
+export function personAt(state, built, tris) {
+  const at = new Map(built.materials.map((m) => [m.key, m.idx])), matIndex = (m) => { if (!at.has(m.key)) { at.set(m.key, built.materials.length); built.materials.push({ ...m, idx: built.materials.length }); } return at.get(m.key); };
+  const parts = personLevel(state, built.bones, tris, { parseColor, resolveMaterial, matIndex, packWeights });
+  if (built.settle) for (const p of parts) for (let i = 1; i < p.positions.length; i += 3) p.positions[i] += built.settle;
+  return parts;
 }
 
 // settings.settle: move the built mesh up or down so its lowest bind point sits exactly on the ground (y = 0, or the

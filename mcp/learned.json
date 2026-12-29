@@ -276,5 +276,13 @@
     "ops": ["set_joint"],
     "text": "What keeps turning gets no limits: set_joint {bone:'fan', type:'hinge', axis:'y'}. Keyed 0 to 1440 on limits 0..360 it stops after one turn. check joint-limit warns, with the op.",
     "profile": "full"
+  },
+  {
+    "date": "2026-12-29",
+    "run": "review of the latest asset packs",
+    "title": "Detail levels of a person: just add_lods",
+    "ops": ["add_lods"],
+    "text": "add_lods {levels:[0.5,0.25,0.1]} now thins an add_person person too: 16,000 tris become 8,000 / 4,000 / 1,600. No second doc with a smaller tris is needed. An older add_lods needs people:true: check says lod-person.",
+    "profile": "full"
   }
 ]

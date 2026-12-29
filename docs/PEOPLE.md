@@ -187,9 +187,14 @@ The same option makes 31 humanoid fantasy monsters. They were drawn for `style: 
 - **Saved models** keep their old clips. `motion: 2` on the `add_person` op gives them these; new people get it by themselves.
 - **Gestures** find everything they need: `{op: 'gesture', kind: 'wave'}`, talk, nod, facepalm... ([GESTURES.md](GESTURES.md)).
   `hand_clip`, `template_sockets`, `add_ik` and `add_colliders` work as on any humanoid.
-- For levels of detail, build the same person again with a smaller `tris` (12000, 9000, 6800) rather than `add_lods`: the
-  skin and clothes are open surfaces, which `add_lods` keeps at full detail (it says so in its notes). A long coat starts
-  to tear below about 6,000; the `lowpoly` style is made for less.
+- **Levels of detail:** `add_lods {levels: [0.5, 0.25, 0.1]}`. Each level is the same person built again with that share of
+  the triangles (16,000: 8,000 / 4,000 / 1,600), on the same bones, clips and blend shapes, so clothes stay in the right order.
+  - Eyes, teeth and glasses get plainer at a quarter. At a tenth, lashes, teeth, hems, cuffs and lapels are left out.
+  - The game levels `'lite'` and `'far'` use the fewest triangles that stay within their error (`'far'` stops at a quarter).
+  - `people: true` on the op does this. The tools write it on new ones; without it (docs from before 0.12) a person stays at
+    almost full detail, and `check` says `lod-person` with the op that changes it.
+- A small `tris` on `add_person` itself is for a person who is never seen close up. A long coat starts to tear below about
+  6,000 there; the `lowpoly` style is made for less.
 - **Bones:** the humanoid names, plus three per finger (`index1.L`...), `eye.L`, `eye.R` and `jaw`.
 
 ## Gear

@@ -6,11 +6,11 @@ copies one into `models/`, and `node cli.js build examples/<name>.rig.json` buil
 `out/<name>.glb`. `npm test` builds every example from its ops. Each must score 85 or more with the flex test on, carry
 one skin, and play back in three.js exactly as Rig Forge solved it.
 
-![Showcase gallery](showcase/gallery.png)
+![Showcase gallery](showcase/gallery.jpg)
 
 Thirteen models to turn, animate and save, in one file with nothing to install: [download the viewer](https://github.com/nicholasjriley/RigForge/releases/latest/download/rig-forge-viewer.html).
 
-Twelve of them moving: the top of the [README on GitHub](https://github.com/nicholasjriley/RigForge#readme).
+Fifteen of them moving: the top of the [README on GitHub](https://github.com/nicholasjriley/RigForge#readme).
 
 The numbers come from one fresh Node process per model on the development laptop, run through `tools/lock-run.mjs`
 (`check {flex:true}`, build, GLB, then the three.js playback compare). Nothing was cached. Times are seconds for all of it.
@@ -18,6 +18,12 @@ The numbers come from one fresh Node process per model on the development laptop
 | example | shows | score | tris | bones | clips | time (s) | GLB |
 |---|---|---|---|---|---|---|---|
 | [fisherman](#fisherman-a-person-in-one-op) | person: one `add_person` op, a wave laid into the idle, a talk clip | 94 | 12,480 | 54 | 3 | 2 | 1.2 MB |
+| [detective](#detective-a-lifelike-person) | person: `style: 'real'` with pores, stubble and woven cloth, two gestures | 88 | 30,083 | 54 | 4 | 6 | 3.6 MB |
+| [skeleton_butler](#monsters-and-aliens) | monster: a skeleton in a tailcoat, a hat made of three solids | 94 | 15,736 | 54 | 4 | 5 | 1.7 MB |
+| [orc](#monsters-and-aliens) | monster: tusks, a topknot, rough clothes, a laugh | 94 | 13,933 | 57 | 4 | 4 | 1.9 MB |
+| [ambassador](#monsters-and-aliens) | alien: a cephalopod in dress uniform, tentacles that move | 88 | 23,479 | 70 | 4 | 9 | 1.5 MB |
+| [cerberus](#cerberus-and-the-duck-family-heads-and-copies) | creature: a ready-made dog head on the starter body, neck and head copied twice | 100 | 30,316 | 54 | 3 | 10 | 1.8 MB |
+| [duck_family](#cerberus-and-the-duck-family-heads-and-copies) | group: one duck base copied, scaled, recolored and out of step | 94 | 47,792 | 88 | 3 | 16 | 1.9 MB |
 | [trex](#t-rex-eagle-and-battle-tank-finished-bases) | dinosaur: scaled hide, teeth, planted walk and run, attack, roar | 100 | 8,422 | 32 | 5 | 9 | 2.9 MB |
 | [eagle](#t-rex-eagle-and-battle-tank-finished-bases) | bird: feathered wings that fold and beat, soar, flap, stoop | 100 | 7,290 | 23 | 3 | 12 | 2.7 MB |
 | [battle_tank](#t-rex-eagle-and-battle-tank-finished-bases) | vehicle: running tracks, turret and gun, recoil, a hatch that opens | 100 | 22,336 | 33 | 7 | 4 | 1.3 MB |
@@ -57,6 +63,26 @@ of them by name. `wolf` got a planted trot in this pass: its feet used to skate 
 One `add_person` op: 62 years old, grey beard, sweater, open yellow coat, boots and a beanie. A second op lays a wave into his
 idle clip, and a third adds a talk clip. Those three ops are the whole file.
 Why it is in: it is the shortest way from a sentence to an animated character.
+
+## Detective (a lifelike person)
+![](showcase/detective.png)
+
+One `add_person` op with `style: 'real'`, then two gestures. Pores, stubble, strands of hair and the weave of the coat are drawn
+by a small three.js shader that ships with Rig Forge (`web/people.js`); other engines show him in plain colors.
+`add_lods` turns him into 15,000, 7,600 and 3,200 triangles.
+
+## Monsters and aliens
+![](showcase/skeleton_butler.png) ![](showcase/orc.png) ![](showcase/ambassador.png)
+
+`add_person` with a `species`: 31 fantasy monsters and 8 kinds of alien. They have the skeleton, clothes and clips of any other
+person, so one wardrobe and one set of gestures fits them all. The butler's hat is three solids on his head bone.
+
+## Cerberus and the duck family (heads and copies)
+![](showcase/cerberus.png) ![](showcase/duck_family.png)
+
+`add_creature_head` puts a finished dog head on the quadruped starter body, with a mouth, eyes and ears that move. Two `copy_body`
+ops then copy the neck and the head. The ducklings are copies of the whole duck, smaller, yellow, and each a little later in its
+step. Copies keep every clip the original had.
 
 ## T. rex, eagle and battle tank (finished bases)
 ![](showcase/trex.png) ![](showcase/eagle.png) ![](showcase/battle_tank.png)
@@ -193,7 +219,8 @@ These look good but would not pass the examples bar (score 85+ under `npm test`)
 ## Rebuilding the pictures
 ```
 node tools/lock-run.mjs node tools/showcase/render.mjs     # docs/showcase/<name>.png (one per tools/showcase/shots.json entry)
-python tools/showcase/gallery.py 4                          # docs/showcase/gallery.png
+python tools/showcase/gallery.py 5                          # docs/showcase/gallery.jpg
 node tools/lock-run.mjs node tools/showcase/gif.mjs        # docs/anim/<name>.gif (tools/showcase/clips.json; needs ffmpeg)
+node tools/showcase/levels.mjs                               # docs/anim/levels.jpg
 ```
 `render.mjs` copies each example to `models/zz_show_<name>` for the viewer.

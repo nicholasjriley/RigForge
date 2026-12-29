@@ -43,6 +43,10 @@ export function personParts(state, bones, { parseColor, resolveMaterial, matInde
       ...(q.morphs.length ? { morphs: q.morphs.map((m) => ({ ...m, dp: Float32Array.from(m.dp), dn: Float32Array.from(m.dn) })) } : {}) };
   });
 }
+// A level of detail (add_lods {people: true}, core/lod.js): the same person built again with fewer triangles, so clothes stay
+// in order and hems whole, which thinning the finished meshes can't promise. lite: how plain it gets. Eyes, lashes, teeth, glasses
+// and hems don't shrink with the budget, and at a tenth of it they left the body and the cloth nothing.
+export const personLevel = (state, bones, tris, kit) => personParts({ ...state, person: { ...state.person, tris: Math.max(200, Math.round(tris)), lite: tris < 2600 ? 2 : tris < 6500 ? 1 : 0 } }, bones, kit);
 // style 'real': what web/people.js reads from the GLB's scene extras (face landmarks, hair colour, cloth kinds); else null
 export const personLook = (state) => (state.person?.style === 'real' ? built(state.person).look : null);
 // the state the voxel mesher and the checks see: without the person's guide shapes and built-in faces

@@ -5,20 +5,26 @@ Rig Forge is an AI-first 3D modeling and rigging tool. Your AI app builds, rigs,
 | You use | Download |
 |---|---|
 | Nothing yet, I just want to look | `rig-forge-viewer.html`, then double-click it. Thirteen models with their levels of detail and animation blends, no install |
-| Claude Desktop | `rig-forge-0.11.0.mcpb`, then double-click it |
-| Windows 10/11 | `rig-forge-0.11.0-windows-x64.zip` |
+| Claude Desktop | `rig-forge-0.12.0.mcpb`, then double-click it |
+| Windows 10/11 | `rig-forge-0.12.0-windows-x64.zip` |
 | Mac with Apple silicon (M1 and later) | [`rig-forge-0.7.1-macos-arm64.zip`](https://github.com/nicholasjriley/RigForge/releases/download/v0.7.1/rig-forge-0.7.1-macos-arm64.zip) |
-| Intel Mac | `rig-forge-0.11.0-macos-x64.zip` |
-| Linux on x86-64 | `rig-forge-0.11.0-linux-x64.zip` |
-| Linux on ARM | `rig-forge-0.11.0-linux-arm64.zip` |
-| Gemini CLI | `rig-forge-gemini-0.11.0.zip` (needs Node.js) |
-| Google Antigravity | `rig-forge-antigravity-0.11.0.zip` (needs Node.js) |
+| Intel Mac | `rig-forge-0.12.0-macos-x64.zip` |
+| Linux on x86-64 | `rig-forge-0.12.0-linux-x64.zip` |
+| Linux on ARM | `rig-forge-0.12.0-linux-arm64.zip` |
+| Gemini CLI | `rig-forge-gemini-0.12.0.zip` (needs Node.js) |
+| Google Antigravity | `rig-forge-antigravity-0.12.0.zip` (needs Node.js) |
 
 The Windows, Mac and Linux packages bring their own Node.js. Unzip one somewhere it can stay, then double-click **Setup**. With Node.js you can also use a git clone. All the steps are in [INSTALL.md](https://github.com/nicholasjriley/RigForge/blob/main/INSTALL.md).
 
-There is no new package for Macs with Apple silicon in this release, so that link is the 0.7.1 one. For 0.11.0 on such a Mac, use a git clone or one of the extensions.
+There is no new package for Macs with Apple silicon in this release, so that link is the 0.7.1 one. For 0.12.0 on such a Mac, use a git clone or one of the extensions.
 
 The packages are not code-signed, so Windows or macOS may warn you the first time. `READ ME FIRST.txt` in each package says what to do. `SHA256SUMS.txt` lists the checksums.
+
+## New in 0.12.0
+
+- Levels of detail now work for people. `add_lods` at a half, a quarter and a tenth turns a 16,000-triangle person into about 8,000, 4,000 and 1,600 triangles, with the same bones, clips and expressions. Before, every level kept about 90% of them. The lowest level is for people far away: it leaves out lashes, teeth and hems.
+- A model you saved with `add_lods` on a person exports as it did. `check` points it out and gives the step that changes it (`people: true`).
+- Six new examples: a detective, a skeleton butler, an orc, an alien ambassador, a three-headed dog and a duck family.
 
 ## New in 0.11.0
 

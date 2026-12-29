@@ -1,0 +1,40 @@
+{
+ "format": "rig-forge/1",
+ "name": "detective",
+ "ops": [
+  {
+   "op": "add_person",
+   "style": "real",
+   "seed": 21,
+   "age": 44,
+   "sex": "male",
+   "skin": 0.35,
+   "hair": "side_part",
+   "hairColor": "dark",
+   "beard": "stubble",
+   "top": "shirt",
+   "topColor": "#e6e2d6",
+   "trims": {
+    "tie": "#7c2230"
+   },
+   "over": "coat",
+   "overColor": "#a98a5c",
+   "bottom": "trousers",
+   "bottomColor": "#3a3b42",
+   "shoes": "shoes",
+   "shoeColor": "#4a2f20",
+   "hat": "wide_brim",
+   "hatColor": "#5b4a3a",
+   "hatTrim": "#2a211b",
+   "motion": 2
+  },
+  {
+   "op": "gesture",
+   "kind": "think"
+  },
+  {
+   "op": "gesture",
+   "kind": "tip_hat"
+  }
+ ]
+}

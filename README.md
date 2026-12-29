@@ -14,18 +14,23 @@ T. rex that roars on the run, a robot that welds as it rolls) and save any of th
 <table>
 <tr>
 <td align="center"><img src="docs/anim/trex.gif" width="270" alt="T. rex: a dinosaur base, roaring"><br><b>T. rex</b><br>a dinosaur base, roaring</td>
-<td align="center"><img src="docs/anim/fisherman.gif" width="270" alt="Fisherman: a whole person from one op"><br><b>Fisherman</b><br>a whole person from one op</td>
-<td align="center"><img src="docs/anim/eagle.gif" width="270" alt="Eagle: feathered wings, in flight"><br><b>Eagle</b><br>feathered wings, in flight</td>
+<td align="center"><img src="docs/anim/detective.gif" width="270" alt="Detective: a lifelike person from one op"><br><b>Detective</b><br>a lifelike person from one op</td>
+<td align="center"><img src="docs/anim/cerberus.gif" width="270" alt="Cerberus: a ready-made dog head, copied twice"><br><b>Cerberus</b><br>a ready-made dog head, copied twice</td>
 </tr>
 <tr>
+<td align="center"><img src="docs/anim/skeleton_butler.gif" width="270" alt="Skeleton butler: one of 31 fantasy monsters"><br><b>Skeleton butler</b><br>one of 31 fantasy monsters</td>
+<td align="center"><img src="docs/anim/eagle.gif" width="270" alt="Eagle: feathered wings, in flight"><br><b>Eagle</b><br>feathered wings, in flight</td>
 <td align="center"><img src="docs/anim/battle_tank.gif" width="270" alt="Battle tank: turret, gun and tracks"><br><b>Battle tank</b><br>turret, gun and tracks</td>
+</tr>
+<tr>
 <td align="center"><img src="docs/anim/penny_farthing.gif" width="270" alt="Penny farthing: geared pedals, IK rider"><br><b>Penny farthing</b><br>geared pedals, IK rider</td>
+<td align="center"><img src="docs/anim/ambassador.gif" width="270" alt="Ambassador: an alien guest in dress uniform"><br><b>Ambassador</b><br>an alien guest in dress uniform</td>
 <td align="center"><img src="docs/anim/corner_shop.gif" width="270" alt="Corner shop: a building, then its destruction"><br><b>Corner shop</b><br>a building, then its destruction</td>
 </tr>
 <tr>
+<td align="center"><img src="docs/anim/duck_family.gif" width="270" alt="Duck family: one duck, copied three times"><br><b>Duck family</b><br>one duck, copied three times</td>
+<td align="center"><img src="docs/anim/orc.gif" width="270" alt="Orc: a monster with a sense of humor"><br><b>Orc</b><br>a monster with a sense of humor</td>
 <td align="center"><img src="docs/anim/strider.gif" width="270" alt="Strider: an IK walker with planted feet"><br><b>Strider</b><br>an IK walker with planted feet</td>
-<td align="center"><img src="docs/anim/kitten.gif" width="270" alt="Kitten: a cartoon walk"><br><b>Kitten</b><br>a cartoon walk</td>
-<td align="center"><img src="docs/anim/pogo_drone.gif" width="270" alt="Pogo drone: springs and stunts"><br><b>Pogo drone</b><br>springs and stunts</td>
 </tr>
 <tr>
 <td align="center"><img src="docs/anim/rts_worker.gif" width="270" alt="RTS worker: one of a robot army, with nine game clips"><br><b>RTS worker</b><br>one of a robot army, with nine game clips</td>
@@ -37,25 +42,41 @@ T. rex that roars on the run, a robot that welds as it rolls) and save any of th
 Every model above ships in [`examples/`](examples), and each is a plain list of steps that you or your AI can change.
 More of them, with numbers: **[docs/SHOWCASE.md](docs/SHOWCASE.md)**.
 
-- **People in one step:** age, build, face, hair and clothes, with a skeleton, clips and expressions ([docs/PEOPLE.md](docs/PEOPLE.md)).
+- **People in one step:** age, build, face, hair and clothes, with a skeleton, clips and expressions, in four styles from low
+  poly to lifelike. 31 fantasy monsters and 8 kinds of alien wear the same clothes and play the same clips
+  ([docs/PEOPLE.md](docs/PEOPLE.md)).
+- **Creature heads and copies:** a finished dragon, dog, cat, bear, frog or horse head for any neck, and whole animals copied
+  into a herd with all their clips.
+- **Levels of detail for everything**, people too: the same skeleton and clips with fewer triangles.
 - **129 ready-made starting models**, from dinosaurs and birds to wizards, vehicles and buildings ([docs/BASES.md](docs/BASES.md)).
 - **Checks its own work:** every build is scored for floating parts, clashes, sliding feet and joints that tear, and most
   problems come with a suggested fix. The AI also gets pictures to look at.
 - **Animation built in:** walk cycles, IK, springs, tracks, gears, destruction and a library of named gestures.
 
+![The detective at four levels of detail: 30,083, 15,134, 7,616 and 3,164 triangles](docs/anim/levels.jpg)
+
+The detective again, with one more op: `add_lods` builds him with half, a quarter and a tenth of the triangles.
+
 ## Made with Rig Forge
 
-Four asset packs, modeled and animated with Rig Forge. They are free on itch.io, as GLB files you can use in your own games,
+Seven asset packs, modeled and animated with Rig Forge. They are free on itch.io, as GLB files you can use in your own games,
 commercial ones too.
 
 <table>
 <tr>
-<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/vend-when"><img src="docs/anim/packs/vend_when.jpg" width="400" alt="Vend When: a mummy, a snack machine and a flying saucer"></a><br><b><a href="https://nicholasjriley.itch.io/vend-when">Vend When</a></b><br>117 working vending machines, from the Stone Age to the last day on Earth, and 153 things to buy</td>
-<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/yoakashi-netcafe-capsule-kit"><img src="docs/anim/packs/yoakashi.jpg" width="400" alt="YOAKASHI 夜明かし: a net café with walls of manga, seen from above"></a><br><b><a href="https://nicholasjriley.itch.io/yoakashi-netcafe-capsule-kit">YOAKASHI 夜明かし</a></b><br>A Japanese net café and capsule hotel: 257 pieces, 126 animated, three example buildings</td>
+<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/luxury-starliner"><img src="docs/anim/packs/luxury_starliner.jpg" width="400" alt="Luxury Starliner: the grand atrium of a space liner"></a><br><b><a href="https://nicholasjriley.itch.io/luxury-starliner">Luxury Starliner</a></b><br>The inside of a giant space liner: 788 pieces, 426 animated, and 48 people</td>
+<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/silver-slug-arcade-kit"><img src="docs/anim/packs/silver_slug.jpg" width="400" alt="Silver Slug: a neon arcade in a shopping mall"></a><br><b><a href="https://nicholasjriley.itch.io/silver-slug-arcade-kit">Silver Slug</a></b><br>A mall arcade to build and furnish in five looks: 439 pieces, 320 animated</td>
 </tr>
 <tr>
+<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/pet-grooming-shop-kit"><img src="docs/anim/packs/pet_grooming.jpg" width="400" alt="Pet Grooming Shop Kit: a soapy corgi in a steel tub"></a><br><b><a href="https://nicholasjriley.itch.io/pet-grooming-shop-kit">Pet Grooming Shop &amp; Pet Store</a></b><br>Dogs you can really wash, a grooming shop and a pet store: 406 pieces, 233 animated</td>
+<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/vend-when"><img src="docs/anim/packs/vend_when.jpg" width="400" alt="Vend When: a mummy, a snack machine and a flying saucer"></a><br><b><a href="https://nicholasjriley.itch.io/vend-when">Vend When</a></b><br>117 working vending machines, from the Stone Age to the last day on Earth, and 153 things to buy</td>
+</tr>
+<tr>
+<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/yoakashi-netcafe-capsule-kit"><img src="docs/anim/packs/yoakashi.jpg" width="400" alt="YOAKASHI 夜明かし: a net café with walls of manga, seen from above"></a><br><b><a href="https://nicholasjriley.itch.io/yoakashi-netcafe-capsule-kit">YOAKASHI 夜明かし</a></b><br>A Japanese net café and capsule hotel: 257 pieces, 126 animated, three example buildings</td>
 <td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/tidemark-alpha-oil-rig-kit"><img src="docs/anim/packs/tidemark_alpha.jpg" width="400" alt="TIDEMARK ALPHA: the assembled platform at sea"></a><br><b><a href="https://nicholasjriley.itch.io/tidemark-alpha-oil-rig-kit">TIDEMARK ALPHA</a></b><br>A modular oil rig: 252 pieces, 146 animated, and a whole platform built from them</td>
-<td align="center" valign="top" width="50%"><a href="https://nicholasjriley.itch.io/robot-rts-pack"><img src="docs/anim/packs/robot_rts.jpg" width="400" alt="Three-Faction Robot RTS Pack: one robot from each of the three armies"></a><br><b><a href="https://nicholasjriley.itch.io/robot-rts-pack">Three-Faction Robot RTS Pack</a></b><br>54 units and buildings, each with an upgrade: 866 clips, from construction to explosion</td>
+</tr>
+<tr>
+<td align="center" valign="top" colspan="2"><a href="https://nicholasjriley.itch.io/robot-rts-pack"><img src="docs/anim/packs/robot_rts.jpg" width="400" alt="Three-Faction Robot RTS Pack: one robot from each of the three armies"></a><br><b><a href="https://nicholasjriley.itch.io/robot-rts-pack">Three-Faction Robot RTS Pack</a></b><br>54 units and buildings, each with an upgrade: 866 clips, from construction to explosion</td>
 </tr>
 </table>
 
@@ -77,12 +98,12 @@ small local model? See [docs/LOCAL_AI.md](docs/LOCAL_AI.md).
 
 ## How it works
 
-A model is a **list of JSON ops**. This is most of the fisherman above:
+A model is a **list of JSON ops**. This is most of the detective above:
 
 ```json
-{ "op": "add_person", "style": "stylised", "age": 62, "sex": "male", "beard": "beard", "beardColor": "grey",
-  "top": "sweater", "over": "coat", "overColor": "#e8b923", "shoes": "boots", "hat": "beanie" },
-{ "op": "gesture", "kind": "wave", "into": "idle" }
+{ "op": "add_person", "style": "real", "age": 44, "sex": "male", "hair": "side_part", "beard": "stubble", "top": "shirt",
+  "trims": { "tie": "#7c2230" }, "over": "coat", "overColor": "#a98a5c", "shoes": "shoes", "hat": "wide_brim" },
+{ "op": "gesture", "kind": "think" }
 ```
 
 The model is always a replay of that list, so an AI can add, undo or rewrite any step. Every build gives numbers and
@@ -1458,7 +1479,7 @@ adds the standard sockets for the bones the skeleton has:
 
 ## LODs (Nov 2026)
 
-`add_lods {levels: [0.5, 0.25, 0.1], coverage?, files, embed, minTris, drop, keep}`: each level is a fraction of the
+`add_lods {levels: [0.5, 0.25, 0.1], coverage?, files, embed, minTris, drop, keep, people}`: each level is a fraction of the
 full triangle count or a count. `remove_lods` removes them.
 
 - **How** (`core/lod.js`): each part's finished LOD0 mesh goes into manifold and is simplified by edge collapse. Solids
@@ -1482,6 +1503,12 @@ full triangle count or a count. `remove_lods` removes them.
   - **flips:** at most 0.5% of the candidate's area may face against every LOD0 face where it lies (folded or
     inside-out faces, which a game culls and shows as missing). Coincident back-to-back faces don't count.
   - When no candidate passes, the part stays at full detail; the level's notes list those parts.
+- **People are built again, not simplified** (`people: true`, Dec 2026; the tools write it on new ops). A person's skin and
+  clothes are open surfaces, which neither simplifier takes, so a level kept about 90% of the triangles.
+  - `makePerson` asks the person builder (`personAt`, `personLevel`) for the same person at the level's share. A plainer
+    `lite` setting also shrinks what has a fixed size: eyes, lashes, teeth, glasses, hems and cuffs.
+  - Blend shapes keep LOD0's list and order, so clip weights fit every level. The doc's `weight_edit`s carry over.
+  - Solids on the person (armour, tools) are simplified as usual, and the person makes up for what they kept.
 - **Merged solids are simplified one solid at a time.** `mergeSolids` (add_building, the walking-city kit) joins every
   rigid solid on a bone into one part by concatenation, not a boolean union. Edge-collapsing that soup worked across
   overlapping boxes, and that is what tore the walls out. `mergeByBone` now records each solid's range (`part.pieces`);

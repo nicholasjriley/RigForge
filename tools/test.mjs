@@ -6159,6 +6159,7 @@ if (section('people', ['people'])) { const { runPeopleTests } = await import('./
 // ---------- the seven gaps the dragon pack found: see-through crowds, sinking clips, jaws and lids, copies, export finish, heads
 if (section('dragons7', ['dragons7'])) { const { runSevenTests } = await import('./seven.test.mjs'); await runSevenTests(ok); }
 // ---------- what the review of the asset packs found: rest-pose clips, cut-off moves, joint kinds, layering, real people in one mesh
+if (section('personlods', ['personlods'])) { const { runPersonLodTests } = await import('./personlods.test.mjs'); await runPersonLodTests(ok); }
 if (section('packgaps', ['packgaps'])) { const { runGapTests } = await import('./gaps.test.mjs'); await runGapTests(ok); }
 section('end', []);
 console.log(`sections${ONLY.length ? ` (--only=${ONLY.join(',')})` : ''}: ` + sectionTimes.map(([s, ms]) => `${s} ${(ms / 1000).toFixed(1)}s`).join(', '));

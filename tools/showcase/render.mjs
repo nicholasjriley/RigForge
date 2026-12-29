@@ -1,5 +1,5 @@
 // Renders the showcase examples (docs/SHOWCASE.md) into docs/showcase/<name>.png, one picture each, then
-// python tools/showcase/gallery.py lays them out as docs/showcase/gallery.png for the README.
+// python tools/showcase/gallery.py lays them out as docs/showcase/gallery.jpg for the README.
 //   node tools/showcase/render.mjs [name,name,...]      (default: every name in tools/showcase/shots.json)
 // Each entry in shots.json: {name, view?, yaw?, pitch?, zoom?, clip?, t?}. The doc is read from examples/<name>.rig.json
 // and copied into models/ as zz_show_<name> for the viewer.

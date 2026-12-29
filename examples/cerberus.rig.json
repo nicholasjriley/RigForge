@@ -1,0 +1,252 @@
+{
+ "format": "rig-forge/1",
+ "name": "cerberus",
+ "ops": [
+  {
+   "op": "new_skeleton",
+   "template": "quadruped",
+   "flesh": true,
+   "body": 2,
+   "smooth": true,
+   "neckTaper": true
+  },
+  {
+   "op": "add_creature_head",
+   "kind": "dog",
+   "bone": "head",
+   "size": 0.4,
+   "color": "#4a4350",
+   "snoutColor": "#322d38",
+   "iris": "#ff9a2e",
+   "teeth": "fangs",
+   "ears": "pointed"
+  },
+  {
+   "op": "edit_shape",
+   "id": "rump",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "belly",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "chest",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:neck",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperArm.L",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperArm.R",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerArm.L",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerArm.R",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:hand.L",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:hand.R",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperLeg.L",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:upperLeg.R",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerLeg.L",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:lowerLeg.R",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:foot.L",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:foot.R",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:tail_1",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:tail_2",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:tail_3",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:tail_4",
+   "set": {
+    "color": "#4a4350"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "paw.L",
+   "set": {
+    "color": "#b06a3c"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "paw.R",
+   "set": {
+    "color": "#b06a3c"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:toes.L",
+   "set": {
+    "color": "#b06a3c"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "flesh:toes.R",
+   "set": {
+    "color": "#b06a3c"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "patch_chest",
+   "set": {
+    "color": "#b06a3c"
+   }
+  },
+  {
+   "op": "edit_shape",
+   "id": "patch_belly",
+   "set": {
+    "color": "#b06a3c"
+   }
+  },
+  {
+   "op": "add_solid",
+   "name": "collar",
+   "kind": "torus",
+   "bone": "neck",
+   "center": [
+    0,
+    0.885,
+    0.705
+   ],
+   "radius": 0.112,
+   "thickness": 0.017,
+   "facing": [
+    0,
+    0.7,
+    0.72
+   ],
+   "color": "#a3202c"
+  },
+  {
+   "op": "copy_body",
+   "from": "neck",
+   "as": "h2",
+   "move": [
+    0.075,
+    -0.03,
+    -0.03
+   ],
+   "turn": 40,
+   "scale": 0.92,
+   "delay": 0.12
+  },
+  {
+   "op": "copy_body",
+   "from": "neck",
+   "as": "h3",
+   "move": [
+    -0.075,
+    -0.03,
+    -0.03
+   ],
+   "turn": -40,
+   "scale": 0.92,
+   "delay": 0.24
+  }
+ ]
+}

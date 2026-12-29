@@ -853,6 +853,8 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
   // LODs (Forge.check makes them first; they're cached on the build for export): triangles + how far each strays
   const lodLevels = state.lods ? built._lods?.levels : null;
   const lods = lodLevels ? lodLevels.map((L) => ({ level: L.level, tris: L.tris, maxDevMm: +(L.dev.max * 1000).toFixed(1), worst: L.dev.worstBone || L.dev.worstPart || null, ...(L.dev.flipped ? { flippedPct: +(L.dev.flipped * 100).toFixed(2) } : {}), ...(L.game ? { game: L.game, errorMm: L.error * 1000 } : {}), ...(L.hull ? { hull: L.hull, verts: L.verts, ...(L.merged ? { merged: L.merged.length } : {}) } : {}), ...(L.dropped ? { dropped: L.dropped.length, droppedParts: L.dropped.slice(0, 30) } : {}), ...(L.tintLost ? { tintLost: L.tintLost } : {}), ...(L.notes ? { notes: L.notes } : {}) })) : null;
+  // a doc from before add_lods could thin a person (new ops get people: true from core/defaults.js)
+  if (lodLevels && state00.person && !state00.lods.people && lodLevels.some((L) => !L.hull && !L.proxy)) P('warn', 'lod-person', `The detail levels hardly thin this person: ${lodLevels.filter((L) => !L.hull && !L.proxy).map((L) => `LOD${L.level} has ${L.tris}`).join(', ')} of ${built.parts.reduce((a, p) => a + p.indices.length / 3, 0)} triangles, because skin and clothes are open surfaces. With people: true each level is the same person built with fewer triangles.`, { op: 'add_lods', ...state00.lods, people: true }, { cost: 0 });
   // game and hull levels say what they leave out: every dropped part (info) and team-tint area lost (warn); neither
   // costs score
   for (const L of lodLevels || []) {

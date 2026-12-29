@@ -222,7 +222,7 @@ export class Forge {
     if (this.state.lods) return this;
     const h = this.hash();
     if (this._preview?.hash !== h) {
-      const p = new Forge(this.name, { ...this.doc, ops: [...this.doc.ops, { op: 'add_lods', ...(this.state.settings.style === 'faceted' ? { levels: ['hull_mid', 'hull_far'] } : {}) }] }); // (a faceted doc: hull levels, core/hulllod.js)
+      const p = new Forge(this.name, { ...this.doc, ops: [...this.doc.ops, { op: 'add_lods', people: true, ...(this.state.settings.style === 'faceted' ? { levels: ['hull_mid', 'hull_far'] } : {}) }] }); // (a faceted doc: hull levels, core/hulllod.js)
       Object.assign(p, { preview: true, save() {}, build: () => this.build(), built: () => this.built(), watcher: () => this.watcher(), glb: (r, o) => this.glb(r, o) });
       this._preview = { hash: h, forge: p };
     }

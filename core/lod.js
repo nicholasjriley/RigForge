@@ -8,7 +8,7 @@
 // from the LOD's, and on which bone) says what a level lost: "LOD3 loses the antennae".
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
-import { manifold, vertexNormals, build as buildState } from './build.js';
+import { manifold, vertexNormals, personAt, build as buildState } from './build.js';
 import { r4, hyp3 } from './math.js';
 import { materialAreas, matcher } from './contract.js';
 import { hullLevel, checkHullLevel, makeHullLevel, HULL_LEVELS } from './hulllod.js';
@@ -55,6 +55,7 @@ export const LOD_OPS = {
       embed: { type: 'enum', enum: ['msft', 'nodes', 'none'], default: 'msft', desc: 'In the main GLB: msft = MSFT_lod (Babylon.js; loaders that ignore it show LOD0 only), nodes = every level as sibling meshes <part>_LOD1... in the scene sharing the skin (for your own LOD group; viewers that ignore LODs draw them overlapping), none.' },
       minTris: { type: 'number', default: DEFAULTS.minTris, desc: 'No part goes below this many triangles (small parts like eyes stay round).' },
       drop: { type: 'any', default: true, desc: 'Leave small SOLIDS out of the lower levels: true = any solid whose largest side is under 2x the level\'s error cap (1% of the model\'s diagonal at LOD1, doubling per level), a number = that size in metres at LOD1 (doubling per level), false = keep every solid. Never dropped: flesh, solids named like eyes / pupils / lenses / visors / lamps / lights / mouths / ears, glowing ones, ones with blend shapes, and keep.' },
+      people: { type: 'bool', default: false, desc: 'Thin an add_person person too, by building the same person again for each level: clothes stay in order, and the eyes, lashes, teeth and glasses get plainer or leave. New ops get true. Without it a person stays at almost full detail (its skin and clothes are open surfaces).' },
       keep: { type: 'array', desc: 'Solid, part or bone names (* and ? wildcards) never dropped, e.g. ["antenna*", "badge"].' },
       simplify: { type: 'enum', enum: ['best', 'quadric', 'manifold'], default: DEFAULTS.simplify, desc: 'How triangles are removed. best (default): both below, per part, keeping the one closer to the full mesh at about the same count (else the one with fewer triangles); about twice the time. quadric: quadric edge collapse that never flips a face or makes a sliver (often half the error of manifold). manifold: manifold\'s own simplify (the only one before Dec 2026). quadric falls back to manifold for a part it cannot simplify within the level\'s error.' },
     },
@@ -144,6 +145,8 @@ export async function makeLods(state, built) {
   const diag = hyp3(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
   const out = [], tolStart = new Map();
   const keepRes = (cfg.keep || []).map(glob), kept = (...names) => names.some((n) => n && (keepName(n) || keepRes.some((r) => r.test(n))));
+  // add_person parts are open cloth and skin, which no simplifier here can thin: they are built again (makePerson)
+  const who = cfg.people && state.person ? built.parts.filter((p) => p.person) : [], own = new Set(who);
   for (const L of levels) {
     if (L.proxy) { out.push(await proxyLevel(state, built, L, cfg.proxy || {})); continue; }
     if (L.hull) {
@@ -152,12 +155,13 @@ export async function makeLods(state, built) {
       out.push(makeHullLevel(state, built, L, { W, vertexNormals, deviation, materialAreas, isTint, keep: (...names) => names.some((n) => n && keepRes.some((r) => r.test(n))) }));
       continue;
     }
-    if (L.game) { out.push(makeGameLevel(state, built, srcOf(), L, cfg, kept)); continue; }
+    if (L.game) { out.push(makeGameLevel(state, built, srcOf(), L, cfg, kept, who)); continue; }
     const t0 = Date.now(), notes = [], cap = diag * 0.005 * 2 ** (L.level - 1), capped = [], dropped = [], full = [];
     // drop: solids smaller than this leave the level (true = 2x the cap; a number = metres at LOD1, doubling)
     const dropSize = cfg.drop === false ? 0 : typeof cfg.drop === 'number' ? cfg.drop * 2 ** (L.level - 1) : cap * 2;
     const parts = [], src = srcOf();
     built.parts.forEach((p, k) => {
+      if (own.has(p)) return;
       const units = [];
       for (const [j, u] of src[k].entries()) {
         if (u.solid && dropSize && u.size < dropSize && !kept(u.name, p.name, p.bone) && !u.glows) { dropped.push(u.name); continue; }
@@ -173,6 +177,13 @@ export async function makeLods(state, built) {
       if (!units.length) return; // every solid of this part was dropped
       parts.push({ ...(src[k].length === 1 ? units[0] : concatSolids(p, units)), name: p.name, lod: L.level }); // (a one-solid part keeps the part's name, not the solid's)
     });
+    if (who.length) {
+      // (the person makes up for what the solids kept, down to half its own share)
+      const share = totalTris(who) * L.ratio, goal = Math.max(share / 2, totalTris(built.parts) * L.ratio - totalTris(parts)), r = makePerson(state, built, who, goal, L.level);
+      parts.push(...r.parts);
+      if (r.dropped.length) notes.push(`the person has no ${list(r.dropped)} at this distance`);
+      if (r.tris > goal * 1.25) notes.push(`the person has ${r.tris} tris, not ${Math.round(goal)}: the fewest these clothes, hair and accessories come in`);
+    }
     // parts the error cap kept denser than the ratio: say so when they add up to a noticeable share of the level
     const extra = capped.reduce((a, c) => a + c[1], 0), want = Math.round(totalTris(built.parts) * L.ratio);
     if (extra > want * 0.15) notes.push(`${capped.map((c) => c[0]).join(', ')} kept ~${extra} tris above the ratio to stay within ${(cap * 1000).toFixed(0)} mm of the full mesh`);
@@ -189,9 +200,11 @@ export async function makeLods(state, built) {
 // error capped at a share of the unit's thinnest piece; small units dropped. Simplification is the same checked
 // manifold edge collapse as the ratio levels (fits(): surface samples both ways, no holes, no flipped faces), so
 // 'error' is a measured bound, not a tolerance.
-function makeGameLevel(state, built, src, L, cfg, kept) {
+function makeGameLevel(state, built, src, L, cfg, kept, who = []) {
   const G = L.game, t0 = Date.now(), parts = [], dropped = [], full = [], thinCapped = [], notes = [];
+  const own = new Set(who);
   built.parts.forEach((p, k) => {
+    if (own.has(p)) return;
     const units = [];
     for (const u of src[k]) {
       if (G.dropBelow && u.diag < G.dropBelow && !kept(u.name, p.name, p.bone) && !u.glows) { dropped.push(u.name); continue; }
@@ -213,6 +226,11 @@ function makeGameLevel(state, built, src, L, cfg, kept) {
     if (!units.length) return;
     parts.push({ ...(src[k].length === 1 ? units[0] : concatSolids(p, units)), name: p.name, lod: L.level });
   });
+  if (who.length) { // the plainest person whose surface stays within the error
+    const n = totalTris(who), tries = [0.5, 0.35, 0.25, 0.16, 0.1, 0.06].filter((r) => r >= (G.ratio || 0)), whole = { ...built, parts: who };
+    let best = null; for (let lo = 0, hi = tries.length - 1; lo <= hi;) { const mid = (lo + hi) >> 1, r = makePerson(state, built, who, n * tries[mid], L.level); if (deviation({ ...whole, parts: who.filter((p) => !r.dropped.includes(p.name)) }, r.parts).max <= G.error) { best = r; lo = mid + 1; } else hi = mid - 1; }
+    if (best) { parts.push(...best.parts); if (best.dropped.length) notes.push(`the person has no ${list(best.dropped)} at this distance`); } else { parts.push(...who.map((p) => ({ ...p, lod: L.level }))); full.push('the person'); }
+  }
   if (dropped.length) notes.push(`dropped ${dropped.length} part${dropped.length > 1 ? 's' : ''} under ${fmtM(G.dropBelow)} across (${list(dropped)})`);
   if (thinCapped.length) notes.push(`${thinCapped.length} thin part${thinCapped.length > 1 ? 's' : ''} simplified within ${Math.round(G.thin * 100)}% of their thinnest side instead of ${fmtM(G.error)} (${list(thinCapped)})`);
   if (full.length) notes.push(`${full.length} part${full.length > 1 ? 's' : ''} kept at full detail: no simplification stays within the error without holes or flipped faces (${list(full)})`);
@@ -221,6 +239,27 @@ function makeGameLevel(state, built, src, L, cfg, kept) {
   const tintLost = Object.keys(a0).filter((m) => isTint(m) && a0[m] > 0 && (a1[m] || 0) < a0[m] * 0.75).map((m) => ({ material: m, full: r4(a0[m]), level: r4(a1[m] || 0), kept: r4((a1[m] || 0) / a0[m]) }));
   const tris = totalTris(parts);
   return { level: L.level, game: G.name, error: G.error, ratio: r4(tris / Math.max(1, totalTris(built.parts))), tris, parts, dev: deviation(built, parts), ms: Date.now() - t0, ...(dropped.length ? { dropped } : {}), ...(tintLost.length ? { tintLost } : {}), ...(notes.length ? { notes } : {}) };
+}
+// add_person at one level: the same person from the builder with fewer triangles. Everything else about it is LOD0's:
+// each part keeps the full list of blend shapes in its order (a clip's weights fit every level), and the doc's own
+// weight edits. -> {parts, tris, dropped}
+function makePerson(state, built, who, goal, level) {
+  let raw = personAt(state, built, goal), n = totalTris(raw);
+  if (n > goal * 1.08) { const again = personAt(state, built, Math.max(goal * 0.5, (goal * goal) / n)), m = totalTris(again); if (m < n) { raw = again; n = m; } }
+  const by = new Map(raw.map((p) => [p.name, p])), parts = [], dropped = [];
+  for (const p0 of who) {
+    const q = by.get(p0.name); if (!q || !q.indices.length) { dropped.push(p0.name); continue; }
+    const mine = new Map((q.morphs || []).map((m) => [m.name, m])), lost = (p0.morphs || []).some((m) => !mine.has(m.name)), out = { ...q, lod: level };
+    delete out.dense; delete out.target; delete out.morphs;
+    if (lost || state.weightEdits?.length) {
+      const src = { ...p0, indices: Uint32Array.from(p0.indices) }, t = transfer(src, { bvh: bvhFor(src.positions, src.indices) }, q.positions, q.indices);
+      if (state.weightEdits?.length) { out.joints = t.joints; out.weights = t.weights; }
+      for (const m of t.morphs || []) if (!mine.has(m.name)) mine.set(m.name, m);
+    }
+    if (p0.morphs?.length) out.morphs = p0.morphs.map((m) => mine.get(m.name));
+    parts.push(out);
+  }
+  return { parts, tris: totalTris(parts), dropped };
 }
 // Thinnest side of a unit (gearfall slim.mjs): per connected piece (welded by position), its extent along its
 // principal axes and the model axes; the smallest over pieces of 4+ vertices.
@@ -707,7 +746,8 @@ function deviation(built, parts) {
     const x = sb.P[k * 3], y = sb.P[k * 3 + 1], z = sb.P[k * 3 + 2];
     bvA.closestPointToPoint(q.set(x, y, z), hit); ds.push(hit.distance);
     if (hit.distance > worst.d) worst = { d: hit.distance, from: 'B', t: sb.T[k], at: [x, y, z] };
-    const o = ownOf(parts[B.owner[B.I[sb.T[k] * 3]]].name);
+    const who = parts[B.owner[B.I[sb.T[k] * 3]]]; if (who.person) continue; // (built, not simplified: nothing can fold, and a lining lies 1.5 mm behind its cloth)
+    const o = ownOf(who.name);
     if (!o) continue;
     triNormal(B.P, B.I, sb.T[k], n1);
     o.bvh.closestPointToPoint(q, hit2);

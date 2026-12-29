@@ -1,0 +1,90 @@
+{
+ "format": "rig-forge/1",
+ "name": "skeleton_butler",
+ "ops": [
+  {
+   "op": "add_person",
+   "species": "skeleton",
+   "style": "natural",
+   "seed": 4,
+   "top": "shirt",
+   "topColor": "#f1efe8",
+   "over": "tailcoat",
+   "overColor": "#23252e",
+   "waistcoat": "#7d1f2b",
+   "bottom": "trousers",
+   "bottomColor": "#2b2d36",
+   "shoes": "boots",
+   "shoeColor": "#17181c",
+   "trims": {
+    "bow_tie": "#f4f2ea"
+   },
+   "motion": 2
+  },
+  {
+   "op": "add_solid",
+   "name": "hat_brim",
+   "kind": "cylinder",
+   "bone": "head",
+   "from": [
+    0,
+    1.733,
+    0.045
+   ],
+   "to": [
+    0,
+    1.742,
+    0.044
+   ],
+   "radius": 0.128,
+   "color": "#1d1e25",
+   "grainFit": true
+  },
+  {
+   "op": "add_solid",
+   "name": "hat_crown",
+   "kind": "cylinder",
+   "bone": "head",
+   "from": [
+    0,
+    1.734,
+    0.045
+   ],
+   "to": [
+    0,
+    1.9,
+    0.036
+   ],
+   "radius": 0.083,
+   "color": "#1d1e25",
+   "grainFit": true
+  },
+  {
+   "op": "add_solid",
+   "name": "hat_band",
+   "kind": "cylinder",
+   "bone": "head",
+   "from": [
+    0,
+    1.743,
+    0.0445
+   ],
+   "to": [
+    0,
+    1.772,
+    0.043
+   ],
+   "radius": 0.0865,
+   "color": "#7d1f2b",
+   "grainFit": true
+  },
+  {
+   "op": "gesture",
+   "kind": "tip_hat"
+  },
+  {
+   "op": "gesture",
+   "kind": "bow"
+  }
+ ]
+}

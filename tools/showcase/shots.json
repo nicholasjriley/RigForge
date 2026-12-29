@@ -26,5 +26,11 @@
  {"name": "capsule_pod", "title": "Hotel capsule", "tag": "blind and drawer", "view": "3/4", "clip": "drawer_open", "t": 0.9},
  {"name": "capsule_bunks", "title": "Capsule bunks", "tag": "curtains that draw", "view": "3/4", "clip": "open", "t": 0.5},
  {"name": "claw_machine", "title": "Claw machine", "tag": "working gantry", "view": "3/4", "clip": "run", "t": 2},
- {"name": "lucky_cat", "title": "Lucky cat", "tag": "waving paw", "view": "3/4", "clip": "run", "t": 0.3}
+ {"name": "lucky_cat", "title": "Lucky cat", "tag": "waving paw", "view": "3/4", "clip": "run", "t": 0.3},
+ {"name": "detective", "title": "Detective", "tag": "real person", "view": "3/4", "clip": "think", "t": 1.2, "zoom": 1.15},
+ {"name": "cerberus", "title": "Cerberus", "tag": "heads + copies", "view": "3/4", "clip": "walk", "t": 0.2, "zoom": 1.05},
+ {"name": "skeleton_butler", "title": "Skeleton butler", "tag": "monster", "view": "3/4", "clip": "walk", "t": 0.3, "zoom": 1.1},
+ {"name": "ambassador", "title": "Ambassador", "tag": "alien guest", "view": "3/4", "clip": "wave", "t": 0.9, "zoom": 1.1},
+ {"name": "orc", "title": "Orc", "tag": "monster", "view": "3/4", "clip": "laugh", "t": 0.8, "zoom": 1.1},
+ {"name": "duck_family", "title": "Duck family", "tag": "copy_body", "view": "right", "clip": "walk", "t": 0.2, "zoom": 0.92}
 ]

@@ -10,5 +10,11 @@
  {"name": "pogo_drone", "clip": "backflip", "zoom": 1.0},
  {"name": "rts_worker", "clip": "build", "zoom": 1.1},
  {"name": "tank_2126", "clip": "walk", "zoom": 1.2},
- {"name": "claw_machine", "clip": "run", "zoom": 1.1, "frames": 48, "speed": 1.5}
+ {"name": "claw_machine", "clip": "run", "zoom": 1.1, "frames": 48, "speed": 1.5},
+ {"name": "detective", "clip": "think", "zoom": 1, "frames": 30, "focus": {"at": [0,1.45,0.05], "radius": 0.29}},
+ {"name": "cerberus", "clip": "trot", "zoom": 1.15},
+ {"name": "skeleton_butler", "clip": "walk", "zoom": 1.1},
+ {"name": "ambassador", "clip": "wave", "zoom": 1.1},
+ {"name": "orc", "clip": "laugh", "zoom": 1.1},
+ {"name": "duck_family", "clip": "walk", "zoom": 0.95, "view": "right", "pitch": 16}
 ]

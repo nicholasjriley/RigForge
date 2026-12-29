@@ -1,0 +1,30 @@
+{
+ "format": "rig-forge/1",
+ "name": "orc",
+ "ops": [
+  {
+   "op": "add_person",
+   "species": "orc",
+   "style": "stylised",
+   "seed": 9,
+   "sex": "male",
+   "muscle": 0.8,
+   "top": "jerkin",
+   "topColor": "#6b4630",
+   "bottom": "breeches",
+   "bottomColor": "#4a4038",
+   "belt": "#2d2019",
+   "shoes": "boots",
+   "shoeColor": "#33261d",
+   "motion": 2
+  },
+  {
+   "op": "gesture",
+   "kind": "fist_pump"
+  },
+  {
+   "op": "gesture",
+   "kind": "laugh"
+  }
+ ]
+}

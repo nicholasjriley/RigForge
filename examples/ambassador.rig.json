@@ -1,0 +1,32 @@
+{
+ "format": "rig-forge/1",
+ "name": "ambassador",
+ "ops": [
+  {
+   "op": "add_person",
+   "species": "cephalopod",
+   "style": "stylised",
+   "seed": 6,
+   "over": "tunic",
+   "overColor": "#28406b",
+   "overTrim": "#d9b04c",
+   "bottom": "trousers",
+   "bottomColor": "#1f2a40",
+   "shoes": "boots",
+   "trims": {
+    "medals": "#d9b04c",
+    "sash": "#b8323f",
+    "epaulettes": "#d9b04c"
+   },
+   "motion": 2
+  },
+  {
+   "op": "gesture",
+   "kind": "wave"
+  },
+  {
+   "op": "gesture",
+   "kind": "talk"
+  }
+ ]
+}

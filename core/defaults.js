@@ -35,6 +35,7 @@
 //     does (glow: false)
 //   add_building / add_prop / add_vehicle / add_rubble: zfight: 'recess' (settings.zfightFix: flush trims, glass and
 //     panels get their smaller coincident face moved 0.5 mm in, so they do not z-fight in a game)
+//   add_lods: people: true (an add_person person gets thinner with the levels; it used to stay at almost full detail)
 // body: false for ready bases: their ops reshape the version 1 starter shapes and must keep getting them.
 import { GESTURES } from './gestures/index.js';
 import { restOnly } from './restclip.js';
@@ -85,6 +86,7 @@ export function newDefaults(ops, { body = true, glow = true } = {}) {
     if (o?.op === 'add_solid' && o.grainFit === undefined && (o.rotation || o.pattern || (o.from && o.to))) return { ...o, grainFit: true };
     if (o?.op === 'boolean' && o.mode === 'subtract' && o.paint === undefined) return { ...o, paint: 'tool' };
     if (o?.op === 'add_shell' && o.even === undefined) return { ...o, even: true };
+    if (o?.op === 'add_lods' && o.people === undefined) return { ...o, people: true };
     if (ZFIGHTERS.includes(o?.op) && o.zfight === undefined) o = { ...o, zfight: 'recess' };
     if (o?.op === 'add_building' && o.roofItems === 0 && o.stairHut === undefined) return { ...o, stairHut: false };
     if (o?.op === 'add_bone' && o.rest === 'hidden' && o.deform === undefined) return { ...o, deform: false };

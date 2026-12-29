@@ -345,7 +345,8 @@ hand_clip {into:'walk', pose:'wiggle'} layers finger motion onto another clip. E
 LODS: add_lods {levels:[0.5, 0.25, 0.1]} makes lower-triangle copies that bend on the same skeleton, play the same
 clips and keep blend shapes and sockets. Each level stays within 0.5% of the model's size (x2 per level) of the
 full mesh, measured over the surface both ways (no holes, no bridging slivers, no flipped faces; a part that can't
-be simplified cleanly stays full), so small hard parts and antennae don't collapse. Merged solids are simplified one
+be simplified cleanly stays full), so small hard parts and antennae don't collapse. An add_person person is built again
+for each level instead (people:true, written for you): 0.5 / 0.25 / 0.1 really are that few, clothes stay in order. Merged solids are simplified one
 solid at a time, and small solids leave the lower levels (drop; eyes, lenses, lamps, glowing parts and keep:[...] never
 do). export_glb writes <out>_LOD1.glb... and embeds the
 levels with MSFT_lod (embed:'nodes' = sibling meshes in the scene, 'none'); it reports tris and max deviation (mm,

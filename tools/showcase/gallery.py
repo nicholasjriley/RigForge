@@ -1,4 +1,4 @@
-# Lays docs/showcase/<name>.png (from render.mjs) out as docs/showcase/gallery.png: a labelled grid in the order of
+# Lays docs/showcase/<name>.png (from render.mjs) out as docs/showcase/gallery.jpg: a labelled grid in the order of
 # tools/showcase/shots.json, for the README.   python tools/showcase/gallery.py [cols]
 import sys, os, json
 from PIL import Image, ImageDraw, ImageFont
@@ -28,12 +28,13 @@ for i, s in enumerate(items):
     if s.get('tag'):
         tw = d.textlength(s['tag'], font=small)
         d.text((x + cell - tw - 8, y + 8), s['tag'], fill=(150, 170, 200), font=small)
-out = os.path.join(src, 'gallery.png')
-# a 256-colour palette keeps the npm tarball small (tools/pack-test.mjs caps it at 8 MB)
-sheet.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(out, optimize=True)
+out = os.path.join(src, 'gallery.jpg')
+# small files, because the npm tarball carries them (tools/pack-test.mjs caps it)
+sheet.save(out, quality=74, progressive=True, optimize=True)
 for s in items:  # the single pictures in docs/SHOWCASE.md: 420 px, same palette treatment
     f = os.path.join(src, s['name'] + '.png')
     im = Image.open(f).convert('RGB')
-    if im.width > 420: im = im.resize((420, round(im.height * 420 / im.width)), Image.LANCZOS)
+    if im.width <= 420: continue  # done before: leave the file as it is
+    im = im.resize((420, round(im.height * 420 / im.width)), Image.LANCZOS)
     im.quantize(256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG).save(f, optimize=True)
 print(out, len(items), 'tiles', sheet.size)

@@ -4,6 +4,16 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
+## 0.12.0 (2026-12-29)
+
+- `add_lods` thins people. Levels of 0.5, 0.25 and 0.1 of a 16,000-triangle person now have about 8,000, 4,000 and 1,600 triangles;
+  they had 14,900, 14,500 and 14,200, because skin and clothes are open surfaces that the simplifiers refuse. Each level is the same
+  person built again with fewer triangles, so clothes stay in order, on the same bones, clips and blend shapes. The game levels
+  `lite` and `far` do it too, within their error. The tools write `people: true` on new `add_lods` ops; a saved doc exports as it did,
+  and `check` says `lod-person` (a warning, no score) with the op that changes it.
+- Six new examples: a detective (`style: 'real'`), a skeleton butler, an orc, an alien ambassador, Cerberus (`add_creature_head` and
+  `copy_body`) and a duck family. The top of the README and docs/SHOWCASE.md show them.
+
 ## 0.11.0 (2026-12-28)
 
 - `add_person {style: 'real'}`: the most lifelike people yet. Natural proportions with 30,000 triangles, smooth hems and hairlines, a face
