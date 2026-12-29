@@ -1,6 +1,6 @@
 // add_person: every style, age, garment and hairstyle builds a clean, skinned, animated person.
 // Part of `npm test` (--only=people). Alone, six parts that can run at the same time (four together: about a minute):
-//   node tools/people.test.mjs core | hair | wardrobe | species | monsters | motion      (no word: all)
+//   node tools/people.test.mjs core | real | hair | wardrobe | species | monsters | motion      (no word: all)
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { replay, OPS, validate, parseColor } from '../core/ops.js';
 import { build } from '../core/build.js';
@@ -71,6 +71,20 @@ for (const [weight, muscle] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) sound(make(
   ok(JSON.stringify(a.parts.map((p) => [...p.positions])) === JSON.stringify(b.parts.map((p) => [...p.positions])), 'the same seed is the same person');
   ok(a.parts[0].positions.join() !== c.parts[0].positions.join(), 'another seed is another person'); }
 for (const height of [1.2, 1.75, 2.1]) { const r = replay([P({ height, seed: 3, hair: 'bald', shoes: 'barefoot' })]); ok(Math.abs((r.results?.[0]?.height ?? height) - height) < 0.02, `height ${height}: ${r.results?.[0]?.height}`); }
+}
+if (on('real')) { // style 'real': groomed, with what web/people.js needs in the GLB; the other styles carry none of it
+  const json = (g) => JSON.parse(Buffer.from(g).subarray(20, 20 + Buffer.from(g).readUInt32LE(12))), attrs = (j) => new Set(j.meshes.flatMap((m) => m.primitives.flatMap((p) => Object.keys(p.attributes))));
+  for (const o of [{ age: 9, hair: 'pigtails', freckles: 0.7 }, { age: 46, sex: 'male', beard: 'stubble', hair: 'side_part', over: 'jacket' }, { age: 70, hair: 'bald', beard: 'beard', sex: 'male', gloves: '#443322' }, { age: 30, dress: 'gown', hair: 'long', ancestry: 'african' }]) sound(make({ style: 'real', seed: 9, ...o }), `real ${JSON.stringify(o)}`, 30000);
+  const m = make({ style: 'real', age: 46, sex: 'male', beard: 'beard', seed: 23 }), F = m.look, eye = m.bones.find((b) => b.name === 'eye.L').head;
+  ok(Math.abs(F.eye[1] - eye[1]) < 0.004 && Math.abs(F.span - eye[0]) < 0.004, `real: the eyes are where the bones are (${F.eye}, ${eye})`);
+  ok(F.nose[1] < -0.6 && F.nose[1] > -2.2 && F.nose[2] > 1 && F.lip[1] < F.nose[1] && Math.abs(F.lip[0]) < 0.1, `real: nose ${F.nose} above lips ${F.lip}`);
+  ok(F.brow.length === 5 && F.brow.every((b, i) => b[1] > F.eye[1] && (!i || b[0] > F.brow[i - 1][0])), 'real: the brow line runs outwards above the eyes');
+  ok(['skin', 'hair', 'beard'].every((n) => m.parts.find((p) => p.name === n)?.edge?.every((v) => v >= 0 && v <= 1)) && m.parts.some((p) => p.name === 'brows'), 'real: edges on skin, hair and beard, brows apart');
+  const plain = new Forge('r_plain', { ops: [P({ style: 'natural', seed: 23 })] }), real = new Forge('r_real', { ops: [P({ style: 'real', seed: 23, freckles: 0.4 })] }), a = json(await plain.glb()), b = json(await real.glb()), big = json(await real.glb({}, { scale: 2 }));
+  ok(!a.scenes[0].extras?.people && !attrs(a).has('_EDGE'), 'natural: nothing new in its GLB'); ok(b.scenes[0].extras.people.freckles === 0.4 && attrs(b).has('_EDGE') && !b.materials.some((x) => /^glow/.test(x.name)), 'real: the GLB carries the face, the edges and no painted eye sparkle');
+  ok(Math.abs(big.scenes[0].extras.people.span - 2 * b.scenes[0].extras.people.span) < 1e-6 && big.scenes[0].extras.people.scale === 2, 'real: export scale reaches the face measurements');
+  const baked = new Forge('r_bake', { ops: [P({ style: 'real', seed: 23 }), { op: 'settings', textures: 'bake' }] }); ok((await baked.check({ flex: false })).problems.some((p) => p.code === 'person-look'), 'real + bake: check says the look is lost');
+  ok(/freckles must be/.test(err(() => replay([P({ style: 'real', freckles: 3 })]))), 'freckles has limits');
 }
 if (on('hair')) for (const hair of Object.keys(HAIR)) sound(make({ hair, seed: 4, tris: 4000 }), `hair ${hair}`);
 if (on('wardrobe')) {
@@ -178,7 +192,7 @@ if (on('motion')) {
 }
 if (!on('core')) return;
 // what it refuses, and what it says
-ok(/one of natural\|stylised\|lowpoly/.test(err(() => replay([P({ style: 'cartoon' })]))), 'a wrong style lists the styles');
+ok(/one of natural\|real\|stylised\|lowpoly/.test(err(() => replay([P({ style: 'cartoon' })]))), 'a wrong style lists the styles');
 ok(/Close: .*nose-scale-vert/.test(err(() => replay([P({ features: { 'nose-size': 1 } })]))), 'a wrong slider lists the close ones');
 ok(/always dressed/.test(err(() => replay([P({ age: 9, top: 'none' })]))) && /always dressed/.test(err(() => replay([P({ age: 17, bottom: 'none' })]))), 'under 18: always dressed');
 ok(/adult/.test(err(() => replay([P({ age: 15, bust: 0.5 })]))) && /too young/.test(err(() => replay([P({ age: 12, beard: 'beard' })]))), 'under 18: no adult body sliders');

@@ -13,6 +13,7 @@
 //           Only bone scales on the loaded GLB, nothing rebuilt: what a game can do with the adult model at run time
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { peopleLook, cloneMaterial } from './people.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { initEdit } from './edit.js';
@@ -179,7 +180,7 @@ const look = { bg: '#2a2e36', light: 'studio', exposure: 1, grid: true, shadow: 
 const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
 const controls = new OrbitControls(cam, canvas);
 let docOps = [], editor = null, unfold = null;
-let model = null, mixer = null, actions = {}, summary = null, skel = null, boneLines = null, origColors = new Map(), colliderWires = [], socketGizmos = [];
+let people = null, model = null, mixer = null, actions = {}, summary = null, skel = null, boneLines = null, origColors = new Map(), colliderWires = [], socketGizmos = [];
 let restHidden = []; // effect bones that rest at scale 0 (skeleton.pose() would put them back to 1)
 const restPose = () => { skel.pose(); for (const b of restHidden) b.scale.setScalar(0); };
 let frame = { center: new THREE.Vector3(0, 0.9, 0), size: 2 };
@@ -204,7 +205,7 @@ function prepMesh(o) {
   // see-through parts (steam, mist, glass below 60%) cast no solid shadow
   const thin = !Array.isArray(o.material) && o.material.transparent && o.material.opacity < 0.6;
   o.castShadow = !thin; o.receiveShadow = true;
-  o.material = o.material.clone(); o.material.vertexColors = true; o.material.side = opt.cut ? THREE.DoubleSide : THREE.FrontSide; // (cut solids show their insides)
+  o.material = cloneMaterial(o.material); o.material.vertexColors = true; o.material.side = opt.cut ? THREE.DoubleSide : THREE.FrontSide; // (cut solids show their insides)
   // remember the GLB's own surface (baked textures, metal/rough/emissive) so the weight views can swap it out
   const m = o.material;
   if (!m.metalnessMap && m.metalness >= 0.6) { m.envMap = metalRoom; m.envMapIntensity = 1.15; }
@@ -350,9 +351,10 @@ async function present(gltf, bytes, keep) {
   watch.finish();
   origColors.clear();
   skel = null;
+  people = await peopleLook(gltf); // (add_person style 'real': its skin, hair and cloth; other models are left alone)
   model.traverse((o) => {
     if (o.isSkinnedMesh) { skel = o.skeleton; o.frustumCulled = false; restHidden = skel.bones.filter((b) => b.scale.lengthSq() < 1e-12); }
-    if (o.isMesh) prepMesh(o);
+    if (o.isMesh && !o.userData.look) prepMesh(o);
     // add_lods embed 'nodes': the levels sit in the scene next to LOD0; show LOD0 only (the switcher shows the rest)
     if (o.userData?.lod >= 1) o.visible = false;
   });
@@ -433,7 +435,7 @@ function showInfo() {
   let tris = 0, draws = 0, skinned = 0, morphs = 0;
   const verts = new Set(), mats = new Set(), texs = new Set();
   gltf.scene.traverseVisible((o) => { // (embed 'nodes' levels are hidden: count what is drawn)
-    if (!o.isMesh || o.userData.gizmo || o.userData.wire) return;
+    if (!o.isMesh || o.userData.gizmo || o.userData.wire || o.userData.look) return;
     draws++; if (o.isSkinnedMesh) skinned++;
     const g = o.geometry, p = g.attributes.position;
     tris += (g.index ? g.index.count : p.count) / 3;
@@ -537,8 +539,9 @@ function heat(w) { return new THREE.Color().setHSL(0.66 * (1 - w), 0.9, 0.25 + 0
 function applyMode() {
   renderer.toneMapping = opt.mode === 'shaded' ? THREE.NeutralToneMapping : THREE.NoToneMapping;
   renderer.toneMappingExposure = 1.05 * look.exposure;
+  people?.show(opt.mode === 'shaded' && look.textures);
   model.traverse((o) => {
-    if (!o.isMesh) return;
+    if (!o.isMesh || o.userData.look) return;
     const col = o.geometry.getAttribute('color');
     const orig = origColors.get(o);
     o.material.wireframe = opt.mode === 'wire';

@@ -10,7 +10,7 @@ const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const crs = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 // (u, v) basis per face with u x v = face normal (seen from outside, never mirrored).
 const BASIS = AX.map((a) => { const v = Math.abs(a[1]) > 0.9 ? [0, 0, -a[1]] : [0, 1, 0]; return [crs(v, a), v]; });
-export const ATTR_WIDTH = { positions: 3, normals: 3, colors: 3, joints: 4, weights: 4, pbr: 2, emis: 3, mats: 1 };
+export const ATTR_WIDTH = { positions: 3, normals: 3, colors: 3, joints: 4, weights: 4, pbr: 2, emis: 3, mats: 1, edge: 1 };
 
 function chartsOf(part) {
   const P = part.positions, I = part.indices, T = I.length / 3;

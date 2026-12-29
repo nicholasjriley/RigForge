@@ -88,7 +88,8 @@ export function clipReport(state, clip, { fps = 30 } = {}) {
     for (const c of W.clamped) {
       const over = Array.isArray(c.asked) ? Math.max(...c.asked.map((x, j) => Math.abs(x - c.got[j]))) : Math.abs(c.asked - c.got);
       const L = limits[c.bone] ||= { over: 0, t: 0, asked: c.asked, got: c.got };
-      if (over > L.over) Object.assign(L, { over, t, asked: c.asked, got: c.got });
+      if (typeof c.asked === 'number') { L.lo = Math.min(L.lo ?? c.asked, c.asked); L.hi = Math.max(L.hi ?? c.asked, c.asked); }
+      if (over > L.over) Object.assign(L, { over, t, asked: c.asked, got: c.got, gate: !!c.when });
     }
     if (prev) for (const n of solved) {
       // local rotation change of the solved joint between consecutive frames
@@ -105,7 +106,15 @@ export function clipReport(state, clip, { fps = 30 } = {}) {
   const ikOut = all.filter(([, k]) => k.maxErr > 1e-3 || k.maxAimDeg > 0.5).map(([name, k]) => ({ name, maxErr: r4(k.maxErr), ...(k.maxAimDeg ? { maxAimDeg: r4(k.maxAimDeg) } : {}), t: r4(k.t) }));
   if (all.length) out.solved = `${all.length - ikOut.length}/${all.length} constraints on target in every frame`;
   if (ikOut.length) out.ik = ikOut;
-  const lim = Object.entries(limits).map(([bone, L]) => ({ bone, t: r4(L.t), asked: Array.isArray(L.asked) ? rv(L.asked) : r4(L.asked), clampedTo: Array.isArray(L.got) ? rv(L.got) : r4(L.got) }));
+  // (a rounding error, a limit of 0.5216 asked for 0.52161, is no miss: under 0.05 mm or 0.05 degrees nothing is lost)
+  const slide = new Set(bones.filter((b) => b.joint?.type === 'slide').map((b) => b.name));
+  const lim = Object.entries(limits).filter(([bone, L]) => L.over > (slide.has(bone) ? 5e-5 : 0.05)).map(([bone, L]) => {
+    const row = { bone, t: r4(L.t), asked: Array.isArray(L.asked) ? rv(L.asked) : r4(L.asked), clampedTo: Array.isArray(L.got) ? rv(L.got) : r4(L.got) };
+    // much of a keyed move lost (a fan keyed four turns on limits 0..360 stands still after the first): check warns, with the op
+    const j = bones.find((b) => b.name === bone).joint, most = Math.max(Math.abs(L.lo ?? 0), Math.abs(L.hi ?? 0));
+    if (!L.gate && L.hi != null && (j.type === 'hinge' ? L.over >= 45 : L.over >= 0.02 && L.over >= most * 0.5)) Object.defineProperty(row, 'lost', { value: { lo: L.lo, hi: L.hi } });
+    return row;
+  });
   if (lim.length) out.limits = lim;
   const sn = Object.entries(snaps).map(([bone, s]) => ({ bone, t: r4(s.t), deg: Math.round(s.deg), ...(s.keyed ? { keyed: true } : {}) }));
   if (sn.length) out.snaps = sn;

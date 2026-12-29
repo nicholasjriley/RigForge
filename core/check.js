@@ -24,6 +24,7 @@ import { softChains } from './chains.js';
 import { segmentedReport } from './segmented.js';
 import { ringReport } from './rings.js';
 import { layerClashes } from './layers.js';
+import { emptyClips } from './restclip.js';
 import { sinkProblems } from './sinks.js';
 
 // ---------- thresholds ----------
@@ -572,6 +573,19 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
 
   // a person from before the walks on its own legs (saved docs keep the old ones until asked)
   if (state.person && state.person.motion !== 2 && state.clips.some((c) => /^(idle|walk)$/.test(c.procedural || ''))) P('info', 'person-motion', "This person has the plain idle and walk: straight fingers, still tail, ears and wings, and a walk that is not fitted to its legs. Add motion: 2 to its add_person op for the newer ones (heel to toe, slack hands, moving parts).", "set_ops: the same add_person with motion: 2", { cost: 0 });
+
+  // a clip that never leaves the rest pose has no channels, and the GLB goes out without it: the game asks for 'shut' and
+  // finds nothing (cost 0: docs scored without it before)
+  if (state.settings.rig !== 'static' && state.clips.length) {
+    const none = emptyClips(state, built.bones);
+    if (none.length) {
+      const keyed = none.find((c) => ['keys', 'quats', 'moves', 'positions', 'scales', 'morphs'].some((k) => Object.keys(c[k] || {}).length));
+      P('warn', 'clip-empty', `${none.length > 1 ? 'Clips' : 'Clip'} ${none.slice(0, 6).map((c) => `'${c.name}'`).join(', ')}${none.length > 6 ? ` +${none.length - 6} more` : ''} never leave${none.length > 1 ? '' : 's'} the rest pose, so the GLB will not carry ${none.length > 1 ? 'them' : 'it'}. ${keyed ? 'If the game plays such a clip to bring parts back (a door shut, a lamp off), add holdRest: true to its add_clip: the bones it keys are then held at rest.' : 'Key a bone that moves, or remove it.'}`,
+        keyed ? `the same add_clip '${keyed.name}' with holdRest: true` : { op: 'remove_clip', name: none[0].name }, { cost: 0 });
+    }
+  }
+
+  if (state.person?.style === 'real' && state.settings.textures === 'bake') P('info', 'person-look', "A 'real' person with baked textures is one material, and web/people.js needs to tell skin from hair and cloth: this export shows plain colours. Keep vertex colours for it.", { op: 'settings', textures: 'vertex' }, { cost: 0 });
 
   // Feet that slide: a walk, trot or run whose planted feet wander reads as skating (or, at a negative speed, as
   // walking backwards on the spot), and nothing else here sees it. A warning that costs no score.

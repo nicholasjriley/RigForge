@@ -203,7 +203,9 @@ function invert(m) {
 //           material each triangle was made with, so a crowd shader varies colours per instance.
 // Works on the finished document (after rig modes, before writing), so vertex packing (settings.vertices) is kept.
 // under: walk only this node's subtree (embed 'nodes' keeps its LOD levels as scene siblings of the LOD0 holder)
-export function applyCrowd(doc, { single = false, tint = null, name = 'model', acc, under = null }) {
+// apart: part names whose triangles keep a primitive per part and material, with both names on it (a 'real' person:
+//   web/people.js draws skin, hair and each garment by them)
+export function applyCrowd(doc, { single = false, tint = null, name = 'model', acc, under = null, apart = null }) {
   const root = doc.getRoot(), out = {};
   const scene = root.getDefaultScene() || root.listScenes()[0];
   const nodes = [];
@@ -248,12 +250,13 @@ export function applyCrowd(doc, { single = false, tint = null, name = 'model', a
   // which attributes every primitive of a class has (one missing anywhere is left out of the joined mesh, e.g. NORMAL dropped from
   // flat parts by vertices:'flat' while smooth parts keep it)
   const prims = skinned.flatMap((n) => n.getMesh().listPrimitives().map((p) => ({ n, p })));
-  const semsOf = (list) => ['POSITION', 'NORMAL', 'COLOR_0', 'TEXCOORD_0', 'TANGENT', 'JOINTS_0', 'WEIGHTS_0'].filter((s) => list.every((p) => p.getAttribute(s)));
+  const semsOf = (list) => ['POSITION', 'NORMAL', 'COLOR_0', 'TEXCOORD_0', 'TANGENT', 'JOINTS_0', 'WEIGHTS_0', '_EDGE'].filter((s) => list.every((p) => p.getAttribute(s)));
   if (prims.some(({ p }) => p.getAttribute('NORMAL')) && !prims.every(({ p }) => p.getAttribute('NORMAL'))) throw new Error("single: some parts carry normals and some don't (settings.vertices 'flat' drops them from flat-shaded parts only): use vertices 'weld' or 'keep' with single, or make every part faceted");
   // group by class; a mesh's vertex block is copied once per class it has triangles in
   const cls = { base: { blocks: new Map(), idx: [], tris: 0, mats: new Map() }, glow: { blocks: new Map(), idx: [], tris: 0, mats: new Map() } };
   for (const { n, p } of prims) {
-    const k = classOf(p.getMaterial()), C = (cls[k] ??= { blocks: new Map(), idx: [], tris: 0, mats: new Map(), keep: p.getMaterial() }), pos = p.getAttribute('POSITION');
+    const own = apart?.has(p.getExtras().part) ? p.getExtras().part : null;
+    const k = own ? `${own}_${p.getMaterial()?.getName() || 'plain'}` : classOf(p.getMaterial()), C = (cls[k] ??= { blocks: new Map(), idx: [], tris: 0, mats: new Map(), keep: p.getMaterial(), own }), pos = p.getAttribute('POSITION');
     let blk = C.blocks.get(pos);
     if (!blk) { blk = { p, mesh: n.getMesh(), base: [...C.blocks.values()].reduce((a, b) => a + b.count, 0), count: pos.getCount() }; C.blocks.set(pos, blk); }
     const ix = p.getIndices()?.getArray() || Uint32Array.from({ length: blk.count }, (_, i) => i);
@@ -282,7 +285,7 @@ export function applyCrowd(doc, { single = false, tint = null, name = 'model', a
     const dom = [...C.mats.entries()].sort((a, b) => b[1] - a[1])[0][0];
     const mat = C.keep || doc.createMaterial(`${name}_${k}`).setBaseColorFactor([1, 1, 1, 1]).setMetallicFactor(dom?.getMetallicFactor() ?? 0).setRoughnessFactor(dom?.getRoughnessFactor() ?? 0.8);
     if (seen(k)) seeThrough.push({ primitive: k, opacity: +(C.keep || dom).getAlpha().toFixed(3), materials: [...C.mats.keys()].map((m) => m?.getName()).filter(Boolean), tris: C.tris });
-    if (C.keep) { prim.setMaterial(mat).setExtras({ part: name, kind: 'single', class: k, materials: [mat.getName()].filter(Boolean) }); mesh.addPrimitive(prim); report[k] = C.tris; continue; }
+    if (C.keep) { prim.setMaterial(mat).setExtras({ part: C.own || name, kind: 'single', class: k, materials: [mat.getName()].filter(Boolean) }); mesh.addPrimitive(prim); report[k] = C.tris; continue; }
     if (/(^|_)glow$/.test(k) && dom) mat.setEmissiveFactor(dom.getEmissiveFactor());
     if (dom && dom.getAlphaMode() !== 'OPAQUE') mat.setAlphaMode(dom.getAlphaMode()).setAlpha(dom.getAlpha());
     prim.setMaterial(mat).setExtras({ part: name, kind: 'single', class: k, materials: [...C.mats.keys()].map((m) => m?.getName()).filter(Boolean) });
@@ -295,7 +298,7 @@ export function applyCrowd(doc, { single = false, tint = null, name = 'model', a
   const joined = skinned.map((n) => n.getName());
   // (a disposed mesh leaves its primitives behind holding the old vertex data: dispose them too, so prune drops it)
   for (const n of skinned) { const m = n.getMesh(); n.dispose(); if (m && !m.listParents().some((x) => x.propertyType === 'Node')) { for (const p of m.listPrimitives()) p.dispose(); m.dispose(); } }
-  Object.assign(out, { single: true, parts: joined.length, primitives: Object.keys(report).length, tris: report, ...(seeThrough.length ? { seeThrough } : {}), ...(partial.length ? { dropped: partial } : {}), ...(kept.length ? { kept } : {}) });
+  Object.assign(out, { single: true, parts: joined.length, primitives: Object.keys(report).length, tris: report, ...(seeThrough.length ? { seeThrough } : {}), ...(partial.length ? { dropped: partial } : {}), ...(kept.length ? { kept } : {}), ...(apart && Object.values(cls).some((C) => C.own) ? { look: "a 'real' person keeps one primitive per garment, hair and eyes, so that web/people.js can draw them. For one or two draw calls use style 'natural'" } : {}) });
   if (tint) { out.tint = T; const unused = Object.keys(T).filter((k) => !used.has(k)); if (unused.length) out.unusedTint = unused; }
   return out;
 }

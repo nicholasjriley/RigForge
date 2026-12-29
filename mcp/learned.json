@@ -252,5 +252,29 @@
     "ops": ["set_joint"],
     "text": "A jaw or a lid turns inside its head, and check calls that a clash. set_joint {type:'hinge', kind:'mouth'} (or 'lid') allows just that; allow_overlap with '*' would hide real collisions too.",
     "profile": "full"
+  },
+  {
+    "date": "2026-12-28",
+    "run": "mission game with a human cast",
+    "title": "People who look real: add_person style 'real'",
+    "ops": ["add_person"],
+    "text": "Drama or close-ups: {style:'real', freckles, beard:'stubble'}. In three.js copy web/people.js + people.jpg (export_glb gives the path), then await peopleLook(gltf): pores, hair strands, woven cloth. render shows it.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-28",
+    "run": "review of the latest asset packs",
+    "title": "A 'shut' or 'off' clip: key it at rest",
+    "ops": ["add_clip"],
+    "text": "A clip that only brings parts back: key them at rest, keys:{door:[[0,0],[0.5,0]]}. The tools add holdRest:true, so the GLB carries it. An older add_clip without it is dropped from the file: check says clip-empty.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-28",
+    "run": "review of the latest asset packs",
+    "title": "A fan or wheel: no min or max",
+    "ops": ["set_joint"],
+    "text": "What keeps turning gets no limits: set_joint {bone:'fan', type:'hinge', axis:'y'}. Keyed 0 to 1440 on limits 0..360 it stops after one turn. check joint-limit warns, with the op.",
+    "profile": "full"
   }
 ]

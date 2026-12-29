@@ -26,6 +26,7 @@
 //   settings groupTrisHard: hardSafe: true (coarsening stops before it melts or breaks thin rigid flesh)
 //   settings textures 'bake': aoSplit: true (parts on bones that move apart bake no AO onto each other)
 //   add_bone rest 'hidden': deform: false (an effect bone never takes skin from the flesh it sits next to)
+//   add_clip whose keys are all at rest (a shut door): holdRest: true (it still gets channels, so the GLB carries it)
 //   add_clip with scales / beat_clip with a scale beat: scaleChildren: true (a bone with children scales with them carried)
 //   contract moves with planted contacts (a walk kind, or contacts given): contactAt: 'tail' (the sole / toe tip, not the
 //     ankle that lifts at heel-peel)
@@ -36,6 +37,7 @@
 //     panels get their smaller coincident face moved 0.5 mm in, so they do not z-fight in a game)
 // body: false for ready bases: their ops reshape the version 1 starter shapes and must keep getting them.
 import { GESTURES } from './gestures/index.js';
+import { restOnly } from './restclip.js';
 
 const PLANTED = ['idle', 'walk', 'run', 'trot'];
 const ZFIGHTERS = ['add_building', 'add_prop', 'add_vehicle', 'add_rubble']; // their mergeSolids parts get zfight 'recess'
@@ -91,6 +93,7 @@ export function newDefaults(ops, { body = true, glow = true } = {}) {
     if (o?.op === 'contract' && Array.isArray(o.moves) && o.moves.some(soled)) return { ...o, moves: o.moves.map((m) => (soled(m) ? { ...m, contactAt: 'tail' } : m)) };
     if (o?.op === 'add_clip' && o.scales && o.scaleChildren === undefined) o = { ...o, scaleChildren: true };
     if (o?.op === 'beat_clip' && o.scaleChildren === undefined && Array.isArray(o.beats) && o.beats.some((b) => b?.scale != null || b?.wiggle?.scale != null)) o = { ...o, scaleChildren: true };
+    if (o?.op === 'add_clip' && o.onto === undefined && o.holdRest === undefined && restOnly(o)) o = { ...o, holdRest: true };
     if (o?.op === 'add_clip' && o.onto !== undefined && o.ik === false && o.layerIk === undefined) o = { ...o, layerIk: true };
     const over = o?.op === 'add_clip' ? o.onto : o?.op === 'beat_clip' ? o.base : undefined;
     if (over !== undefined && o.loop === undefined && o.keepLoop === undefined) return { ...o, keepLoop: true };

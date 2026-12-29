@@ -148,7 +148,7 @@ CREATURES: start from the closest template, with flesh:true for a ready starter 
 
 PEOPLE: any human (worker, soldier, child, grandmother, shopper, a hero's body) is ONE op, add_person, never a figure
 built from ellipsoids or lofts: those come out as toys or as uncanny. new_model {doc, type:'person'} writes one to start
-from. {style:'natural'|'stylised'|'lowpoly', age, sex, height, weight, muscle, ancestry, seed} makes a real body and face
+from. {style:'natural'|'real'|'stylised'|'lowpoly', age, sex, height, weight, muscle, ancestry, seed} makes a real body and face
 (anatomy from measured human data), then hair, beard, top / bottom or dress, over, shoes, hat, glasses and their colours
 dress it. What you leave out is picked by seed, so a crowd is one doc per seed. features {'nose-scale-vert': 0.5} has 153
 face and body sliders. It brings the humanoid skeleton with fingers, eyes and jaw, clips idle + walk (do not add them),
@@ -157,6 +157,12 @@ add_clip {morphs} and render {morphs}. gesture (nod, wave, talk, facepalm...), h
 as on any humanoid. To change the person, run add_person again with other params (edit_shape does not reach it). Gear
 goes on as solids or includes on its bones: helmet, armour, tool belt, backpack, badge. Use new_skeleton humanoid for
 what is NOT human or a monster below: robots, animals on two legs, toys.
+MOST LIFELIKE: style:'real' (30k tris) is a natural person groomed for close-ups, with skin pores, freckles:0..1, stubble
+(beard:'stubble'), drawn-in brows, hair strands, woven cloth and stitched hems. Pick it when people should look like people
+(drama, a serious or deadpan game, faces filling the screen); 'stylised' is the animated-film look, 'lowpoly' the crowd. render
+shows it. A three.js game needs two files for it, web/people.js and web/people.jpg (export_glb replies with their path): copy
+both and run const look = await peopleLook(gltf) once per loaded GLB. Other engines show the same person in plain colours.
+Leave settings.textures at 'vertex' for it. single:true and rig:'static' keep the look (garments, hair and eyes stay apart). One such face near the camera costs little; far away, look.setHair(0).
 HOW PEOPLE MOVE: clips ['idle','walk','run','stroll','turn'] picks the built-in ones; way sets the manner (easy, child, brisk,
 spring, narrow, gentle, stout, smooth, heavy, prowl, stiff, waddle; picked from age, build and species when left out). Tails,
 ears, trunks, wings, tentacles, snakes and hems move by themselves. info gives each walk's ground speed: move the model
@@ -397,6 +403,9 @@ MECHANICAL RIGS (robot arms, mechs, turrets, pistons; see examples/robot_arm, cy
 - set_joint per bone: hinge (axis x|y|z|-x..|roll|[x,y,z], min/max deg), slide (metres), ball (limits {x,y,z}), fixed.
   mirror:true mirrors the axis so the SAME value moves both sides symmetrically. Then key hinges/slides in add_clip
   with ONE number: keys:{elbow:[[0,0],[1,90]]}. interp:'ease' = robotic stop-and-go; 'smooth' = no overshoot.
+  What keeps turning (fan, wheel, rotor) gets NO min/max: keyed 0 to 1440 on limits 0..360 it stops after one turn.
+- A clip that only returns parts to rest ('shut', 'off'): key them at rest (keys:{door:[[0,0],[0.5,0]]}). The tools add
+  holdRest:true, so the GLB keeps the clip; without it a clip that never leaves rest is not in the file (check clip-empty).
 - add_ik {chain:[root..tip], tip?, orient:'bind'|[0,-1,0]} makes a world target '<name>_target' ('bind' = flat feet; the
   tools add level:true so they also stay flat while the body rolls); move it with
   add_clip positions:{arm_target:[[t,[x,y,z]],...]}. add_aim {chain:['yaw','pitch']} for turrets/heads.
@@ -406,7 +415,7 @@ MECHANICAL RIGS (robot arms, mechs, turrets, pistons; see examples/robot_arm, cy
 - check: clash (rigid parts collide at a joint's min/max; fix = set_joint when gated on the joint that clears it, keeping
   all the travel, when another joint can; parts that meet at the hinge line get move_joint, the pivot moved across the
   part's thickness; else the simulated safe limit), clip-clash (every pair, in
-  mech.clipPairs), ik-reach, ik-snap (a solved joint flips > 30 deg in one frame: route the target around), joint-limit.
+  mech.clipPairs), ik-reach, ik-snap (a solved joint flips > 30 deg in one frame: route the target around), joint-limit (a warn with the op when much of a keyed move is lost).
   render flex:'<bone>' bends a hinge about its own axis to its max (axis:1 = its min).
 - mech_audit {root:['hull*'], free?, chains:[['a','b'],...], contacts:[{bone, at, clip (a name, a list of names, or left out for every clip), from?, to?}], ground?}: put one
   in every machine. check then reports parts connected to nothing (floating), overlap at rest that no allow_overlap
@@ -1098,6 +1107,7 @@ doc '${r.name}' written (${r.ops.length} ops): render it, edit it like any doc (
         lods = { embed: rest.lods.embed, coverage: rest.lods.coverage, levels: rest.lods.levels.map((L) => ({ level: L.level, tris: L.tris, ...(L.deviation ? { maxDevMm: +(L.deviation.max * 1000).toFixed(1), p95DevMm: +(L.deviation.p95 * 1000).toFixed(1), worst: L.deviation.worstBone || L.deviation.worstPart, ...(L.deviation.flipped ? { flippedPct: +(L.deviation.flipped * 100).toFixed(2) } : {}) } : {}), ...(L.notes ? { notes: L.notes } : {}), ...(files.find((f) => f.level === L.level) ? { file: files.find((f) => f.level === L.level).path, kb: files.find((f) => f.level === L.level).kb } : {}) })) };
         delete rest.lods;
       }
+      if (rest.people) rest.people = { files: ['people.js', 'people.jpg'].map((f) => path.join(ROOT, 'web', f)), use: "three.js: copy both files next to each other into the game, import { peopleLook } from './people.js', then await peopleLook(gltf) once after loading: skin, hair and cloth as render shows them. Without it: the same person in plain colours." };
       const sockets = rest.sockets; delete rest.sockets;
       const rigInfo = rest.rig; delete rest.rig;
       // the clip names the written GLB carries (a clip that moves nothing has no channels and is not in the file)
@@ -1105,7 +1115,7 @@ doc '${r.name}' written (${r.ops.length} ops): render it, edit it like any doc (
       const empty = rest.emptyClips; delete rest.clips; delete rest.emptyClips;
       // how fast the game must move it so that the feet stay put (core/pace.js); never a reason for an export to fail
       if (rigInfo?.rig !== 'static') try { const P = await fg.pace(a.scale ?? 1), on = Object.fromEntries(Object.entries(P).filter(([n]) => shipped.includes(n))), say = paceNote(on); if (say) rest.pace = { ...on, note: say }; } catch {}
-      return text({ ok: true, path: out, kb: Math.round(glb.byteLength / 1024), tris: b.stats.tris, bones: rigInfo?.rig === 'static' ? 0 : b.stats.bones, clips: shipped, ...(empty?.length ? { warning: `clip${empty.length > 1 ? 's' : ''} ${empty.map((n) => `'${n}'`).join(', ')} move${empty.length > 1 ? '' : 's'} nothing (no bone, scale or blend-shape channel), so the GLB does not carry ${empty.length > 1 ? 'them' : 'it'}. Key a bone that moves, or remove_clip ${empty.length > 1 ? 'them' : 'it'}.` } : {}), ...(rigInfo ? { rig: rigInfo } : {}), surface: rest, ...(colliders ? { colliders } : {}), ...(lods ? { lods } : {}), ...(sockets ? { sockets } : {}) });
+      return text({ ok: true, path: out, kb: Math.round(glb.byteLength / 1024), tris: b.stats.tris, bones: rigInfo?.rig === 'static' ? 0 : b.stats.bones, clips: shipped, ...(empty?.length ? { warning: `clip${empty.length > 1 ? 's' : ''} ${empty.map((n) => `'${n}'`).join(', ')} move${empty.length > 1 ? '' : 's'} nothing (no bone, scale or blend-shape channel), so the GLB does not carry ${empty.length > 1 ? 'them' : 'it'}. Key a bone that moves, remove_clip ${empty.length > 1 ? 'them' : 'it'}, or add holdRest: true to the add_clip: a clip that brings parts back to rest (a door shut) then holds the bones it keys.` } : {}), ...(rigInfo ? { rig: rigInfo } : {}), surface: rest, ...(colliders ? { colliders } : {}), ...(lods ? { lods } : {}), ...(sockets ? { sockets } : {}) });
     }
     default: throw new Error(`unknown tool ${name}`);
   }

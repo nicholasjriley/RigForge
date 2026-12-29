@@ -367,10 +367,10 @@ function scaffoldFor(doc, a) {
   }
   if (PEOPLE[type]) {
     const h = size?.length === 3 ? size[1] : size?.length === 1 ? size[0] : null, seed = a.seed ?? doc; // (the doc's name is the seed: every new person is a different one)
-    const op = { op: 'add_person', style: ['natural', 'stylised', 'lowpoly'].includes(a.style) ? a.style : 'stylised', ...PEOPLE[type], ...(h > 0 ? { height: Math.max(0.6, Math.min(2.3, h)) } : {}), seed };
+    const op = { op: 'add_person', style: ['natural', 'real', 'stylised', 'lowpoly'].includes(a.style) ? a.style : 'stylised', ...PEOPLE[type], ...(h > 0 ? { height: Math.max(0.6, Math.min(2.3, h)) } : {}), seed };
     return { ops: [op], parts: [], after: [],
       summary: `a person (add_person): body, face, hands, clothes, shoes and hair picked by seed '${seed}', bones with fingers, eyes and jaw, clips idle and walk, face blend shapes`,
-      next: `make them who you want with ONE op, any params you like: apply_ops {doc:'${doc}', ops:[{op:'add_person', style:'stylised', age:52, sex:'female', weight:0.4, hair:'bob', hairColor:'grey', top:'shirt', topColor:'#3f6f8f', over:'vest', bottom:'jeans', shoes:'boots', expression:'smile', seed:'${seed}'}]} (guide {ops:['add_person']}: styles natural | stylised | lowpoly, hairstyles, clothes, hats, glasses, face sliders). Then gestures ({op:'gesture', kind:'wave'}) and gear as solids on bones. render to see it.` };
+      next: `make them who you want with ONE op, any params you like: apply_ops {doc:'${doc}', ops:[{op:'add_person', style:'stylised', age:52, sex:'female', weight:0.4, hair:'bob', hairColor:'grey', top:'shirt', topColor:'#3f6f8f', over:'vest', bottom:'jeans', shoes:'boots', expression:'smile', seed:'${seed}'}]} (guide {ops:['add_person']}: styles natural | real (most lifelike) | stylised | lowpoly, hairstyles, clothes, hats, glasses, face sliders). Then gestures ({op:'gesture', kind:'wave'}) and gear as solids on bones. render to see it.` };
   }
   if (CREATURES[type]) {
     const [template, style] = CREATURES[type];

@@ -4,6 +4,7 @@ import { add, sub, scale, dot, cross, len, norm, DEG } from '../math.js';
 
 export const STYLES = {
   natural: { head: 1, eyes: 0, hands: 1, feet: 1, legs: 1, relax: 0 },
+  real: { head: 1, eyes: 0, hands: 1, feet: 1, legs: 1, relax: 0 }, // natural, groomed for close-ups and the shader in web/people.js (finish.js)
   stylised: { head: 1.4, eyes: 1.3, hands: 1.12, feet: 1.14, legs: 0.93, relax: 10 },
   lowpoly: { head: 1.22, eyes: 0.6, hands: 1.16, feet: 1.12, legs: 0.96, relax: 6 },
 };

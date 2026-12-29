@@ -28,10 +28,46 @@ new_model { doc: 'ann', type: 'person' }     // also human, man, woman, boy, gir
 | style | triangles | look |
 |---|---|---|
 | `natural` | 16,000 | real proportions |
+| `real` | 30,000 | natural, groomed for close-ups, with skin, hair and cloth drawn by a shader ([below](#real-people)) |
 | `stylised` (default) | 13,000 | bigger head, eyes and hands, simpler forms, like an animated film |
 | `lowpoly` | 1,800 | a crowd figure that still reads as a person |
 
 `tris` sets another budget (500 or more). `shape {head, eyes, hands, feet, legs, relax}` changes the proportions of a style.
+
+### Real people
+
+![Six real people](people_real.jpg)
+
+`style: 'real'` is for people who should look like people: close-ups, drama, a game that keeps a straight face.
+
+```js
+{ op: 'add_person', style: 'real', age: 46, sex: 'male', ancestry: 'european', hair: 'side_part', beard: 'stubble',
+  freckles: 0.2, top: 'shirt', over: 'jacket', bottom: 'jeans', shoes: 'boots', seed: 23 }
+```
+
+- **The model:** natural proportions with more triangles. Hems, cuffs and hairlines are smoothed into clean curves. The face shows
+  its age. The GLB also carries where this face has its eyes, nose, lips and brows, and how far each point is from a seam or from
+  the hairline.
+- **The look:** `web/people.js` reads that and draws pores, blotches, `freckles` (0 to 1), stubble (`beard: 'stubble'`), brows made
+  of hairs, hair in strands with a short fuzz, knit, twill, denim and leather, and a row of stitches along every hem. It needs no UVs.
+  The viewer and `render` show it.
+- **In a three.js game** (WebGL2): copy `web/people.js` and `web/people.jpg` next to each other, then
+
+```js
+import { peopleLook, cloneMaterial } from './people.js';
+const gltf = await new GLTFLoader().loadAsync('ray.glb');
+const look = await peopleLook(gltf);      // once per GLB; other models are left alone
+scene.add(gltf.scene);                    // SkeletonUtils.clone(gltf.scene) keeps the look
+look.setHair(0);                          // layers of short hair (12): 0 for someone far away, or on a phone
+```
+
+  Options: `peopleLook(gltf, {hair, age, freckles, stubble, texture})`. `cloneMaterial(m)` copies a material with its shader, for a
+  game that fades or tints one person.
+- **In other engines** (Blender, Godot, Unity): the same person in plain vertex colours, with ordinary mesh eyebrows and no stubble.
+- Keep `settings.textures` at `vertex`: a baked model is one material, and the shader needs to know skin from cloth.
+- `settings {single: true}` and `rig: 'static'` keep the look: garments, hair and eyes stay separate primitives with their names, so
+  such a file has about as many draw calls as the ordinary one. For a crowd in one or two draw calls use `style: 'natural'`.
+- It works on [species](#species) with human skin too: a `real` orc or hag has pores.
 
 ## Body and face
 
@@ -46,7 +82,7 @@ new_model { doc: 'ann', type: 'person' }     // also human, man, woman, boy, gir
 | `ancestry` | european, african, asian, mixed (default), or a mix such as `{african: 0.6, european: 0.4}` |
 | `variety` | 0 to 2, how far the seed varies the face |
 | `skin` | #rrggbb, or 0 (palest) to 1 (darkest) |
-| `eyes`, `lips`, `brows` | #rrggbb; `browWeight` 0.3 to 2.5 |
+| `eyes`, `lips`, `brows` | #rrggbb; `browWeight` 0.3 to 2.5; `freckles` 0 to 1 (style `real`) |
 | `features` | the 153 fine sliders [below](#fine-sliders) |
 
 ## Hair and wardrobe

@@ -624,7 +624,7 @@ function transfer(p, src, positions, indices) {
   const A = new THREE.Vector3(), B = new THREE.Vector3(), C = new THREE.Vector3();
   const out = { ...p, positions, indices };
   const lerp3 = (arr, w, a, b, c, i, dst) => { for (let k = 0; k < w; k++) dst[i * w + k] = arr[a * w + k] * bc.x + arr[b * w + k] * bc.y + arr[c * w + k] * bc.z; };
-  const blend = { colors: 3, pbr: 2, emis: 3, normals: 3 };
+  const blend = { colors: 3, pbr: 2, emis: 3, normals: 3, edge: 1 }; // (edge: a real person's seams and hairline)
   for (const k of Object.keys(blend)) if (p[k]) out[k] = new p[k].constructor(nv * blend[k]);
   if (p.mats) out.mats = new p.mats.constructor(nv);
   if (p.joints) { out.joints = new p.joints.constructor(nv * 4); out.weights = new p.weights.constructor(nv * 4); }

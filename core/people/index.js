@@ -39,10 +39,12 @@ export function personParts(state, bones, { parseColor, resolveMaterial, matInde
       mats[i] = m.i; pbr[i * 2] = m.sm.metal; pbr[i * 2 + 1] = m.sm.rough; emis.set(m.sm.emissive, i * 3);
     }
     const packed = packWeights(dense, n, B, state.settings.maxInfluences, state.settings.minWeight, target);
-    return { name: q.name, kind: 'flesh', person: true, positions: Float32Array.from(q.positions), normals: Float32Array.from(q.normals), colors: Float32Array.from(q.colors), indices: Uint32Array.from(q.indices), pbr, emis, mats, joints: packed.joints, weights: packed.weights, dense, target,
+    return { name: q.name, kind: 'flesh', person: true, positions: Float32Array.from(q.positions), normals: Float32Array.from(q.normals), colors: Float32Array.from(q.colors), indices: Uint32Array.from(q.indices), pbr, emis, mats, joints: packed.joints, weights: packed.weights, dense, target, ...(q.edge ? { edge: Float32Array.from(q.edge) } : {}),
       ...(q.morphs.length ? { morphs: q.morphs.map((m) => ({ ...m, dp: Float32Array.from(m.dp), dn: Float32Array.from(m.dn) })) } : {}) };
   });
 }
+// style 'real': what web/people.js reads from the GLB's scene extras (face landmarks, hair colour, cloth kinds); else null
+export const personLook = (state) => (state.person?.style === 'real' ? built(state.person).look : null);
 // the state the voxel mesher and the checks see: without the person's guide shapes and built-in faces
 export const withoutPerson = (state) => (state.person ? { ...state, shapes: state.shapes.filter((s) => !s.guide), morphs: (state.morphs || []).filter((m) => !m.builtin) } : state);
 
@@ -51,7 +53,7 @@ const E = (list, desc) => ({ type: 'enum', enum: list, desc: `${desc.replace(/\.
 const C = (desc) => ({ type: 'color', desc: `${desc} (#rrggbb).` });
 const params = {
   species: { type: 'enum', enum: ['human', ...SPECIES_NAMES], desc: `Leave out for a human. People of other shapes on the same body, clothes, hands and skeleton: ${SPECIES_NAMES.map((n) => `${n} (${SPECIES[n].about})`).join('; ')}. Every clothing option works; hair, beard, hat and glasses are for human heads (four_armed can wear hair and glasses). The fantasy monsters (goblin to satyr) look best with style 'lowpoly'.` }, accent: C('species: second colour (crest, wings, mushroom cap)'),
-  style: { type: 'enum', enum: Object.keys(STYLES), desc: 'natural: real proportions (16k tris). stylised: bigger head, eyes, hands, simpler forms, like an animated film (13k). lowpoly: a game crowd figure that still reads as a person (1.8k).', default: 'stylised' },
+  style: { type: 'enum', enum: Object.keys(STYLES), desc: 'natural: real proportions (16k tris). real: the most lifelike: natural, groomed for close-ups (clean hems and hairline, 30k), and drawn with pores, freckles, stubble, hair strands and woven cloth by the shader that ships in web/people.js (guide PEOPLE). stylised: bigger head, eyes, hands, simpler forms, like an animated film (13k). lowpoly: a game crowd figure that still reads as a person (1.8k).', default: 'stylised' },
   age: N(1, 95, 'Years. Children get a child\'s body, not a small adult\'s.', 30), sex: { type: 'enum', enum: ['female', 'male'], default: 'female', desc: 'Body type.' },
   height: N(0.6, 2.3, 'Metres, floor to crown; left out: the natural height for the age and body'), weight: N(-1, 1, 'Thin to heavy', 0), muscle: N(-1, 1, 'Slight to muscular', 0),
   proportions: N(-1, 1, 'Ordinary to idealised proportions', 0.3), bust: N(-1, 1, 'Adult female bodies only'),
@@ -59,7 +61,7 @@ const params = {
   seed: { type: 'any', desc: 'Any number or word: the same seed is the same person. It varies the face and picks every colour, hairstyle and garment you did not name. A crowd = one op per seed.', default: 1 },
   variety: N(0, 2, 'How far the seed varies the face', 1),
   features: { type: 'object', desc: "Face and body sliders, each -1..1 (0 = as is): {'nose-scale-vert': 0.5, 'chin-width': -0.4}. A wrong name lists the close ones; add_person {features: {list: 1}} lists all." },
-  skin: { type: 'any', desc: 'Skin colour: #rrggbb, or 0 (palest) .. 1 (darkest).' }, eyes: C('Iris colour'), lips: C('Lip colour (lipstick); left out: from the skin'), brows: C('Brow colour; left out: from the hair'), browWeight: N(0.3, 2.5, 'Brow thickness', 1),
+  skin: { type: 'any', desc: 'Skin colour: #rrggbb, or 0 (palest) .. 1 (darkest).' }, eyes: C('Iris colour'), lips: C('Lip colour (lipstick); left out: from the skin'), brows: C('Brow colour; left out: from the hair'), browWeight: N(0.3, 2.5, 'Brow thickness', 1), freckles: N(0, 1, "Freckles over the nose and cheeks, style 'real' only"),
   hair: E(Object.keys(HAIR), 'Hairstyle, fitted to this head.'), hairColor: { type: 'string', desc: `#rrggbb or ${Object.keys(HAIR_COLORS).join(', ')}.` }, hairLength: N(0, 1, 'For long, wavy, bob, bangs, ponytail, pigtails'), hairVolume: N(0, 1, 'Flat to full (0.5 = as designed)'),
   beard: E(['none', ...BEARDS], 'Facial hair.'), beardColor: { type: 'string', desc: 'Left out: a little darker than the hair.' },
   top: E(['none', ...Object.keys(TOPS)], 'Shirt.'), topColor: C('Shirt colour'), topTrim: C('Collar, cuff and hem colour'), sleeve: N(0, 1, 'Sleeve length, shoulder to wrist'),
@@ -82,7 +84,7 @@ export function personOptions(p) {
   for (const [k, d] of Object.entries(params)) if (d.type === 'number' && d.min != null && p[k] != null && !(p[k] >= d.min && p[k] <= (alien && k === 'height' ? 4.5 : d.max))) bad(`${k} must be ${d.min}..${d.max} (got ${p[k]})`);
   const o = { style: p.style, age: p.age, sex: p.sex, weight: p.weight, muscle: p.muscle, proportions: p.proportions, seed: p.seed, variety: p.variety };
   if (alien) { o.species = p.species; if (p.accent) o.accent = p.accent; }
-  for (const k of ['height', 'skin', 'eyes', 'lips', 'brows', 'browWeight']) if (p[k] != null) o[k] = p[k];
+  for (const k of ['height', 'skin', 'eyes', 'lips', 'brows', 'browWeight', 'freckles']) if (p[k] != null) o[k] = p[k];
   if (p.tris != null) { if (!(p.tris >= 500)) bad('tris must be at least 500'); o.tris = Math.round(p.tris); }
   if (p.bust != null) { if (p.sex !== 'female' || p.age < 18) bad('bust is for adult female bodies'); o.bust = p.bust; }
   if (typeof p.skin === 'number' && !(p.skin >= 0 && p.skin <= 1)) bad('skin as a number is 0 (palest) .. 1 (darkest)');

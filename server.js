@@ -23,7 +23,7 @@ function agentEvent(e) {
 // website open in the same browser)
 const sameSite = (req) => { const o = req.headers.origin; return !o || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(o); };
 
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.pdf': 'application/pdf', '.glb': 'model/gltf-binary' };
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.pdf': 'application/pdf', '.glb': 'model/gltf-binary' };
 // three may be hoisted next to rig-forge (npx / npm i -g), not inside it: ask Node where it is
 const THREE = (() => { // three's "exports" hide package.json: resolve its entry and climb to the package folder
   let d = path.dirname(createRequire(import.meta.url).resolve('three'));

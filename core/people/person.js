@@ -9,6 +9,7 @@ import { TOPS, OVERS, BOTTOMS, DRESSES, WAISTCOAT, topRegion, pantsRegion, skirt
 import { hideUnder, settle } from './layers.js';
 import { SPECIES } from './species.js';
 import { lathe, HATS_TALL, trims } from './formal.js';
+import { finishPerson } from './finish.js';
 import { cross, dot, sub, add, scale, norm, len } from '../math.js';
 
 // blend shapes, each a mix of MakeHuman's face units (x-<ancestry>-<unit>)
@@ -65,7 +66,7 @@ export function resolve(p) {
   if (o.species) { o.plan = SPECIES[o.species].plan; for (const k of ['sclera', 'blush']) if (SPECIES[o.species][k]) o[k] ??= SPECIES[o.species][k]; }
   if (o.plan?.headless) { o.hair = { kind: 'bald', color: o.hair.color }; o.beard = o.glasses = o.hat = null; }
   o.eyes = o.eyes ?? any(A.caucasian > 0.5 ? ['#4a7a9c', '#5a3b22', '#4f6b3c', '#5a3b22'] : ['#3a2415', '#4a2f1c']);
-  o.tris = o.tris ?? { natural: 16000, stylised: 13000, lowpoly: 1800 }[o.style];
+  o.tris = o.tris ?? { natural: 16000, real: 30000, stylised: 13000, lowpoly: 1800 }[o.style];
   return o;
 }
 
@@ -80,8 +81,8 @@ function upperRow(m) {
 
 // parse(colour) -> [r, g, b]
 export function buildPerson(p, parse) {
-  const o = resolve(p), plan = o.plan || {}, D = human(), tpl = template(), low = o.style === 'lowpoly', sty = o.style !== 'natural', A = ancestryMix(o.ancestry);
-  const feat = { 'mouth-angles': sty ? 0.5 : 0.42, ...(o.features || {}) };
+  const o = resolve(p), plan = o.plan || {}, D = human(), tpl = template(), low = o.style === 'lowpoly', real = o.style === 'real', sty = o.style !== 'natural' && !real, A = ancestryMix(o.ancestry);
+  const lived = Math.max(0, Math.min(1, (o.age - 22) / 34)), feat = { 'mouth-angles': sty ? 0.5 : 0.42, ...(real && lived ? { 'mouth-laugh-lines': 0.7 * lived, 'eye-bag': 0.6 * lived } : {}), ...(o.features || {}) }; // (a real face shows its years)
   if (o.hair.kind !== 'bald' && HAIR[o.hair.kind]?.side != null) { feat['ear-wing'] ??= -1; feat['ear-scale'] ??= -1; }
   const body = makeBody({ ...o, features: feat }), { bones, B, s } = body, nm = D.nMesh, bx = new Map(D.bones.map((b, i) => [b, i])), joint = new Map(bones.map((b) => [b.name, b]));
   const col = (c) => (c?.ramp ? parse(c.ramp[0]).map((x, i) => x + (parse(c.ramp[1])[i] - x) * c.ramp[2]) : parse(c)), mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
@@ -192,22 +193,22 @@ export function buildPerson(p, parse) {
   // the lips, round the real line of this mouth (y 6.61, corners at x 0.25)
   const lipF = (r) => { if (r[8] < 1.2 || r[7] < 6.4 || r[7] > 6.8) return -1; const x = Math.abs(r[6]), t = Math.min(1, x / 0.255), full = (o.lips || o.sex === 'female' ? 1.08 : 0.9), top = 6.61 + (0.088 - 0.016 * Math.exp(-((x / 0.035) ** 2))) * full * (1 - t ** 1.9), bot = 6.61 - 0.118 * full * (1 - t ** 2.3) ** 0.8; return Math.min(top - r[7], r[7] - bot, (0.255 - x) * 0.5); };
   let sk = split(split(sk0, (r) => (face(r) ? lipF(r) : -1), 1), (r) => (r[CAV] ? r[CAV] - 0.5 : -1), 2); const skinC = col(o.skin), dk = 1 - (skinC[0] + skinC[1] + skinC[2]) / 3;
-  if (stub) sk = split(sk, beardF, 4, (t) => t === 0);
+  if (stub && !real) sk = split(sk, beardF, 4, (t) => t === 0); // (real: the shader draws each hair of it)
   if (o.gloves) sk = split(sk, (r) => (isArm(r) ? armAt(r) - (o.gloves.long ? 0.56 : 0.95) : -1), 8, (t) => t === 0);
   if (plan.headless) sk = pick(split(sk, (r) => r[7] - (plan.neckCut ?? 5.95), 16), (t) => !(t & 16)); if (plan.shanks) sk = pick(split(sk, (r) => (isArm(r) ? -1 : plan.shanks - r[7]), 16), (t) => !(t & 16));
   if (plan.cut) sk = pick(split(sk, plan.cut, 16), (t) => !(t & 16));
   const longHair = HAIR[o.hair.kind]?.side != null || o.hair.kind === 'afro'; sk = dress(sk); void longHair;
   const lipC = o.lips ? col(o.lips) : mix(skinC, [0.68, 0.24, 0.24], sty ? 0.42 : 0.34 - dk * 0.1), eyeT = [0.31, 7.28], blush = mix(skinC, o.blush ? col(o.blush) : [0.86, 0.32, 0.26], 0.35);
   const face2 = (r, c) => { if (r[7] < 5.9) return c; const ax = Math.abs(r[6]); let q = mix(c, blush, (sty ? 0.55 : 0.32) * Math.exp(-((ax - 0.52) ** 2 + (r[7] - 6.86) ** 2) / 0.05) * (r[8] > 0.8 ? 1 : 0)); q = mix(q, blush, 0.3 * r[EAR] + (Math.exp(-(ax * ax * 14 + (r[7] - 7.0) ** 2 * 30)) * (r[8] > 1.5 ? 0.3 : 0))); if (o.age > 55) q = mix(q, c.map((x) => x * 0.86), 0.25); return q; };
-  if (!plan.skinless) put('skin', sk, [{ rgb: skinC, material: plan.skin || 'skin' }, { rgb: lipC, material: 'skin', rough: 0.45 }, { rgb: [0.2, 0.055, 0.055], material: 'skin' }, { rgb: [0.2, 0.055, 0.055], material: 'skin' }, ...(stub ? [{ rgb: mix(skinC, stub, 0.27), material: 'skin', rough: 0.8 }] : []), ...(o.gloves ? [...Array(stub ? 3 : 4), { color: o.gloves.color, material: 'cloth' }] : [])], { w: 1.6, focus: (r) => (r[7] > 5.9 ? (r[8] > 0.7 ? 7 : 2.4) : isArm(r) && armAt(r) > 0.95 ? 2.2 : 1), hold: 3, shade: (r, c, t) => (t === 0 ? (plan.tint ? plan.tint(r, face2(r, c), mix, o) : face2(r, c)) : c), skin: true });
+  if (!plan.skinless) put('skin', sk, [{ rgb: skinC, material: plan.skin || 'skin' }, { rgb: lipC, material: 'skin', rough: 0.45, is: 'lips' }, { rgb: [0.2, 0.055, 0.055], material: 'skin' }, { rgb: [0.2, 0.055, 0.055], material: 'skin' }, ...(stub ? [{ rgb: mix(skinC, stub, real ? 0 : 0.27), material: 'skin', rough: 0.8 }] : []), ...(o.gloves ? [...Array(stub ? 3 : 4), { color: o.gloves.color, material: 'cloth' }] : [])], { w: 1.6, focus: (r) => (r[7] > 5.9 ? (r[8] > 0.7 ? 7 : 2.4) : isArm(r) && armAt(r) > 0.95 ? 2.2 : 1), hold: 3, shade: (r, c, t) => (t === 0 ? (plan.tint ? plan.tint(r, face2(r, c), mix, o) : face2(r, c)) : c), skin: true });
 
   // brows, beard, lashes: thin shells of the face itself, so they move with every expression
   const shell = (region, h, tagName, pal, x) => { let m = pick(split({ rows: sk0.rows.map((r) => (r[7] > 5.5 ? Float64Array.from(r) : r)), tris: sk0.tris, tag: sk0.tris.map(() => 0) }, region, 1), (t) => t & 1); if (!m.tris.length) return; for (const r of m.rows) { const e = typeof h === 'function' ? h(r) : h; for (let c = 0; c < 3; c++) r[c] += r[3 + c] * e; } normals(m); hem(m, (x?.deep ?? 0.003) * HH / 0.23); m.tag = m.tag.map(() => 0); put(tagName, m, pal, x); };
-  const browC = o.brows ? col(o.brows) : mix(hairC, [0.12, 0.08, 0.06], (hairC[0] + hairC[1] + hairC[2]) / 3 > 0.55 ? 0.35 : 0.15), bw = (o.sex === 'female' ? 0.8 : 1.12) * (sty ? 1.55 : 1) * (o.browWeight ?? 1) * (o.age < 14 ? 0.8 : 1);
-  if (!plan.headless && !plan.browless) shell((r) => { if (r[8] < 0.95 || r[7] < 7.3) return -1; const dx = Math.abs(r[6]) - eyeT[0], y = eyeT[1] + (sty ? 0.315 : 0.27) + 0.03 * Math.cos((dx - 0.05) * 4.4) + Math.max(0, 0.06 - dx) * 0.05 - Math.max(0, dx - 0.05) * 0.2 - (o.sex === 'male' ? 0.02 : 0), t = 0.034 * bw * (1 - sm(0.02, 0.27, dx) * 0.5); return Math.min(t - Math.abs(r[7] - y), dx + 0.19, 0.27 - dx); }, 0.0016 * HH / 0.23 * (sty ? 1.6 : 1), 'hair', { rgb: browC, material: 'fur', rough: 0.85 }, { w: 1.5, min: low ? 16 : 40, deep: 0.004 });
+  const browC = o.brows ? col(o.brows) : mix(hairC, [0.12, 0.08, 0.06], (hairC[0] + hairC[1] + hairC[2]) / 3 > 0.55 ? 0.35 : 0.15), bw = (o.sex === 'female' ? 0.8 : 1.12) * (sty ? 1.55 : real ? 0.78 : 1) * (o.browWeight ?? 1) * (o.age < 14 ? 0.8 : 1);
+  if (!plan.headless && !plan.browless) shell((r) => { if (r[8] < 0.95 || r[7] < 7.3) return -1; const dx = Math.abs(r[6]) - eyeT[0], y = eyeT[1] + (sty ? 0.315 : 0.27) + 0.03 * Math.cos((dx - 0.05) * 4.4) + Math.max(0, 0.06 - dx) * 0.05 - Math.max(0, dx - 0.05) * 0.2 - (o.sex === 'male' ? 0.02 : 0), t = 0.034 * bw * (1 - sm(0.02, 0.27, dx) * 0.5); return Math.min(t - Math.abs(r[7] - y), dx + 0.19, 0.27 - dx); }, 0.0016 * HH / 0.23 * (sty ? 1.6 : 1), real ? 'brows' : 'hair', { rgb: browC, material: 'fur', rough: 0.85 }, { w: 1.5, min: low ? 16 : 40, deep: 0.004 });
   if (o.beard && !stub) {
     const kind = o.beard.kind, bc = beardC, k = HH / 0.23, F = beardF, th = { moustache: 0.007, goatee: 0.01, beard: 0.012, long: 0.016 }[kind];
-    shell(F, (r) => { const e = Math.max(0, Math.min(1, F(r) / 0.12)), low3 = Math.max(0, 6.3 - r[7]); return k * (0.0008 + th * Math.sqrt(e) * (1 + low3 * (kind === 'long' ? 5 : 0.9)) + 0.0012 * e * Math.sin(r[6] * 40) * Math.sin(r[7] * 34)); }, 'hair', { rgb: bc, material: 'fur' }, { w: 1.3, min: 60 });
+    shell(F, (r) => { const e = Math.max(0, Math.min(1, F(r) / 0.12)), low3 = Math.max(0, 6.3 - r[7]); return k * (0.0008 + th * Math.sqrt(e) * (1 + low3 * (kind === 'long' ? 5 : 0.9)) + 0.0012 * e * Math.sin(r[6] * 40) * Math.sin(r[7] * 34)); }, real ? 'beard' : 'hair', { rgb: bc, material: 'fur' }, { w: 1.3, min: 60 });
   }
   if (!low && !plan.headless && o.lashes !== false) { const m = own(meshOf('lashes')), dark = [0.07, 0.045, 0.035], keep = o.sex === 'female' || o.lashes ? () => true : (r) => r[7] > 7.3, q = pick({ ...m, rows: m.rows.map((r) => Float64Array.from(r)) }, (_, k) => m.tris[k].every((i) => keep(m.rows[i]) && m.rows[i][7] > 7.27)); normals(q); const back = q.tris.map(([a, b, c]) => [a + q.rows.length, c + q.rows.length, b + q.rows.length]); q.rows.push(...q.rows.map((r) => { const z = Float64Array.from(r); for (let c = 3; c < 6; c++) z[c] *= -1; return z; })); q.tris.push(...back); q.tag = q.tris.map(() => 0); put('lashes', q, { rgb: dark, material: 'matte' }, { fixed: true }); }
   if (!low && !plan.headless) { for (const [n, rgb, material] of [['teeth', [0.9, 0.87, 0.8], 'gloss'], ['tongue', [0.66, 0.27, 0.27], 'skin']]) { let m = own(meshOf(n)); if (n === 'teeth') m = upperRow(m); m.rows = m.rows.map((r) => { const q = Float64Array.from(r); q[2] -= 0.016 * HH; q[0] *= 0.9; if (n === 'teeth') q[1] -= 0.008 * HH; return q; }); normals(m); put('mouth', m, { rgb, material }, n === 'teeth' ? { w: 0.5, min: 260 } : { w: 0.12 }); } }
@@ -221,11 +222,11 @@ export function buildPerson(p, parse) {
     for (let i = 0; i + 1 < A2.length; i++) for (let k = 0; k < seg; k++) { const mid = (A2[i] + A2[i + 1]) / 2, g = mid < pupil ? 1 : mid < iris * 0.88 ? 2 : mid < iris * 1.02 ? 3 : 0; if (i) { tris.push([id(i, k), id(i + 1, k), id(i + 1, k + 1)], [id(i, k), id(i + 1, k + 1), id(i, k + 1)]); tag.push(g, g); } else { tris.push([0, id(1, k), id(1, k + 1)]); tag.push(g); } }
     if (plan.headless || plan.eyeless) continue;
     const white = o.sclera ? col(o.sclera) : sty ? [0.95, 0.94, 0.92] : [0.88, 0.86, 0.83]; put('eyes', { rows: rs, tris, tag }, [{ rgb: white, material: 'gloss' }, { rgb: [0.015, 0.012, 0.012], material: 'gloss' }, { rgb: irisC, material: 'gloss' }, { rgb: irisC.map((x) => x * 0.45), material: 'gloss' }], { fixed: true });
-    { const g = { rows: [], tris: [], tag: [] }, n = low ? 5 : 10, a0 = 0.27, b0 = 2.2, rr = (sty ? 0.12 : 0.07), ctr = pt(a0, b0, r * 1.012); g.rows.push(ctr); const nn = [ctr[3], ctr[4], ctr[5]], x1 = norm(cross([0, 1, 0], nn)), y1 = cross(nn, x1); for (let k = 0; k < n; k++) { const a = (k / n) * 2 * Math.PI, q = mk([0, 1, 2].map((e) => ctr[e] + (x1[e] * Math.cos(a) + y1[e] * Math.sin(a)) * rr * r)); q[3] = nn[0]; q[4] = nn[1]; q[5] = nn[2]; g.rows.push(q); g.tris.push([0, 1 + k, 1 + ((k + 1) % n)]); g.tag.push(0); } put('eyes', g, { rgb: [1, 1, 1], material: 'glow', glow: 0.6 }, { fixed: true }); }
+    if (!real) { const g = { rows: [], tris: [], tag: [] }, n = low ? 5 : 10, a0 = 0.27, b0 = 2.2, rr = (sty ? 0.12 : 0.07), ctr = pt(a0, b0, r * 1.012); g.rows.push(ctr); const nn = [ctr[3], ctr[4], ctr[5]], x1 = norm(cross([0, 1, 0], nn)), y1 = cross(nn, x1); for (let k = 0; k < n; k++) { const a = (k / n) * 2 * Math.PI, q = mk([0, 1, 2].map((e) => ctr[e] + (x1[e] * Math.cos(a) + y1[e] * Math.sin(a)) * rr * r)); q[3] = nn[0]; q[4] = nn[1]; q[5] = nn[2]; g.rows.push(q); g.tris.push([0, 1 + k, 1 + ((k + 1) % n)]); g.tag.push(0); } put('eyes', g, { rgb: [1, 1, 1], material: 'glow', glow: 0.6 }, { fixed: true }); }
   }
 
   // ---- hair, hat, glasses: fitted to this skull
-  const m = (x, y, z) => land(x, y, z), marks = { hairline: m(0.25, 7.98, 1.32), temple: m(0.69, 7.72, 0.78), sideburn: m(0.71, 7.05, 0.66), ear: m(0.7, 7.42, 0.42), behind: m(0.72, 6.9, 0.12), nape: m(0, 6.5, -0.2), brow: m(0.3, 7.52, 1.4), chin }, zs = headRows.map((r) => r[2]);
+  const m = (x, y, z) => land(x, y, z), marks = { hairline: m(0.25, 7.98, 1.32), temple: m(0.69, 7.72, 0.78), sideburn: m(0.71, 7.05, 0.66), ear: m(0.7, 7.42, 0.42), behind: m(0.72, 6.9, 0.12), nape: m(0, real ? 6.74 : 6.5, -0.2), brow: m(0.3, 7.52, 1.4), chin }, zs = headRows.map((r) => r[2]);
   const headTris = sk0.tris.filter((t) => t.every((i) => { const r = sk0.rows[i]; return r[7] > 3.4 && r[EAR] < 0.02 && !r[CAV] && !(isArm(r) && armAt(r) > 0.25); })).map((t) => t.map((i) => [sk0.rows[i][0], sk0.rows[i][1], sk0.rows[i][2]]));
   const h = { tris: headTris, C: [0, m(0.69, 7.55, 0.5)[1], (Math.min(...zs) + Math.max(...zs)) / 2], H: HH, marks };
   const neckY = joint.get('neck').head[1], hw = (q) => { const r = blank(q), a = sm(neckY - 0.02, chin[1] + 0.25 * HH, q[1]), b = sm(neckY - 0.06, neckY + 0.04, q[1]); r[XW + bx.get('head')] = a; r[XW + bx.get('neck')] = (1 - a) * b; r[XW + bx.get('chest')] = (1 - a) * (1 - b); return r; };
@@ -283,6 +284,7 @@ export function buildPerson(p, parse) {
     FACE_NAMES.forEach((mn, k) => { const dp = new Float32Array(n * 3); let mx = 0, moved = 0; V.forEach(([r], i) => { const d = Math.hypot(r[XM + k * 3], r[XM + k * 3 + 1], r[XM + k * 3 + 2]); if (d > 2e-5) { moved++; mx = Math.max(mx, d); for (let e = 0; e < 3; e++) dp[i * 3 + e] = r[XM + k * 3 + e]; } }); if (mx < 3e-4) return; g0 ||= geo(part.positions); const g1 = geo(part.positions.map((x, i) => x + dp[i])), dn = g1.map((x, i) => x - g0[i]); part.morphs.push({ name: mn, dp, dn, maxDisp: mx, moved, unreached: 0 }); });
     parts.push(part);
   }
-  return { parts, bones, o, HH, height: crown, lids: [eyes.L.gain, eyes.R.gain], tris: parts.reduce((a, q) => a + q.indices.length / 3, 0) };
+  const look = real ? finishPerson(parts, { eyes, o }) : null;
+  return { ...(look ? { look } : {}), parts, bones, o, HH, height: crown, lids: [eyes.L.gain, eyes.R.gain], tris: parts.reduce((a, q) => a + q.indices.length / 3, 0) };
 }
 export { features };

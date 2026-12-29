@@ -60,7 +60,7 @@ function texThumb(tex, label) {
 export function fillMaterials(model, { highlight }) {
   const groups = new Map();
   model.traverse((o) => {
-    if (!o.isMesh || o.userData.gizmo || o.userData.wire) return;
+    if (!o.isMesh || o.userData.gizmo || o.userData.wire || o.userData.look) return;
     const m = o.material, sf = m.userData.surface || {}, key = m.name || '(unnamed)';
     if (!groups.has(key)) groups.set(key, { name: key, meshes: [], m, sf, vcol: false, tris: 0 });
     const gr = groups.get(key); gr.meshes.push(o); if (o.userData.hadColor) gr.vcol = true;

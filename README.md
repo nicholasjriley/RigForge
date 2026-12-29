@@ -250,6 +250,7 @@ A bone with a `set_joint` hinge or slide is keyed with one number instead (degre
 | `core/creaturehead.js` | `add_creature_head`: an animal or monster head on any neck (mouth, teeth, eyes, lids, ears, horns), nine kinds |
 | `core/copybody.js` | `copy_body`: a finished body again (bones, flesh, solids, joints, sockets, every clip), moved, turned, scaled, recoloured |
 | `core/jointkinds.js` | `set_joint {kind: 'mouth' \| 'lid'}`: which overlaps a jaw or an eyelid is allowed |
+| `core/restclip.js` | `add_clip {holdRest}`: a clip of the rest pose (a shut door) keeps its channels; check `clip-empty` |
 | `core/sinks.js` | check `clip-sinks`: a clip that goes under the floor, and the op that lifts it |
 | `core/pace.js` | the speed at which each walk's feet stay put, for the export reply |
 | `core/exportfinish.js`, `core/jpeg.js` | `export_glb {scale, textureFormat}`: the GLB at another size, baked textures as JPEG |
@@ -342,7 +343,9 @@ compares each bone to the solve on every 30 fps key: error ~1e-7 m).
     every clip at 30 samples per second (12 to 150 per clip). `piston-travel`: a piston whose rod leaves its cylinder, or
     whose rod or cylinder runs past the far pin, in any clip or at any joint limit.
   - `ik-reach` (a target out of reach / blocked by limits), `aim-limit`, `joint-limit` (a clip asks past a limit:
-    clamped), `ik-snap` (a solved joint jumps > 30 deg between two 30 fps frames: the per-frame solve flipped
+    clamped; a warning with a ready `set_joint`, at no score, when a hinge loses 45 degrees or more or a slide half its keyed
+    travel; rounding is not reported), `clip-empty` (a clip that never leaves the rest pose is not in the GLB:
+    `add_clip {holdRest: true}` keeps it, and the tools write that on new ops), `ik-snap` (a solved joint jumps > 30 deg between two 30 fps frames: the per-frame solve flipped
     solutions, e.g. a target crossing behind a turret past its yaw limit), `soft-solid` (a solid with no bone gets
     skinned like flesh and bends). Mirrored .L/.R twins are reported once with `mirror:true` on the fix.
   - Flex test: a hinge bends only about its axis, to its limits; ball joints to their limits; fixed/slide are skipped.
@@ -1240,7 +1243,9 @@ bottom: 'jeans', shoes: 'boots', expression: 'smile', seed: 7}` (or `new_model {
 - **Body:** MakeHuman's base mesh, body sliders and skin weights, which its makers released as CC0 (public domain). Only
   that data is used, none of its program. Age, sex, height, weight, muscle, ancestry, and 153 named face and body sliders
   (`features`). A build takes about a second.
-- **Styles:** `natural` (16k triangles), `stylised` (13k, bigger head, eyes and hands), `lowpoly` (1.8k, for crowds).
+- **Styles:** `natural` (16k triangles), `stylised` (13k, bigger head, eyes and hands), `lowpoly` (1.8k, for crowds), and `real` (30k):
+  natural, with clean hems and hairline (`core/people/finish.js`) and pores, freckles, stubble, hair strands and woven cloth from a
+  three.js shader that ships with it (`web/people.js`, texture made by `tools/people-detail.mjs`). See [Real people](docs/PEOPLE.md#real-people).
 - **Seed:** whatever is not named is picked by `seed`: face, colours, hairstyle, clothes. The same seed is the same person.
 - **Wardrobe:** clothes are cut from the body's own surface, so they fit every body and bend with it. Skin that clothes
   cover is left out, so it cannot poke through. Each garment is then moved clear of the ones under it, on the finished triangles, and cloth
@@ -1256,7 +1261,7 @@ bottom: 'jeans', shoes: 'boots', expression: 'smile', seed: 7}` (or `new_model {
 - **Monsters (Dec 24):** 31 fantasy monsters work the same way, best with `style: 'lowpoly'` (`core/people/monsters.js`).
 - **Movement (Dec 24):** heel-to-toe walks in 12 manners (`way`), `run`, `stroll`, `turn`, relaxed hands and moving tails, ears and wings
   (`core/people/motion.js`). New people get it (`motion: 2`); saved docs keep their old clips.
-- Test: `npm test -- --only=people`, or `node tools/people.test.mjs core|hair|wardrobe|species|monsters|motion` side by side.
+- Test: `npm test -- --only=people`, or `node tools/people.test.mjs core|real|hair|wardrobe|species|monsters|motion` side by side.
 
 ### Humanoid and quadruped starters, and planted walks (Dec 12)
 
@@ -2743,7 +2748,8 @@ This writes faceted parts by hand as rings instead of point lists:
 - **`settings {single: true, tint: {coat: 1, ears: 2}}`**, or `export_glb {single, tint}`, gives one file
   for instanced crowds.
   - Every skinned part becomes ONE mesh: a `base` primitive lit by vertex colour, plus a `glow` one for emissive
-    parts. Parts with blend shapes stay separate.
+    parts. Parts with blend shapes stay separate. A `style: 'real'` person keeps a primitive per garment, hair and eyes,
+    because `web/people.js` draws each differently.
   - A `_TINT` vertex attribute is mapped from material names: 0 keeps the colour, 1-4 are channels a shader recolours
     per instance. Unknown names are reported (`crowd.unusedTint`). `tint` without `single` tags every part's mesh.
   - With `vertices: 'flat'`, the faceted person exports as 23 meshes and 146 KB as is, or as 1 primitive and 35 KB.

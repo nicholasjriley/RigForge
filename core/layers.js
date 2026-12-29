@@ -12,6 +12,7 @@
 // track can come in through addChannelSource(fn): fn(state, clip) returns an iterable of ids.
 import { clipFrames } from './springs.js';
 import { quatMul, quatInv, quatRotate, sub } from './math.js';
+import { heldAtRest } from './restclip.js';
 import * as MT from './mattrack.js'; // (E-07: materialChannels(clip) -> 'mat:<material>.<property>' ids)
 
 const globRe = (s) => new RegExp('^' + String(s).replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*/g, '.*').replace(/\?/g, '.') + '$');
@@ -67,6 +68,7 @@ export function boneChannels(bones, clip, settings) {
     if (Math.hypot(t[0] - restT[i][0], t[1] - restT[i][1], t[2] - restT[i][2]) > 1e-6) out.add(`bone:${b.name}.translation`);
     if (Math.abs(s[0] - r) + Math.abs(s[1] - r) + Math.abs(s[2] - r) > 1e-6) out.add(`bone:${b.name}.scale`);
   });
+  if (!out.size) for (const h of heldAtRest(bones, clip)) out.add(`bone:${h.bone}.${h.path}`);
   return out;
 }
 export function clipChannels(state, bones, clip) {

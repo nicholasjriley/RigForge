@@ -6,6 +6,7 @@
 // Every measure walks the frames the GLB carries (clipFrames: 30 fps, springs simulated), with skinned vertices and
 // scale keys honoured. The lines are separate from check's quality score.
 import { clipFrames } from './springs.js';
+import { heldAtRest } from './restclip.js';
 import { skinPart, clipSampler } from './anim.js';
 import { quatRotate, quatMul, quatInv, sub } from './math.js';
 import * as THREE from 'three';
@@ -81,17 +82,19 @@ export function triBox(o, h, a, b, c) {
 }
 
 // The bones a clip's GLB animation has channels for (the same rule as the export: a rotation that leaves identity, a
-// translation that leaves rest, or a scale that leaves 1 in any frame). This is what layers in an engine.
-export function clipChannels(bones, frames) {
+// translation that leaves rest, or a scale that leaves its rest scale, 0 for a bone hidden at rest, in any frame; and what
+// a clip of the rest pose holds, add_clip holdRest). This is what layers in an engine.
+export function clipChannels(bones, frames, clip = null) {
   const par = bones.map((b) => (b.parent ? bones.findIndex((x) => x.name === b.parent) : -1));
   const rest = bones.map((b, i) => (par[i] < 0 ? b.head : sub(b.head, bones[par[i]].head)));
   const moved = new Set();
   for (const W of frames.worlds) bones.forEach((b, i) => {
     if (moved.has(b.name)) return;
     const w = W.get(b.name), pw = par[i] < 0 ? null : W.get(bones[par[i]].name);
-    const q = pw ? quatMul(quatInv(pw.q), w.q) : w.q, t = pw ? quatRotate(quatInv(pw.q), sub(w.p, pw.p)) : w.p, l = Math.hypot(...q);
-    if (Math.abs(q[3] / l) < 1 - 1e-7 || Math.hypot(t[0] - rest[i][0], t[1] - rest[i][1], t[2] - rest[i][2]) > 1e-6 || (w.s && Math.abs(w.s[0] - 1) + Math.abs(w.s[1] - 1) + Math.abs(w.s[2] - 1) > 1e-6)) moved.add(b.name);
+    const q = pw ? quatMul(quatInv(pw.q), w.q) : w.q, t = w.lt || (pw ? quatRotate(quatInv(pw.q), sub(w.p, pw.p)) : w.p), l = Math.hypot(...q), s = w.ls || w.s || [1, 1, 1], r = b.hideAtRest ? 0 : 1;
+    if (Math.abs(q[3] / l) < 1 - 1e-7 || Math.hypot(t[0] - rest[i][0], t[1] - rest[i][1], t[2] - rest[i][2]) > 1e-6 || Math.abs(s[0] - r) + Math.abs(s[1] - r) + Math.abs(s[2] - r) > 1e-6) moved.add(b.name);
   });
+  if (!moved.size && clip) for (const h of heldAtRest(bones, clip)) moved.add(h.bone);
   return [...moved];
 }
 // The bones a clip keys by hand (keys, quats, moves, positions, scales).
@@ -335,7 +338,7 @@ export function measure(state, built, { moves = null, M = measurer(state, built)
     const at = (t) => `${c.name} t=${fix(t)}`;
     if (C.footprint?.clips?.[c.name] !== false) { if (row.halfX > worst.halfX[0]) worst.halfX = [row.halfX, at(row.halfXAt)]; if (row.halfZ > worst.halfZ[0]) worst.halfZ = [row.halfZ, at(row.halfZAt)]; }
     if (row.top > worst.top[0]) worst.top = [row.top, c.name];
-    row.channels = clipChannels(M.bones, F);
+    row.channels = clipChannels(M.bones, F, c);
     meta.clips[c.name] = { seconds: row.seconds, frames: row.frames, loop: row.loop, lowest: r4(row.lowest), lowestAt: r3(row.lowestAt), top: r3(row.top), halfX: r3(row.halfX), halfZ: r3(row.halfZ), span: r3(row.span), channels: row.channels };
   }
   meta.footprint = { halfX: r3(worst.halfX[0]), halfZ: r3(worst.halfZ[0]), at: [worst.halfX[1], worst.halfZ[1]] };

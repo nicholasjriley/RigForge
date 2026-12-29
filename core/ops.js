@@ -1426,6 +1426,7 @@ export const OPS = {
       keepLoop: { type: 'bool', desc: 'Take loop from the onto clip when loop is not given (the tools write it on new ops).' },
       dropOrphans: { type: 'bool', desc: 'A clip made again (same name, no onto) takes with it the hidden effect parts only the old one showed (the tools write it on new ops).' },
       keys: { type: 'object', default: {}, desc: '{ boneName: [[time, [rx,ry,rz]], ...], hingeBone: [[time, degrees], ...], slideBone: [[time, metres], ...] }' },
+      holdRest: { type: 'bool', desc: "A clip that only holds the rest pose (a shut door, a lamp at its resting state) still writes channels for the bones it keys, so the GLB carries it and playing it brings them back. Without it such a clip has no channels and is left out of the GLB (the tools write it on new ops whose keys are all at rest)." },
       quats: { type: 'object', desc: '{ boneName: [[time, [x,y,z,w]], ...] } local rotations as unit quaternions (slerped; what import_clips writes for retargeted motion). Takes precedence over keys for the same bone.' },
       morphs: { type: 'object', desc: '{ morphName: [[time, weight 0..1], ...] } blend-shape weights (add_morph), e.g. blink: [[0,0],[0.1,1],[0.2,0]].' },
       materialSwap: { type: 'bool', desc: "With materials opacity tracks: also switch the solids made of that material off where the fade crosses 50% (and on again where it rises past it), as visible keys, so engines that skip KHR_animation_pointer (stock three.js, Unity glTFast, Unreal) still hide them: a pop there, the fade where pointers play. Solids on a bone only; a key the op's own visible gives wins." },
@@ -1490,6 +1491,7 @@ export const OPS = {
       const sm = p.springs ?? base?.springs; // (layering onto a clip keeps its springs setting)
       if (sm === false || sm === 'moved') clip.springs = sm;
       if (base) clip.layerOn = base;
+      if (p.holdRest || base?.holdRest) clip.holdRest = true;
       const layer = p.layer ?? (base && p.name === p.onto ? base.layer : undefined); // (layering in place keeps the layer)
       if (layer != null) clip.layer = layer;
       state.clips.push(clip);
@@ -1568,6 +1570,9 @@ export function validate(opName, raw) {
   const p = { op: opName };
   // an unknown kind first: add_solid {kind:'torus', thickness} used to answer "unknown param 'thickness'"
   for (const [k, spec] of Object.entries(def.params)) if (spec.type === 'enum' && raw[k] !== undefined && !spec.enum.includes(raw[k])) {
+    // set_joint {kind:'hinge'}: the value of another parameter ('did you mean lid?' sent people the wrong way)
+    const other = Object.entries(def.params).find(([n, sp]) => n !== k && sp.type === 'enum' && sp.enum.includes(raw[k]))?.[0];
+    if (other) throw new Error(`${opName}.${k}: '${raw[k]}' is a ${other}, so write {op:'${opName}', ${other}:'${raw[k]}'} and leave ${k} out (${k} is for ${spec.enum.join(' or ')})`);
     const hint = typeof raw[k] === 'string' ? spec.enum.find((e) => raw[k].length >= 2 && e.startsWith(raw[k].toLowerCase())) || closestName(raw[k], spec.enum) : null;
     throw new Error(`${opName}.${k}: no ${k} '${raw[k]}'${hint ? ` (did you mean '${hint}'?)` : ''}: one of ${spec.enum.join('|')}`);
   }

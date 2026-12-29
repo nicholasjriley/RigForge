@@ -67,7 +67,7 @@ export function initEdit(ctx) {
   function hitAt(p) {
     if (!ctx.model) return null;
     ray.setFromCamera(p, ctx.cam);
-    const meshes = []; ctx.model.traverseVisible((o) => { if (o.isMesh && !o.userData.gizmo && !o.userData.wire) meshes.push(o); });
+    const meshes = []; ctx.model.traverseVisible((o) => { if (o.isMesh && !o.userData.gizmo && !o.userData.wire && !o.userData.look) meshes.push(o); });
     const h = ray.intersectObjects(meshes, false)[0];
     if (!h) return null;
     const n = h.face.normal.clone().transformDirection(h.object.matrixWorld);

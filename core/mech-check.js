@@ -655,8 +655,14 @@ function mechCheckInner(state, built, P, opts = {}) {
         if (S.keyed) { P('info', 'fast-key', `Clip '${clip.name}' t=${S.t}s: '${S.bone}' turns ${S.deg} deg in one frame as keyed (no IK or aim solves it in this clip). Fine for a snap or an impact; at 30 fps a faster move than that reads as a jump, so spread the keys if it should look like motion.`); continue; }
         P('warn', 'ik-snap', `Clip '${clip.name}' t=${S.t}s: '${S.bone}' jumps ${S.deg} deg in one frame (the solver flipped to another solution, usually because the target crossed a joint limit or passed behind the joint). Route the target around, slow it, or key '${S.bone}' near the side you want.`, null, null, { key: `snap|${clip.name}`, name: S.bone });
       }
-      for (const L of rep.limits || [])
-        P('info', 'joint-limit', `Clip '${clip.name}' t=${L.t}s asks '${L.bone}' for ${JSON.stringify(L.asked)}, past its limit: clamped to ${JSON.stringify(L.clampedTo)}.`);
+      for (const L of rep.limits || []) {
+        const said = `Clip '${clip.name}' t=${L.t}s asks '${L.bone}' for ${JSON.stringify(L.asked)}, past its limit: clamped to ${JSON.stringify(L.clampedTo)}`;
+        if (!L.lost) { P('info', 'joint-limit', `${said}.`); continue; }
+        // (a warning that costs no score: docs that passed before still do)
+        const j = byName.get(L.bone).joint, turns = j.type === 'hinge' && L.lost.hi - L.lost.lo >= 360, wide = { ...j };
+        if (turns) { delete wide.min; delete wide.max; } else { if (j.min != null && L.lost.lo < j.min) wide.min = Math.floor(L.lost.lo * 1000) / 1000; if (j.max != null && L.lost.hi > j.max) wide.max = Math.ceil(L.lost.hi * 1000) / 1000; }
+        P('warn', 'joint-limit', `${said}, so it stands still where the clip should move it. ${turns ? 'Something that keeps turning (a fan, a wheel, a rotor) needs no min or max' : 'Widen the limit, or key less'}.`, { op: 'set_joint', bone: L.bone, ...wide }, { cost: 0 });
+      }
     }
   }
 

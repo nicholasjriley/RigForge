@@ -15,6 +15,7 @@ export function scaleDocument(doc, k) {
   for (const m of root.listMeshes()) for (const p of m.listPrimitives()) { each(p.getAttribute('POSITION'), 3, all); for (const t of p.listTargets()) each(t.getAttribute('POSITION'), 3, all); }
   for (const s of root.listSkins()) each(s.getInverseBindMatrices(), 16, (a) => { for (let i = 0; i < a.length; i += 16) { a[i + 12] *= k; a[i + 13] *= k; a[i + 14] *= k; } });
   for (const a of root.listAnimations()) for (const c of a.listChannels()) if (c.getTargetPath() === 'translation') each(c.getSampler().getOutput(), 3, all);
+  for (const s of root.listScenes()) { const p = s.getExtras()?.people; if (p) s.setExtras({ ...s.getExtras(), people: { ...p, scale: k, eye: p.eye.map((v) => v * k), span: p.span * k, browH: p.browH * k, brow: p.brow && p.brow.map((b) => b.map((v) => v * k)) } }); }
   for (const n of root.listNodes()) {
     n.setTranslation(n.getTranslation().map((v) => v * k));
     const c = n.getExtras()?.collider; if (c) n.setExtras({ ...n.getExtras(), collider: scaleShape(c, k) });

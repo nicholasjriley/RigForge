@@ -28,6 +28,8 @@ import { featherConfig, featherSizes } from './feathers.js';
 import { featureOf } from './template.js';
 import { visBones, patchVisibility } from './visibility.js';
 import { layerGroups } from './layers.js';
+import { heldAtRest } from './restclip.js';
+import { personLook } from './people/index.js';
 import { trackedMaterials, prepTracked, addMaterialTracks, patchPointers } from './mattrack.js';
 
 const toLinear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -315,6 +317,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
       const kept = baked && keepIdx.size && p.mats && !p.proxy && p.mats.length && p.mats.every((m) => keepIdx.has(m));
       if (kept && !suffix) keptParts.push(p.name);
       if ((mode !== 'bake' || kept) && !p.proxy) { const lin = new Float32Array(p.colors.length); for (let i = 0; i < lin.length; i++) lin[i] = toLinear(p.colors[i]); attrs.COLOR_0 = acc('VEC3', lin); }
+      if (p.edge && attrs.COLOR_0) attrs._EDGE = acc('SCALAR', p.edge); // (style 'real' people: web/people.js)
       if (p.uv && !kept) attrs.TEXCOORD_0 = acc('VEC2', p.uv);
       if (p.tangents && !kept) attrs.TANGENT = acc('VEC4', p.tangents);
       if (skin) { attrs.JOINTS_0 = acc('VEC4', p.joints); attrs.WEIGHTS_0 = acc('VEC4', p.weights); }
@@ -353,6 +356,9 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
   // blast direction, strength and timing - in the scene's extras and (export_glb / cli build) a <out>.chunks.json sidecar
   // the measured game metadata (a doc with a contract): moveRate, skate, span, points, per-clip extents
   if (meta) { scene.setExtras({ ...(scene.getExtras() || {}), rigforge: meta }); info.meta = meta; }
+  // (a real person's parts stay apart in a static or single-mesh file: web/people.js tells skin, hair and each garment by part)
+  const who = mode === 'bake' ? null : personLook(state), lookParts = who ? new Set(built.parts.filter((p) => p.person).map((p) => p.name)) : null;
+  if (who) { scene.setExtras({ ...(scene.getExtras() || {}), people: who }); info.people = { look: 'web/people.js' }; }
   const dz = destructionData(state);
   if (dz) { scene.setExtras({ ...(scene.getExtras() || {}), destruction: dz }); info.destruction = dz; }
   const lodHolders = [];
@@ -458,6 +464,20 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
         anim.addSampler(s).addChannel(doc.createAnimationChannel().setTargetNode(node).setTargetPath('weights').setSampler(s));
       }
     }
+    // a clip of the rest pose (a shut door): what it keys is held there, or the writer would drop the clip (add_clip holdRest)
+    if (clip.holdRest && !anim.listChannels().length) {
+      const ends = acc('SCALAR', new Float32Array([times[0], times[n - 1]])), twice = (v) => new Float32Array([...v, ...v]);
+      for (const h of heldAtRest(bones, clip)) {
+        const node = nodes.get(h.bone), v = h.path === 'rotation' ? node.getRotation() : h.path === 'scale' ? node.getScale() : node.getTranslation();
+        const s = doc.createAnimationSampler().setInput(ends).setOutput(acc(v.length === 4 ? 'VEC4' : 'VEC3', twice(v))).setInterpolation(bones.find((b) => b.name === h.bone).vis ? 'STEP' : 'LINEAR');
+        anim.addSampler(s).addChannel(doc.createAnimationChannel().setTargetNode(node).setTargetPath(h.path).setSampler(s));
+      }
+      for (const { node, names: nn } of morphNodes) {
+        if (!nn.some((k) => clip.morphs?.[k])) continue;
+        const s = doc.createAnimationSampler().setInput(ends).setOutput(acc('SCALAR', new Float32Array(2 * nn.length))).setInterpolation('LINEAR');
+        anim.addSampler(s).addChannel(doc.createAnimationChannel().setTargetNode(node).setTargetPath('weights').setSampler(s));
+      }
+    }
     if (clip.loop === false) anim.setExtras({ loop: false });
   }
   doc.getRoot().getAsset().generator = 'rig-forge 0.3';
@@ -473,7 +493,8 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
       // (join's own cleanup would also delete the empty socket and collider nodes: off; its merged-away primitives are
       // disposed here, then prune drops their data)
       const hadMesh = doc.getRoot().listNodes().filter((n) => n.getMesh());
-      await doc.transform(join({ keepNamed: false, cleanup: false }));
+      const apart = (n) => !!n.getMesh()?.listPrimitives().some((p) => lookParts?.has(p.getExtras().part));
+      await doc.transform(join({ keepNamed: false, cleanup: false, ...(lookParts ? { filter: (n) => !apart(n) } : {}) }));
       for (const p of doc.getRoot().listAccessors().flatMap((x) => x.listParents()).filter((p) => p.propertyType === 'Primitive' && !p.listParents().some((q) => q.propertyType === 'Mesh'))) p.dispose();
       for (const n of hadMesh) { const m = n.getMesh(); if (m && !m.listPrimitives().length) { n.setMesh(null); m.dispose(); if (!n.listChildren().length) n.dispose(); } } // a part merged into a sibling
       await doc.transform(prune({ keepLeaves: true, keepAttributes: true, keepExtras: true, keepSolidTextures: true }));
@@ -483,7 +504,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
   }
   if (crowdSingle || crowdTint) {
     doc.setLogger(new Logger(Logger.Verbosity.ERROR));
-    info.crowd = applyCrowd(doc, { single: crowdSingle, tint: crowdTint, name, acc, under: embed === 'nodes' ? holder : null });
+    info.crowd = applyCrowd(doc, { single: crowdSingle, tint: crowdTint, name, acc, under: embed === 'nodes' ? holder : null, apart: lookParts });
     if (crowdSingle && levels.length && embed !== 'none') info.crowd.note = 'the embedded LOD levels stay one mesh per part; the _LOD<n>.glb files are joined like this one';
     if (info.crowd.single) await doc.transform(prune({ keepLeaves: true, keepAttributes: true, keepExtras: true, keepSolidTextures: true }));
   }

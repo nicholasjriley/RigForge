@@ -4,6 +4,22 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
+## 0.11.0 (2026-12-28)
+
+- `add_person {style: 'real'}`: the most lifelike people yet. Natural proportions with 30,000 triangles, smooth hems and hairlines, a face
+  that shows its age, and a three.js shader that ships with Rig Forge (`web/people.js` + `people.jpg`): pores, `freckles`, stubble, brows
+  made of hairs, hair strands, knit, twill, denim and leather, stitched hems. The viewer and `render` show it, `export_glb` says where the
+  two files are. `natural`, `stylised` and `lowpoly` people are unchanged, byte for byte. `single: true` and `rig: 'static'` keep the look,
+  and so do the levels of `add_lods`.
+- `add_clip {holdRest}`: a clip that only brings parts back to rest (a door shut, a lamp off) is now in the GLB, with the bones it keys
+  held at rest. Such a clip has no movement, so it used to be left out. The tools write it on new clips whose keys are all at rest.
+- `check` reports `clip-empty` (a warning, no score): a clip that the GLB will not carry, with what to do about it.
+- `joint-limit` is a warning with a ready `set_joint` (no score) when much of a keyed move is lost: a fan keyed four turns on limits
+  0 to 360 stood still after the first, and only an info line said so. Limits missed by a rounding error are no longer listed.
+- `set_joint {kind: 'hinge'}` says that `hinge` is a `type`. It used to suggest an eyelid for `'slide'`.
+- Fixed: contract `layering` counted every bone hidden at rest as animated in every clip, and missed the clips that show one. It now
+  lists the same bones as the GLB's channels, so the `channels` in a contract's metadata can change for such a model.
+
 ## 0.10.0 (2026-12-27)
 
 - `add_solid {kind: 'torus', facing}`: say which way a ring faces (`'x'` = a tyre, `'z'` = seen from the front, or `[x,y,z]`) in
