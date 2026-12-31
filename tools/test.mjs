@@ -6157,6 +6157,11 @@ if (section('est-zfight', ['issues', 'est-zfight'])) {
 // ---------- add_person: styles, ages, wardrobe, the refusals, the GLB ----------
 if (section('people', ['people'])) { const { runPeopleTests } = await import('./people.test.mjs'); await runPeopleTests(ok); }
 // ---------- the seven gaps the dragon pack found: see-through crowds, sinking clips, jaws and lids, copies, export finish, heads
+if (section('skinmap', ['skinmap'])) { const { runSkinTests } = await import('./skin.test.mjs'); await runSkinTests(ok); }
+if (section('realhead', ['realhead'])) { const { runRealHeadTests } = await import('./realhead.test.mjs'); await runRealHeadTests(ok); }
+if (section('faces', ['faces'])) { const { runFaceTests } = await import('./faces.test.mjs'); await runFaceTests(ok); }
+if (section('plumage', ['plumage'])) { const { runPlumageTests } = await import('./plumage.test.mjs'); await runPlumageTests(ok); }
+if (section('membrane', ['membrane'])) { const { runMembraneTests } = await import('./membrane.test.mjs'); await runMembraneTests(ok); }
 if (section('dragons7', ['dragons7'])) { const { runSevenTests } = await import('./seven.test.mjs'); await runSevenTests(ok); }
 // ---------- what the review of the asset packs found: rest-pose clips, cut-off moves, joint kinds, layering, real people in one mesh
 if (section('personlods', ['personlods'])) { const { runPersonLodTests } = await import('./personlods.test.mjs'); await runPersonLodTests(ok); }

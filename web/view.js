@@ -14,6 +14,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { peopleLook, cloneMaterial } from './people.js';
+import { websLook } from './webs.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { initEdit } from './edit.js';
@@ -205,7 +206,7 @@ function prepMesh(o) {
   // see-through parts (steam, mist, glass below 60%) cast no solid shadow
   const thin = !Array.isArray(o.material) && o.material.transparent && o.material.opacity < 0.6;
   o.castShadow = !thin; o.receiveShadow = true;
-  o.material = cloneMaterial(o.material); o.material.vertexColors = true; o.material.side = opt.cut ? THREE.DoubleSide : THREE.FrontSide; // (cut solids show their insides)
+  o.material = cloneMaterial(o.material); o.material.vertexColors = true; o.material.side = opt.cut || o.material.userData.web ? THREE.DoubleSide : THREE.FrontSide; // (cut solids show their insides)
   // remember the GLB's own surface (baked textures, metal/rough/emissive) so the weight views can swap it out
   const m = o.material;
   if (!m.metalnessMap && m.metalness >= 0.6) { m.envMap = metalRoom; m.envMapIntensity = 1.15; }
@@ -358,6 +359,7 @@ async function present(gltf, bytes, keep) {
     // add_lods embed 'nodes': the levels sit in the scene next to LOD0; show LOD0 only (the switcher shows the rest)
     if (o.userData?.lod >= 1) o.visible = false;
   });
+  websLook(gltf); // (add_membrane: light through a wing or fin)
   // sockets: small axes (x red, y green, z blue = the attached prop's axes) shown with the bones; attach= parents
   // other docs' GLBs to them (a sword in grip.R) so a render shows how a prop sits and follows the clip
   socketGizmos = [];

@@ -200,6 +200,7 @@ function intendedMove(B, changed, FB, e) {
 export function computeMorphs(state, parts, resolve, warnings, post = (list) => list, ripped = [], weak = []) { // post: as the build did (merged chains)
   if (!state.morphs?.length) return;
   for (const m of state.morphs) {
+    if (m.face) continue; // (add_expressions: core/faces.js, once the parts are merged)
     const raw = applyMorphEdits(state.shapes, m.edits, { stretch: !!m.stretch });
     let touched = 0;
     for (const part of parts) {

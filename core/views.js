@@ -8,6 +8,7 @@
 //   - a texel no view sees (under the chin, between the legs, inside a basket) takes the nearest painted colour within
 //     a few centimetres, else it keeps the model's own colour
 import { unwrapAtlas, skyline } from './uv.js';
+import { noWebs } from './membrane.js';
 import { bakeTextures } from './bake.js';
 import { decodePng } from './textures.js';
 import { labeller, labelColor, atlasKey, REGION_OF } from './template.js';
@@ -30,6 +31,7 @@ const BG = [128, 128, 128];
 // views[i] = { name, a, b, c, lo: [a min, b min], ext: [a extent, b extent] (metres), scale (px/m), rect [x, y, w, h]
 // (the cell), org [x, y] (the sheet pixel of lo) }
 export function viewsLayout(built, { size = 1024 } = {}) {
+  built = { ...built, parts: noWebs(built.parts) }; // (webs keep their own picture)
   const parts = built.parts, LB = labeller(built);
   const span = (def, only) => {
     let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity, n = 0;
@@ -129,6 +131,7 @@ const atlasOf = (built, size) => unwrapAtlas(built.parts, { size, upright: true 
 // The template images, as makeTemplate (core/template.js) returns them: flat (label colours), lined (+ an outline round
 // each picture and a darker line where two labels meet), look (the model's colours, lightly shaded so its shape reads).
 export function makeViewsTemplate(built, { size = 1024 } = {}) {
+  built = { ...built, parts: noWebs(built.parts) }; // (webs keep their own picture)
   const at = atlasOf(built, size), parts = at.parts, L = viewsLayout(built, { size }), R = raster(parts, L), S = size, N = S * S;
   const LB = labeller(built), lab = new Int16Array(N).fill(-1), side = new Uint8Array(N);
   const tx = bakeTextures(parts, { size: S, ao: null, dilate: 2, sdfOf: built.parts.map((p) => p.sdf || null) }), base = decodePng(tx.base);
@@ -177,6 +180,7 @@ export function makeViewsTemplate(built, { size = 1024 } = {}) {
 // texture), used (1 per texel a triangle covers), stats: shares of the surface painted from a view / filled from the
 // nearest paint / left as the model's own colour, and each view's share of the paint }.
 export function projectViews(built, sheet, { size = 1024 } = {}) {
+  built = { ...built, parts: noWebs(built.parts) }; // (webs keep their own picture)
   const at = atlasOf(built, size), parts = at.parts, L = viewsLayout(built, { size }), R = raster(parts, L), S = size, N = S * S;
   const tx = bakeTextures(parts, { size: S, ao: null, dilate: 0, sdfOf: built.parts.map((p) => p.sdf || null) }), own = decodePng(tx.base);
   const img = new Uint8Array(N * 3), used = new Uint8Array(N), seen = new Uint8Array(N), wpos = new Float32Array(N * 3), share = L.views.map(() => 0);

@@ -118,7 +118,8 @@ function simulate(bones, anim, frameDt, loop, only = null) {
           x[i] = nx;
         }
         const d = norm(sub(x[i], p));
-        q = quatMul(fromTo(quatRotate(q, dir0[i]), d), q);
+        const swing = fromTo(quatRotate(q, dir0[i]), d);
+        q = quatMul(sp[i].amount != null && sp[i].amount !== 1 ? slerp([0, 0, 0, 1], swing, sp[i].amount) : swing, q); // (amount: the share of the swing that shows, add_person soft)
       }
       arr[i] = { q, p };
       const s0 = anim[f].get(bones[i].name).s, s1 = anim[f1].get(bones[i].name).s;

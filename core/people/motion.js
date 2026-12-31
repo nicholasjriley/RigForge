@@ -40,9 +40,18 @@ export const WAYS = {
   heavy: { about: 'a big beast, an ogre', stride: 0.86, lift: 0.8, heel: 0.7, toe: 0.7, bob: 1.5, yaw: 1.2, roll: 1.7, sway: 1.8, arm: 0.8, bend: 0.8, twist: 1.3, nod: 1.6, lean: 5, wide: 1, out: 12, T: 1.3 },
   prowl: { about: 'low, stealthy, a beast on two legs', stride: 1, lift: 1.2, heel: 0.8, toe: 0.3, bob: 0.5, roll: 0.7, arm: 0.6, elbow: 2.4, lean: 13, wide: 0.85, out: 4 },
   stiff: { about: 'a golem, a soldier on parade', stride: 0.82, lift: 1.15, heel: 0.45, toe: 0.3, bob: 0.5, yaw: 0.6, roll: 1.2, sway: 1.2, arm: 0.7, elbow: 0.5, bend: 0.3, twist: 0.5, nod: 0, wide: 0.95, out: 5, T: 1.15 },
+  bold: { about: 'a hero: chest up, long steps, broad swinging arms', stride: 1.06, lift: 1, bob: 0.9, arm: 1.05, twist: 1.25, roll: 0.9, nod: 0.5, lean: -1, wide: 0.9, out: 7, open: 7, spread: 0.09, fist: 0.75, stand: 1.45, splay: 9 },
+  swagger: { about: 'easy and sure of it, shoulders rolling, no hurry', stride: 1, lift: 0.85, bob: 0.9, arm: 0.85, roll: 1.5, sway: 1.5, twist: 1.6, nod: 0.8, lean: -3, wide: 0.85, out: 9, open: 5, spread: 0.06, fist: 0.3, stand: 1.25, splay: 10, hip: 0.6, T: 1.08 },
+  strut: { about: 'a catwalk: long steps on one line, hips and shoulders in counterpoint, head still (adults)', stride: 1.02, lift: 1, bob: 0.75, arm: 0.8, elbow: 0.7, yaw: 1.15, roll: 1.7, sway: 0.9, twist: 1.25, nod: 0.3, lean: -2, wide: 0.42, out: 3, open: 6, stand: 0.9, splay: 9, hip: 1 },
+  poised: { about: 'tall and unhurried, long neck, quiet arms', stride: 1.04, lift: 0.85, bob: 0.5, arm: 0.6, elbow: 0.8, roll: 0.7, sway: 0.5, twist: 0.8, nod: 0.2, lean: -1, wide: 0.6, out: 6, open: 6, stand: 0.85, splay: 8, hip: 0.45, T: 1.06 },
   waddle: { about: 'short legs, a wide sway', stride: 1.15, lift: 1.4, heel: 0.75, toe: 0.7, bob: 1.8, yaw: 1.6, roll: 2.4, sway: 2.4, twist: 1.4, nod: 1.5, wide: 1, out: 9 },
 };
 export const MOVES = ['idle', ...Object.keys(GAITS)];
+// How they stand (idle): what the feet, hips and hands do. hip: weight on one leg (1 = a clear lean of the hips); hands: which rest on the hips
+export const STANCES = {
+  ease: { about: 'arms hanging, as the way has it' }, power: { about: 'feet apart, chest up, fists', stand: 1.75, splay: 12, open: 7, spread: 0.12, fist: 1, hip: 0 }, contrapposto: { about: 'weight on one leg, the other knee easy', hip: 1.15, stand: 1.05, splay: 12, open: 4 },
+  hand_on_hip: { about: 'weight on one leg, one hand on the hip', hip: 1, stand: 1.1, splay: 12, open: 5, hands: ['L'] }, hands_on_hips: { about: 'both hands on the hips, feet apart', hip: 0.25, stand: 1.45, splay: 10, open: 7, hands: ['L', 'R'] },
+};
 
 // ---------------------------------------------------------------- hands
 // The bend of each finger joint in a hand nobody is thinking about (0 = the model's own easy bend): half curled, more so
@@ -116,9 +125,9 @@ function liven(plan, put, p, going, life) { // p: 0..1 through the loop; going: 
 // geo: Map name -> bone. o: { way, speed, amount, girth: how far the trunk reaches out at hand height (metres) }
 export function personMotion(kind, geo, o = {}) {
   const need = ['hips', 'spine', 'chest', 'neck', 'head', ...['upperLeg', 'lowerLeg', 'foot', 'upperArm', 'lowerArm', 'hand'].flatMap((n) => [`${n}.L`, `${n}.R`])]; if (need.some((n) => !geo.has(n)) || !MOVES.includes(kind)) return null;
-  const at = (n, end = 'head') => geo.get(n)[end], W = { wide: 0.8, out: 3, lean: 0, ...WAYS[o.way || 'easy'] }, amt = o.amount ?? 1, bones = [...geo.values()], idle = kind === 'idle', g = { ...(GAITS[kind] || GAITS.turn) }, hips0 = at('hips');
+  const at = (n, end = 'head') => geo.get(n)[end], idle = kind === 'idle', W = { wide: 0.8, out: 3, lean: 0, ...WAYS[o.way || 'easy'], ...(idle && o.stance ? STANCES[o.stance] : {}) }, amt = o.amount ?? 1, bones = [...geo.values()], g = { ...(GAITS[kind] || GAITS.turn) }, hips0 = at('hips');
   for (const k of ['stride', 'lift', 'heel', 'toe', 'bob', 'yaw', 'roll', 'sway', 'arm', 'elbow', 'bend', 'twist', 'nod']) g[k] *= W[k] ?? 1;
-  for (const k of ['lift', 'bob', 'yaw', 'roll', 'sway', 'arm', 'bend', 'twist', 'nod']) g[k] *= amt; g.stride *= mix(1, amt, 0.6); g.lean += kind === 'turn' ? 0 : W.lean;
+  for (const k of ['lift', 'bob', 'yaw', 'roll', 'sway', 'arm', 'bend', 'twist', 'nod']) g[k] *= amt; g.stride *= mix(1, amt, 0.6); if (o.narrow && !idle) { g.stride *= o.narrow; g.heel *= 0.8; g.lift *= 0.85; } g.lean += kind === 'turn' ? 0 : W.lean;
   if (idle) Object.assign(g, { lean: W.lean * 0.5, stride: 0 });
   const legs = ['L', 'R'].map((s) => {
     const H = at(`upperLeg.${s}`), K = at(`lowerLeg.${s}`), A = at(`foot.${s}`), toes = geo.has(`toes.${s}`), ball = toes ? at(`toes.${s}`)[2] : at(`foot.${s}`, 'tail')[2], d = ball - A[2];
@@ -135,12 +144,12 @@ export function personMotion(kind, geo, o = {}) {
     return { y, z: z + centre(l), pitch, curl: l.toes ? -a.pitch * (1 - sm(u / 0.35)) : 0 };
   };
   const body = (p) => {
-    if (idle) { const breath = sin(2 * TAU * p), shift = sin(TAU * p); return { pos: [shift * 0.018 * L * amt * (W.sway || 1), drop - 0.004 * L * amt * (1 + breath), 0], q: turn(g.lean * 0.35, 1.2 * amt * sin(TAU * p + 0.6), shift * 1.1 * amt), side: shift }; }
+    if (idle) { const breath = sin(2 * TAU * p), shift = sin(TAU * p) * (W.hip ? 0.6 : 1), set = W.hip || 0; return { pos: [shift * 0.018 * L * amt * (W.sway || 1) - set * 0.052 * L, drop - 0.004 * L * amt * (1 + breath), 0], q: turn(g.lean * 0.35, 1.2 * amt * sin(TAU * p + 0.6) + set * 4, shift * 1.1 * amt - set * 5.5), side: shift, set }; } // (set: the weight stays on the right leg)
     const side = sin(TAU * p + 0.35), wave = (g.run ? -1 : 1) * cos(2 * TAU * (p - g.duty / 2)); return { pos: [side * g.sway * L, drop + g.bob * L * 0.5 * wave, 0], q: turn(g.lean * 0.35 + (g.run ? 2 : 0), -g.yaw * cos(TAU * p), side * g.roll), side };
   };
   const solve = (p) => { const b = body(p); return { b, legs: legs.map((l) => {
-    const f = idle ? { y: l.A[1], z: 0, pitch: 0, curl: 0 } : foot(l, l.m > 0 ? p : (p + 0.5) % 1), H = add(add(quatRotate(b.q, sub(l.H, hips0)), hips0), b.pos), wide = idle ? 1 : W.wide, A = [l.A[0] * wide + (idle ? 0 : b.pos[0] * 0.12), f.y, f.z + l.A[2]], v = sub(A, H), far = len(v), d = Math.min(far, (l.l1 + l.l2) * 0.9995), dir = norm(v), out = idle ? 0 : W.out;
-    const fore = quatRotate(turn(0, idle ? 0 : -g.yaw * cos(TAU * p) * 0.4), [l.m * (idle ? 0.12 : sin(out * DEG) * 0.9), 0, 1]), hinge = norm(cross(fore, dir)), a = Math.acos(clamp((l.l1 ** 2 + d * d - l.l2 ** 2) / (2 * l.l1 * d), -1, 1)), th = quatRotate(quatAxisAngle(hinge, -a), dir), sh = norm(sub(scale(dir, d), scale(th, l.l1))); // (knees go where the toes point)
+    const f = idle ? { y: l.A[1], z: l.m > 0 ? 0.075 * L * (W.hip || 0) : 0, pitch: 0, curl: 0 } : foot(l, l.m > 0 ? p : (p + 0.5) % 1), H = add(add(quatRotate(b.q, sub(l.H, hips0)), hips0), b.pos), wide = idle ? W.stand ?? 1 : W.wide, A = [l.A[0] * wide + (idle ? 0 : b.pos[0] * 0.12), f.y, f.z + l.A[2]], v = sub(A, H), far = len(v), d = Math.min(far, (l.l1 + l.l2) * 0.9995), dir = norm(v), out = idle ? (W.splay || 0) * (l.m > 0 && W.hip ? 1.6 : 1) : W.out;
+    const fore = quatRotate(turn(0, idle ? 0 : -g.yaw * cos(TAU * p) * 0.4), [l.m * (idle && !out ? 0.12 : sin(out * DEG) * 0.9), 0, 1]), hinge = norm(cross(fore, dir)), a = Math.acos(clamp((l.l1 ** 2 + d * d - l.l2 ** 2) / (2 * l.l1 * d), -1, 1)), th = quatRotate(quatAxisAngle(hinge, -a), dir), sh = norm(sub(scale(dir, d), scale(th, l.l1))); // (knees go where the toes point)
     const Qu = quatMul(frame(th, hinge), l.up0), Ql = quatMul(frame(sh, hinge), l.lo0), Qf = turn(f.pitch, l.m * out); return { l, far: far / (l.l1 + l.l2), up: quatMul(quatInv(b.q), Qu), lo: quatMul(quatInv(Qu), Ql), ft: quatMul(quatInv(Ql), Qf), curl: f.curl };
   }) }; };
   // sink the hips until every step can be reached with a little knee to spare; lay the track where that costs least
@@ -150,21 +159,29 @@ export function personMotion(kind, geo, o = {}) {
   // arms hang clear of the trunk, however wide it is
   const limb = (s, b2) => { const u = norm(sub(at(`upperArm${b2}.${s}`, 'tail'), at(`upperArm${b2}.${s}`))), f = norm(sub(at(`lowerArm${b2}.${s}`, 'tail'), at(`lowerArm${b2}.${s}`))); return (a, b) => { const q = arc(u, norm(a)); return [q, arc(f, quatRotate(quatInv(q), norm(b)))]; }; };
   const arm = { L: limb('L', ''), R: limb('R', '') }, two = geo.has('lowerArmB.L') && geo.has('lowerArmB.R') ? { L: limb('L', 'B'), R: limb('R', 'B') } : null;
-  const La = len(sub(at('hand.L'), at('lowerArm.L'))) + len(sub(at('lowerArm.L'), at('upperArm.L'))), hang = clamp(((o.girth || 0) - Math.abs(at('upperArm.L')[0])) / La + 0.1, 0.13, 0.62);
+  const La = len(sub(at('hand.L'), at('lowerArm.L'))) + len(sub(at('lowerArm.L'), at('upperArm.L'))), hang = clamp(((o.girth || 0) - Math.abs(at('upperArm.L')[0])) / La + 0.1, 0.13, 0.62) + (W.spread || 0) + (o.arms || 0);
+  // a hand on the hip: a two-bone reach to o.hold ([x, y, z] at rest, on the left hip), elbow out and a little back
+  const onHip = idle && o.hold ? W.hands || [] : [], chest0 = at('chest'), spine0 = at('spine');
+  const reachHip = (s, m, b, qs, qc) => {
+    const Ps = add(add(hips0, b.pos), quatRotate(b.q, sub(spine0, hips0))), Q1 = quatMul(b.q, qs), Pc = add(Ps, quatRotate(Q1, sub(chest0, spine0))), Q2 = quatMul(Q1, qc), S0 = add(Pc, quatRotate(Q2, sub(at(`upperArm.${s}`), chest0))), hold = [m * o.hold[0], o.hold[1], o.hold[2]], to = add(add(hips0, b.pos), quatRotate(b.q, sub(hold, hips0))), v = quatRotate(quatInv(Q2), sub(to, S0));
+    const l1 = len(sub(at(`lowerArm.${s}`), at(`upperArm.${s}`))), l2 = len(sub(at(`hand.${s}`), at(`lowerArm.${s}`))), d = clamp(len(v), Math.abs(l1 - l2) * 1.05, (l1 + l2) * 0.999), n = norm(v), pole = [m * 0.95, 0.1, -0.5], side = norm(sub(pole, scale(n, dot(pole, n)))), a = Math.acos(clamp((l1 * l1 + d * d - l2 * l2) / (2 * l1 * d), -1, 1)), u = add(scale(n, cos(a)), scale(side, sin(a))), [q, r] = arm[s](u, sub(scale(n, d), scale(u, l1)));
+    const h0 = norm(sub(at(`hand.${s}`, 'tail'), at(`hand.${s}`))); let hand = null; if (geo.has(`index1.${s}`) && geo.has(`little1.${s}`)) { const c0 = norm(cross(h0, sub(at(`index1.${s}`), at(`little1.${s}`)))), n0 = c0[1] < 0 ? c0 : scale(c0, -1); hand = quatMul(quatInv(quatMul(q, r)), quatMul(frame(norm([-m * 0.18, -0.5, 0.85]), [-m, -0.25, -0.1]), quatInv(frame(h0, n0)))); }
+    return [q, r, hand];
+  };
   const extra = partPlan(bones), hands = handPlan(bones);
   const fn = (t) => {
     const p = (((t / T) % 1) + 1) % 1, quats = {}, rot = {}, put = (n, q) => { if (geo.has(n)) quats[n] = q; }, S = solve(p), b = S.b, c = cos(TAU * p), side = b.side, breath = sin(2 * TAU * p), nod = g.nod * cos(2 * TAU * (p - g.duty / 2)); put('hips', b.q);
     for (const r of S.legs) { const s = r.l.s; put(`upperLeg.${s}`, r.up); put(`lowerLeg.${s}`, r.lo); put(`foot.${s}`, r.ft); if (r.l.toes) put(`toes.${s}`, turn(r.curl)); }
-    if (idle) { const lean = g.lean * 0.65; put('spine', turn(lean * 0.4 + 0.7 * amt * breath, 0, -side * 0.8 * amt)); put('chest', turn(lean * 0.6 + 1.1 * amt * breath, 0, -side * 0.5 * amt)); put('neck', turn(-lean * 0.7 - 0.6 * amt * breath)); put('head', turn(-lean * 0.8 + 1.2 * amt * sin(TAU * p + 1), 5 * amt * sin(TAU * p + 2.2), 1.2 * amt * sin(TAU * p + 0.4))); }
-    else { const lean = g.lean * 0.65; put('spine', turn(lean * 0.4, (g.yaw + g.twist) * 0.12 * c, -side * g.roll * 0.35)); put('chest', turn(lean * 0.6 + nod * 0.5, (g.yaw + g.twist) * 0.88 * c, -side * g.roll * 0.95)); put('neck', turn(-g.lean * 0.3, -g.twist * 0.45 * c, side * g.roll * 0.1)); put('head', turn(-g.lean * 0.6 - nod, -g.twist * 0.45 * c, side * g.roll * 0.2)); }
+    const up = W.open || 0, set = b.set || 0; if (idle) { const lean = g.lean * 0.65; put('spine', turn(lean * 0.4 + 0.7 * amt * breath - up * 0.25, 0, -side * 0.8 * amt + set * 5)); put('chest', turn(lean * 0.6 + 1.1 * amt * breath - up * 0.75, -set * 5, -side * 0.5 * amt + set * 3.5)); put('neck', turn(-lean * 0.7 - 0.6 * amt * breath + up * 0.5, 0, -set * 1.5)); put('head', turn(up * 0.35 + -lean * 0.8 + 1.2 * amt * sin(TAU * p + 1), 5 * amt * sin(TAU * p + 2.2), 1.2 * amt * sin(TAU * p + 0.4))); }
+    else { const lean = g.lean * 0.65; put('spine', turn(lean * 0.4 - up * 0.25, (g.yaw + g.twist) * 0.12 * c, -side * g.roll * 0.35)); put('chest', turn(lean * 0.6 + nod * 0.5 - up * 0.75, (g.yaw + g.twist) * 0.88 * c, -side * g.roll * 0.95)); put('neck', turn(-g.lean * 0.3 + up * 0.5, -g.twist * 0.45 * c, side * g.roll * 0.1)); put('head', turn(-g.lean * 0.6 - nod + up * 0.35, -g.twist * 0.45 * c, side * g.roll * 0.2)); }
     for (const { s, m } of legs) {
       const sw = idle ? 0 : -m * cos(TAU * (p - 0.03)), a = idle ? 2 * DEG : (g.arm * sw - (g.run ? 6 : 0)) * DEG, el = idle ? (11 + 1.5 * amt * breath) * DEG : (g.elbow + g.bend * Math.max(0, -m * cos(TAU * (p - 0.09)))) * DEG, w = hang + (idle ? 0.012 * amt * breath : 0);
-      const [q, r] = arm[s]([m * w, -cos(a), sin(a)], [m * (w * 0.5 - Math.max(0, sw) * (g.run ? 0.3 : 0.05)), -cos(a + el), sin(a + el)]); put(`upperArm.${s}`, q); put(`lowerArm.${s}`, r);
+      const [q, r] = arm[s]([m * w, -cos(a), sin(a)], [m * (w * 0.5 - Math.max(0, sw) * (g.run ? 0.3 : 0.05)), -cos(a + el), sin(a + el)]); const held = onHip.includes(s) ? reachHip(s, m, b, quats.spine, quats.chest) : null; put(`upperArm.${s}`, held ? held[0] : q); put(`lowerArm.${s}`, held ? held[1] : r); if (held?.[2]) quats[`hand.${s}`] = held[2];
       if (two) { const k = idle ? 0.03 * breath : 0.05 * m * c, [u, v] = two[s]([m * 0.5, -0.75, -0.42 + k], [m * -0.5, -0.55, 0.55 + k]); put(`upperArmB.${s}`, u); put(`lowerArmB.${s}`, v); } // (the lower pair rests folded in front of the belt)
     }
     // slack hands that trail the swing of the arm, fingers giving with it
-    for (const h of hands) { const beat = (lag) => (idle ? 0 : clamp(g.arm / 26, 0, 1.3) * h.m * sin(TAU * (p - lag))), live = idle ? sin(TAU * p + (h.m > 0 ? 0.9 : 0)) : 0, fist = g.run ? 1 : 0, second = /B\./.test(h.hand) ? 0.5 : 1;
-      for (const f of h.fingers) rot[f.name] = mix(f.bend, f.finger === 'thumb' ? 20 : 44, fist) + (f.finger === 'thumb' ? 0.3 : 1) * second * (5 * beat(0.18) + 2 * live); if (h.wrist) quats[h.hand] = h.wrist(WRIST[0] + (4 * beat(0.16) + 1.5 * live) * second, WRIST[1] - 13 * beat(0.1) * second, WRIST[2] * second); }
+    for (const h of hands) { const beat = (lag) => (idle ? 0 : clamp(g.arm / 26, 0, 1.3) * h.m * sin(TAU * (p - lag))), live = idle ? sin(TAU * p + (h.m > 0 ? 0.9 : 0)) : 0, fist = g.run ? 1 : onHip.includes(h.s) ? 0 : W.fist || 0, second = /B\./.test(h.hand) ? 0.5 : 1;
+      for (const f of h.fingers) rot[f.name] = mix(f.bend, f.finger === 'thumb' ? 20 : 44, fist) + (f.finger === 'thumb' ? 0.3 : 1) * second * (5 * beat(0.18) + 2 * live); if (h.wrist && !(quats[h.hand] && onHip.includes(h.s))) quats[h.hand] = h.wrist(WRIST[0] + (4 * beat(0.16) + 1.5 * live) * second, WRIST[1] - 13 * beat(0.1) * second, WRIST[2] * second); }
     liven(extra, put, p, idle ? 0 : g.run ? 2 : 1, amt);
     return { rot, quats, root: b.pos };
   };

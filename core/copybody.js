@@ -7,12 +7,14 @@
 //   Placed by move / turn / scale about the point on the floor under the first bone.
 // The motion is baked keys: the copy needs no IK targets of its own, so its feet do what the original's do, there.
 // (No import of ops.js: ops imports this file.)
+import { copyFace } from './faces.js';
 import { add, sub, scale, closestName, quatMul, quatInv, quatRotate, quatFromEuler, dist, lerp } from './math.js';
 import { quatToEuler, axisOf } from './rig.js';
 import { clipSampler, worldPose } from './anim.js';
 import { tubeFront } from './tube.js';
 import { ringHullPoints } from './facet.js';
 import { scaleDims, refBone, resolveRef } from './include.js';
+import { recolorWeb } from './membrane.js';
 
 const r5 = (x) => Math.round(x * 1e5) / 1e5, r7 = (x) => Math.round(x * 1e7) / 1e7;
 const AX = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], '-x': [-1, 0, 0], '-y': [0, -1, 0], '-z': [0, 0, -1] };
@@ -53,7 +55,7 @@ function copyBody(state, p, parseColor) {
   const same = (c) => { try { return JSON.stringify(parseColor(c)); } catch { return c; } }, swaps = new Map(Object.entries(p.recolor || {}).map(([a, b]) => { parseColor(b); return [same(a), b]; })), usedSwaps = new Set();
   const color = (c) => { if (c == null || !swaps.size) return c; const s = same(c); if (!swaps.has(s)) return c; usedSwaps.add(s); return swaps.get(s); };
   const mat = (m) => { const to = m != null ? p.materials?.[m] : null; return to ?? m; };
-  const dress = (o) => { for (const f of ['color', 'lining', 'tipColor', 'edgeColor', 'emissive']) if (o[f] != null) o[f] = color(o[f]); if (o.sideColors) o.sideColors = o.sideColors.map(color); for (const f of ['material', 'liningMaterial']) if (o[f] != null) o[f] = mat(o[f]); if (o.look) { o.look = { ...o.look }; dress(o.look); } };
+  const dress = (o) => { for (const f of ['color', 'lining', 'tipColor', 'edgeColor', 'emissive']) if (o[f] != null) o[f] = color(o[f]); for (const f of ['sideColors', 'colors']) if (o[f]) o[f] = o[f].map(color); for (const f of ['material', 'liningMaterial']) if (o[f] != null) o[f] = mat(o[f]); if (o.look) { o.look = { ...o.look }; dress(o.look); } };
 
   // ---- bones
   // links between joints (gears, conditional limits, interlocks) go to the copies of the joints they name; one that is not
@@ -75,6 +77,7 @@ function copyBody(state, p, parseColor) {
     const live = b.aim && [...b.aim.chain, b.aim.target].every((n) => set.has(n));
     for (const f of ['ik', 'track', ...(live ? [] : ['aim']), ...(live && b.piston && set.has(b.piston.rod) ? [] : ['piston'])]) { if (c[f]?.name) left.push(c[f].name); delete c[f]; }
     if (live) { c.aim = { ...c.aim, name: nm(b.aim.name), chain: b.aim.chain.map(nm), target: nm(b.aim.target), ...(b.aim.axis ? { axis: turnVec(b.aim.axis) } : {}) }; linked.push(c.aim.name); }
+    if (b.fan) { const f = c.fan = structuredClone(b.fan), to1 = (n) => (n != null && set.has(n) ? nm(n) : n); f.arm = f.arm.map(to1); f.body = f.body != null && set.has(f.body) ? nm(f.body) : p.parent ?? f.body; if (turn) for (const v of ['n', 'n2', 'trail', 'hand']) if (f[v]) f[v] = turnVec(f[v]); linked.push(`solved:${nm(b.name)}`); } // (feathers: the copied clips hold their solved motion, new ones solve it)
     if (c.piston) { c.piston = { ...c.piston, rod: nm(b.piston.rod) }; for (const f of ['cylLength', 'rodLength']) if (c.piston[f] != null) c.piston[f] *= k; }
     if (turn) c.turned = true; // (check: a turned body is not mirrored about x)
     c.copyOf = b.name; c.name = nm(b.name); c.head = T(b.head); c.tail = T(b.tail);
@@ -126,7 +129,7 @@ function copyBody(state, p, parseColor) {
     if (!on.length || !on.some((b) => set.has(b))) continue;
     if (!on.every((b) => set.has(b))) { notes.push(`solid '${d0.name}' bends along bones outside the copy (${on.filter((b) => !set.has(b)).join(', ')}) and was left out`); continue; }
     const d = structuredClone(d0);
-    d.name = nm(d0.name); solidMap.set(d0.name, d.name);
+    d.name = nm(d0.name); if (d.web) d.web = nm(d.web); solidMap.set(d0.name, d.name);
     if (state.solids.some((x) => x.name === d.name)) throw new Error(`copy_body: there is already a solid '${d.name}': pass another "as"`);
     if (d.bone) d.bone = nm(d.bone); if (d.bones) d.bones = d.bones.map(nm);
     if (d.lamp?.bone) d.lamp = { ...d.lamp, bone: nm(d.lamp.bone) };
@@ -140,7 +143,7 @@ function copyBody(state, p, parseColor) {
       if (k !== 1) { scaleDims(q, k); if (q.kind === 'text' && q.height != null) q.height = r5(q.height * k); }
       if (f0) { const t = (f) => turnVec(typeof f === 'string' ? AX[f] : f); q.front = Array.isArray(f0) && typeof f0[0] !== 'number' ? f0.map(t) : t(f0); }
       if (turn && (q.rotation || DIRECTED.includes(q.kind))) q.rotation = euler(q.rotation);
-      dress(q);
+      dress(q); if (q.kind === 'membrane' || q.kind === 'feathers') recolorWeb(q, color);
     }
     dress(d); solids.push(d);
   }
@@ -191,7 +194,10 @@ function copyBody(state, p, parseColor) {
   const extra = Math.round((S.maxTris || 0) * share) + Object.values(tris).reduce((a, b) => a + b, 0);
   if (extra && S.maxTris) { notes.push(`settings.maxTris raised from ${S.maxTris} to ${S.maxTris + extra}, so the original keeps its triangles`); S.maxTris += extra; }
   if (left.length) notes.push(`not solved on the copy: ${left.slice(0, 6).join(', ')}${left.length > 6 ? ` and ${left.length - 6} more` : ''} (IK, look-at and tracks). The clips so far play their result; in a clip added after this op key the copy's own joints, or add_ik on ${as}_... bones`);
-  const morphs = (state.morphs || []).length; if (morphs) notes.push(`${morphs} morphs were not copied (blend shapes belong to the original's flesh)`);
+  // the moods of a realistic head (add_expressions) go along: points in space, so they are moved, turned and scaled like the rest
+  const group = (g) => (own(g) ? nm(g) : g), faces = (state.morphs || []).filter((m) => m.face && set.has(m.face.head)).map((m) => ({ ...m, name: nm(m.name), face: copyFace(m.face, { point: (q) => T(q).map(r7), dir: (v) => vec(v).map(r7), k, name: nm, group }) }));
+  for (const h of [...(state.faceTools?.keys() || [])]) if (set.has(h)) { const t = state.faceTools.get(h); state.faceTools.set(nm(h), { ...t, copyOf: h, pre: `${as}_${t.pre}`, head: nm(h), jaw: nm(t.jaw), X: vec(t.X), Y: vec(t.Y) }); }
+  const morphs = (state.morphs || []).length - faces.length; if (morphs) notes.push(`${morphs} morphs were not copied (blend shapes belong to the original's flesh)`);
   if ((state.hands || []).some((h) => set.has(h.name))) notes.push('hand_clip works on the original\'s hands only (its clips made before this op are copied)');
   if (joined.size) notes.push(`flesh on ${[...joined].map((g) => `'${g}'`).join(', ')} was copied into the same mesh group (the rest of that group is not part of the copy), so it blends with it`);
 
@@ -224,13 +230,14 @@ function copyBody(state, p, parseColor) {
       if (rq) quats[nm(b.name)] = Q; if (rm) moves[nm(b.name)] = M; if (rs) scales[nm(b.name)] = Sc;
     }
     played.push(clip.name);
-    const own1 = (c) => ({ ...(linked.length ? { disable: [...new Set([...(c.disable || []), ...linked])] } : {}), quats: { ...(c.quats || {}), ...quats }, moves: { ...(c.moves || {}), ...moves }, ...(c.scales || Object.keys(scales).length ? { scales: { ...(c.scales || {}), ...scales } } : {}) });
+    const mood = {}; for (const m of faces) { const n0 = m.name.slice(as.length + 1), W = times.map((t) => [t, r5(fn(when(t)).morphs?.[n0] ?? 0)]); if (W.some((w) => w[1])) mood[m.name] = W; }
+    const own1 = (c) => ({ ...(Object.keys(mood).length ? { morphs: { ...(c.morphs || {}), ...mood } } : {}), ...(linked.length ? { disable: [...new Set([...(c.disable || []), ...linked])] } : {}), quats: { ...(c.quats || {}), ...quats }, moves: { ...(c.moves || {}), ...moves }, ...(c.scales || Object.keys(scales).length ? { scales: { ...(c.scales || {}), ...scales } } : {}) });
     if (!clip.procedural) return { ...clip, ...own1(clip) };
     const { name, fps, layer, springs } = clip; // (a procedural clip has no keys: the copy's motion is laid over it)
     return { name, duration: D, loop, keys: {}, root: null, ...own1({}), ...(fps != null ? { fps } : {}), ...(layer != null ? { layer } : {}), ...(springs != null ? { springs } : {}), layerOn: clip };
   });
   // (springs are simulated on the copy itself, from the same settings: what was sampled is the motion before them)
-  state.bones = [...state.bones, ...bones]; state.shapes.push(...shapes); state.solids.push(...solids); state.clips = next;
+  state.bones = [...state.bones, ...bones]; state.shapes.push(...shapes); state.solids.push(...solids); state.clips = next; if (faces.length) state.morphs.push(...faces);
   if (skipped.length) notes.push(`destruction clips are not copied: ${skipped.join(', ')}`);
   if (!state.clips.length) notes.push('there are no clips yet: only what stands before copy_body in the op list is copied. Put it after the clips and the copy plays them all');
   return { copied: p.from, as, bones: bones.length, solids: solids.length, shapes: shapes.length, ...(groups.size ? { groups: [...groups] } : {}), clips: played.length, ...(notes.length ? { notes } : {}) };

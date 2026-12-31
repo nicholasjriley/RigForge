@@ -6,7 +6,8 @@
 // renderer rebuilds exactly the frame the bake used.
 import { makeField, fbm3, packShapes, unpackShapes } from './sdf.js';
 import { hyp2, hyp3 } from './math.js';
-import { png, triRows } from './bake.js';
+import { png, triRows, sharedSeeds } from './bake.js';
+import { skinSlope, SLOPE } from './skinmap.js';
 import { withThreads, alloc, shared, pick, sharedTex, bands, dilateRows, toBytes } from './bakepool.js';
 import { triplanar } from './textures.js';
 import { furHeight } from './fur.js';
@@ -80,9 +81,9 @@ function boxGap(lo, hi, bb) {
 export function bakeNormals(parts, opts = {}) {
   return (opts.size ?? 1024) < 256 ? normalsWith(parts, opts, null) : withThreads((run) => normalsWith(parts, opts, run)); // (the threads: core/bakepool.js)
 }
-function normalsWith(parts, { size = 1024, shapesOf = [], materials = [], dilate = 8, sdf = true, texelMat = null } = {}, run) {
+function normalsWith(parts, { size = 1024, shapesOf = [], materials = [], dilate = 8, sdf = true, texelMat = null, skin = null } = {}, run) {
   const S = size, N = S * S, t0 = Date.now();
-  const J = { S, parts, shapesOf, materials, dilate, sdf, texelMat, bands: bands(S, run), out: alloc(Float32Array, N * 3, run), filledA: alloc(Uint8Array, N, run), bytes: alloc(Uint8Array, N * 3, run) };
+  const J = { S, parts, shapesOf, materials, dilate, sdf, texelMat, skin, bands: bands(S, run), out: alloc(Float32Array, N * 3, run), filledA: alloc(Uint8Array, N, run), bytes: alloc(Uint8Array, N * 3, run) };
   for (let o = 0; o < N; o++) { J.out[o * 3] = 0.5; J.out[o * 3 + 1] = 0.5; J.out[o * 3 + 2] = 1; }
   const go = (name, kernel, job, data) => { const task = kernel(job); return run ? run(name, data, J.bands.length, task) : J.bands.map((_, i) => task(i)); };
   const R = go('normal', normalTasks, J, () => packNormal(J));
@@ -91,12 +92,12 @@ function normalsWith(parts, { size = 1024, shapesOf = [], materials = [], dilate
   const sum = (k) => R.reduce((a, r) => a + r[k], 0);
   return { normal: png(J.bytes, S, S), stats: { size: S, texels: sum('texels'), sdfTexels: sum('sdfTexels'), bumpTexels: sum('bumpTexels'), maxTilt: Math.round(R.reduce((a, r) => Math.max(a, r.maxTilt), 0) * 100) / 100, ms: Date.now() - t0 } };
 }
-const packNormal = (J) => ({ ...J, parts: pick(J.parts, ['uv', 'indices', 'positions', 'normals', 'mats', 'tangents', 'flow', 'grain', 'fsize']), texelMat: J.texelMat && shared(J.texelMat),
+const packNormal = (J) => ({ ...J, parts: pick(J.parts, ['uv', 'indices', 'positions', 'normals', 'mats', 'tangents', 'flow', 'grain', 'fsize', 'sk']), ...(J.skin ? { skin: { ...J.skin, seeds: sharedSeeds(J.skin.seeds) } } : {}), texelMat: J.texelMat && shared(J.texelMat),
   shapesOf: J.sdf ? J.shapesOf.map((s) => (s ? packShapes(s) : null)) : [],
   materials: J.materials.map((m) => (m ? { ...m, bump: m.bump ? m.bump.def : null, tex: sharedTex(m.tex) } : m)) });
 const normalKernel = (J) => normalTasks({ ...J, shapesOf: J.shapesOf.map((s) => (s ? unpackShapes(s).shapes : null)), materials: J.materials.map((m) => (m ? { ...m, bump: bumpFn(m.bump) } : m)) });
 // one band of image rows, every triangle in order (as colourTasks in core/bake.js)
-function normalTasks({ S, parts, shapesOf, materials, sdf, texelMat, bands, out, filledA }) {
+function normalTasks({ S, parts, shapesOf, materials, sdf, texelMat, skin, bands, out, filledA }) {
   const rows = triRows(parts, S), smp = new Float32Array(3);
   return (task) => {
   const [Y0, Y1] = bands[task];
@@ -182,6 +183,13 @@ function normalTasks({ S, parts, shapesOf, materials, sdf, texelMat, bands, out,
           const sx = ny * f[2] - nz * f[1], sy = nz * f[0] - nx * f[2], sz = nx * f[1] - ny * f[0];
           const lim = (x) => Math.max(-1.2, Math.min(1.2, x)); // (a tile's edge is a step: keep the tilt sane)
           dx -= lim(sa) * f[0] + lim(sb) * sx; dy -= lim(sa) * f[1] + lim(sb) * sy; dz -= lim(sa) * f[2] + lim(sb) * sz;
+          bumpTexels++;
+        }
+        const kc = skin && p.sk && Fl ? skin.cfg[tm >= 0 ? tm : M ? M[v[w0 >= w1 && w0 >= w2 ? 0 : w1 >= w2 ? 1 : 2]] : -1] : null;
+        if (kc) { // add_skin (core/skinmap.js)
+          const f = [lerp3(Fl, 3, 0), lerp3(Fl, 3, 1), lerp3(Fl, 3, 2)], fl = hyp3(f[0], f[1], f[2]) || 1; f[0] /= fl; f[1] /= fl; f[2] /= fl;
+          const s = skinSlope(skin.seeds, kc, p, v, w, wp, f, [nx, ny, nz], Math.max(0.0003, texel * 1.05));
+          dx -= SLOPE[0] * f[0] + SLOPE[1] * s[0]; dy -= SLOPE[0] * f[1] + SLOPE[1] * s[1]; dz -= SLOPE[0] * f[2] + SLOPE[1] * s[2];
           bumpTexels++;
         }
         let ox = dx * tx + dy * ty + dz * tz, oy = dx * bx + dy * by + dz * bz, oz = Math.max(0.15, dx * nx + dy * ny + dz * nz);

@@ -12,6 +12,7 @@
  {"name": "tank_2126", "clip": "walk", "zoom": 1.2},
  {"name": "claw_machine", "clip": "run", "zoom": 1.1, "frames": 48, "speed": 1.5},
  {"name": "detective", "clip": "think", "zoom": 1, "frames": 30, "focus": {"at": [0,1.45,0.05], "radius": 0.29}},
+ {"name": "dragon_moods", "clip": "roar", "zoom": 1.25, "frames": 36},
  {"name": "cerberus", "clip": "trot", "zoom": 1.15},
  {"name": "skeleton_butler", "clip": "walk", "zoom": 1.1},
  {"name": "ambassador", "clip": "wave", "zoom": 1.1},

@@ -9,6 +9,7 @@
 //      bone's name (flesh:upperArm.L -> arm, skull -> head, Tail3 -> tail), else the bone's own name
 // Solids (no SDF) take their name, else their bone. Left/right comes from a .L/.R (or _L, Left) on the shape or bone.
 import fs from 'node:fs';
+import { noWebs } from './membrane.js';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { createHash } from 'node:crypto';
@@ -127,11 +128,11 @@ export const LAYOUTS = ['views', 'paper', 'cube'];
 export async function layoutAtlas(built, { size = 1024, layout = 'views', tris = 600 } = {}) {
   if (!LAYOUTS.includes(layout)) throw new Error(`layout: ${LAYOUTS.join(' | ')}, not '${layout}'`);
   if (layout === 'paper') { const { paperAtlas } = await import('./papercraft.js'); return paperAtlas(built, { size, tris }); }
-  return unwrapAtlas(built.parts, { size, upright: true });
+  return unwrapAtlas(noWebs(built.parts), { size, upright: true });
 }
 
 export function makeTemplate(built, { size = 1024, at: atIn = null } = {}) {
-  const parts0 = built.parts;
+  built = { ...built, parts: noWebs(built.parts) }; const parts0 = built.parts;
   const at = atIn || unwrapAtlas(parts0, { size, upright: true });
   const S = size, N = S * S, parts = at.parts;
   const lab = new Int16Array(N).fill(-1), side = new Uint8Array(N), chart = new Int32Array(N).fill(-1);

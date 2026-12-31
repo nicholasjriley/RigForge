@@ -8,7 +8,7 @@
 //         height, k.J(joint) a joint, k.shape / k.solid / k.bone / k.eye write parts (names get the prefix sp_)
 import { add, sub, scale, norm, cross } from '../math.js';
 import { rng } from './body.js';
-import { MONSTERS } from './monsters.js';
+import { MONSTERS, parts, sculpt } from './monsters.js';
 
 const TAU = Math.PI * 2, lerp = (a, b, t) => a + (b - a) * t, mixC = (a, b, t) => { const p = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((x, i) => Math.round(x + (B[i] - x) * t).toString(16).padStart(2, '0')).join(''); };
 const SHAPE = { head: 1.15, eyes: 0.7 };
@@ -230,6 +230,20 @@ export const SPECIES = {
       k.solid('frill2', { kind: 'extrude', center: H(0, -0.075, -0.02), rotation: [90, 0, 0], profile: Array.from({ length: 44 }, (_, i) => { const a = (i / 44) * TAU, q = (i % 2 ? 0.42 : 0.36) * U; return [Math.cos(a) * q, Math.sin(a) * q]; }), depth: 0.045 * U, color: '#ece4d4', material: 'cloth', bone: 'neck' });
     },
   },
+  // ------------------------------------------------------------------ a tall, graceful star-farer: a human face, a crest for hair
+  starborn: {
+    about: 'a graceful star-farer: a human face and its expressions, jewel-coloured skin with pale markings, swept ears, bright eyes and a swept-back crest for hair',
+    skins: ['#4f8fa8', '#7a5fae', '#b0644a', '#3f8f78', '#5a68b8'], eyes: '#ffc648', sclera: '#f4f0e4', blush: '#8f7fc4',
+    person: { height: 1.9, weight: -0.3, muscle: 0.4, hair: 'bald', top: 'bodysuit', topColor: '#23263a', bottom: 'leggings', bottomColor: '#23263a', shoes: 'boots', brows: '#1d2038', variety: 0.6, features: { 'cheek-bones': 0.7, 'nose-scale-horiz': -0.5, 'nose-scale-depth': -0.3, 'eye-scale': 0.2 }, shape: { ...SHAPE, head: 1.12, eyes: 0.9, neck: 1.1 } },
+    plan: { face: sculpt({ ears: { dir: [0.35, 0.72, -0.6], len: 0.5, wide: 1.15 } }), tint: (r, c, mix) => { // (pale markings: brow to temple, down the neck, over the shoulders and forearms)
+      const ax = Math.abs(r[6]), y = r[7], z = r[8], arm = r[12] > 0.5, pale = c.map((x) => x * 0.42 + 0.56), dot3 = (u, v) => Math.cos(u) * Math.cos(v), sm = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+      let k = 0; if (arm) k = sm(0.35, 0.75, dot3(r[6] * 5.2, y * 5.2)) * sm(2.2, 1.2, y) * 0.8 + sm(0.3, 0.7, dot3(r[6] * 6, y * 6)) * sm(4.3, 5.2, y) * 0.6;
+      else if (y > 5.9) { const u = (ax - 0.62) * 0.8 + (y - 7.12) * 0.6, v = (y - 7.12) * 0.8 - (ax - 0.62) * 0.6; k = 0.22 * Math.exp(-((u / 0.34) ** 2) - ((v / 0.16) ** 2)) * sm(0.3, 0.9, z) + 0.3 * Math.exp(-((ax / 0.13) ** 2)) * sm(7.45, 7.9, y) * sm(0.6, 1.2, z); } // (one soft sweep along each cheekbone and up the brow: a face has too few corners for spots)
+      else if (y > 3.6) k = sm(0.35, 0.75, dot3(ax * 6.5, y * 6.5 + z)) * sm(0.3, 0.7, ax) * 0.7;
+      return mix(y > 7.6 ? mix(c, c.map((x) => x * 0.55), sm(7.75, 8.2, y)) : c, pale, 0.9 * k); } },
+    ops(k) { const m = parts(k), { H, U, accent, skin } = k, a = k.given || mixC(skin, '#f2c86a', 0.55), b = mixC(a, skin, 0.55); void accent; const lock = (n, x0, z0, y0, x1, w, c, len) => m.tail(n, 'head', [H(x0 * 0.86, y0 - 0.09, z0 - 0.02), H(x0 * 1.02, y0 + 0.045, z0 - 0.02), H(x0 * 0.8 + x1 * 0.4, 1.12 - Math.abs(x0) * 0.35, z0 - 0.32), H(x1, 0.72, -0.62), H(x1 * 1.15, 0.72 - 0.55 * len, -0.74), H(x1 * 1.05, 0.72 - 1.02 * len, -0.62)], [0.03 * U, 0.075 * U, w * U, w * 0.95 * U, w * 0.62 * U, 0], c, { n: 12, material: 'skin', role: 'hair', flat: 0.55, smooth: true });
+      lock('crest', 0, 0.3, 0.93, 0, 0.15, a, 1); k.both((s, n) => { lock('crestb' + n, 0.17 * s, 0.24, 0.9, 0.2 * s, 0.125, b, 0.9); lock('crestc' + n, 0.31 * s, 0.1, 0.8, 0.36 * s, 0.1, a, 0.72); const e = k.onFace(0.14 * s, 7.85); k.solid('gem' + n, { kind: 'sphere', center: e, radius: 0.026 * U, color: a, material: 'gloss', bone: 'head', segments: 8, smooth: true }); }); },
+  },
   // (the monsters, in a file of their own)
   ...MONSTERS,
 };
@@ -242,6 +256,7 @@ export function speciesDefaults(p) {
   const s = SPECIES[p.species], q = { ...s.person }, r = rng('species' + (p.seed ?? 1)), out = { ...q, ...Object.fromEntries(Object.entries(p).filter(([, v]) => v != null)) };
   out.features = { ...q.features, ...p.features }; out.shape = { ...q.shape, ...p.shape };
   for (const k of ['weight', 'muscle', 'proportions', 'variety']) if (p[k] === 0 || p[k] === 0.3 || (k === 'variety' && p[k] === 1)) out[k] = q[k] ?? p[k]; // (left at the op's own default)
+  if (p.dress && !p.top) delete out.top;
   if (p.dress && !p.bottom) { delete out.bottom; if (p.legLength == null) delete out.legLength; } // (breeches' length is not a gown's)
   out.skin = p.skin ?? s.skins[Math.floor(r() * s.skins.length)]; if (s.eyes) out.eyes = p.eyes ?? s.eyes;
   return out;

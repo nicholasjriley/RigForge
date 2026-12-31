@@ -1,6 +1,7 @@
 // Sliders -> a body: which targets, how strongly; the skeleton read off it; style proportions; the bind pose.
 import { human } from './data.js';
 import { add, sub, scale, dot, cross, len, norm, DEG } from '../math.js';
+import { buildOf, buildStyle, shapeBuild } from './builds.js';
 
 export const STYLES = {
   natural: { head: 1, eyes: 0, hands: 1, feet: 1, legs: 1, relax: 0 },
@@ -41,9 +42,10 @@ export function ancestryMix(a) {
   const s = Object.values(a).reduce((x, y) => x + y, 0); return Object.fromEntries(Object.entries(a).map(([k, v]) => [ANCESTRY[k], v / s]));
 }
 export function targetsFor(o) {
+  const X = o.build ? buildOf(o.build, o.sex) : null; if (X) { const muscle = Math.max(-1, Math.min(1.25, o.muscle + X.muscle)), weight = Math.max(-1, Math.min(1.1, o.weight + X.weight)); o = { ...o, muscle: muscle + Math.max(0, weight) * 0.45, weight, ...(o.sex === 'female' && (X.bust || o.bust != null) ? { bust: Math.max(-1, Math.min(1, (o.bust ?? 0) + X.bust * (o.bust == null ? 1 : 0))) } : {}), features: { ...X.features, ...Object.fromEntries(Object.entries(o.features || {}).map(([k, v]) => [k, v + (X.features[k] || 0)])) } }; } // (a build adds to what the op asks for)
   const w = {}, put = (n, v) => { if (Math.abs(v) > 1e-4) w[n] = (w[n] || 0) + v; };
   const male = o.sex === 'male' ? 1 : o.sex === 'female' ? 0 : o.sex ?? 0.5, G = { male, female: 1 - male };
-  const A = mix(o.age, [[1, 'baby'], [10, 'child'], [25, 'young'], [90, 'old']]), wt = o.weight, mu = Math.max(-1, Math.min(1, o.muscle - Math.max(0, wt) * 0.45)), M = tri(mu), F = tri(wt), R = ancestryMix(o.ancestry);
+  const A = mix(o.age, [[1, 'baby'], [10, 'child'], [25, 'young'], [90, 'old']]), wt = o.weight, mu = Math.max(-1, Math.min(X ? 1.25 : 1, o.muscle - Math.max(0, wt) * 0.45)), M = tri(mu), F = tri(wt), R = ancestryMix(o.ancestry);
   // (the sculpted build range is timid: at +-1 a slider reaches past it, and weight also softens the belly and face)
   const gain = 1 + 0.55 * Math.max(0, wt) + 0.15 * Math.max(0, -wt) + 0.35 * Math.max(0, mu);
   for (const [g, gw] of Object.entries(G)) for (const [a, aw] of Object.entries(A)) {
@@ -82,7 +84,7 @@ const turn = (a, b) => { a = norm(a); b = norm(b); const k = cross(a, b), s = le
 // o: resolved options -> {P (metres, posed, styled), T (template coordinates), bones, W rows, xform(i, vec) (a morph delta into the
 // posed body), scale, natural height}. Sliders first, then the style's proportions bone by bone, then the arms to a 35 degree A-pose
 export function makeBody(o) {
-  const D = human(), st = { ...STYLES[o.style], ...o.shape }, P = Float64Array.from(D.pos);
+  const D = human(), st = { ...(o.build ? buildStyle(STYLES[o.style], o.build) : STYLES[o.style]), ...o.shape }, P = Float64Array.from(D.pos);
   const at = (Q, n) => { const i = D.joints[n] * 3; return [Q[i], Q[i + 1], Q[i + 2]]; };
   const tall = (Q) => { let lo = Infinity, hi = -Infinity; const [a, b] = D.meshes.body.v; for (let i = a; i < b; i++) { const y = Q[i * 3 + 1]; if (y < lo) lo = y; if (y > hi) hi = y; } return hi - lo; };
   const build = (t) => { const Q = Float64Array.from(D.pos); for (const [n, w] of Object.entries(targetsFor({ ...o, tall: t }))) D.add(Q, n, w); return Q; };
@@ -96,7 +98,7 @@ export function makeBody(o) {
   }
   if (st.eyes) for (const s of ['l', 'r']) { D.add(Q, `${s}-eye-scale-incr`, 2.0 * st.eyes); D.add(Q, `${s}-eye-height2-incr`, 0.55 * st.eyes); }
   if (st.eyes) { D.add(Q, 'nose-scale-horiz-decr', 0.35 * st.eyes); D.add(Q, 'nose-scale-vert-decr', 0.35 * st.eyes); }
-  P.set(Q); o.plan?.face?.(P, D); // (a species may reshape the sculpt itself: template points, before the bones scale it)
+  P.set(Q); if (o.build) shapeBuild(P, D.pos, D.n, buildOf(o.build, o.sex).body); o.plan?.face?.(P, D); // (a species may reshape the sculpt itself: template points, before the bones scale it)
   // per-bone thickness and length
   const S = { head: [st.head, st.head], jaw: [st.head, st.head], neck: [(1 + (st.head - 1) * 0.12) * (st.neckWidth ?? 1), (1 - (st.head - 1) * 0.35) * (st.neck ?? 1)] };
   if (st.torso) for (const b of ['hips', 'spine', 'chest']) S[b] = [st.torso[0], st.torso[1]];
@@ -122,7 +124,8 @@ export function makeBody(o) {
       const leg = sub(J(`foot.${s}.head`), J(`upperleg01.${s}.head`)), L = norm(leg), lw = norm([m * 0.03, -1, L[2]]), tl = turn(L, lw);
       for (const b of ['upperLeg', 'lowerLeg', 'foot', 'toes']) R[`${b}.${s}`] = tl;
       const f0 = mv(tl, sub(J(`ball.${s}`), J(`foot.${s}.head`))), yaw = Math.atan2(f0[0], f0[2]), wy = m * 7 * DEG, ty = axisM([0, 1, 0], Math.cos(wy - yaw), Math.sin(wy - yaw)), flat = mv(ty, f0);
-      void flat; R[`foot.${s}`] = R[`toes.${s}`] = mm(ty, turn(L, L)); // (soles stay level: the foot turns only about the vertical)
+      void flat; R[`foot.${s}`] = R[`toes.${s}`] = mm(ty, turn(L, L)); if (o.shoes?.kind === 'heels') { const p = 25 * DEG; R[`foot.${s}`] = mm(ty, axisM([1, 0, 0], Math.cos(p), Math.sin(p))); } // (up on the ball of the foot, toes flat)
+      // (soles stay level: the foot turns only about the vertical)
     }
     return R;
   })();

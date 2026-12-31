@@ -22,6 +22,7 @@ The numbers come from one fresh Node process per model on the development laptop
 | [skeleton_butler](#monsters-and-aliens) | monster: a skeleton in a tailcoat, a hat made of three solids | 94 | 15,736 | 54 | 4 | 5 | 1.7 MB |
 | [orc](#monsters-and-aliens) | monster: tusks, a topknot, rough clothes, a laugh | 94 | 13,933 | 57 | 4 | 4 | 1.9 MB |
 | [ambassador](#monsters-and-aliens) | alien: a cephalopod in dress uniform, tentacles that move | 88 | 23,479 | 70 | 4 | 9 | 1.5 MB |
+| [dragon_moods](#dragon-moods-a-realistic-head) | creature: a realistic dragon head, ten clips of moods | 100 | 36,040 | 14 | 10 | 38 | 12.0 MB |
 | [cerberus](#cerberus-and-the-duck-family-heads-and-copies) | creature: a ready-made dog head on the starter body, neck and head copied twice | 100 | 30,316 | 54 | 3 | 10 | 1.8 MB |
 | [duck_family](#cerberus-and-the-duck-family-heads-and-copies) | group: one duck base copied, scaled, recolored and out of step | 94 | 47,792 | 88 | 3 | 16 | 1.9 MB |
 | [trex](#t-rex-eagle-and-battle-tank-finished-bases) | dinosaur: scaled hide, teeth, planted walk and run, attack, roar | 100 | 8,422 | 32 | 5 | 9 | 2.9 MB |
@@ -77,8 +78,14 @@ by a small three.js shader that ships with Rig Forge (`web/people.js`); other en
 `add_person` with a `species`: 31 fantasy monsters and 8 kinds of alien. They have the skeleton, clothes and clips of any other
 person, so one wardrobe and one set of gestures fits them all. The butler's hat is three solids on his head bone.
 
+## Dragon moods (a realistic head)
+![](anim/dragon_moods.gif)
+
+One `add_creature_head` op with `style: 'real'` makes the skull, lips, gums, teeth, lids and horns. Each mood is one `face_clip` op: a snarl, a
+frown, a sneer, a grin, worry, sorrow, surprise, sleep, and a fury laid into the roar.
+
 ## Cerberus and the duck family (heads and copies)
-![](showcase/cerberus.png) ![](showcase/duck_family.png)
+![](anim/cerberus.gif) ![](showcase/duck_family.png)
 
 `add_creature_head` puts a finished dog head on the quadruped starter body, with a mouth, eyes and ears that move. Two `copy_body`
 ops then copy the neck and the head. The ducklings are copies of the whole duck, smaller, yellow, and each a little later in its

@@ -185,7 +185,8 @@ export function unwrapAtlas(parts, { size = 1024, pad = null, upright = false } 
     return { chart };
   });
   // largest texels-per-metre that fits (binary search on the shelf packer)
-  const dims = all.map((c) => [c.max[0] - c.min[0], c.max[1] - c.min[1]]);
+  // (part.texels: settings.groupTexels, a part drawn finer than the rest)
+  const fine = (c) => parts[c.part].texels || 1, dims = all.map((c) => [(c.max[0] - c.min[0]) * fine(c), (c.max[1] - c.min[1]) * fine(c)]);
   const area = dims.reduce((a, [w, h]) => a + w * h, 0) || 1;
   const rectsAt = (s) => dims.map(([w, h]) => { const rot = !upright && h > w; const a = rot ? h : w, b = rot ? w : h; return { w: Math.ceil(a * s) + 2 * pad, h: Math.ceil(b * s) + 2 * pad, rot }; });
   let lo = 0, hi = (size / Math.sqrt(area)) * 1.2, best = null;
@@ -223,12 +224,12 @@ export function unwrapAtlas(parts, { size = 1024, pad = null, upright = false } 
     const chartIdx = all.reduce((m, c, i) => { if (c.part === pi) m.push(i); return m; }, []);
     const byLocal = new Map(); let li = 0;
     for (const gi of chartIdx) byLocal.set(li++, gi);
-    const uv = new Float32Array(src.length * 2);
+    const uv = new Float32Array(src.length * 2), sf = s * (part.texels || 1);
     src.forEach(([v, ch], j) => {
       const gi = byLocal.get(ch), c = all[gi], r = rects[gi], [x0, y0, turned] = pos[gi], [bu, bv] = BASIS[c.label];
       const p = [P[v * 3], P[v * 3 + 1], P[v * 3 + 2]], pu = dot(p, bu), pv = dot(p, bv), ca = Math.cos(c.ang), sa = Math.sin(c.ang);
-      let u = (pu * ca - pv * sa - c.min[0]) * s, w = (pu * sa + pv * ca - c.min[1]) * s;
-      if (upright) w = (c.max[1] - pv) * s; // (image rows run down: world up at the top)
+      let u = (pu * ca - pv * sa - c.min[0]) * sf, w = (pu * sa + pv * ca - c.min[1]) * sf;
+      if (upright) w = (c.max[1] - pv) * sf; // (image rows run down: world up at the top)
       else if (r.rot !== turned) [u, w] = [w, u]; // a swap of u/v is a mirror, which is harmless for baked textures
       uv[j * 2] = (x0 + pad + u) / size; uv[j * 2 + 1] = (y0 + pad + w) / size;
     });

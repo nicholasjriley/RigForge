@@ -620,8 +620,9 @@ function mechCheckInner(state, built, P, opts = {}) {
   const out = { clashes: [], clips: [] };
 
   // solids with no bone get heat weights like flesh: on a mechanical rig that bends a hard part at the joint
+  const webbed = new Set(state.solids.filter((s) => s.web || s.bones?.length > 1).map((s) => s.name)); // (a web and its rods bend on purpose)
   for (const p of built.parts) {
-    if (p.kind !== 'solid' || p.rigid || (state.person && p.name.startsWith('sp_'))) continue; // (a species' own skin pieces bend on purpose)
+    if (p.kind !== 'solid' || p.rigid || webbed.has(p.name) || (state.person && p.name.startsWith('sp_'))) continue; // (a species' own skin pieces bend on purpose)
     const n = p.positions.length / 3;
     let soft = 0; const owners = new Map();
     for (let i = 0; i < n; i++) {

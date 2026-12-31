@@ -1,6 +1,6 @@
 // add_person: every style, age, garment and hairstyle builds a clean, skinned, animated person.
-// Part of `npm test` (--only=people). Alone, six parts that can run at the same time (four together: about a minute):
-//   node tools/people.test.mjs core | real | hair | wardrobe | species | monsters | motion      (no word: all)
+// Part of `npm test` (--only=people). Alone, parts that can run at the same time (four together: about a minute):
+//   node tools/people.test.mjs core | real | hair | wardrobe | species | monsters | motion | builds | soft      (no word: all)
 import fs from 'node:fs'; import os from 'node:os'; import path from 'node:path';
 import { replay, OPS, validate, parseColor } from '../core/ops.js';
 import { build } from '../core/build.js';
@@ -17,6 +17,8 @@ import { cross, dot, quatRotate, sub } from '../core/math.js';
 import { clipSampler, worldPose } from '../core/anim.js';
 import { newDefaults } from '../core/defaults.js';
 import { posed, looker } from './seen.mjs';
+import { createHash } from 'node:crypto';
+import { BUILDS, BUILD_NAMES, FACE_LOOK_NAMES, faceLook } from '../core/people/builds.js'; import { STANCES } from '../core/people/motion.js'; import { SOFT_BODY } from '../core/people/soft.js'; import { clipFrames } from '../core/springs.js';
 import { NodeIO } from '@gltf-transform/core';
 
 const err = (f) => { try { f(); return ''; } catch (e) { return e.message; } };
@@ -161,6 +163,63 @@ if (on('wardrobe')) { // and nothing under a coat is left out that its opening s
   const look = looker((await posed([P({ style: 'natural', sex: 'female', top: 'tee', over: 'vest', bottom: 'skirt', seed: 5 })])).at()); let bare = 0, seen = 0;
   for (const yaw of [0, 20, -20]) for (let i = -10; i <= 10; i++) for (let j = 0; j < 60; j++) { const a = yaw * Math.PI / 180, h = look([Math.sin(a) * 2 + Math.cos(a) * i * 0.004, 1.0 + j * 0.004, Math.cos(a) * 2 - Math.sin(a) * i * 0.004], [-Math.sin(a), 0, -Math.cos(a)]); if (h?.part === 'top') seen++; if (h && (h.part === 'skin' || (h.back && !/^over/.test(h.part)))) bare++; }
   ok(seen > 300 && bare <= 3, `the opening of a vest shows the shirt (${seen}), not skin or a hole (${bare})`);
+}
+if (on('builds')) {
+  const F = (o) => new Forge('b', { ops: newDefaults([P({ seed: 5, clips: ['idle', 'walk', 'run'], ...o })]) }), size = (r) => { const p = r.parts.filter((q) => /^(top|skin)$/.test(q.name)), h = r.height, w = (lo, hi) => { let m = 0; for (const q of p) for (let i = 0; i < q.positions.length; i += 3) { const y = q.positions[i + 1] / h, x = Math.abs(q.positions[i]); if (y > lo && y < hi && x < 0.16 * h) m = Math.max(m, x / h); } return m; }; return { waist: w(0.6, 0.64), chest: r.bones.find((b) => b.name === 'upperArm.L').head[0] / h }; }; // (chest: out to the shoulder joint)
+  // every build, both sexes: builds clean, dressed, and is its own shape
+  const seen = new Set();
+  for (const [i, b] of BUILD_NAMES.entries()) for (const sex of ['male', 'female']) {
+    const fg = F({ build: b, sex, style: ['stylised', 'natural', 'lowpoly', 'real'][(i + (sex === 'male' ? 0 : 1)) % 4], top: 'tee', bottom: 'jeans' }), c = await fg.check({ flex: false }), bad = c.problems.filter((p) => p.level === 'error' || p.code === 'z-fight-faces'); ok(!bad.length, `build ${b} ${sex}: ${bad.map((p) => `${p.code} ${p.msg.slice(0, 160)}`).join(' | ')}`);
+    ok(fg.state.person.way === BUILDS[b].way, `build ${b} has its own walk`); const m = make({ build: b, sex, age: 30, seed: 5, top: 'tee', bottom: 'jeans' }), q = createHash('sha1').update(Buffer.from(m.parts.find((p) => p.name === 'top').positions.buffer)).digest('hex'); ok(!seen.has(q), `build ${b} ${sex} is a shape of its own`); seen.add(q); }
+  { const plain = size(make({ sex: 'male', age: 30, seed: 5, top: 'bodysuit', bottom: 'leggings' })), a = [0.5, 1, 1.5].map((buildStrength) => size(make({ build: 'hero', buildStrength, sex: 'male', age: 30, seed: 5, top: 'bodysuit', bottom: 'leggings' }))), v = [plain, ...a].map((s) => s.chest / s.waist); ok(v.every((x, i) => !i || x > v[i - 1]), `a stronger hero has a deeper V: ${v.map((x) => x.toFixed(2))}`); }
+  // grown-ups only, in the code
+  for (const age of [6, 13, 17]) for (const o of [...BUILD_NAMES.map((build) => ({ build })), { face: 'striking' }, { makeup: 0.5 }, { shoes: 'heels' }, { way: 'strut' }]) ok(/18 or more/.test(err(() => replay([P({ age, motion: 2, ...o })]))), `age ${age} refuses ${JSON.stringify(o)}`);
+  ok(!err(() => replay([P({ age: 18, build: 'hero' })])) && !err(() => replay([P({ age: 80, build: 'elegant', sex: 'female' })])), 'builds are for every adult age');
+  ok(/did you mean 'strongman'/.test(err(() => replay([P({ build: 'strongmen' })]))) || /one of/.test(err(() => replay([P({ build: 'strongmen' })]))), 'a wrong build lists the names');
+  // nothing of it on people who did not ask
+  { const o = personOptions(validate('add_person', P({ seed: 5 }))); ok(!['build', 'face', 'makeup', 'fit', 'soft'].some((k) => k in o), `a plain person carries no build settings: ${Object.keys(o)}`); const s = replay(newDefaults([P({ seed: 5 })])).state; ok(!['stance', 'arms', 'hold', 'narrow'].some((k) => k in s.person || s.clips.some((c) => k in c)), 'nor do its clips'); }
+  ok(JSON.stringify(replay([P({ seed: 5, build: 'hero', buildStrength: 0 })]).state.bones) === JSON.stringify(replay([P({ seed: 5 })]).state.bones), 'strength 0 is the plain body');
+  // a build on a species keeps the species; a dress takes the place of its usual clothes
+  for (const species of ['four_armed', 'orc', 'starborn', 'dark_elf']) { const s = replay([P({ species, build: 'elegant', sex: 'female', dress: 'mermaid', seed: 3 })]).state; ok(s.person.build && s.person.dress && !s.person.top && s.person.species === species, `a ${species} in a gown`); }
+  // stances: hands on the hips reach them, feet stay on the floor
+  for (const stance of Object.keys(STANCES)) { const s = F({ build: 'statuesque', sex: 'female', stance, top: 'tee', bottom: 'jeans' }).state, c = s.clips.find((x) => x.name === 'idle'), S = clipSampler(c, s.bones), W = worldPose(s.bones, S.fn(0)), hold = s.person.hold, n = STANCES[stance].hands || 0; const near = ['L', 'R'].filter((d) => { const w = W.get('hand.' + d).p; return hold && Math.hypot(Math.abs(w[0]) - hold[0], w[1] - hold[1], w[2] - hold[2]) < 0.14; }).length; ok(!n || near >= 1, `${stance}: ${near} hands at the hips`); ok(['L', 'R'].every((d) => W.get('foot.' + d).p[1] > 0.02), `${stance}: feet on the floor`); }
+  // close clothes stay outside the body on the widest and the slimmest
+  for (const o of [{ build: 'strongman', sex: 'male', top: 'tee', bottom: 'jeans' }, { build: 'film_star', sex: 'female', dress: 'mermaid' }, { build: 'hero', sex: 'male', top: 'bodysuit', bottom: 'leggings' }]) { const r = make({ seed: 5, age: 30, ...o }), cloth = o.dress ? 'dress' : 'top', { past, n } = comesThrough(r, 'skin', cloth); ok(past <= n * 0.02, `${o.build}: ${past} of ${n} skin points past the ${cloth}`); }
+}
+if (on('builds')) { // faces: full cheeks, brows and eyes of their own, lids that close, and one smile on top of another is no grimace
+  const L = FACE_LOOK_NAMES.map((n) => faceLook(n)); ok(L.every((l) => (l.features['cheek-volume'] || 0) >= 0 && (l.features['cheek-bones'] || 0) <= 0.7), 'no face has hollow cheeks'); ok(new Set(L.map((l) => JSON.stringify(l.brow))).size === L.length, 'every face has brows of its own');
+  { const a = faceLook('soft'), b = faceLook('rugged'), m = faceLook({ soft: 0.5, rugged: 0.5 }), h = faceLook({ soft: 0.5 }), n = faceLook(); ok(Math.abs(m.brow.w - (a.brow.w + b.brow.w) / 2) < 1e-9 && Math.abs(m.eyes - (a.eyes + b.eyes) / 2) < 1e-9, 'a mix lies between its faces'); ok(Math.abs(h.lid - (a.lid + n.lid) / 2) < 1e-9 && Object.values(n.brow).every(Number.isFinite), 'half a face is half way from a calm one'); }
+  for (const [i, face] of FACE_LOOK_NAMES.entries()) for (const sex of ['female', 'male']) { const style = ['stylised', 'natural', 'real', 'lowpoly'][(i + (sex === 'male' ? 1 : 0)) % 4], r = make({ face, sex, age: 30, seed: 5, style }), s = r.parts.find((p) => p.name === 'skin'), all = r.parts.every((p) => p.positions.every(Number.isFinite) && p.normals.every(Number.isFinite)); ok(all, `${face} ${sex} ${style}: whole`); ok(s.morphs.some((m) => m.name === 'smile') && ['L', 'R'].every((d) => s.morphs.some((m) => m.name === 'blink.' + d)), `${face} ${sex} ${style}: smiles and blinks`);
+    ok(r.parts.some((p) => p.name === (style === 'real' ? 'brows' : 'hair')), `${face} ${sex} ${style}: brows`); const e = s.morphs.find((m) => m.name === 'smile').maxDisp, e0 = make({ sex, age: 30, seed: 5, style }).parts.find((p) => p.name === 'skin').morphs.find((m) => m.name === 'smile').maxDisp; ok(e < e0 * 1.05, `${face} ${sex} ${style}: resting in a smile leaves less to go (${e.toFixed(4)} of ${e0.toFixed(4)})`); }
+  ok(make({ face: 'soft', sex: 'female', age: 30, style: 'real' }).look.flush < 1 && make({ sex: 'female', age: 30, style: 'real' }).look.flush === undefined, 'real: calmer cheeks with a face, as before without one');
+}
+if (on('soft')) {
+  const doc = (o) => new Forge('s', { ops: newDefaults([P({ seed: 5, sex: 'female', build: 'film_star', top: 'tee', bottom: 'jeans', hair: 'long', clips: ['idle', 'walk', 'run'], ...o })]) }), hash = async (o) => { const g = await doc(o).glb(); return createHash('sha1').update(g.bytes || g).digest('hex'); }, softs = (s) => s.bones.filter((b) => b.role === 'soft' || b.spring || b.live);
+  // off unless asked, and off is nothing at all
+  ok(OPS.add_person.params.soft.default === undefined && newDefaults([P()])[0].soft === undefined, 'soft movement has no default: it is off');
+  for (const o of [{}, { build: 'hero', sex: 'male' }, { species: 'elephantine', build: undefined }]) { const { state } = doc(o); ok(!softs(state).length && !state.person.soft, `${JSON.stringify(o)}: no springs, no extra bones unless asked`); }
+  { const plain = await hash({}); for (const soft of [false, 0, { all: 0 }, { hair: false }]) ok((await hash({ soft })) === plain, `soft: ${JSON.stringify(soft)} gives the same bytes as leaving it out`); ok((await hash({ soft: 0.5 })) !== plain, 'soft: 0.5 does not'); }
+  // on: the mesh is the same, weights add up, the bones are springs that swing a little and only as strong as asked
+  { const a = await doc({}).build(), b = await doc({ soft: 1 }).build(); ok(a.parts.every((p, i) => p.positions.length === b.parts[i].positions.length && p.positions.every((x, k) => x === b.parts[i].positions[k])), 'soft movement changes no point of the mesh');
+    ok(b.parts.every((p) => { for (let i = 0; i < p.weights.length; i += 4) { const s = p.weights[i] + p.weights[i + 1] + p.weights[i + 2] + p.weights[i + 3]; if (Math.abs(s - 1) > 0.02) return false; } return true; }), 'weights still add up to one'); }
+  { const swing = (soft, name) => { const s = doc({ soft }).state, c = s.clips.find((x) => x.name === 'run'), A = clipFrames(s.bones, c, { settings: s.settings }).worlds, Z = clipFrames(s.bones, { ...c }, { settings: { ...s.settings, springs: false } }).worlds, b = s.bones.find((x) => x.name === name), tip = sub(b.tail, b.head); return Math.max(...A.map((W, f) => Math.hypot(...sub(quatRotate(W.get(name).q, tip), quatRotate(Z[f].get(name).q, tip))))); };
+    const [lo, hi] = [0.5, 1].map((k) => swing(k, 'soft_chest.L')); ok(hi > 0.003 && hi < 0.02 && Math.abs(lo / hi - 0.5) < 0.08, `the strength is a scale, and full strength in a run stays believable: ${(lo * 1000).toFixed(1)} and ${(hi * 1000).toFixed(1)} mm`);
+    const s = doc({ soft: 1 }).state; for (const c of s.clips) { const W = clipFrames(s.bones, c, { settings: s.settings }).worlds; ok(softs(s).every((b) => Math.hypot(...sub(W[0].get(b.name).p, W.at(-1).get(b.name).p)) < 1e-6), `${c.name} still loops`); } }
+  { const s = doc({ soft: { hair: 0.6 } }).state; ok(softs(s).length && softs(s).every((b) => /^soft_hair/.test(b.name)), 'a region alone moves alone'); const t = doc({ species: 'elephantine', build: undefined, soft: { parts: 0.5 } }).state; ok(softs(t).some((b) => /trunk/.test(b.name)) && softs(t).some((b) => /ear/.test(b.name)) && softs(t).every((b) => b.name.startsWith('sp_')), 'trunk and ears take the spring on bones they have'); }
+  // grown-ups only: the body's own movement. Hair and clothes are for everyone
+  for (const age of [5, 13, 17]) { for (const soft of [true, 0.2, 1, { all: 0.3 }, ...SOFT_BODY.map((k) => ({ [k]: 0.3 }))]) { const m = err(() => replay([P({ age, soft })])); ok(/for grown-ups: age must be 18 or more/.test(m), `age ${age} refuses soft ${JSON.stringify(soft)}: ${m}`); } const s = replay([P({ age, sex: 'female', hair: 'long', soft: { hair: 0.5, clothes: 0.5 } })]).state; ok(softs(s).length && softs(s).every((b) => ['hair', 'clothes'].includes(b.region)), `age ${age}: hair may move`); }
+  ok(/dressed/.test(err(() => replay([P({ sex: 'female', top: 'none', soft: 0.5 })]))) && /dressed/.test(err(() => replay([P({ sex: 'male', bottom: 'none', soft: 0.5 })]))), 'soft movement of the body needs clothes');
+  ok(/0\.\.1/.test(err(() => replay([P({ soft: 3 })]))) && /no region 'tummy'/.test(err(() => replay([P({ soft: { tummy: 1 } })]))), 'a wrong strength or region says what is right');
+  { const f = doc({ sex: 'male', build: undefined, weight: 0.9, hair: 'short', top: 'shirt', over: 'tailcoat', waistcoat: '#f4f2ea', trims: ['bow_tie', 'buttons'], soft: 1 }), b = await f.build(), ix = f.state.bones.findIndex((x) => x.name === 'soft_belly'), most = (n) => { const p = b.parts.find((q) => q.name === n); let m = 0; for (let i = 0; i < p.joints.length; i++) if (p.joints[i] === ix) m = Math.max(m, p.weights[i]); return m; }; ok(ix > 0 && ['top', 'waistcoat', 'over', 'trim'].every((n) => most(n) > 0.3), `every layer and its buttons move with the belly: ${['top', 'waistcoat', 'over', 'trim'].map((n) => n + ' ' + most(n).toFixed(2))}`); }
+  { const p = { build: 'hero', sex: 'male', hair: 'long' }, a = await doc(p).check(), b = await doc({ ...p, soft: 1 }).check(); ok(b.score === a.score && !b.problems.some((q) => q.severity !== 'info' && /soft_/.test(q.msg)), `check does not mark soft movement down (${a.score} without, ${b.score} with)`); }
+  // run again without it, and it is gone
+  ok(!softs(replay([P({ soft: 1 }), P({})]).state).length, 'add_person again without soft takes it out');
+  // live: bones and settings in the GLB, clips without the movement, and web/soft.js starts off and swings like the baked one
+  { const g = await doc({ soft: { all: 1, live: true } }).glb(), d = await new NodeIO().readBinary(new Uint8Array(g.bytes || g)), x = d.getRoot().listScenes()[0].getExtras().soft, keyed = d.getRoot().listAnimations().some((a) => a.listChannels().some((c) => /^soft_/.test(c.getTargetNode().getName()))); ok(x?.live && x.bones.length > 8 && !keyed, 'live: settings in the scene extras, none in the clips');
+    const n = await new NodeIO().readBinary(new Uint8Array(((b) => b.bytes || b)(await doc({}).glb()))); ok(!n.getRoot().listScenes()[0].getExtras().soft && !n.getRoot().listNodes().some((q) => /soft_/.test(q.getName())), 'off: no such data in the GLB');
+    const THREE = await import('three'), { softBody } = await import('../web/soft.js'), root = new THREE.Group(), body = new THREE.Bone(), tip = new THREE.Bone(); body.name = 'chest'; tip.name = 'soft_belly'; tip.position.set(0, 0, 0.1); body.add(tip); root.add(body); root.userData.soft = { live: true, bones: [{ name: 'soft_belly', tip: [0, 0, 0.1], stiffness: 0.8, damping: 0.4, limit: 15, amount: 1 }] };
+    const soft = softBody(root); let most = 0; const run = (n) => { most = 0; for (let i = 0; i < n; i++) { body.position.y = 0.04 * Math.sin(i * 0.3); soft.update(1 / 60); most = Math.max(most, tip.quaternion.angleTo(new THREE.Quaternion())); } return most; };
+    ok(soft.strength === 0 && run(120) === 0, 'the live version starts off, and off is still'); soft.strength = 1; ok(run(240) > 0.03 && most < 0.27, `on, it swings within its limit (${most.toFixed(3)} rad)`); soft.strength = 0; soft.update(1 / 60); ok(tip.quaternion.angleTo(new THREE.Quaternion()) < 1e-6, 'and goes back when switched off'); }
 }
 if (on('motion')) {
   // (the foot is planted while it lies flat; after that it peels up over its toes)

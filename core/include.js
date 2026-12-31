@@ -8,6 +8,7 @@
 // Included shapes are ordinary shapes with ids <as>:<id> in groups <as>..., so they export as their own meshes
 // (swap or hide an outfit in the engine) and edit_shape / remove_shape work on them.
 // (No import of ops.js: ops imports this file and hands it replay.)
+import { moveSkin } from './skinmap.js';
 import fs from 'node:fs';
 import path from 'node:path';
 import { MODELS } from './paths.js';
@@ -15,6 +16,7 @@ import { tubeFront } from './tube.js';
 import { add, sub, scale, dot, len, lerp, closestName, quatMul, quatRotate, quatFromEuler } from './math.js';
 import { quatToEuler } from './rig.js';
 import { resolveSockets } from './sockets.js';
+import { freeRays, recolorWeb } from './membrane.js';
 
 export const modelsDir = () => process.env.RF_MODELS || MODELS;
 let replayFn = null;
@@ -53,6 +55,7 @@ export function scaleDims(q, k) {
     if (q[f] != null) q[f] = Array.isArray(q[f]) ? q[f].map((v) => (Array.isArray(v) ? v.map((x) => r5(x * k)) : r5(v * k))) : r5(q[f] * k);
   if (q.sections) q.sections = q.sections.map((s) => s.map((v, i) => (i === 1 || i === 2 || i === 4 || i === 5 ? r5(v * k) : v)));
   if (q.profile && (q.kind !== 'tube' || (!q.radii && Array.isArray(q.profile)))) q.profile = Array.isArray(q.profile[0][0]) ? q.profile.map((o) => o.map((s) => s.map((v) => r5(v * k)))) : q.profile.map((s) => s.map((v) => r5(v * k)));
+  if (q.spots?.size != null) q.spots = { ...q.spots, size: r5(q.spots.size * k) };
   if (q.displace) q.displace = { ...q.displace, amp: r5(q.displace.amp * k), ...(q.displace.scale != null ? { scale: r5(q.displace.scale * k) } : {}) };
   if (q.pattern?.step) q.pattern = { ...q.pattern, step: q.pattern.step.map((v) => r5(v * k)) };
 }
@@ -117,6 +120,7 @@ function include(state, p) {
     let to = name;
     if (state.materials[name] && JSON.stringify(state.materials[name]) !== JSON.stringify(S.materials[name])) to = `${as}_${name}`;
     state.materials[to] = { ...S.materials[name], ...(S.materials[name].base && S.materials[S.materials[name].base] ? { base: mat(S.materials[name].base) } : {}) };
+    if (state.materials[to].skin) state.materials[to].skin = moveSkin(state.materials[to].skin, k, (a) => resolve(host, pt(a)).map(r5));
     matMap.set(name, to);
     return to;
   };
@@ -148,7 +152,7 @@ function include(state, p) {
   const walk = (n, fn) => { if (n.prim) fn(n.prim); else for (const c of Object.values(n)[0]) walk(c, fn); };
   for (const d0 of S.solids) {
     const d = structuredClone(d0);
-    d.name = `${as}_${d0.name}`;
+    d.name = `${as}_${d0.name}`; if (d.web) d.web = `${as}_${d.web}`;
     walk(d.csg, (q) => {
       if (q.pose != null) throw new Error(`include: solid '${d0.name}' of '${p.doc}' is authored in pose '${q.pose}'. Posed solids can't be included yet (the pose belongs to that doc's skeleton)`);
       for (const f of ['center', 'from', 'to']) if (q[f] != null) q[f] = pt(q[f], d0.bone);
@@ -157,7 +161,8 @@ function include(state, p) {
       if (q.pattern?.center != null) q.pattern = { ...q.pattern, center: pt(q.pattern.center, d0.bone) };
       scaleDims(q, k);
       for (const f of ['tipColor', 'edgeColor']) if (q[f] != null) q[f] = recolor(q[f]);
-      if (q.sideColors) q.sideColors = q.sideColors.map(recolor);
+      for (const f of ['sideColors', 'colors']) if (q[f]) q[f] = q[f].map(recolor);
+      if (q.kind === 'membrane' || q.kind === 'feathers') recolorWeb(q, recolor);
       if (f0) {
         const AX = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], '-x': [-1, 0, 0], '-y': [0, -1, 0], '-z': [0, 0, -1] }, turn = (f) => vec(typeof f === 'string' ? AX[f] : f);
         q.front = Array.isArray(f0) && typeof f0[0] !== 'number' ? f0.map(turn) : turn(f0);
@@ -174,6 +179,8 @@ function include(state, p) {
     else if (d.bone && !host.has(d.bone)) throw new Error(`include: solid '${d0.name}' of '${p.doc}' is on bone '${d0.bone}', which this skeleton does not have`);
     state.solids.push(d); nSolids++;
   }
+  if (!prop) for (const b of S.bones) if (b.fan && host.get(b.name) && !host.get(b.name).fan) Object.assign(host.get(b.name), { fan: structuredClone(b.fan), noSkin: true }); // (feathers fold by themselves here too)
+  if (!prop) freeRays(state, S.solids.filter((d) => d.web && d.csg.prim?.kind === 'tube').flatMap((d) => d.bones || []));
   if (!nShapes && !nSolids) throw new Error(`include: '${p.doc}' has nothing to include${p.only || p.skip ? ' in those groups' : ''}`);
   // ---- the garment's own mesh settings travel with it (its fine voxels, its triangle reserve)
   const gd = {}, gt = {};

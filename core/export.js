@@ -21,15 +21,18 @@ import { warmPool } from './bakepool.js';
 import { atlasKey, paintedBase, paintMeta } from './template.js';
 import { paperAtlas } from './papercraft.js';
 import { decodePng } from './textures.js';
-import { KHRMaterialsSheen, KHRMaterialsEmissiveStrength } from '@gltf-transform/extensions';
+import { KHRMaterialsSheen, KHRMaterialsEmissiveStrength, KHRMaterialsIridescence } from '@gltf-transform/extensions';
 import { furConfig, furFlow, furTint } from './fur.js';
 import { finishConfig, grainDirs, wearEdges } from './finish.js';
 import { featherConfig, featherSizes } from './feathers.js';
+import { CH, HAIR, skinFields, skinTexel, growSeeds } from './skinmap.js';
 import { featureOf } from './template.js';
 import { visBones, patchVisibility } from './visibility.js';
 import { layerGroups } from './layers.js';
 import { heldAtRest } from './restclip.js';
-import { personLook } from './people/index.js';
+import { personLook, softLook } from './people/index.js';
+import { webPicture, noWebs } from './membrane.js';
+import { parseColor } from './ops.js';
 import { trackedMaterials, prepTracked, addMaterialTracks, patchPointers } from './mattrack.js';
 
 const toLinear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -107,6 +110,9 @@ function splitAO(parts, groupOf) {
 // rig / skipClips (else settings.rig / settings.skipClips): how the file carries the rig and which clips it leaves out
 // (core/rigmode.js): skinned (default), rigid (one-bone meshes as plain children of their bones), static (bind pose
 // baked, no bones or clips).
+// settings.groupTexels {name or pattern: times finer}: the parts it names carry it to the atlas (core/uv.js)
+const finerParts = (parts, want) => { const L = Object.entries(want).map(([n, k]) => [new RegExp('^' + n.split('').map((c) => (c === '*' ? '.*' : c.replace(/[.+?^${}()|[\]\\/]/g, '\\$&'))).join('') + '$'), k]); return parts.map((p) => { const k = L.filter(([re]) => re.test(p.name) || (p.pieces || []).some((q) => re.test(q.name))).reduce((a, [, v]) => Math.max(a, v), 0); return k ? { ...p, texels: k } : p; }); };
+
 export async function exportGLB(state, built, { name = 'model', fps = null, report = null, lods = true, fit: fitIn = null, socketParts = null, textureSize = null, textureDir = null, rig = null, skipClips = null, vertices = null, meta = null, textures = null, single = null, tint = null, scale = null, textureFormat = null, textureQuality = null } = {}) {
   const k = scale ?? 1, fmt = textureFormat || state.settings?.textureFormat || 'png', quality = textureQuality ?? state.settings?.textureQuality ?? 88;
   if (!(k > 0 && Number.isFinite(k))) throw new Error(`export scale: a number above 0, got ${JSON.stringify(scale)}`);
@@ -161,6 +167,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
   // fur (core/fur.js): materials with fur get strands + sheen in baked exports. (Vertex-colour exports are left alone:
   // sheen there would turn every furry material into a costlier physical material in the engine for a faint rim.)
   const furOn = state.settings?.fur !== false && table.some((m) => m.fur || m.feathers);
+  const skinOn = state.settings?.fur !== false && table.some((m) => m.skin);
   const finOn = state.settings?.finish !== false && table.some((m) => m.grain || m.wear);
   // baked exports put every surface into one opaque material. settings.bakeKeep (material names) and see-through
   // materials (opacity) stay their own vertex-colour material instead, so an engine can still tint or fade them
@@ -190,7 +197,25 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
     return g;
   };
   // UV atlas (+ bake) for one set of parts: LOD0, or one LOD level (its own atlas and smaller textures)
-  const surfaces = (parts0, size, tag = '') => {
+  // webs (add_membrane) carry a picture of their own in every mode, so they stay out of the atlas and the bake
+  const webMats = new Map(); let iriExt = null;
+  const webMat = (p) => {
+    const lod = p.lod || 0, q = p.web.look, pic = webPicture(lod ? { ...p.web, look: { ...q, textureSize: Math.max(128, (q.textureSize ?? 1024) >> lod) } } : p.web, parseColor), k = `${pic.key}|${p.web.mat.rough}|${p.web.mat.metal}`; if (webMats.has(k)) return webMats.get(k);
+    let nm = p.name.replace(/\.[LR]$/, ''), i = 2; const n0 = nm; while (usedNames.has(nm)) nm = `${n0}_${i++}`; usedNames.add(nm);
+    const tex = (n, b) => doc.createTexture(`${nm}_${n}`).setImage(new Uint8Array(b)).setMimeType('image/png').setURI(`${nm}_${n}.png`);
+    const m = doc.createMaterial(nm).setBaseColorTexture(tex('web', pic.base)).setNormalTexture(tex('web_normal', pic.normal)).setMetallicFactor(p.web.mat.metal).setRoughnessFactor(p.web.mat.rough).setDoubleSided(true).setExtras({ web: { through: q.through ?? 0.5 } });
+    for (const t of [m.getBaseColorTextureInfo(), m.getNormalTextureInfo()]) t.setWrapS(33071).setWrapT(33071); // (clamped: a repeat bleeds the root row into the free edge)
+    if (!pic.solid) m.setAlphaMode('BLEND'); else if (pic.holes) m.setAlphaMode('MASK').setAlphaCutoff(0.5);
+    if (pic.glow) { const g = q.glow; m.setEmissiveTexture(tex('web_glow', pic.glow)); m.getEmissiveTextureInfo().setWrapS(33071).setWrapT(33071); m.setEmissiveFactor([1, 1, 1].map((x) => Math.min(1, g))); if (g > 1) m.setExtension('KHR_materials_emissive_strength', emStr(g)); }
+    if (q.iridescence) m.setExtension('KHR_materials_iridescence', (iriExt ||= doc.createExtension(KHRMaterialsIridescence)).createIridescence().setIridescenceFactor(q.iridescence).setIridescenceIOR(1.35).setIridescenceThicknessMinimum(180).setIridescenceThicknessMaximum(420));
+    webMats.set(k, m); (info.webs ||= []).push({ part: p.name, picture: [pic.w, pic.h], alpha: m.getAlphaMode() }); return m;
+  };
+  const surfaces = (all0, size, tag = '') => {
+    const parts0 = noWebs(all0), webs = parts0 === all0 ? [] : all0.filter((p) => p.web);
+    if (!parts0.length) return { parts: webs, baked: null, atlas: null, bake: null };
+    const r = solidSurfaces(parts0, size, tag); return webs.length ? { ...r, parts: [...r.parts, ...webs] } : r;
+  };
+  const solidSurfaces = (parts0, size, tag = '') => {
     let parts = parts0, baked = null, atlas = null, bake = null;
     if (parts0[0]?.proxy) { // add_lods 'proxy': its own atlas, the detailed model projected onto it (core/projbake.js)
       const px = parts0[0].proxy;
@@ -226,7 +251,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
     const paintName = mode === 'bake' && !tag && lods !== false ? state.settings?.paintTexture : null;
     const pm = paintName && textureDir ? paintMeta(textureDir, paintName) : null;
     if (paintName && pm?.size) size = pm.size;
-    let at0 = null;
+    let at0 = null; if (mode === 'bake' && state.settings?.groupTexels) parts = finerParts(parts, state.settings.groupTexels);
     // a paint made on the paper layout: that atlas (built before surfaces(): it is async), else the cube one upright
     if (mode === 'uv' || mode === 'bake') { at0 = paintName && paperAt ? paperAt : unwrapAtlas(parts, { size, upright: !!paintName }); parts = at0.parts; atlas = at0.stats; }
     if (mode === 'bake') {
@@ -234,9 +259,15 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
       const ao = bakeAOFor(state, bones, parts, table); // (settings.ao; add_material ao and settings.aoSplit when given)
       // fur: one config per furry material at this atlas's texel density, and the combing direction per vertex
       const fcfg = furOn ? table.map((m) => furConfig(m, at0.stats.texelsPerMetre)) : null;
-      const flow = fcfg ? furFlow(bones, parts, { isNose: (n) => featureOf(n) === 'nose' }) : null;
+      const flow = fcfg || skinOn ? furFlow(bones, parts, { isNose: (n) => featureOf(n) === 'nose' }) : null;
       const tcfg = furOn && table.some((m) => m.feathers) ? table.map((m) => featherConfig(m, at0.stats.texelsPerMetre)) : null;
       if (tcfg) featherSizes(bones, parts);
+      // add_skin (core/skinmap.js): the zones per vertex, and the scales, placed once on the full model for every detail level
+      let skin = null;
+      if (skinOn) {
+        const s0 = seedsFor(), F = skinFields(bones, parts, table, flow, { parseColor, bodySize: s0.bodySize });
+        skin = { cfg: skinTexel(F.defs, at0.stats.texelsPerMetre), seeds: s0.seeds, inBase: !paintName, hair: parts.some((p) => p.sk && p.sk.some((x, i) => i % CH === HAIR && x > 0.1)) };
+      }
       // grain + wear (core/finish.js): the direction along each part, and its sharp edges for the wear
       let ncfg = null, edges = null;
       if (finOn) {
@@ -247,8 +278,9 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
         const wc = ncfg.find((c) => c?.wear);
         if (wc) edges = wearEdges(parts, wc.wear.width * 1.6);
       }
-      const tx = bakeTextures(parts, { size, ao, dilate: Math.max(4, Math.round(size / 128)), textures: texs, sdfOf: parts0.map((p) => p.sdf || null), matIndexOf, fur: fcfg ? { cfg: fcfg, feat: tcfg, inBase: !paintName } : null, finish: ncfg ? { cfg: ncfg, edges, inBase: !paintName } : null });
+      const tx = bakeTextures(parts, { size, ao, dilate: Math.max(4, Math.round(size / 128)), textures: texs, sdfOf: parts0.map((p) => p.sdf || null), matIndexOf, fur: fcfg ? { cfg: fcfg, feat: tcfg, inBase: !paintName } : null, finish: ncfg ? { cfg: ncfg, edges, inBase: !paintName } : null, skin });
       bake = { ...tx.stats, ao: !!ao, ...(ao && state.settings?.aoSplit ? { aoSplit: true } : {}), emissive: !!tx.emissive, ms: Date.now() - t0 };
+      if (skin) bake.skin = { texels: tx.fur.skin, scales: s1.n || 0, ...s1.said };
       if (ncfg) bake.finish = { grainTexels: tx.fur.grain, wearTexels: tx.fur.wear, wornThrough: tx.fur.worn, ...(edges ? { sharpEdges: edges.segments } : {}) };
       if (tcfg) { const t0 = tcfg.find(Boolean); bake.feathers = { texels: tx.fur.feathers, width: Math.round(t0.width * 10000) / 10000, kind: t0.kind, nose: flow.nose ? flow.nose.map((x) => Math.round(x * 1000) / 1000) : null }; }
       if (fcfg && fcfg.some(Boolean)) { const f0 = fcfg.find(Boolean); bake.fur = { texels: tx.fur.texels, strandWidth: Math.round(f0.width * 10000) / 10000, sheen: !!tx.sheen, nose: flow.nose ? flow.nose.map((x) => Math.round(x * 1000) / 1000) : null, noseBone: flow.noseBone }; }
@@ -271,7 +303,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
         let mats = fcfg ? nmats.map((m, i) => (fcfg[i] ? { ...m, bump: ['fur', 'hair'].includes(table[i].bump?.type) ? null : m.bump, fur: fcfg[i] } : m)) : nmats;
         if (ncfg) mats = mats.map((m, i) => (ncfg[i]?.grain ? { ...m, grain: ncfg[i].grain } : m));
         if (tcfg) mats = mats.map((m, i) => (tcfg[i] ? { ...m, feather: tcfg[i] } : m));
-        nrm = bakeNormals(parts, { size: nsize, shapesOf: parts0.map((p) => p.sdfShapes || null), materials: mats, dilate: Math.max(4, Math.round(nsize / 128)), texelMat: nsize === size ? tx.texelMat : null });
+        nrm = bakeNormals(parts, { size: nsize, shapesOf: parts0.map((p) => p.sdfShapes || null), materials: mats, dilate: Math.max(4, Math.round(nsize / 128)), texelMat: nsize === size ? tx.texelMat : null, skin });
         bake.normal = nrm.stats;
       }
       const tex = (n, b) => doc.createTexture(`${name}${tag}_${n}`).setImage(new Uint8Array(b)).setMimeType('image/png').setURI(`${name}${tag}_${n}.png`);
@@ -285,9 +317,19 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
     }
     return { parts, baked, atlas, bake };
   };
-  let paperAt = null;
+  let paperAt = null, s1 = null;
+  function seedsFor() {
+    if (s1) return s1;
+    const all = noWebs(socketParts || built.parts).map((p) => ({ ...p })), src = all.filter((p) => p.mats?.some((m) => table[m]?.skin)), t0 = Date.now(), lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity]; let area = 0;
+    for (const p of src) for (let i = 0; i < p.positions.length; i++) { lo[i % 3] = Math.min(lo[i % 3], p.positions[i]); hi[i % 3] = Math.max(hi[i % 3], p.positions[i]); }
+    for (const { positions: P, indices: I } of all) for (let t = 0; t < I.length; t += 3) { const [a, b, c] = [I[t] * 3, I[t + 1] * 3, I[t + 2] * 3], e = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], f = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]]; area += 0.5 * Math.hypot(e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]); }
+    const size = socketParts ? state.settings?.textureSize || 1024 : S, texel = Math.sqrt(area / 0.62) / size, bodySize = Math.max(hi[0] - lo[0], hi[1] - lo[1], hi[2] - lo[2]);
+    const F = skinFields(bones, all, table, furFlow(bones, all, { isNose: (n) => featureOf(n) === 'nose' }), { parseColor, bodySize }), seeds = growSeeds(src, F, { texel, matIndexOf });
+    const r = (x) => Math.round(x * 10000) / 10000, empty = F.defs.flatMap((d, i) => (d ? d.zones.map((z, k) => (z.own && !F.hits[i][k] ? `${table[i].name}: ${z.name}` : null)).filter(Boolean) : []));
+    return (s1 = { bodySize, seeds, n: seeds?.n || 0, said: { size: r(F.defs.find(Boolean).size), finest: r(texel * 5.2), ...(seeds?.floored > 0.02 ? { tooFine: `${Math.round(seeds.floored * 100)}% of the scales asked for were too small for the texture and were drawn larger: raise settings.textureSize or size` } : {}), ...(seeds?.grow > 1 ? { capped: `too many scales: all were made ${seeds.grow.toFixed(2)} x larger` } : {}), ...(empty.length ? { emptyZones: empty } : {}), growMs: Date.now() - t0 } });
+  }
   { const pn = mode === 'bake' && lods !== false ? state.settings?.paintTexture : null, pm = pn && textureDir ? paintMeta(textureDir, pn) : null;
-    if (pm?.layout === 'paper') paperAt = await paperAtlas(built, { size: pm.size, tris: pm.tris || 600 }); }
+    if (pm?.layout === 'paper') paperAt = await paperAtlas({ ...built, parts: noWebs(built.parts) }, { size: pm.size, tris: pm.tris || 600 }); }
   const s0 = surfaces(built.parts, S);
   const parts = s0.parts, baked = s0.baked;
   if (s0.atlas) info.atlas = s0.atlas;
@@ -316,7 +358,8 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
       if (p.normals) attrs.NORMAL = acc('VEC3', p.normals);
       const kept = baked && keepIdx.size && p.mats && !p.proxy && p.mats.length && p.mats.every((m) => keepIdx.has(m));
       if (kept && !suffix) keptParts.push(p.name);
-      if ((mode !== 'bake' || kept) && !p.proxy) { const lin = new Float32Array(p.colors.length); for (let i = 0; i < lin.length; i++) lin[i] = toLinear(p.colors[i]); attrs.COLOR_0 = acc('VEC3', lin); }
+      if ((mode !== 'bake' || kept) && !p.proxy && !p.web) { const lin = new Float32Array(p.colors.length); for (let i = 0; i < lin.length; i++) lin[i] = toLinear(p.colors[i]); attrs.COLOR_0 = acc('VEC3', lin); }
+      if (p.webTint) attrs.COLOR_0 = acc('VEC3', p.webTint); // (feathers: each its own shade, darker where the row above lies on it)
       if (p.edge && attrs.COLOR_0) attrs._EDGE = acc('SCALAR', p.edge); // (style 'real' people: web/people.js)
       if (p.uv && !kept) attrs.TEXCOORD_0 = acc('VEC2', p.uv);
       if (p.tangents && !kept) attrs.TANGENT = acc('VEC4', p.tangents);
@@ -325,19 +368,20 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
       const groups = new Map();
       for (let t = 0; t < p.indices.length; t += 3) {
         const a = p.indices[t], b = p.indices[t + 1], c = p.indices[t + 2];
-        const mi = (mode === 'bake' && !kept) || !p.mats ? -1 : (p.mats[b] === p.mats[c] ? p.mats[b] : p.mats[a]);
+        const mi = p.web ? 0 : (mode === 'bake' && !kept) || !p.mats ? -1 : (p.mats[b] === p.mats[c] ? p.mats[b] : p.mats[a]);
         if (!groups.has(mi)) groups.set(mi, []);
         groups.get(mi).push(a, b, c);
       }
       const nm = uniq((parts0.length > 1 ? p.name : name) + suffix), mesh = doc.createMesh(nm), big = p.positions.length / 3 > 65535;
       // blend shapes: one glTF morph target per morph that changes this part (names go to mesh.extras.targetNames)
-      const morphAcc = (p.morphs || []).map((m) => ({ name: m.name, P: acc('VEC3', m.dp), N: p.normals && m.dn ? acc('VEC3', m.dn) : null }));
+      const thin = (a, m) => { if (m.sparse) { const v = a.getArray(); let k = 0; for (let i = 0; i < v.length; i += 3) if (v[i] || v[i + 1] || v[i + 2]) k++; if (k * 3 < v.length * 0.45) a.setSparse(true); } return a; };
+      const morphAcc = (p.morphs || []).map((m) => ({ name: m.name, P: thin(acc('VEC3', m.dp), m), N: p.normals && m.dn ? thin(acc('VEC3', m.dn), m) : null })); // (sparse: only the vertices it moves are stored)
       for (const [mi, ix] of groups) {
         const prim = doc.createPrimitive();
         for (const [k, a] of Object.entries(attrs)) prim.setAttribute(k, a);
         for (const m of morphAcc) prim.addTarget(doc.createPrimitiveTarget(m.name).setAttribute('POSITION', m.P).setAttribute('NORMAL', m.N));
         prim.setIndices(acc('SCALAR', big ? Uint32Array.from(ix) : Uint16Array.from(ix)));
-        const mat = (!kept && baked) || (mi >= 0 ? matFor(mi) : matFor(p.kind === 'solid' ? table.findIndex((m) => m.name === 'hard') : 0));
+        const mat = p.web ? webMat(p) : (!kept && baked) || (mi >= 0 ? matFor(mi) : matFor(p.kind === 'solid' ? table.findIndex((m) => m.name === 'hard') : 0));
         prim.setMaterial(mat);
         prim.setExtras({ part: p.name, kind: p.kind, ...(p.rigid ? { rigid: p.rigid } : {}), material: mat.getName(), ...(p.lod ? { lod: p.lod } : {}) });
         mesh.addPrimitive(prim);
@@ -358,6 +402,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
   if (meta) { scene.setExtras({ ...(scene.getExtras() || {}), rigforge: meta }); info.meta = meta; }
   // (a real person's parts stay apart in a static or single-mesh file: web/people.js tells skin, hair and each garment by part)
   const who = mode === 'bake' ? null : personLook(state), lookParts = who ? new Set(built.parts.filter((p) => p.person).map((p) => p.name)) : null;
+  const softs = softLook(state); if (softs) { scene.setExtras({ ...(scene.getExtras() || {}), soft: softs }); info.soft = { live: softs.live, bones: softs.bones.length, ...(softs.live ? { look: 'web/soft.js' } : {}) }; }
   if (who) { scene.setExtras({ ...(scene.getExtras() || {}), people: who }); info.people = { look: 'web/people.js' }; }
   const dz = destructionData(state);
   if (dz) { scene.setExtras({ ...(scene.getExtras() || {}), destruction: dz }); info.destruction = dz; }
@@ -401,6 +446,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
   }
   if (sockets.length) info.sockets = sockets.map((s) => ({ name: s.name, bone: s.bone, position: s.position, ...(s.notes ? { notes: s.notes } : {}) }));
   info.materials = baked ? [baked.getName()] : [...glMats.values()].map((g) => g.getName());
+  if (webMats.size) info.materials.push(...[...webMats.values()].map((g) => g.getName()));
 
   // animations, baked: every frame is solved on the CPU (joint limits, IK, aim, pistons) and written as plain local
   // rotation/translation tracks, so any engine plays it without a runtime solver.
@@ -529,7 +575,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
     if (meta) scene.setExtras({ ...scene.getExtras(), rigforge: { ...meta, exportScale: k } }), info.meta = { ...meta, exportScale: k };
   }
   if (report) Object.assign(report, info);
-  let bytes = await new NodeIO().registerExtensions([KHRMaterialsSheen, KHRMaterialsEmissiveStrength]).setVertexLayout(VertexLayout.SEPARATE).writeBinary(doc);
+  let bytes = await new NodeIO().registerExtensions([KHRMaterialsSheen, KHRMaterialsEmissiveStrength, KHRMaterialsIridescence]).setVertexLayout(VertexLayout.SEPARATE).writeBinary(doc);
   if (info.materialTracks?.channels) bytes = patchPointers(bytes);
   if (fit) bytes = patchPhysics(bytes, fit);
   if (embed === 'msft') bytes = patchLods(bytes, { lod0: holder.getName(), levels: lodHolders, coverage: info.lods.coverage });

@@ -11,6 +11,7 @@ export const TOPS = {
   shirt: { sleeve: 0.98, hem: 0.15, ease: 0.015, taper: 0.18, collar: 'shirt', placket: true }, polo: { sleeve: 0.3, hem: 0.3, ease: 0.013, taper: 0.22, collar: 'shirt' },
   sweater: { sleeve: 0.98, hem: 0.45, ease: 0.024, taper: 0.16, collar: 'round', bands: true }, turtleneck: { sleeve: 0.98, hem: 0.45, ease: 0.015, taper: 0.3, collar: 'high' }, hoodie: { sleeve: 0.98, hem: 0.3, ease: 0.03, taper: 0.1, collar: 'hood', bands: true },
   rags: { sleeve: 0.3, hem: 0.5, ease: 0.014, taper: 0.25, collar: 'scoop', jag: 0.75 }, jerkin: { sleeve: -0.06, hem: 0.15, ease: 0.02, taper: 0.25, collar: 'round' },
+  bodysuit: { sleeve: 0.97, hem: 0.5, ease: 0.0045, taper: 9, collar: 'high' }, // (a stage or hero suit's top: tuck it into leggings of the same colour)
   blouse: { sleeve: 0.55, hem: 0.5, ease: 0.013, taper: 0.22, collar: 'scoop' },
 };
 export const OVERS = {
@@ -26,10 +27,10 @@ export const BOTTOMS = {
   // old and rough: jag = how deep the hem is torn (decimetres); flap = half the width of a loincloth's front and back
   breeches: { cuff: -4.3, waist: 1.7, ease: 0.016, taper: 0.03, jag: 0.8 }, loincloth: { length: -3.4, waist: 1.5, ease: 0.016, flare: 0.05, flap: 0.85, jag: 0.4 }, kilt: { length: -2.7, waist: 1.7, ease: 0.016, flare: 0.16, jag: 0.3 }, tatters: { length: -4.6, waist: 1.75, ease: 0.014, flare: 0.14, jag: 1.3 },
 };
-export const DRESSES = { dress: { sleeve: 0.22, collar: 'scoop', length: -3.3, flare: 0.2, ease: 0.009, taper: 2 }, gown: { sleeve: 0.95, collar: 'round', length: -7.2, flare: 0.16, ease: 0.01, taper: 2 }, evening: { sleeve: -0.06, collar: 'scoop', length: -7.25, flare: 0.13, ease: 0.009, taper: 2 }, maid: { sleeve: 0.3, collar: 'shirt', length: -4.5, flare: 0.16, ease: 0.01, taper: 2 }, sundress: { sleeve: -0.06, collar: 'scoop', length: -3.0, flare: 0.3, ease: 0.008, taper: 2 },
+export const DRESSES = { dress: { sleeve: 0.22, collar: 'scoop', length: -3.3, flare: 0.2, ease: 0.009, taper: 2 }, gown: { sleeve: 0.95, collar: 'round', length: -7.2, flare: 0.16, ease: 0.01, taper: 2 }, evening: { sleeve: -0.06, collar: 'scoop', length: -7.25, flare: 0.13, ease: 0.009, taper: 2 }, maid: { sleeve: 0.3, collar: 'shirt', length: -4.5, flare: 0.16, ease: 0.01, taper: 2 }, sheath: { sleeve: 0.2, collar: 'scoop', length: -3.35, flare: 0, ease: 0.008, taper: 2, hug: 0.45 }, mermaid: { sleeve: -0.06, collar: 'scoop', length: -7.2, flare: 0, ease: 0.008, taper: 2, hug: 0.35, kick: [-3.2, 0.62] }, sundress: { sleeve: -0.06, collar: 'scoop', length: -3.0, flare: 0.3, ease: 0.008, taper: 2 },
   robe: { sleeve: 0.9, collar: 'round', length: -7.1, flare: 0.19, ease: 0.02, taper: 0.4 }, shroud: { sleeve: 0.8, collar: 'round', length: -6.4, flare: 0.17, ease: 0.02, taper: 0.4, jag: 1.7 } };
 export const WAISTCOAT = { sleeve: -0.06, hem: 0.8, ease: 0.018, taper: 0.22, collar: 'lapel', vee: 3.0, band: true };
-export const SHOES = ['sneakers', 'shoes', 'boots', 'flats', 'barefoot'];
+export const SHOES = ['sneakers', 'shoes', 'boots', 'flats', 'heels', 'barefoot'];
 
 const sm = (a, b, x) => { x = Math.max(0, Math.min(1, (x - a) / (b - a))); return x * x * (3 - 2 * x); };
 const SH = [1.68, 5.25, 0.15], WR = [4.31, 2.45, 1.4], AX = sub(WR, SH), A2 = dot(AX, AX);
@@ -54,6 +55,18 @@ export function drape(m, axis, taper, ok, reach = 9, side = 0) {
   const ord = q.map((_, k) => k).sort((a, b) => q[b][2] - q[a][2]), out = q.map((e) => e[1]);
   for (let a = 0; a < ord.length; a++) { const A = q[ord[a]]; let best = A[1]; for (let b = 0; b < a; b++) { const B = q[ord[b]], dy = B[2] - A[2]; if (dy > reach) continue; let d = Math.abs(A[0] - B[0]); if (d > Math.PI) d = 2 * Math.PI - d; if (d > 0.5) continue; const v = B[1] * (1 - 0.84 * d * d) - (taper + side * Math.sin(A[0]) ** 2) * dy; if (v > best) best = v; } out[ord[a]] = best; }
   id.forEach((i, k) => { const r = m.rows[i], [t, , , c] = q[k]; r[0] = c[0] + Math.sin(t) * out[k]; r[2] = c[1] + Math.cos(t) * out[k]; });
+}
+// How far cloth stretched round a body stands from the axis (0, z0): the convex outline of the skin at each height, so a close skirt
+// goes straight across from hip to hip and from leg to leg. It comes back in below the hips by `taper` (metres per metre) at most.
+export function outline(rows, z0, lo, hi, taper, step = 0.012) {
+  const N = 72, lv = [], n = Math.max(2, Math.ceil((hi - lo) / step) + 1);
+  for (let i = 0; i < n; i++) {
+    const y = hi - i * step, pts = rows.filter((r) => Math.abs(r[1] - y) < step * 1.4).map((r) => [r[0], r[2] - z0]).sort((a, b) => a[0] - b[0] || a[1] - b[1]), cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]), half = (l) => { const h = []; for (const p of l) { while (h.length > 1 && cr(h.at(-2), h.at(-1), p) <= 0) h.pop(); h.push(p); } h.pop(); return h; };
+    const H = pts.length > 2 ? [...half(pts), ...half([...pts].reverse())] : [], q = new Float64Array(N);
+    for (let k = 0; k < N; k++) { const a = (k / N) * 2 * Math.PI, d = [Math.sin(a), Math.cos(a)]; let best = 0; for (let j = 0; j < H.length; j++) { const A = H[j], B = H[(j + 1) % H.length], ex = B[0] - A[0], ez = B[1] - A[1], det = d[0] * -ez + ex * d[1]; if (Math.abs(det) < 1e-12) continue; const t = (A[0] * -ez + ex * A[1]) / det, u = (d[0] * A[1] - d[1] * A[0]) / det; if (t > best && u >= -1e-6 && u <= 1 + 1e-6) best = t; } q[k] = Math.max(best, i ? lv[i - 1][k] - taper * step : 0); }
+    lv.push(q);
+  }
+  return (a, y) => { const f = Math.max(0, Math.min(n - 1.001, (hi - y) / step)), i = Math.floor(f), g = ((a / (2 * Math.PI) + 2) % 1) * N, k = Math.floor(g) % N, at = (j) => lv[j][k] + (lv[j][(k + 1) % N] - lv[j][k]) * (g - Math.floor(g)); return at(i) + (at(i + 1) - at(i)) * (f - i); };
 }
 // a hem hangs level, whatever the body under it does
 export function levelHem(m, level, cm, reach) {

@@ -39,7 +39,8 @@ function smoothPairs(P, I, n0, area0) {
 
 export function foldedSkin(state, built, { clips = state.clips } = {}) {
   const bones = built.bones, names = bones.map((b) => b.name), out = [];
-  const parts = built.parts.filter((p) => !p.rigid && p.weights && p.indices?.length).map((part) => {
+  const arms = new Set((state.solids || []).filter((s) => s.web && s.web !== s.name && state.solids.some((w) => w.name === s.web && w.csg?.prim?.kind === 'feathers')).map((s) => s.name)); // (the arm of a feathered wing folds right shut, under its feathers)
+  const parts = built.parts.filter((p) => !p.rigid && !p.web && !arms.has(p.name) && p.weights && p.indices?.length).map((part) => {
     const { n, area } = faceNormals(part.positions, part.indices);
     return { part, pairs: smoothPairs(part.positions, part.indices, n, area), area0: area };
   }).filter((s) => s.pairs.length);

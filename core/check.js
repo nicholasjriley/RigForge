@@ -26,11 +26,16 @@ import { ringReport } from './rings.js';
 import { layerClashes } from './layers.js';
 import { emptyClips } from './restclip.js';
 import { sinkProblems } from './sinks.js';
+import { skinProblems } from './skinmap.js';
+import { furFlow } from './fur.js';
+import { noWebs, isWeb } from './membrane.js';
+import { featureOf } from './template.js';
 
 // ---------- thresholds ----------
 export const LIMITS = {
   stretchWarn: 2.2,   // an edge 2.2x its rest length is a visible smear
   stretchInfo: 1.8,
+  webStretch: 2.6,    // the skin of a wing or fin (add_membrane) is meant to give, up to here
   squashInfo: 3.5,    // compression on the inside of a bend is normal for linear-blend skinning; only extreme is reported
   leakWeight: 0.2,    // a bone with > this weight on skin where neither its flesh nor its parent's/child's passes = leak
 };
@@ -69,6 +74,7 @@ export const ROLE_ROM = {
 // romFor(bone or name): a bone object with a known role uses ROLE_ROM, otherwise the name rules.
 export function romFor(b) {
   if (b && typeof b === 'object') {
+    if (b.role === 'soft') { const s = b.spring || b.live || {}; return { bend: Math.max(1, Math.round((s.limit ?? 15) * (s.amount ?? 1))), twist: 0 }; } // a person's soft movement never swings further
     if (b.role && b.role in ROLE_ROM) { const r = ROLE_ROM[b.role]; return r ? { bend: r[0], twist: r[1] } : null; }
     b = b.name;
   }
@@ -88,8 +94,9 @@ function edgesOf(idx) {
 }
 
 // Skinned (non-rigid) parts with their edges and rest lengths.
-function prepParts(built) {
-  return built.parts.filter((p) => !p.rigid).map((part) => {
+// (webs apart: the skin of a wing is stretched by one finger moving alone, which no clip does; what the clips do to it counts)
+function prepParts(built, webs = false) {
+  return built.parts.filter((p) => !p.rigid && !!(p.web || p.stretchy) === webs).map((part) => {
     const E = edgesOf(part.indices), P = part.positions, L0 = new Float32Array(E.length / 2);
     for (let e = 0; e < E.length; e += 2) {
       const a = E[e] * 3, b = E[e + 1] * 3;
@@ -290,7 +297,9 @@ export function flexTest(built, { bones: only = null, ctx = null } = {}) {
   const { bones } = built;
   const c = ctx || makeCtx(built, null);
   const res = [], groupOf = new Map();
-  for (const g of flexGroups(bones, c.state?.settings?.flexTogether)) if (g.members.length > 1) for (const x of g.members) groupOf.set(x.name, g.members);
+  // (a person's soft hair swings as one head of hair: the back and side locks, link by link)
+  const locks = bones.some((b) => b.role === 'soft' && b.region === 'hair') ? [1, 2, 3, 4, 5].map((n) => `soft_hair*_${n}`) : [];
+  for (const g of flexGroups(bones, [...[c.state?.settings?.flexTogether || []].flat(1), ...locks])) if (g.members.length > 1) for (const x of g.members) groupOf.set(x.name, g.members);
   for (const b of bones) {
     if (!b.parent) continue;
     if (b.joint?.follow) continue; // a follower joint moves with its leader's flex, never on its own
@@ -321,7 +330,7 @@ function makeCtx(built, state) {
   const { bones } = built;
   let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   for (const b of bones) for (const p of [b.head, b.tail]) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p[i]); hi[i] = Math.max(hi[i], p[i]); }
-  return { sk: prepParts(built), bones, built, state, size: Math.max(0.1, ...hi.map((h, i) => h - lo[i])), tree: B_ORDER(bones) };
+  return { sk: prepParts(built), webs: prepParts(built, true), bones, built, state, size: Math.max(0.1, ...hi.map((h, i) => h - lo[i])), tree: B_ORDER(bones) };
 }
 
 // ---------- weight leaks ----------
@@ -368,14 +377,16 @@ function clipTest(ctx, state) {
     // with spring bones, the clip is stateful: test the simulated frames the GLB will carry
     const sim = hasSprings(bones, state.settings) ? clipFrames(bones, clip, { settings: state.settings }) : null;
     const { fn, duration } = sim ? { duration: clip.duration } : clipSampler(clip, bones.map((b) => b.name));
-    let worst = null;
+    let worst = null, web = null;
     const N = 16;
     for (let i = 0; i < N; i++) {
       const t = (duration * i) / N;
       const world = sim ? sim.worlds[Math.round((i / N) * (sim.worlds.length - 1))] : worldPose(bones, fn(t));
       const m = measure(sk, bones, world, null, size);
       if (!worst || m.stretch > worst.stretch) worst = { ...m, t, world };
+      for (const w of ctx.webs || []) { const e = measure([w], bones, world, null, size); if (!web || e.stretch > web.stretch) web = { stretch: r4(e.stretch), t: r4(t), part: w.part.name, near: e.hot?.at.map(r4) || null, bones: (e.hot?.owners || []).map((o) => o.bone) }; }
     }
+    if (web && res) res.webs = [...(res.webs || []), { clip: clip.name, ...web }];
     if (worst) res.push({ clip: clip.name, t: r4(worst.t), stretch: r4(worst.stretch), squash: r4(worst.squash), near: worst.hot?.at.map(r4) || null, owners: worst.hot?.owners || [], _w: worst });
   }
   return res;
@@ -553,7 +564,7 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
     if (holed.length) {
       const need = Object.fromEntries([...new Set(holed.map((h) => h.group))].map((g) => [g, r4(Math.min(...holed.filter((h) => h.group === g).map((h) => h.thickness)) * 0.8)]));
       // (cost 0: it names a loss that docs scored without before)
-      P('warn', 'thin-sheet', `${holed.length} flat shape${holed.length > 1 ? 's are' : ' is'} thinner than the voxel and meshed with holes: ${holed.slice(0, 8).map((h) => `${h.id} (${r4(h.thickness)} m thick, voxel ${r4(h.voxel)} m, ${Math.round(h.lost * 100)}% missing)`).join(', ')}${holed.length > 8 ? ` +${holed.length - 8} more` : ''}. For a membrane, fin, flag or sail use add_solid (extrude or hull: exact at any thickness), or thicken it past the voxel, or give its group a finer voxel: settings ${JSON.stringify({ groupDetail: need })} (more triangles: raise settings.maxTris if the rest must not shrink).`, { op: 'settings', groupDetail: need }, { cost: 0 });
+      P('warn', 'thin-sheet', `${holed.length} flat shape${holed.length > 1 ? 's are' : ' is'} thinner than the voxel and meshed with holes: ${holed.slice(0, 8).map((h) => `${h.id} (${r4(h.thickness)} m thick, voxel ${r4(h.voxel)} m, ${Math.round(h.lost * 100)}% missing)`).join(', ')}${holed.length > 8 ? ` +${holed.length - 8} more` : ''}. For the skin of a wing, fin or frill use add_membrane (a thin web between its bones); for a flag or sail add_solid (extrude or hull: exact at any thickness), or thicken it past the voxel, or give its group a finer voxel: settings ${JSON.stringify({ groupDetail: need })} (more triangles: raise settings.maxTris if the rest must not shrink).`, { op: 'settings', groupDetail: need }, { cost: 0 });
     }
   }
 
@@ -585,6 +596,7 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
     }
   }
 
+  skinProblems(P, state, noWebs(built.parts), built.materials || [], { parseColor, furFlow, isNose: (n) => featureOf(n) === 'nose' }); // add_skin (core/skinmap.js)
   if (state.person?.style === 'real' && state.settings.textures === 'bake') P('info', 'person-look', "A 'real' person with baked textures is one material, and web/people.js needs to tell skin from hair and cloth: this export shows plain colours. Keep vertex colours for it.", { op: 'settings', textures: 'vertex' }, { cost: 0 });
 
   // Feet that slide: a walk, trot or run whose planted feet wander reads as skating (or, at a negative speed, as
@@ -637,8 +649,8 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
     if (!byGroup.has(g)) byGroup.set(g, []);
     byGroup.get(g).push(prepShape(r));
   }
-  const weightedBones = new Set(), skinnedBones = new Set();
-  for (const p of parts) for (let i = 0; i < p.weights.length; i++) if (p.weights[i] > 0.05) { weightedBones.add(p.joints[i]); if (!p.rigid) skinnedBones.add(p.joints[i]); }
+  const weightedBones = new Set(), skinnedBones = new Set(), chained = new Set(state.solids.filter((s) => s.bones?.length > 1).map((s) => s.name)); // (a tube on a chain of bones is weighted by hand, not by being near)
+  for (const p of parts) for (let i = 0; i < p.weights.length; i++) if (p.weights[i] > 0.05) { weightedBones.add(p.joints[i]); if (!p.rigid && !chained.has(p.name)) skinnedBones.add(p.joints[i]); }
   // (a hollow garment counts as solid here: a bone inside a coat is inside, so use the shapes before its add_shell)
   const fields = [...byGroup.values()].filter((sh) => sh.some((s) => s.mode === 'add')).map((sh) => { const si = sh.findIndex((s) => s.mode === 'shell'); return makeField(si < 0 ? sh : sh.slice(0, si)); });
   if (fields.length) {
@@ -733,6 +745,20 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
   // (control bones are targets, not skin; a contract's runtime bones - muzzle, yaw - drive no vertices by design)
   const runtime = new Set(state.contract?.bones?.runtime || []);
   const unused = bones.filter((b, j) => !weightedBones.has(j) && !b.control && !b.fx && !runtime.has(b.name)).map((b) => b.name);
+  { // a realistic head that never changes its face (a hint, no score cost)
+    const heads = [...(state.faceTools?.keys() || [])], played = (c) => !!c && (Object.keys(c.morphs || {}).length > 0 || played(c.layerOn)), clips = state.clips || [];
+    if (heads.length && clips.length && !clips.some(played)) P('info', 'face-still', `the face of '${heads[0]}' never changes in any clip. One op gives a clip a mood (brows, lips off the teeth, nose, lids, jaw together): face_clip {mood:'snarl', into:'${clips[0].name}'}. Moods: snarl, fury, frown, glare, sneer, grin, worried, sad, afraid, surprised, pain, sleepy.`, { op: 'face_clip', mood: 'glare', into: clips[0].name }, { cost: 0 });
+  }
+  { // feathers: hundreds of hand-placed blades or flat panels where add_feathered_wing makes them all, and a feathered wing that no clip moves (hints, no score cost)
+    const wings = (state.solids || []).filter((s) => s.csg?.prim?.kind === 'feathers'), blades = (state.solids || []).filter((s) => !s.web && /feather|plume|primar(y|ies)|covert|remex|pinion/i.test(s.name || ''));
+    if (!wings.length && blades.length >= 24) P('info', 'hand-feathers', `${blades.length} feathers placed one by one (${blades[0].name} ...). For a wing, one op makes them all, with a painted picture, and they fan and fold by themselves: add_feathered_wing {name:'wing.L', style:'eagle', mirror:true}, then wing_clip {kind:'flap'}.`, undefined, { cost: 0 });
+    const still = wings.filter((s) => { const arm = new Set(s.bones?.slice(0, 3)); const moves = (c) => !!c && (c.kind || [c.keys, c.quats].some((k) => k && Object.keys(k).some((b) => arm.has(b))) || moves(c.layerOn)); return !(state.clips || []).some(moves); }); if (still.length && (state.clips || []).length) P('info', 'wing-still', `${still.map((s) => s.name).join(', ')}: no clip moves ${still.length > 1 ? 'these wings' : 'this wing'}, so it stands wide open all the time. wing_clip {kind:'flap'} (or glide, fold, unfold, rest, display); onto a clip you have: wing_clip {kind:'rest', into:'${state.clips[0].name}'}.`, undefined, { cost: 0 });
+    for (const w of wings) { // the shoulder has to sit in the body, or the whole wing floats beside it
+      const b = bones.find((x) => x.name === w.bones?.[0]), tip = bones.find((x) => x.name === w.bones?.[2]); if (!b || !tip) continue; const A = Math.hypot(...[0, 1, 2].map((i) => tip.tail[i] - b.head[i])); let best = Infinity, out = 0; const own = new Set(state.solids.filter((s) => isWeb(s) || s.web).map((s) => s.name));
+      for (const p of parts) if (!own.has(p.name) && p.normals) for (let i = 0; i < p.positions.length; i += 3) { const d = [0, 1, 2].map((k) => b.head[k] - p.positions[i + k]), l = Math.hypot(...d); if (l < best) { best = l; out = d[0] * p.normals[i] + d[1] * p.normals[i + 1] + d[2] * p.normals[i + 2]; } }
+      if (best < Infinity && out > 0 && best > (state.solids.some((s) => s.web === w.name && s !== w) ? 0.1 : 0.02) * A) P('warn', 'wing-loose', `The shoulder of '${w.name}' (${b.name}.head, ${JSON.stringify(b.head.map(r4))}) is ${r4(best)} m outside the body: the wing floats beside it. Move 'at' into the body, about ${r4(best + 0.03 * A)} m nearer, and run add_feathered_wing again.`);
+    }
+  }
   if (unused.length) P('info', 'unused-bones', `${unused.length} bones drive no vertices: ${unused.slice(0, 12).join(', ')}${unused.length > 12 ? '...' : ''}`);
 
   // symmetry of sided bones
@@ -819,6 +845,7 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
       P(sev, 'clip-stretch', msg, fx?.fix, fx?.fix ? { predicted: fx.predicted } : undefined);
     }
 
+    for (const w of clips.webs || []) if (w.stretch > LIMITS.webStretch) P('warn', 'web-stretch', `The ${state.solids?.some((s) => s.name === w.part) ? 'skin' : 'web'} '${w.part}' is pulled to ${w.stretch}x its rest size in clip '${w.clip}' at t=${w.t}s${w.near ? ` near ${JSON.stringify(w.near)} (${w.bones.join(', ')})` : ''}: real skin gives about 2x. Spread those rays less there, build the wing more open at rest, or move the ray it is sewn to nearer.`);
     ms.clips = Date.now() - tm; tm = Date.now();
     // flesh through flesh (a beard into a belly): the mechanical tests only take rigid parts. No score cost: models
     // that passed before still do.

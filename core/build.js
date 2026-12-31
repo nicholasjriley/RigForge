@@ -15,7 +15,10 @@ import { mergeChains } from './chains.js';
 import { add, lerp, sub, len, cross, norm, dist, segClosest, quatFromEuler, quatInv, quatRotate, quatMul, hyp2, hyp3 } from './math.js';
 import { worldPose, clipSampler } from './anim.js';
 import { textPolygons, textQuat, facingVec } from './font.js';
+import { prepIris } from './iris.js';
 import { tubeMesh, tubeVertex, tubeParam, tubeSides, tubeSideOf, tubeWeights } from './tube.js';
+import { isWeb, webPart } from './membrane.js';
+import { computeFaces } from './faces.js';
 import { splitAtPaint, decal, loftMesh, directReason, outsideFilter, helixMesh } from './marks.js';
 import { componentSizes, realPieces, meshVolume, sliverShare, rawOwnership, paintReach, hullDropped, farFromMesh, regionWidth } from './account.js';
 import { ringHullPoints, ringHullCount, facetPlan, facePaint, hullTris } from './facet.js';
@@ -39,6 +42,7 @@ function resolveShape(s, byName) {
   if (Array.isArray(s.via)) r.via = s.via.map((q) => resolvePoint(byName, q));
   r.mode = s.mode || 'add';
   r.rgb = parseColor(s.color, '#d8c0a8');
+  if (s.iris) r._iris = prepIris(r, parseColor);
   return prepShape(r);
 }
 
@@ -626,7 +630,8 @@ export async function build(state0, opts = {}) {
   // character scale
   let lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   // (effect bones - a geyser, falling leaves - are not the character: they would coarsen its voxel size)
-  const body = bones.some((b) => !b.fx) ? bones.filter((b) => !b.fx) : bones;
+  // (nor are the bones that carry the feathers of a wing, core/plumage.js: the arm is)
+  const body = bones.some((b) => !b.fx) ? bones.filter((b) => !b.fx && !b.fan) : bones;
   for (const b of body) for (const p of [b.head, b.tail]) for (let i = 0; i < 3; i++) { lo[i] = Math.min(lo[i], p[i]); hi[i] = Math.max(hi[i], p[i]); }
   const size = bones.length ? Math.max(...hi.map((h, i) => h - lo[i])) : 1;
   const baseEdge = opts.detail || state.settings.detail || size / 90, edge = baseEdge;
@@ -1075,6 +1080,12 @@ export async function build(state0, opts = {}) {
       if (si === solidQueue.length) break;
     }
     const s = solidQueue[si];
+    if (isWeb(s)) { // a web between rays (core/membrane.js): a two-sided sheet with weights and a picture of its own
+      const wm = resolveMaterial(state, s, 'flesh', parseColor), wp = webPart(s, { points: s.csg.prim.points.map((q) => resolvePoint(byName, q)), index, rgb: parseColor(s.color, '#b98a5a'), mat: wm, mi: matIndex(wm), parse: parseColor });
+      parts.push(wp);
+      await tick({ stage: 'solid', i: si, n: solidQueue.length, name: s.name, bone: s.bone, positions: wp.positions, indices: wp.indices, rgb: parseColor(s.color, '#b98a5a') });
+      continue;
+    }
     const trash = [];
     try {
       const hullLog = [], looks = new Map();
@@ -1108,10 +1119,14 @@ export async function build(state0, opts = {}) {
         }
         const w = { positions: 3, colors: 3, pbr: 2, emis: 3, mats: 1 }; data = Object.fromEntries(Object.entries(data).map(([k, a]) => { const o = new a.constructor(src.length * w[k]); src.forEach((v, i) => { for (let c = 0; c < w[k]; c++) o[i * w[k] + c] = k === 'colors' && i >= U.length ? inks[i - U.length][c] : a[v * w[k] + c]; }); return [k, o]; })); indices = idx;
       } else if (looks.tube && !tubed) { // a tube cut or joined by a boolean is painted in one colour
-        const lost = []; (function walk(n) { if (n.prim) { for (const k of ['tipColor', 'edgeColor', 'sideColors']) if (n.prim.kind === 'tube' && n.prim[k] != null) lost.push(k); } else for (const c of Object.values(n)[0]) walk(c); })(s.csg);
+        const lost = []; (function walk(n) { if (n.prim) { for (const k of ['tipColor', 'edgeColor', 'sideColors', 'colors']) if (n.prim.kind === 'tube' && n.prim[k] != null) lost.push(k); } else for (const c of Object.values(n)[0]) walk(c); })(s.csg);
         if (lost.length) warnings.push(`solid '${s.name}': ${[...new Set(lost)].join(', ')} of its tube is not drawn once a boolean cuts or joins it (one colour for the whole solid)`);
       }
-      parts.push({ name: s.name, kind: 'solid', bone: chain?.length ? null : s.bone ?? null, ...(chain?.length ? { chain: { bones: chain, at: tubeParam(looks.tube), n: looks.tube.n } } : {}), ...data, normals: vertexNormals(data.positions, indices), indices, ...(s._facet ? { facet: { ...s._facet } } : {}), ...(s.smooth ? { smooth: true } : {}), ...(s.grainFit ? { grainFit: true } : {}) });
+      if (looks.tube && tubed?.colors) { // colours that shade into each other from root to tip
+        const at = tubeVertex(looks.tube), L = tubed.colors.map((c) => parseColor(c)), P = data.positions;
+        for (let i = 0; i < P.length / 3; i++) { const f = Math.max(0, Math.min(1, at(P[i * 3], P[i * 3 + 1], P[i * 3 + 2]).u / looks.tube.n)) * (L.length - 1), k = Math.min(L.length - 2, Math.floor(f)); for (let c = 0; c < 3; c++) data.colors[i * 3 + c] = L[k][c] + (L[k + 1][c] - L[k][c]) * (f - k); }
+      }
+      parts.push({ name: s.name, kind: 'solid', ...(s.stretchy ? { stretchy: true } : {}), bone: chain?.length ? null : s.bone ?? null, ...(chain?.length ? { chain: { bones: chain, at: tubeParam(looks.tube), n: looks.tube.n } } : {}), ...data, normals: vertexNormals(data.positions, indices), indices, ...(s._facet ? { facet: { ...s._facet } } : {}), ...(s.smooth ? { smooth: true } : {}), ...(s.grainFit ? { grainFit: true } : {}) });
       await tick({ stage: 'solid', i: si, n: solidQueue.length, name: s.name, bone: s.bone, positions, indices, rgb });
     } finally { for (const m of trash) m.delete(); }
   }
@@ -1152,6 +1167,7 @@ export async function build(state0, opts = {}) {
         if (state.weightEdits?.length) { applyWeightEdits(state, part.dense, part.positions, n, B, adjacency(n, part.indices), byName, index, part.name); const packed = packWeights(part.dense, n, B, state.settings.maxInfluences, state.settings.minWeight, part.target); part.joints = packed.joints; part.weights = packed.weights; }
         continue;
       }
+      if (part.web) continue; // (its rays' weights, from core/membrane.js)
       await tick({ stage: 'weights', i: pi, n: parts.length, part: part.name, kind: part.kind });
       if (part.kind === 'solid' && part.bone) {
         const j = index.get(part.bone);
@@ -1184,7 +1200,7 @@ export async function build(state0, opts = {}) {
         continue;
       }
       delete part.rigidShapes;
-      const { W: dense, target } = heatWeights({ ...part, bones, ownership: state.settings.ownership ?? 3, parentIdx, fleshed, wall: part.wall || 0 });
+      const { W: dense, target } = heatWeights({ ...part, bones, ownership: state.settings.ownership ?? 3, parentIdx, fleshed, wall: part.wall || 0, only: state.settings.groupBones?.[part.name] ? new Set(state.settings.groupBones[part.name].map((b) => index.get(b)).filter((j) => j != null)) : null });
       const nb = adjacency(n, part.indices);
       capReach(dense, n, B, part.positions, bones, target, state.settings.reach ?? 3.5);
       if (state.settings.smoothWeights > 0) smoothWeights(dense, n, B, nb, state.settings.smoothWeights);
@@ -1261,6 +1277,7 @@ export async function build(state0, opts = {}) {
   const apart = state.settings.mergeByMaterial && state.settings.auditPieces ? out : null;
   if (state.settings.mergeByMaterial) out = mergeByBone(out, true);
   else if (state.settings.mergeSolids) out = mergeByBone(out);
+  if (state.morphs?.some((m) => m.face)) computeFaces(state, out, problems); // (the muscles of a realistic head move plates and skin alike)
   // ---- one problem per kind of loss, each naming the knob (a kit that misplaces a paint in every wing group, or a
   // budget too small for six groups, is one thing to fix, not six)
   if (caps.length) problems.push({ severity: 'warn', code: 'tri-cap', cost: caps.reduce((a, c) => a + c.cost, 0), msg: `${caps.length} reserved settings.groupTris ${caps.length > 1 ? 'are' : 'is'} not met: ${caps.map((c) => `'${c.g}' ${c.got} tris (reserved ${c.own}) is the fewest its mesh simplifies to at voxel ${r3(c.edge)} m`).join('; ')}.${caps.some((c) => c.stop) ? ` groupTrisHard stopped coarsening ${caps.filter((c) => c.stop).map((c) => `'${c.g}' before voxel ${c.stop.edge} m, which ${c.stop.split ? 'broke it apart' : `kept only ${Math.round(c.stop.kept * 100)}% of its volume`}`).join('; ')}: thin rigid parts (blades, fins, panels) cannot be both this cheap and voxel-meshed. Make them smooth solids (add_solid box / extrude / hull with round, or add_shape mesh:'solid' for a rigid loft: exact at any thickness, few triangles), or raise groupTris to what the mesh needs.` : ''} Coarsen ${caps.length > 1 ? 'them' : 'it'} with settings ${JSON.stringify({ groupDetail: Object.fromEntries(caps.map((c) => [c.g, c.need])) })}, raise groupTris to what the mesh needs${state.settings.groupTrisHard ? '' : ', or set settings.groupTrisHard true (meshes such a group on coarser voxels until it fits; thin rigid parts break: use solids for those)'}.`, fix: { op: 'settings', groupDetail: Object.fromEntries(caps.map((c) => [c.g, c.need])) } });

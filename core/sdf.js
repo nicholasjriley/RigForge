@@ -1,4 +1,5 @@
 // Signed distance shapes (negative inside) + smooth CSG. Shapes arrive RESOLVED (points are numbers).
+import { irisAt } from './iris.js';
 import { sub, dot, len, quatFromEuler, quatInv, quatRotate, clamp, hyp2, hyp3 } from './math.js';
 
 export const SHAPE_KINDS = {
@@ -485,7 +486,8 @@ export function surfaceAt(shapes, p, edge, fleshMat, shell = null) {
   let dom = best ? best.s.mat : fleshMat;
   for (const x of ms) {
     if (!x.paint) continue;
-    c = c.map((v, k) => v * (1 - x.w) + x.s.rgb[k] * x.w);
+    const ink = x.s._iris ? irisAt(x.s, p) : x.s.rgb; // (an eye is drawn, not one colour: core/iris.js)
+    c = c.map((v, k) => v * (1 - x.w) + ink[k] * x.w);
     if (x.s.mat) { // a paint shape with a material paints the surface type too (a metal band, a glowing panel)
       mt += (x.s.mat.metal - mt) * x.w; ro += (x.s.mat.rough - ro) * x.w; em = em.map((v, k) => v + (x.s.mat.emissive[k] - v) * x.w);
       if (x.w > 0.5) dom = x.s.mat;

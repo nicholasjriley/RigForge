@@ -112,8 +112,8 @@ export function findNose(bones, parts, isNose = (name) => NOSE.test(name || ''))
   return best;
 }
 
-// Per bone: +1 when its tail is further from the nose (through the skeleton) than its head, else -1.
-function boneSigns(bones, nose, noseBone) {
+// How far each bone's head and tail lie from the nose, through the skeleton (Infinity: no nose given)
+export function bonePath(bones, nose, noseBone) {
   const n = bones.length, dH = new Float64Array(n).fill(Infinity), dT = new Float64Array(n).fill(Infinity);
   if (nose && noseBone >= 0) { dH[noseBone] = len3(sub(bones[noseBone].head, nose)); dT[noseBone] = len3(sub(bones[noseBone].tail, nose)); }
   const idx = new Map(bones.map((b, i) => [b.name, i]));
@@ -130,8 +130,10 @@ function boneSigns(bones, nose, noseBone) {
       relax(dH, pi, dH[i] + a); relax(dT, pi, dH[i] + b);
     }
   }
-  return bones.map((_, i) => (Number.isFinite(dH[i]) && dT[i] < dH[i] ? -1 : 1));
+  return { dH, dT };
 }
+// Per bone: +1 when its tail is further from the nose (through the skeleton) than its head, else -1.
+const boneSigns = ({ dH, dT }) => Array.from(dH, (_, i) => (Number.isFinite(dH[i]) && dT[i] < dH[i] ? -1 : 1));
 
 // Sets p.flow (Float32Array, a unit tangent per vertex) on every part. gravity: how much the fur hangs (0 = none).
 export function furFlow(bones, parts, { gravity = 0.35, isNose = undefined } = {}) {
@@ -150,7 +152,7 @@ export function furFlow(bones, parts, { gravity = 0.35, isNose = undefined } = {
       }
     }
   }
-  const sign = boneSigns(bones, nose, noseBone);
+  const path = bonePath(bones, nose, noseBone), sign = boneSigns(path);
   const dir = bones.map((b, i) => { const d = sub(b.tail, b.head), l = len3(d); return l > 1e-9 ? d.map((x) => (x / l) * sign[i]) : [0, 0, 0]; });
   // the head: the nose's bone, its head-named ancestors, and everything that hangs off them (ears, jaw, lids)
   const head = new Set();
@@ -201,5 +203,5 @@ export function furFlow(bones, parts, { gravity = 0.35, isNose = undefined } = {
     }
     p.flow = F;
   }
-  return { nose, noseBone: noseBone >= 0 ? bones[noseBone].name : null, headRadius: R, reversed: bones.filter((_, i) => sign[i] < 0).map((b) => b.name) };
+  return { path, sign, nose, noseBone: noseBone >= 0 ? bones[noseBone].name : null, headRadius: R, reversed: bones.filter((_, i) => sign[i] < 0).map((b) => b.name) };
 }

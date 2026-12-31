@@ -53,3 +53,16 @@ save('duck_family', [
   ...base('duck'),
   ...[[0.03, -0.36, 0.56, 0.12], [-0.05, -0.61, 0.52, 0.27], [0.04, -0.84, 0.56, 0.4]].map(([x, z, scale, delay], i) => ({ op: 'copy_body', from: 'hips', as: `duckling${i + 1}`, move: [x, 0, z], scale, delay, recolor: DOWN })),
 ]);
+// a realistic head and its moods: one op for the head, one for each mood
+save('dragon_moods', [
+  { op: 'settings', textures: 'bake', textureSize: 2048, detail: 0.012, maxTris: 9000 },
+  { op: 'add_bone', name: 'root', head: [0, 0, -0.34], tail: [0, 0.3, -0.34], role: 'root' },
+  { op: 'add_bone', name: 'neck1', parent: 'root', head: [0, 0.3, -0.34], tail: [0, 0.72, -0.36], role: 'neck' },
+  { op: 'add_bone', name: 'neck2', parent: 'neck1', head: [0, 0.72, -0.36], tail: [0, 1, -0.16], role: 'neck' },
+  { op: 'add_creature_head', style: 'real', kind: 'dragon', parent: 'neck2', size: 1, detail: 0.0105, front: [0, -0.32, 1], color: '#7a2f1f', jawColor: '#d9a878', horn: '#d9c08a', iris: '#ffb020' },
+  { op: 'add_shape', id: 'neck', kind: 'loft', group: 'body', from: 'neck1.head', via: ['neck1.tail'], to: 'neck2.tail', sections: [[0, 0.341, 0.363], [0.5, 0.264, 0.286], [1, 0.209, 0.209]], bones: ['neck1', 'neck2'], color: '#7a2f1f', material: 'hide', blend: 0.05 },
+  { op: 'add_clip', name: 'idle', duration: 4, keys: { neck2: [[0, [0, 0, 0]], [1, [1.5, 3, 0]], [2, [0, 0, 0]], [3, [1.5, -3, 0]], [4, [0, 0, 0]]], neck1: [[0, [0, 0, 0]], [2, [1.5, 0, 0]], [4, [0, 0, 0]]] }, interp: 'smooth' },
+  { op: 'add_clip', name: 'roar', duration: 3, loop: false, keys: { neck1: [[0, [0, 0, 0]], [0.7, [-7, 0, 0]], [1.1, [7, 0, 0]], [2.2, [6, 0, 0]], [3, [0, 0, 0]]], neck2: [[0, [0, 0, 0]], [0.7, [-9, 0, 0]], [1.1, [5, 0, 0]], [2.2, [3, 0, 0]], [3, [0, 0, 0]]], jaw: [[0, 0], [0.7, 6], [1.1, 40], [1.9, 36], [2.7, 0], [3, 0]] }, interp: 'smooth' },
+  { op: 'face_clip', mood: 'fury', into: 'roar', at: 0.35, in: 0.5, hold: 1.4, out: 0.6 },
+  ...['snarl', 'frown', 'sneer', 'grin', 'worried', 'sad', 'surprised', 'sleepy'].map((mood) => ({ op: 'face_clip', mood, into: 'idle', name: mood })),
+]);

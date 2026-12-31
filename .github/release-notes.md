@@ -5,20 +5,32 @@ Rig Forge is an AI-first 3D modeling and rigging tool. Your AI app builds, rigs,
 | You use | Download |
 |---|---|
 | Nothing yet, I just want to look | `rig-forge-viewer.html`, then double-click it. Thirteen models with their levels of detail and animation blends, no install |
-| Claude Desktop | `rig-forge-0.12.0.mcpb`, then double-click it |
-| Windows 10/11 | `rig-forge-0.12.0-windows-x64.zip` |
+| Claude Desktop | `rig-forge-0.13.0.mcpb`, then double-click it |
+| Windows 10/11 | `rig-forge-0.13.0-windows-x64.zip` |
 | Mac with Apple silicon (M1 and later) | [`rig-forge-0.7.1-macos-arm64.zip`](https://github.com/nicholasjriley/RigForge/releases/download/v0.7.1/rig-forge-0.7.1-macos-arm64.zip) |
-| Intel Mac | `rig-forge-0.12.0-macos-x64.zip` |
-| Linux on x86-64 | `rig-forge-0.12.0-linux-x64.zip` |
-| Linux on ARM | `rig-forge-0.12.0-linux-arm64.zip` |
-| Gemini CLI | `rig-forge-gemini-0.12.0.zip` (needs Node.js) |
-| Google Antigravity | `rig-forge-antigravity-0.12.0.zip` (needs Node.js) |
+| Intel Mac | `rig-forge-0.13.0-macos-x64.zip` |
+| Linux on x86-64 | `rig-forge-0.13.0-linux-x64.zip` |
+| Linux on ARM | `rig-forge-0.13.0-linux-arm64.zip` |
+| Gemini CLI | `rig-forge-gemini-0.13.0.zip` (needs Node.js) |
+| Google Antigravity | `rig-forge-antigravity-0.13.0.zip` (needs Node.js) |
 
 The Windows, Mac and Linux packages bring their own Node.js. Unzip one somewhere it can stay, then double-click **Setup**. With Node.js you can also use a git clone. All the steps are in [INSTALL.md](https://github.com/nicholasjriley/RigForge/blob/main/INSTALL.md).
 
-There is no new package for Macs with Apple silicon in this release, so that link is the 0.7.1 one. For 0.12.0 on such a Mac, use a git clone or one of the extensions.
+There is no new package for Macs with Apple silicon in this release, so that link is the 0.7.1 one. For 0.13.0 on such a Mac, use a git clone or one of the extensions.
 
 The packages are not code-signed, so Windows or macOS may warn you the first time. `READ ME FIRST.txt` in each package says what to do. `SHA256SUMS.txt` lists the checksums.
+
+## New in 0.13.0
+
+- Realistic creature heads: `add_creature_head` with `style: 'real'` builds a head like an animal's skull, with a brow, lips, gums, uneven teeth, lids and an iris. Thirteen kinds, from a horned dragon and a tusked brute to a beaked one, a T. rex and an eyeless thing from the deep. Any two can be mixed.
+- Those heads have moods. `face_clip` plays a snarl, fury, a frown, a sneer, a grin, fear and eight more, alone or laid into a clip you have. The lips lift off the teeth, the nose wrinkles, and brows, lids and jaw move with them. They are ordinary blend shapes, so they play in any engine.
+- Feathered wings in one step: `add_feathered_wing` places about 250 painted feathers a wing, in six styles from eagle to angel, and they fan and fold by themselves. `wing_clip` flaps, glides, folds and displays them.
+- Wing skin, fins and frills: `add_membrane` stretches a bat wing, a fin, an insect wing or a stained-glass pane between bones, and paints its veins and worn edge.
+- Skin that changes over a body: `add_skin` shrinks bony plates into scales and pebbles, gives the belly broad scutes, creases the joints and can gild a part.
+- Heroic, glamorous and imposing people, human or not: `add_person` with a `build`, a `face`, makeup, four new walks and closer clothes. Everyone is dressed, and these builds are for grown-ups only.
+- Soft movement for hair, bellies, tails and hems, off unless you ask for it with `soft`.
+- A new example, `dragon_moods`.
+- Models you saved with an earlier version build as they did.
 
 ## New in 0.12.0
 

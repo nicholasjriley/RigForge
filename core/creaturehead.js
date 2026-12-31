@@ -9,6 +9,7 @@
 import { add, sub, scale, dot, cross, norm, lerp, closestName, quatMul, quatFromEuler, quatRotate } from './math.js';
 import { quatToEuler } from './rig.js';
 import { makeField, prepShape } from './sdf.js';
+import { realHead, REAL_HEADS, REAL_HORNS } from './realhead.js';
 
 const r5 = (x) => Math.round(x * 1e5) / 1e5, RAD = Math.PI / 180, S = Math.sin, C = Math.cos, TAU = Math.PI * 2;
 const DIR = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], '-x': [-1, 0, 0], '-y': [0, -1, 0], '-z': [0, 0, -1] };
@@ -30,7 +31,13 @@ export const CREATURE_HEADS = {
 const TEETH = ['none', 'fangs', 'row'], EARS = ['none', 'pointed', 'floppy', 'round'], HORNS = ['none', 'back', 'curled', 'nubs', 'nose'];
 export const LID_SHUT = [118, 62]; // (degrees of lid and lidlow that meet across the eye)
 
-function creatureHead(state, p, run, parseColor) {
+// (the cartoon's own defaults: style 'real' has a set per kind)
+const PLAIN = { color: '#7fae6a', mouth: '#5a1f2a', tongue: '#ef7f86', iris: '#f2b63c', nose: '#2a2226', horn: '#e8dcc0', toothColor: '#fffaf0', material: 'skin', gape: 70 }, REAL_ONLY = ['frills', 'beard', 'hornSize', 'mix', 'spikes', 'whiskers', 'eyes', 'irisLook', 'neckRadius', 'seed'];
+function creatureHead(state, p0, run, parseColor) {
+  if (p0.style === 'real') { for (const k of ['ears', 'nose']) if (p0[k] != null && p0[k] !== 'none') throw new Error(`add_creature_head.${k}: only for style 'cartoon'`); return realHead(state, p0, run, parseColor); }
+  const p = { ...PLAIN, ...p0 }; if (!CREATURE_HEADS[p.kind]) throw new Error(`add_creature_head: '${p.kind}' is a kind of style:'real' (add style:'real'); the cartoon style has ${Object.keys(CREATURE_HEADS).join(', ')}`);
+  for (const [k, L, r] of [['horns', HORNS, REAL_HORNS], ['teeth', TEETH, ['needles']], ['pupil', ['round', 'slit'], ['bar', 'none']]]) if (p[k] != null && !L.includes(p[k])) throw new Error(`add_creature_head.${k}: '${p[k]}' is for style:'real'; the cartoon style has ${L.join(', ')}`);
+  for (const k of REAL_ONLY) if (p[k] != null) throw new Error(`add_creature_head.${k}: only for style:'real'`);
   const pre = p.as ? `${p.as}_` : '', nm = (n) => pre + n, by = new Map(state.bones.map((b) => [b.name, b])), K0 = CREATURE_HEADS[p.kind], notes = [];
   const need = (n) => { if (!by.has(n)) { const h = closestName(n, [...by.keys()]); throw new Error(`add_creature_head: no bone '${n}'${h ? `; did you mean '${h}'?` : ''}`); } return by.get(n); };
   if (p.as && !/^[A-Za-z][\w-]*$/.test(p.as)) throw new Error(`add_creature_head.as: '${p.as}': letters, digits, _ and - only`);
@@ -189,31 +196,37 @@ function creatureHead(state, p, run, parseColor) {
 export const makeCreatureHeadOps = (run, parseColor) => ({
   add_creature_head: {
     group: 'heads',
-    summary: "A finished animal or monster head on any neck, in one op: skull and snout, a mouth that opens (jaw on a hinge, dark throat, tongue, teeth), eyes that look about, eyelids that shut, nose, ears that turn, horns, brows, and the sockets mouth and head_top. kind: dragon, lizard, crocodile, trex, dog, cat, bear, frog, horse; restyle it with the options, edit_shape and edit_solid. Give parent (the neck bone; makes bone 'head') or bone (a head bone that is there: a template's starter head is replaced). as:'h2' adds a second head. The reply has the bone names and ready keys for a clip (open_mouth, blink). A human face is add_head; a bird is add_part bird.",
+    summary: "A finished animal or monster head on any neck, in one op: skull and snout, a mouth that opens (jaw on a hinge, dark throat, tongue, teeth), eyes that look about, eyelids that shut, nose, ears that turn, horns, brows, and the sockets mouth and head_top. kind: dragon, lizard, crocodile, trex, dog, cat, bear, frog, horse; restyle it with the options, edit_shape and edit_solid. Give parent (the neck bone; makes bone 'head') or bone (a head bone that is there: a template's starter head is replaced). as:'h2' adds a second head. The reply has the bone names and ready keys for a clip (open_mouth, blink). A human face is add_head; a bird is add_part bird. For a hero creature style:'real' has other kinds, made like an animal's skull with scales, gums, seated teeth and a real iris: short and deep (dragon, brute, beaked, maned, armoured, finned) or long (wyvern, crocodile, lizard, trex, viper, celestial, abyss), and mix goes between two.",
     params: {
-      kind: { type: 'enum', enum: Object.keys(CREATURE_HEADS), default: 'dragon', desc: 'The build to start from.' },
+      kind: { type: 'enum', enum: [...new Set([...Object.keys(CREATURE_HEADS), ...Object.keys(REAL_HEADS)])], default: 'dragon', desc: `The build to start from. Cartoon: ${Object.keys(CREATURE_HEADS).join(', ')}. Real: ${Object.keys(REAL_HEADS).join(', ')}.` },
+      style: { type: 'enum', enum: ['cartoon', 'real'], default: 'cartoon', desc: "'real' = built like an animal's skull: bone round the eye, cheekbone and jaw muscle, lips round the whole mouth, gums with a row of uneven teeth set in them, palate, tongue on bones, an iris with fibres and thick lids, ringed horns, a skin of scales (add_skin, made for you). Heavier (about 25,000 triangles): one hero creature. Needs settings textures:'bake' to show the skin and eyes." },
+      mix: { type: 'object', desc: "Real: {kind:'crocodile', amount: 0.4}: this head 40% of the way to another real kind, every measurement. The quickest way to a head nobody has seen." },
       parent: { type: 'string', desc: 'The neck bone a NEW head bone goes on.' },
       bone: { type: 'string', desc: "Or the head bone that is there (default 'head', when the doc has one and parent is not given)." },
       as: { type: 'string', desc: "Goes in front of every name, for a second head: 'h2' makes h2_head, h2_jaw, h2_eye.L." },
       at: { type: 'point', desc: 'The middle of the skull (default: just past the end of the neck, or on the head bone).' },
       size: { type: 'number', desc: 'Metres from the back of the skull to the tip of the snout (default 0.3, or 1.5 x the head bone).' },
       front: { type: 'dir', desc: 'The way it looks (default +Z): [0.5, 0, 1] turns a second head outwards, [0, -0.3, 1] looks down.' },
-      color: { type: 'color', default: '#7fae6a', desc: 'The coat.' },
+      color: { type: 'color', desc: "The coat (cartoon #7fae6a; real: the kind's own)." },
       snoutColor: { type: 'color', desc: 'Snout (default: the coat).' }, jawColor: { type: 'color', desc: 'Lower jaw (default: the snout).' },
-      mouth: { type: 'color', default: '#5a1f2a', desc: 'Inside of the mouth.' }, tongue: { type: 'color', default: '#ef7f86', desc: 'Tongue (null = none).' },
-      iris: { type: 'color', default: '#f2b63c', desc: 'Eye colour.' }, lid: { type: 'color', desc: 'Eyelids (default: the coat).' },
-      nose: { type: 'color', default: '#2a2226', desc: 'Nose pad (dog, cat, bear).' }, horn: { type: 'color', default: '#e8dcc0', desc: 'Horns.' }, toothColor: { type: 'color', default: '#fffaf0', desc: 'Teeth.' },
-      material: { type: 'string', default: 'skin', desc: 'Material of the coat (skin, scaly, fur, or an add_material).' },
+      mouth: { type: 'color', desc: 'Inside of the mouth.' }, tongue: { type: 'color', desc: 'Tongue (null = none).' },
+      iris: { type: 'color', desc: 'Eye colour (cartoon #f2b63c).' }, lid: { type: 'color', desc: 'Eyelids (default: the coat).' },
+      nose: { type: 'color', desc: 'Nose pad (dog, cat, bear).' }, horn: { type: 'color', desc: 'Horns (cartoon #e8dcc0; real: darkens to the tip).' }, toothColor: { type: 'color', desc: 'Teeth.' },
+      material: { type: 'string', desc: "Material of the coat (cartoon: skin; or scaly, fur, an add_material). Real: the add_skin the doc has, or one it makes ('hide')." },
       skull: { type: 'vec3', desc: 'Skull width, height, depth multipliers, e.g. [1.2, 1, 1].' },
       snout: { type: 'object', desc: 'Multipliers {length, width, height, jaw}, e.g. {length: 1.5}.' },
       eyeSize: { type: 'number', default: 1, desc: 'Eye size multiplier (1.3 = cute).' },
-      pupil: { type: 'enum', enum: ['round', 'slit'], desc: "Default: the kind's own." },
+      pupil: { type: 'enum', enum: ['round', 'slit', 'bar', 'none'], desc: "Default: the kind's own. (bar, none: real)" },
       lids: { type: 'bool', default: true, desc: 'Eyelids (false saves 4 bones and 8 parts).' },
-      teeth: { type: 'enum', enum: TEETH, desc: 'none, fangs (two above, two below) or a row all along.' },
+      teeth: { type: 'enum', enum: [...TEETH, 'needles'], desc: 'none, fangs (two above, two below) or a row all along. Real: none, or needles (long and thin); else as the kind has them.' },
       ears: { type: 'enum', enum: EARS, desc: "none, pointed, floppy (both on bones ear.L / ear.R) or round." },
-      horns: { type: 'enum', enum: HORNS, desc: 'none, back, curled, nubs or nose (one, on the snout).' },
+      horns: { type: 'enum', enum: [...new Set([...HORNS, ...REAL_HORNS])], desc: 'none, back, curled, nubs or nose (one, on the snout). Real: none, back, crown (three pairs), ram, antlers, long, brow, scale (viper), nose.' },
       brows: { type: 'bool', desc: 'Brow ridges over the eyes.' }, nostrils: { type: 'bool', desc: 'false = none.' },
-      gape: { type: 'number', default: 70, desc: 'How far the jaw may open, in degrees.' },
+      gape: { type: 'number', desc: 'How far the jaw may open, in degrees (cartoon 70, real 62, viper 95).' },
+      hornSize: { type: 'number', desc: 'Real: horns this many times larger (1).' }, frills: { type: 'number', desc: 'Real: length of the pointed blades, mane, fan or sail of the kind (1; 0 = none, 1.5 = showy).' }, beard: { type: 'number', desc: 'Real: length of a beard of locks as a share of the head (0.45), on bones beard_1..3.' },
+      spikes: { type: 'number', desc: 'Real: 0..1, thorns on cheek, brow and chin.' }, whiskers: { type: 'bool', desc: 'Real: two long feelers from the nose and two from the chin, on bones whisker_1..5, barbel_1..3 .L / .R.' },
+      eyes: { type: 'enum', enum: ['own', 'open', 'none'], desc: "Real: none = skin grown over (a cave animal); open = give the blind kind (abyss) eyes." }, irisLook: { type: 'object', desc: 'Real: more for the iris paint: {inner, ring, white, open: 0..1, size, fibre}.' },
+      neckRadius: { type: 'number', desc: 'Real: radius of the neck where the head joins it, in metres (default 0.105 x size): match your neck loft there.' }, seed: { type: 'number', desc: 'Real: another set of uneven teeth and iris fibres.' },
       detail: { type: 'number', desc: 'Voxel size of the skull in metres (default: from the size).' },
     },
     example: { op: 'add_creature_head', kind: 'dragon', parent: 'neck', size: 0.35, color: '#c8553d', horns: 'curled' },

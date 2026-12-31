@@ -54,7 +54,7 @@ export function resolveMaterial(state, owner, base, parseColor) {
   const feathers = fk ? { kind: fk, ...(pick('featherSize', null) != null ? { size: pick('featherSize', null) } : {}), ...(pick('featherContrast', null) != null ? { contrast: pick('featherContrast', null) } : {}) } : null;
   const wa = pick('wear', 0), wear = wa > 0 ? { amount: wa, ...(pick('wearUnder', null) ? { under: pick('wearUnder', null) } : {}) } : null;
   const ao = pick('ao', null); // (add_material ao: this material's baked AO strength, in place of settings.ao)
-  return { key, name, metal, rough, emissive: erg, ...(ao != null ? { ao: clamp01(ao) } : {}), ...(opacity < 1 ? { opacity } : {}), density: materialDensity(state, name), ...(tex ? { tex } : {}), ...(bump ? { bump } : {}), ...(fur ? { fur } : {}), ...(grain ? { grain } : {}), ...(wear ? { wear } : {}), ...(feathers ? { feathers } : {}) };
+  return { key, name, metal, rough, emissive: erg, ...(ao != null ? { ao: clamp01(ao) } : {}), ...(opacity < 1 ? { opacity } : {}), density: materialDensity(state, name), ...(tex ? { tex } : {}), ...(bump ? { bump } : {}), ...(fur ? { fur } : {}), ...(grain ? { grain } : {}), ...(wear ? { wear } : {}), ...(feathers ? { feathers } : {}), ...(pick('skin', null) ? { skin: pick('skin', null) } : {}) };
 }
 // kg/m^3 of a preset or add_material (its own density, else its base's, down the chain; 1000 if none says)
 export function materialDensity(state, name, seen = new Set()) {

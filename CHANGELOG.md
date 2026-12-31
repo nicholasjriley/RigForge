@@ -4,6 +4,41 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
+## 0.13.0 (2026-12-31)
+
+- `add_creature_head {style: 'real'}`: heads built like an animal's skull, with a brow and cheekbones, lips, gums, seated uneven teeth, a tongue
+  on bones, thick lids and an iris with fibres. Thirteen kinds: short and deep (`dragon`, `brute`, `beaked`, `maned`, `armoured`, `finned`) or long
+  (`wyvern`, `crocodile`, `lizard`, `trex`, `viper`, `celestial`, `abyss`), and `mix` makes one between any two. New with it: `horns` (ram, antlers, swept...), `hornSize`,
+  `frills`, `beard`, `spikes`, `whiskers`. The cartoon heads are as they were.
+- `face_clip {mood}`: snarl, fury, frown, glare, sneer, disgust, grin, smug, worried, sad, afraid, surprised, pain or sleepy on a `style: 'real'` head, as a clip or laid
+  `into` one. The lips lift off the gums, the nose wrinkles, and brows, nostrils, lids, jaw, eyes and frill move together. `add_expressions` makes the ten
+  muscles behind it as blend shapes (glTF morph targets), which play in any engine. `copy_body` takes them along. `check` gains the hint `face-still`.
+- An eye painted with a real iris: `add_shape {mode: 'paint', kind: 'sphere', iris: {...}}`. Tubes take `colors` from root to tip and `stretchy`.
+  `settings.groupTexels` gives a part a bigger share of the texture, `settings.groupBones` says which bones a flesh group may follow.
+
+- `add_skin {name, kind, size, zones}`: skin that changes over a body. Bony plates on the back shrink into scales and pebbles, the belly has
+  broad scutes, joints crease, a muzzle is bare, hair thins into scale, and a zone can be gilded (`metal`). Every scale is placed by itself, and painted markings follow the scales.
+  Eight animals to start from. `check` gains `skin-unused`, `skin-unbaked`, `skin-fine` and `skin-zone`.
+- `add_feathered_wing {name, style}`: a wing feather by feather, in one op: `eagle`, `falcon`, `swan`, `owl`, `angel` or `swift`. It makes the arm, about 250
+  feathers in one mesh with one draw call, and a painted picture (vanes, barbs, shafts, splits; `bars`, `tips`, `edge`, peacock `eyes`, `wash`, `glow`,
+  `iridescence`, `ragged`). The feathers fan open and shut by themselves as the three arm bones turn, in any clip, and that motion is in the GLB.
+- `wing_clip {kind}`: `flap`, `glide`, `rest`, `fold`, `unfold` and `display` for those wings, as a clip or laid `into` one. `check` gains `wing-loose` (a shoulder
+  outside the body) and the hints `hand-feathers` and `wing-still`.
+- `add_membrane {name, rays}`: the skin of a bat or dragon wing, a fin, a frill, an insect wing or a webbed foot, stretched between
+  bone chains, with a tapered rod down each. Skin and rods share their weights, so a fan folds without tearing. It paints itself:
+  veins (`fin`, `bat`, `insect`) or leaded stained glass (`glass`, with `panes`), soft colours from root to edge, bands, spots, a rim, a frayed edge, tears, see-through, glow and
+  an oil-film shimmer. `web/webs.js` lets light shine through it in three.js. `check` gains `web-stretch`: a clip that pulls it past 2.6x.
+- `add_person {build}`: heroic, glamorous and imposing grown-ups, human or not. `hero`, `strongman`, `athlete`, `film_star`, `statuesque`
+  and `elegant`, with `buildStrength` 0 to 1.5, go with any sex, skin, style and species. New with them: `face` (chiselled, soft, striking,
+  rugged, noble, elfin, or a mix, each with its own brows and lids), `makeup`, `fit`, `stance`, the walks `bold`, `swagger`, `strut` and `poised`, the clothes `bodysuit`,
+  `sheath`, `mermaid` and `heels`, and the hair `glamour` and `slick`. Everyone is dressed, and the builds refuse ages under 18.
+- `add_person {species: 'starborn'}`: a graceful alien with a human face, jewel-coloured skin and a swept crest.
+- Soft movement ("jiggle physics") for people, **off by default**: `soft: true`, a strength from 0 to 1, or by region
+  (`soft: {hair: 0.7, belly: 0.4}`; hair, chest, belly, seat, limbs, clothes, parts). It is baked into the clips and plays in any engine.
+  `live: true` leaves it to `web/soft.js` in three.js, with a strength that starts at 0. Leave `soft` out, or set it to false, to turn it off.
+  The body regions refuse ages under 18; hair and clothes are for everyone.
+- People made with the options of 0.12.0 come out byte for byte the same.
+
 ## 0.12.0 (2026-12-29)
 
 - `add_lods` thins people. Levels of 0.5, 0.25 and 0.1 of a 16,000-triangle person now have about 8,000, 4,000 and 1,600 triangles;

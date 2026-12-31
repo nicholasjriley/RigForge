@@ -16,6 +16,7 @@
 //                         float, appear and vanish, so clash / float / outside-flesh checks leave them alone; with no
 //                         parent it lives in world space (no root motion).
 import { add, sub, scale, dot, cross, norm, len, dist, lerp, quatMul, quatRotate, quatInv, quatAxisAngle, quatFromEuler, DEG, clamp } from './math.js';
+import { solveFans } from './plumage.js';
 
 const AXES = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], '-x': [-1, 0, 0], '-y': [0, -1, 0], '-z': [0, 0, -1] };
 export const AXIS_NAMES = [...Object.keys(AXES), 'roll', '-roll'];
@@ -101,7 +102,7 @@ export function jointLocal(b, v) {
 
 // ---------- the pose evaluator ----------
 // Holds local channels per bone and recomputes world transforms (topological order: parents before children).
-export class Pose {
+export class Pose { // (bone.fan: the feathers of a wing find their own place, core/plumage.js solveFans)
   constructor(bones, pose = {}) {
     this.bones = bones;
     const n = bones.length;
@@ -226,6 +227,7 @@ export function solveConstraints(P, mode = true, off = null) {
     else if (mode !== 'pistons') solveChain(P, c);
   }
   if (!synced) { P.syncFollowers(); P.fk(0); }
+  if (P.bones.some((b) => b.fan)) solveFans(P);
 }
 
 // follow curve: piecewise linear through [[leader, follower], ...] (sorted), held flat past either end

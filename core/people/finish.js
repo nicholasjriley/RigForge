@@ -15,9 +15,9 @@ function curves(q, open) {
   for (let i = 0; i < n; i++) { const p = at(q, i), k = key(...p); let j = W.get(k); if (j == null) { W.set(k, j = pts.length); pts.push(p); } id[i] = j; }
   for (let t = 0; t < I.length; t += 3) for (let e = 0; e < 3; e++) {
     const i = I[t + e], a = id[i], b = id[I[t + ((e + 1) % 3)]]; if (a === b) continue;
-    const k = a < b ? a * n + b : b * n + a, c = [0, 1, 2].map((v) => Math.round(q.colors[i * 3 + v] * 40)).join(); let x = E.get(k); if (!x) E.set(k, x = { a, b, n: 0, c: new Set() }); x.n++; x.c.add(c);
+    const k = a < b ? a * n + b : b * n + a, c = open === 'look' ? (q.look[i].is === 'mouth' ? null : q.look[i]) : [0, 1, 2].map((v) => Math.round(q.colors[i * 3 + v] * 40)).join(); let x = E.get(k); if (!x) E.set(k, x = { a, b, n: 0, c: new Set() }); x.n++; x.c.add(c);
   }
-  return { pts, id, line: [...E.values()].filter((e) => e.n === 1 || (!open && e.c.size > 1)) };
+  return { pts, id, line: [...E.values()].filter((e) => (open === 'look' ? e.c.size > 1 && !e.c.has(null) : e.n === 1 || (!open && e.c.size > 1))) };
 }
 // smooths those curves without shrinking them, and moves no point further than max
 function smoothLines(q, max, open, rounds = 14) {
@@ -27,6 +27,21 @@ function smoothLines(q, max, open, rounds = 14) {
   for (const [i] of move) { const d = Math.hypot(pts[i][0] - P0[i][0], pts[i][1] - P0[i][1], pts[i][2] - P0[i][2]); if (d > max) for (let e = 0; e < 3; e++) pts[i][e] = P0[i][e] + ((pts[i][e] - P0[i][e]) * max) / d; }
   for (let i = 0; i < id.length; i++) q.positions.set(pts[id[i]], i * 3);
   return c;
+}
+// a grown-up with a build or a face, in any style: the outline of the lips and of stubble, and the hairline, as clean curves
+export function smoothFace(parts, HH, eyes) {
+  for (const q of parts) if (q.name === 'hair') smoothLines(q, 0.06 * HH, true, 12); else if (q.name === 'skin') { smoothLines(q, 0.02 * HH, 'look', 6); if (eyes?.L && eyes.R) calmShade(q, eyes); }
+}
+// light runs softly over the cheeks, round the mouth and under the eyes: the creases stay in the shape, their shading is spread a little.
+// Without it the few triangles of a face draw hard lines there, and a rested face looks tired
+function calmShade(q, eyes) {
+  const { pts, id, line } = curves(q, 'look'), n = pts.length, span = Math.abs(eyes.L.c[0] - eyes.R.c[0]) / 2, ey = (eyes.L.c[1] + eyes.R.c[1]) / 2, ez = (eyes.L.c[2] + eyes.R.c[2]) / 2, N = new Float64Array(n * 3), nb = Array.from({ length: n }, () => new Set()), rim = new Set(line.flatMap((e) => [e.a, e.b])), I = q.indices;
+  for (let i = 0; i < id.length; i++) for (let c = 0; c < 3; c++) N[id[i] * 3 + c] += q.normals[i * 3 + c];
+  const unit = (A) => { for (let i = 0; i < n; i++) { const l = Math.hypot(A[i * 3], A[i * 3 + 1], A[i * 3 + 2]) || 1; for (let c = 0; c < 3; c++) A[i * 3 + c] /= l; } return A; }; unit(N);
+  for (let t = 0; t < I.length; t += 3) for (let e = 0; e < 3; e++) { const a = id[I[t + e]], b = id[I[t + ((e + 1) % 3)]]; if (a !== b) { nb[a].add(b); nb[b].add(a); } }
+  const g = pts.map((p, i) => { if (rim.has(i)) return 0; const x = Math.abs(p[0]) / span, y = (p[1] - ey) / span, z = (p[2] - ez) / span; return 0.8 * st(-1.2, -0.5, z) * st(2.5, 1.9, x) * st(-4.6, -3.6, y) * (1 - 0.6 * st(0.55, 0.3, x) * st(-2.2, -1.9, y) * st(0.2, -0.2, y)); }); // (less on the nose, none on the edge of the lips)
+  let A = N; for (let r = 0; r < 3; r++) { const B = Float64Array.from(A); for (let i = 0; i < n; i++) if (g[i] > 0) { const s = [0, 0, 0]; for (const j of nb[i]) for (let c = 0; c < 3; c++) s[c] += A[j * 3 + c]; const l = Math.hypot(...s) || 1; for (let c = 0; c < 3; c++) B[i * 3 + c] = A[i * 3 + c] * (1 - g[i]) + (s[c] / l) * g[i]; } A = unit(B); }
+  for (let i = 0; i < id.length; i++) if (g[id[i]] > 0) for (let c = 0; c < 3; c++) q.normals[i * 3 + c] = A[id[i] * 3 + c];
 }
 // distance from every vertex to the nearest of those curves, no further than far
 function toLines(q, { pts, line }, far) {
@@ -45,7 +60,7 @@ const CLOTH = { tee: 'jersey', longsleeve: 'jersey', tank: 'jersey', polo: 'jers
 export function finishPerson(parts, { eyes, o }) {
   const by = new Map(parts.map((p) => [p.name, p])), skin = by.get('skin'), hair = by.get('hair'), brows = by.get('brows'), beard = by.get('beard');
   const L = eyes.L.c, R = eyes.R.c, eye = [0, (L[1] + R[1]) / 2, (L[2] + R[2]) / 2], span = Math.abs(L[0] - R[0]) / 2, rel = (p) => p.map((v, i) => r5((v - eye[i]) / span));
-  const out = { version: 1, eye: eye.map(r5), span: r5(span), nose: [0, -1.2, 1], lip: [0, -2.6, 1], hair: null, brow: null, browH: 0, age: r5(Math.min(1, Math.max(0, (o.age - 14) / 50))), freckles: o.freckles ?? 0, stubble: o.beard?.kind === 'stubble' ? 0.9 : 0, fuzz: FUZZ[o.hair.kind] ?? 0.003, cloth: {} };
+  const out = { version: 1, eye: eye.map(r5), span: r5(span), nose: [0, -1.2, 1], lip: [0, -2.6, 1], hair: null, brow: null, browH: 0, age: r5(Math.min(1, Math.max(0, (o.age - 14) / 50))), freckles: o.freckles ?? 0, stubble: o.beard?.kind === 'stubble' ? 0.9 : 0, fuzz: FUZZ[o.hair.kind] ?? 0.003, ...(o.look ? { flush: 0.4 } : {}), cloth: {} };
   for (const k of ['top', 'over', 'bottom', 'dress', 'hat', 'waistcoat']) if (by.has(k)) out.cloth[k] = CLOTH[o[k]?.kind] || 'woven';
   // ---- eyebrows: the line they follow, five points from the nose outwards (the mesh stays, for viewers without the shader)
   if (brows) {

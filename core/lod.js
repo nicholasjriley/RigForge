@@ -8,6 +8,7 @@
 // from the LOD's, and on which bone) says what a level lost: "LOD3 loses the antennae".
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
+import { webLevel } from './membrane.js';
 import { manifold, vertexNormals, personAt, build as buildState } from './build.js';
 import { r4, hyp3 } from './math.js';
 import { materialAreas, matcher } from './contract.js';
@@ -146,7 +147,7 @@ export async function makeLods(state, built) {
   const out = [], tolStart = new Map();
   const keepRes = (cfg.keep || []).map(glob), kept = (...names) => names.some((n) => n && (keepName(n) || keepRes.some((r) => r.test(n))));
   // add_person parts are open cloth and skin, which no simplifier here can thin: they are built again (makePerson)
-  const who = cfg.people && state.person ? built.parts.filter((p) => p.person) : [], own = new Set(who);
+  const who = cfg.people && state.person ? built.parts.filter((p) => p.person) : [], own = new Set([...who, ...built.parts.filter((p) => p.web)]);
   for (const L of levels) {
     if (L.proxy) { out.push(await proxyLevel(state, built, L, cfg.proxy || {})); continue; }
     if (L.hull) {
@@ -184,6 +185,7 @@ export async function makeLods(state, built) {
       if (r.dropped.length) notes.push(`the person has no ${list(r.dropped)} at this distance`);
       if (r.tris > goal * 1.25) notes.push(`the person has ${r.tris} tris, not ${Math.round(goal)}: the fewest these clothes, hair and accessories come in`);
     }
+    parts.push(...webLevel(built.parts, L.ratio, L.level));
     // parts the error cap kept denser than the ratio: say so when they add up to a noticeable share of the level
     const extra = capped.reduce((a, c) => a + c[1], 0), want = Math.round(totalTris(built.parts) * L.ratio);
     if (extra > want * 0.15) notes.push(`${capped.map((c) => c[0]).join(', ')} kept ~${extra} tris above the ratio to stay within ${(cap * 1000).toFixed(0)} mm of the full mesh`);
@@ -202,7 +204,7 @@ export async function makeLods(state, built) {
 // 'error' is a measured bound, not a tolerance.
 function makeGameLevel(state, built, src, L, cfg, kept, who = []) {
   const G = L.game, t0 = Date.now(), parts = [], dropped = [], full = [], thinCapped = [], notes = [];
-  const own = new Set(who);
+  const own = new Set([...who, ...built.parts.filter((p) => p.web)]);
   built.parts.forEach((p, k) => {
     if (own.has(p)) return;
     const units = [];
@@ -226,6 +228,7 @@ function makeGameLevel(state, built, src, L, cfg, kept, who = []) {
     if (!units.length) return;
     parts.push({ ...(src[k].length === 1 ? units[0] : concatSolids(p, units)), name: p.name, lod: L.level });
   });
+  parts.push(...webLevel(built.parts, G.ratio || 0.5, L.level));
   if (who.length) { // the plainest person whose surface stays within the error
     const n = totalTris(who), tries = [0.5, 0.35, 0.25, 0.16, 0.1, 0.06].filter((r) => r >= (G.ratio || 0)), whole = { ...built, parts: who };
     let best = null; for (let lo = 0, hi = tries.length - 1; lo <= hi;) { const mid = (lo + hi) >> 1, r = makePerson(state, built, who, n * tries[mid], L.level); if (deviation({ ...whole, parts: who.filter((p) => !r.dropped.includes(p.name)) }, r.parts).max <= G.error) { best = r; lo = mid + 1; } else hi = mid - 1; }

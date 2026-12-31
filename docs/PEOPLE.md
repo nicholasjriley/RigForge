@@ -85,18 +85,81 @@ look.setHair(0);                          // layers of short hair (12): 0 for so
 | `eyes`, `lips`, `brows` | #rrggbb; `browWeight` 0.3 to 2.5; `freckles` 0 to 1 (style `real`) |
 | `features` | the 153 fine sliders [below](#fine-sliders) |
 
+## Builds and looks
+
+For heroic, glamorous or imposing grown-ups. `build`, `face` and `makeup`, shoes `heels` and the `strut` walk need an `age` of 18
+or more; a younger one is refused with a message that says so.
+
+| `build` | what it is |
+|---|---|
+| `hero` | comic-book hero: very broad shoulders, deep chest, narrow waist |
+| `strongman` | massive all round, a thick neck, a solid middle |
+| `athlete` | lean and springy, strong thighs and shoulders |
+| `film_star` | long legs, small waist: an hourglass, or a V made for a suit |
+| `statuesque` | full figured, broad hips and chest, a clear waist |
+| `elegant` | very tall and slender, a long neck, a straight back |
+
+- **Any build goes with any `sex`**, skin, face, style and species. `buildStrength` is 0 to 1.5: 1 is the look, 0.5 a hint of it.
+- `weight`, `muscle`, `bust` and `features` still count, on top of the build.
+- **`face`:** chiselled, soft, striking, rugged, noble, elfin, or a mix such as `{soft: 0.5, elfin: 0.4}`. **`makeup`** is 0 to 1.
+  Each has its own brows, eye size and lids, and rests in a hint of a smile. They suit any sex and age, so vary them. `features`,
+  `expression`, `brows` and `lips` change one from there: `expression: 'frown'` for a stern one, `features: {'cheek-volume': -0.4}` for a gaunt one.
+- **`stance`** is how they stand in `idle`: ease, power, contrapposto, hand_on_hip, hands_on_hips.
+- **The walk** comes with the build (`bold`, `stout`, `spring`, `strut`, `poised`); `way` overrides it. `swagger` is another.
+- **Clothes** follow the figure with a build. `fit`, 0 to 1, sets how closely, on anyone.
+- In a long or narrow skirt, `check` warns `flex` and takes off 6 to 18 points: it lifts each leg by 60 degrees, more than anyone does in a
+  gown. The clips take shorter steps in `sheath` and `mermaid`, so this can be left alone.
+- Large muscles show best in `natural` and `real`. `stylised` rounds them off, and `lowpoly` shows the outline only.
+
+```js
+{ op: 'add_person', age: 36, sex: 'female', build: 'film_star', face: 'striking', makeup: 0.8, dress: 'mermaid', dressColor: '#a9802f',
+  hair: 'glamour', shoes: 'heels', stance: 'hand_on_hip', seed: 8 }
+```
+
+## Soft movement
+
+Hair, bellies, muscle, tails and hems can lag and settle as the body moves ("jiggle physics"). **It is off by default.** Off, a
+person has no extra bones and no extra data, and exports byte for byte as before.
+
+- **Turn it on:** `soft: true` (natural, the same as 0.5), or a strength from 0 to 1.
+- **By region:** `soft: {hair: 0.7, belly: 0.4, clothes: 0.5}`. The regions are `hair`, `chest`, `belly`, `seat`, `limbs`, `clothes`
+  (skirts and coat tails) and `parts` (the tails, ears, trunks and feelers of a species); `all` sets the rest.
+- **Turn it off:** run `add_person` again without `soft`, or with `soft: false`.
+- **How much:** even 1 stays believable. In a run the chest moves by up to about 1 cm and a heavy belly by about 2.5 cm, less in a walk.
+  Lean and muscular bodies move less.
+- **Ages:** `chest`, `belly`, `seat` and `limbs` need an `age` of 18 or more, and a dressed person. `hair` and `clothes` are for all ages.
+
+There are two ways to play it:
+
+| | baked (the default) | `soft: {all: 0.5, live: true}` |
+|---|---|---|
+| where it plays | any engine, nothing to install | three.js, with `web/soft.js` |
+| strength | fixed at export | a slider, or off, while it plays |
+| reacts to | the clip only | everything that moves the model: turns, stops, jumps, blends |
+| size | about 4% more (a 1.5 MB person) | almost nothing |
+
+```js
+import { softBody } from './soft.js';
+const soft = softBody(gltf);   // null when the GLB has no live soft movement
+soft.strength = 0.5;           // it starts at 0: off
+// each frame, after the mixer:
+mixer.update(dt); soft.update(dt);
+```
+
+Nothing collides: long hair can graze a shoulder, so its swing is kept small. Solids you add on the chest or hips bones keep still.
+
 ## Hair and wardrobe
 
 | param | choices | goes with |
 |---|---|---|
-| `hair` | bald, buzz, short, crop, side_part, quiff, balding, curly, afro, pixie, bob, bangs, long, wavy, ponytail, pigtails, bun, mohawk | `hairColor`, `hairLength`, `hairVolume` |
+| `hair` | bald, buzz, short, crop, side_part, quiff, balding, curly, afro, pixie, bob, bangs, long, wavy, ponytail, pigtails, bun, mohawk, glamour, slick | `hairColor`, `hairLength`, `hairVolume` |
 | `beard` | none, stubble, moustache, goatee, beard, long (age 16 and up) | `beardColor` |
-| `top` | none, tee, longsleeve, tank, shirt, polo, sweater, turtleneck, hoodie, blouse | `topColor`, `topTrim`, `sleeve`, `tucked` |
+| `top` | none, tee, longsleeve, tank, shirt, polo, sweater, turtleneck, hoodie, blouse, bodysuit | `topColor`, `topTrim`, `sleeve`, `tucked` |
 | `bottom` | none, jeans, trousers, wide, leggings, shorts, skirt, long_skirt | `bottomColor`, `legLength`, `belt` |
-| `dress` | dress, gown, sundress, evening, maid (in place of top and bottom) | `dressColor`, `legLength` |
+| `dress` | dress, gown, sundress, evening, maid, sheath, mermaid (in place of top and bottom) | `dressColor`, `legLength` |
 | `over` | none, jacket, blazer, vest, coat (worn open), dinner_jacket, tailcoat, frock_coat, tunic | `overColor`, `overTrim` |
 | `waistcoat` | #rrggbb: a waistcoat of that colour, under the jacket | |
-| `shoes` | sneakers, shoes, boots, flats, barefoot | `shoeColor`, `soleColor` |
+| `shoes` | sneakers, shoes, boots, flats, heels (18 and up), barefoot | `shoeColor`, `soleColor` |
 | `hat` | none, cap, beanie, hard_hat, wide_brim, bucket, top_hat, bowler, peaked_cap, toque, pillbox | `hatColor`, `hatTrim` (band) |
 | `gloves` | #rrggbb | `longGloves` (above the elbow) |
 | `trims` | the [formal details](#formal-wear-and-uniforms) below | |
@@ -128,6 +191,7 @@ name_badge, cuff_rings, apron.
 | species | what it is |
 |---|---|
 | `elephantine` | 2.5 m and massive: fan ears, a trunk, capped tusks |
+| `starborn` | a graceful star-farer: a human face, jewel-coloured skin with pale markings, a swept crest for hair |
 | `cephalopod` | an octopus head: a swept-back mantle, golden eyes, a beard of tentacles, a water collar |
 | `avian` | a crested bird: hooked beak, feathered neck and hands, taloned feet, tail feathers |
 | `stone` | slabs of basalt over a molten core that glows through the seams |
@@ -176,8 +240,8 @@ The same option makes 31 humanoid fantasy monsters. They were drawn for `style: 
   blink.L, blink.R, jawOpen, smile, frown, browsUp, browsDown, squint, surprised, mouthO, mouthE.
 - **Clips:** `idle` and `walk` come with the person and both blink (`clips: false` leaves them out). A list picks them:
   `clips: ['idle', 'walk', 'run', 'stroll', 'turn']`; `procedural_clip` adds one later (`speed`, `amount`, `way`).
-- **Way of walking:** `way` is `easy`, `child`, `brisk`, `spring`, `narrow`, `gentle`, `stout`, `smooth`, `heavy`, `prowl`, `stiff`
-  or `waddle`. Left out, it follows the age, the build and the species: an ogre is heavy, a golem stiff, a goblin springs.
+- **Way of walking:** `way` is `easy`, `child`, `brisk`, `spring`, `narrow`, `gentle`, `stout`, `smooth`, `heavy`, `prowl`, `stiff`,
+  `waddle`, `bold`, `swagger`, `strut` (18 and up) or `poised`. Left out, it follows the age, the build and the species: an ogre is heavy, a golem stiff, a goblin springs.
   The feet roll from heel to toe on this body's own leg length, and the arms hang clear of its own hips and belly.
 - **Ground speed:** `info` gives each walk's speed in metres per second. Move the model that fast and no foot slides.
 - **Moving parts:** tails, ears, trunks, wings, tentacles, snakes, long hair and hems move in all of these clips.
@@ -210,11 +274,11 @@ Add solids on the bones, or bring a prop from its own doc into a hand:
 ## Limits
 
 - One person per model, and a person cannot be `include`d into another model. Export each and place them side by side.
-- Clothes bend with the body but do not simulate. Jackets and coats are always worn open.
+- Clothes bend with the body but do not simulate; `soft: {clothes: 0.5}` lets hems swing a little. Jackets and coats are always worn open.
 - Up close, some hairlines and hems are slightly jagged, coats can show a faint seam at the waist, and a collar can
   graze the one it stands in.
 - Shape settings (`voxel`, `detail`, faceted style, paint shapes) only affect flesh you add, not the person.
-- Under-18s are always clothed, and `bust`, `buttocks-volume` and `stomach-pregnant` are refused for them.
+- Under-18s are always clothed. The `build` options and soft movement of the body are refused for them, and `bust`, `buttocks-volume` and `stomach-pregnant` are refused for them.
 
 ## Fine sliders
 

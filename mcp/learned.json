@@ -230,6 +230,22 @@
     "profile": "full"
   },
   {
+    "date": "2026-12-31",
+    "run": "dragon heads, short and long",
+    "title": "Moods for a realistic head: face_clip",
+    "ops": ["face_clip", "add_expressions"],
+    "text": "A roar with a still face looks like a yawn. face_clip {mood:'fury', into:'roar'} moves lips, nose, brows, lids and jaw together. Also snarl, frown, sneer, grin, sad, afraid. Only for add_creature_head style:'real'.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-31",
+    "run": "dragon heads, short and long",
+    "title": "Realistic creature heads: style 'real'",
+    "ops": ["add_creature_head"],
+    "text": "style:'real' makes a skull, not a ball. Heads all came out long: pick the shape first. Short: dragon, brute, beaked, maned, armoured, finned. Long: wyvern, crocodile, trex, viper. mix blends two. Needs textures:'bake'.",
+    "profile": "full"
+  },
+  {
     "date": "2026-12-27",
     "run": "asset pack: 50 eccentric dragons",
     "title": "A head with a mouth that opens: add_creature_head",
@@ -283,6 +299,46 @@
     "title": "Detail levels of a person: just add_lods",
     "ops": ["add_lods"],
     "text": "add_lods {levels:[0.5,0.25,0.1]} now thins an add_person person too: 16,000 tris become 8,000 / 4,000 / 1,600. No second doc with a smaller tris is needed. An older add_lods needs people:true: check says lod-person.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-29",
+    "run": "builds and soft movement",
+    "title": "Heroic or glamorous people: build, face, stance",
+    "ops": ["add_person"],
+    "text": "add_person {build:'hero'|'strongman'|'athlete'|'film_star'|'statuesque'|'elegant', face, stance} for ages 18 up. muscle:1 alone hardly shows on stylised or lowpoly people.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-29",
+    "run": "builds and soft movement",
+    "title": "Soft movement (jiggle) is off by default",
+    "ops": ["add_person", "add_spring"],
+    "text": "Only when the user asks: add_person {soft: 0.5}, or by region {hair:0.7, belly:0.4}. Body regions are for ages 18 up. To turn it off, leave soft out and run add_person again.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-30",
+    "run": "dragon stress test",
+    "title": "Wings, fins and frills: add_membrane",
+    "ops": ["add_membrane"],
+    "text": "Never a hull or a wide tube. Give each finger or fin ray two bones; add_membrane {name:'wing.L', rays:'finger*_1.L', veins:'bat', mirror:true} makes skin and rods that fold together. check: web-stretch.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-30",
+    "run": "dragon stress test",
+    "title": "Scales, hide and creased skin: add_skin",
+    "ops": ["add_skin", "add_material"],
+    "text": "One pattern all over looks fake. add_skin {name:'hide', kind:'dragon', on:'hide'} after the flesh: plates, scales, pebbles, belly scutes, creases by zone. Paint markings as usual; they follow the scales.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-31",
+    "run": "dragon stress test",
+    "title": "Feathered wings: add_feathered_wing",
+    "ops": ["add_feathered_wing", "wing_clip"],
+    "text": "Never place feathers by hand. add_feathered_wing {name:'wing.L', style:'eagle', on:'chest', at, span, mirror:true}, then wing_clip {kind:'flap'}. Turn only wing_1..3 yourself: the feathers follow.",
     "profile": "full"
   }
 ]

@@ -9,8 +9,10 @@ import { TOPS, OVERS, BOTTOMS, DRESSES, SHOES } from './wear.js';
 import { buildPerson, resolve, FACE_NAMES, HAIR_COLORS } from './person.js';
 import { TRIMS, HATS_TALL } from './formal.js';
 import { SPECIES, SPECIES_NAMES, speciesDefaults, speciesParts } from './species.js';
+import { BUILDS, BUILD_NAMES, FACE_LOOKS, FACE_LOOK_NAMES } from './builds.js';
 import { human } from './data.js';
-import { WAYS, MOVES, personMotion } from './motion.js';
+import { softOptions, softBones, softParts, softWeights, softLook } from './soft.js';
+import { WAYS, MOVES, STANCES, personMotion } from './motion.js';
 import { cross, dot, norm, sub, scale, add, closestName } from '../math.js';
 
 export const BEARDS = ['stubble', 'moustache', 'goatee', 'beard', 'long'], HATS = ['cap', 'beanie', 'hard_hat', 'wide_brim', 'bucket', ...Object.keys(HATS_TALL)], GLASSES = ['round', 'square', 'thin', 'shades'];
@@ -22,6 +24,7 @@ let parse = null; export const usePeopleColors = (f) => { parse = f; }; // (ops.
 let runOp = null; export const usePeopleOps = (f) => { runOp = f; }; // (and a way to run one op on a state)
 const cache = new Map();
 function built(o) { // the last few people, built once each
+  if (o.soft) { o = { ...o }; delete o.soft; } // (soft movement changes no mesh)
   const k = JSON.stringify(o); let r = cache.get(k); if (r) { cache.delete(k); cache.set(k, r); return r; }
   r = buildPerson(o, parse); cache.set(k, r); if (cache.size > 6) cache.delete(cache.keys().next().value); return r;
 }
@@ -38,6 +41,7 @@ export function personParts(state, bones, { parseColor, resolveMaterial, matInde
       let m = looks.get(q.look[i]); if (!m) { const { rgb, color, material, metal, rough, emissive, glow, opacity } = q.look[i]; const sm = resolveMaterial(state, { color: rgb || color, material: material || 'cloth', metal, rough, emissive, glow, opacity }, 'flesh', parseColor); looks.set(q.look[i], m = { sm, i: matIndex(sm) }); }
       mats[i] = m.i; pbr[i * 2] = m.sm.metal; pbr[i * 2 + 1] = m.sm.rough; emis.set(m.sm.emissive, i * 3);
     }
+    if (state.person.soft) softWeights(dense, q.positions, q.name, bones);
     const packed = packWeights(dense, n, B, state.settings.maxInfluences, state.settings.minWeight, target);
     return { name: q.name, kind: 'flesh', person: true, positions: Float32Array.from(q.positions), normals: Float32Array.from(q.normals), colors: Float32Array.from(q.colors), indices: Uint32Array.from(q.indices), pbr, emis, mats, joints: packed.joints, weights: packed.weights, dense, target, ...(q.edge ? { edge: Float32Array.from(q.edge) } : {}),
       ...(q.morphs.length ? { morphs: q.morphs.map((m) => ({ ...m, dp: Float32Array.from(m.dp), dn: Float32Array.from(m.dn) })) } : {}) };
@@ -49,6 +53,7 @@ export function personParts(state, bones, { parseColor, resolveMaterial, matInde
 export const personLevel = (state, bones, tris, kit) => personParts({ ...state, person: { ...state.person, tris: Math.max(200, Math.round(tris)), lite: tris < 2600 ? 2 : tris < 6500 ? 1 : 0 } }, bones, kit);
 // style 'real': what web/people.js reads from the GLB's scene extras (face landmarks, hair colour, cloth kinds); else null
 export const personLook = (state) => (state.person?.style === 'real' ? built(state.person).look : null);
+export { softLook };
 // the state the voxel mesher and the checks see: without the person's guide shapes and built-in faces
 export const withoutPerson = (state) => (state.person ? { ...state, shapes: state.shapes.filter((s) => !s.guide), morphs: (state.morphs || []).filter((m) => !m.builtin) } : state);
 
@@ -61,6 +66,8 @@ const params = {
   age: N(1, 95, 'Years. Children get a child\'s body, not a small adult\'s.', 30), sex: { type: 'enum', enum: ['female', 'male'], default: 'female', desc: 'Body type.' },
   height: N(0.6, 2.3, 'Metres, floor to crown; left out: the natural height for the age and body'), weight: N(-1, 1, 'Thin to heavy', 0), muscle: N(-1, 1, 'Slight to muscular', 0),
   proportions: N(-1, 1, 'Ordinary to idealised proportions', 0.3), bust: N(-1, 1, 'Adult female bodies only'),
+  build: { type: 'enum', enum: BUILD_NAMES, desc: `An exaggerated grown-up figure, for heroes, stars and good-looking aliens: ${BUILD_NAMES.map((n) => `${n} (${BUILDS[n].about.replace(/^[^:]*: /, '')})`).join('; ')}. Works on either sex, every ancestry and style, and on species. It brings its own stance, walk and closer-cut clothes (way, fit). Adults only (18 and up), always dressed.` }, buildStrength: N(0, 1.5, 'How far the build goes: 0 ordinary, 1 as drawn, 1.5 a cartoon', 1),
+  face: { type: 'any', desc: `A face with character, on any sex and build (adults): ${FACE_LOOK_NAMES.map((n) => `${n} (${FACE_LOOKS[n].about})`).join('; ')}; or a mix {chiselled: 0.6, soft: 0.4}. It sets face sliders and a calm look at rest; features and expression of your own go on top.` }, makeup: N(0, 1, 'Eye liner, shadow, lipstick and blush (adults; lips sets the colour)'), fit: N(0, 1, 'How close shirts, jackets and trousers are cut: 0 as designed (they hang from the widest point), 1 tailored to the waist'),
   ancestry: { type: 'any', desc: "Face and body features: 'european', 'african', 'asian', 'mixed' (default), or a mix {african: 0.6, european: 0.4}. Skin and hair colour follow it unless you set them." },
   seed: { type: 'any', desc: 'Any number or word: the same seed is the same person. It varies the face and picks every colour, hairstyle and garment you did not name. A crowd = one op per seed.', default: 1 },
   variety: N(0, 2, 'How far the seed varies the face', 1),
@@ -79,6 +86,8 @@ const params = {
   tris: { type: 'number', desc: 'Triangle budget for the whole person (min 500); the face and hands get the most.' },
   clips: { type: 'any', default: true, desc: `true: idle and walk with planted feet (both blink); false: none; or a list from ${MOVES.join(', ')}.` },
   way: E(Object.keys(WAYS), `How this one stands and walks (${Object.entries(WAYS).map(([k, v]) => `${k}: ${v.about}`).join('; ')}). Left out: picked from the age, build and species.`),
+  soft: { type: 'any', desc: 'Soft movement (jiggle), OFF unless you ask: hair, belly, chest, seat, limbs, clothes, tails and ears lag and settle. true = natural (0.5), 0..1 = strength, or by region {hair: 0.7, belly: 0.4, all: 0.3}. Baked into every clip; {live: true} leaves it to web/soft.js instead. Body regions are for ages 18 and up; children can have {hair, clothes}. Left out: no extra bones or data.' },
+  stance: E(Object.keys(STANCES), `How this one stands in idle (${Object.entries(STANCES).map(([k, v]) => `${k}: ${v.about}`).join('; ')}).`),
   motion: { type: 'number', desc: 'Version of the built-in clips: 2 (what new people get) walks heel to toe on this body\'s own legs, hangs the arms clear of the trunk, leaves the hands slack in every clip (gestures too) and moves tails, ears, trunks, wings, tentacles, long hair and loose cloth. Without it, the plain clips of saved docs.' },
 };
 
@@ -91,6 +100,11 @@ export function personOptions(p) {
   for (const k of ['height', 'skin', 'eyes', 'lips', 'brows', 'browWeight', 'freckles']) if (p[k] != null) o[k] = p[k];
   if (p.tris != null) { if (!(p.tris >= 500)) bad('tris must be at least 500'); o.tris = Math.round(p.tris); }
   if (p.bust != null) { if (p.sex !== 'female' || p.age < 18) bad('bust is for adult female bodies'); o.bust = p.bust; }
+  if (p.age < 18) for (const k of ['build', 'face', 'makeup']) if (p[k] != null) bad(`${k} is for grown-ups: age must be 18 or more (got ${p.age}). Leave ${k} out for children and teenagers`);
+  if (p.build != null) { if (!BUILDS[p.build]) bad(`no build '${p.build}'${closestName(p.build, BUILD_NAMES) ? ` (did you mean '${closestName(p.build, BUILD_NAMES)}'?)` : ''}. Builds: ${BUILD_NAMES.join(', ')}`); if (p.buildStrength !== 0) o.build = { kind: p.build, k: p.buildStrength ?? 1 }; }
+  if (p.face != null) { const f = typeof p.face === 'string' ? { [p.face]: 1 } : p.face; for (const [k, v] of Object.entries(f)) { if (!FACE_LOOKS[k]) bad(`no face '${k}'${closestName(k, FACE_LOOK_NAMES) ? ` (did you mean '${closestName(k, FACE_LOOK_NAMES)}'?)` : ''}. Faces: ${FACE_LOOK_NAMES.join(', ')}`); if (!(v >= 0 && v <= 1.3)) bad(`face ${k} must be 0..1`); } o.face = f; }
+  { const s = softOptions(p, bad); if (s) o.soft = s; }
+  if (p.makeup) o.makeup = p.makeup; if (p.fit != null) o.fit = p.fit;
   if (typeof p.skin === 'number' && !(p.skin >= 0 && p.skin <= 1)) bad('skin as a number is 0 (palest) .. 1 (darkest)');
   if (p.ancestry != null) { const names = Object.keys(ANCESTRY); if (typeof p.ancestry === 'string' ? ![...names, 'mixed'].includes(p.ancestry) : typeof p.ancestry !== 'object' || !Object.keys(p.ancestry).length || Object.entries(p.ancestry).some(([k, v]) => !names.includes(k) || !(v >= 0)) || !(Object.values(p.ancestry).reduce((a, b) => a + b, 0) > 0)) bad(`ancestry is ${names.join(', ')}, mixed, or a mix like {african: 0.6, european: 0.4}`); o.ancestry = p.ancestry; }
   if (p.features) { const F = features(), names = [...F.keys()]; if ('list' in p.features) bad(`features: ${names.join(', ')}`); for (const [k, v] of Object.entries(p.features)) { if (!F.has(k)) { const w = k.split(/[-_ ]/)[0], near = names.filter((n) => n.startsWith(w)); bad(`no feature '${k}'. ${near.length ? `Close: ${near.join(', ')}` : `All: ${names.join(', ')}`}`); } if (!(v >= -1.5 && v <= 1.5)) bad(`feature ${k} must be -1..1 (got ${v})`); if (p.age < 18 && ADULT.includes(k)) bad(`feature ${k} is for adult bodies`); } o.features = p.features; }
@@ -100,6 +114,7 @@ export function personOptions(p) {
   const set = (k, v) => { if (v !== undefined) o[k] = v; };
   set('hair', wear(p.hair, { color: p.hairColor, length: p.hairLength, volume: p.hairVolume })); if (p.beard && p.beard !== 'none') o.beard = wear(p.beard, { color: p.beardColor });
   if (p.beard && p.beard !== 'none' && p.age < 16) bad('beard: this person is too young for one');
+  if (p.age < 18 && p.shoes === 'heels') bad('shoes heels are for grown-ups: age must be 18 or more');
   if (p.dress && (p.top || p.bottom)) bad('dress takes the place of top and bottom; leave those out');
   if (p.age < 18 && (p.top === 'none' || p.bottom === 'none')) bad('people under 18 are always dressed: name a top and a bottom, or leave them out');
   if (p.dress) o.dress = wear(p.dress, { color: p.dressColor, length: p.legLength }); else { set('top', p.top === 'none' ? 'none' : wear(p.top, { color: p.topColor, trim: p.topTrim, sleeve: p.sleeve, tucked: p.tucked })); set('bottom', p.bottom === 'none' ? 'none' : wear(p.bottom, { color: p.bottomColor, belt: p.belt, length: p.legLength })); }
@@ -143,30 +158,34 @@ export const PEOPLE_OPS = {
       if (p.motion === 2) motion2(state, p, r, shapes);
       else if (p.clips !== false) for (const kind of ['idle', 'walk']) if (!state.clips.some((c) => c.name === kind)) state.clips.push({ name: kind, procedural: kind, speed: 1, amount: kind === 'walk' ? 0.74 : 1, loop: true, planted: true });
       if (r.species) speciesParts(r, body, (op) => runOp(state, op));
+      if (o.soft) { const more = softBones(o.soft, body, r, built(state.person), list.find((b) => b.name === 'head').tail[1]); state.bones.push(...more); softParts(o.soft, state.bones); }
       const tris = r.tris * (r.species ? 1.6 : 1); if (state.settings.maxTris < tris * 1.15) state.settings.maxTris = Math.ceil((tris * 1.15) / 500) * 500;
       const D = body.D, [a, b] = D.meshes.body.v; let hi = 0; for (let i = a; i < b; i++) hi = Math.max(hi, body.P[i * 3 + 1]);
-      return { bones: list.length, height: Math.round(hi * 1000) / 1000, tris, wearing: Object.fromEntries(['hair', 'beard', 'top', 'bottom', 'dress', 'over', 'shoes', 'hat', 'glasses'].filter((k) => r[k]).map((k) => [k, `${r[k].kind} ${r[k].color ?? ''}`.trim()])), morphs: FACE_NAMES, clips: state.clips.map((c) => c.name), parts: 'skin, eyes, hair, top, bottom...: whole meshes, not shapes; run add_person again to change them' };
+      return { bones: list.length, height: Math.round(hi * 1000) / 1000, tris, wearing: Object.fromEntries(['hair', 'beard', 'top', 'bottom', 'dress', 'over', 'shoes', 'hat', 'glasses'].filter((k) => r[k]).map((k) => [k, `${r[k].kind} ${r[k].color ?? ''}`.trim()])), morphs: FACE_NAMES, clips: state.clips.map((c) => c.name), ...(o.soft ? { soft: `on: ${Object.entries(o.soft).filter(([k, v]) => k !== 'live' && v).map(([k, v]) => `${k} ${v}`).join(', ')}${o.soft.live ? '; live, played by web/soft.js' : '; baked into every clip'}. Run add_person again without soft to turn it off` } : {}), parts: 'skin, eyes, hair, top, bottom...: whole meshes, not shapes; run add_person again to change them' };
     },
   },
 };
 
+const EXTRA = ['stance', 'arms', 'hold', 'narrow']; // (what a build, a stance or a close skirt adds to the clips)
 // the clips of motion 2; run again on the same doc, the ones it made follow the new body
 const WAY_OF = { elephantine: 'heavy', stone: 'stiff', avian: 'smooth', cephalopod: 'smooth', fungal: 'waddle', moth: 'smooth', ogre: 'heavy', troll: 'heavy', cyclops: 'heavy', minotaur: 'heavy', bugbear: 'heavy', stone_golem: 'stiff', flesh_golem: 'stiff', skeleton: 'stiff', zombie: 'stiff', mummy: 'stiff', goblin: 'spring', kobold: 'spring', imp: 'spring', ratfolk: 'prowl', werewolf: 'prowl', gnoll: 'prowl', ghoul: 'prowl', gargoyle: 'prowl', dark_elf: 'smooth', vampire: 'smooth', lich: 'smooth', wraith: 'smooth', banshee: 'smooth', hag: 'gentle', satyr: 'spring', orc: 'stout', hobgoblin: 'brisk' };
-export const wayOf = (p) => p.way || WAY_OF[p.species] || (p.age < 13 ? 'child' : p.age >= 68 ? 'gentle' : p.weight > 0.55 ? 'stout' : 'easy');
+const grown = (age, way) => { if (age < 18) throw new Error(`way '${way}' is a grown-up's walk: age must be 18 or more (got ${age}). Try 'spring' or 'easy'`); };
+export const wayOf = (p) => p.way || (p.build && p.buildStrength !== 0 ? BUILDS[p.build].way : null) || WAY_OF[p.species] || (p.age < 13 ? 'child' : p.age >= 68 ? 'gentle' : p.weight > 0.55 ? 'stout' : 'easy');
 function motion2(state, p, r, shapes) {
   const kinds = p.clips === false ? [] : p.clips === true || p.clips == null ? ['idle', 'walk'] : [p.clips].flat(); for (const k of kinds) if (!MOVES.includes(k)) throw new Error(`add_person.clips: no clip '${k}'. true, false or a list from ${MOVES.join(', ')}`);
-  const wide = Math.max(...['hips', 'belly'].map((id) => shapes.find((s) => s.id === id)?.radii[0] || 0)), girth = r5(wide * (r.over || r.dress ? 1.12 : 1.04) + 0.02), way = wayOf(p); state.person = { ...state.person, motion: 2, way, girth };
+  const wide = Math.max(...['hips', 'belly'].map((id) => shapes.find((s) => s.id === id)?.radii[0] || 0)), girth = r5(wide * (r.over || r.dress ? 1.12 : 1.04) + 0.02), way = wayOf(p), B = state.person.build, G = (id) => shapes.find((s) => s.id === id), pad = 0.03 + (r.over ? 0.03 : 0); if (way === 'strut') grown(p.age, 'strut');
+  const own = { ...(DRESSES[r.dress?.kind]?.hug ? { narrow: r.dress.kind === 'mermaid' ? 0.78 : 0.72 } : {}), ...(p.stance && p.stance !== 'ease' ? { stance: p.stance } : {}), ...(B && BUILDS[B.kind].arms ? { arms: r5(BUILDS[B.kind].arms * Math.min(1, B.k)) } : {}), ...(STANCES[p.stance]?.hands ? { hold: rv([G('hips').center[0] + (G('hips').radii[0] * 0.55 + G('belly').radii[0] * 0.45) + pad, G('hips').center[1] * 0.4 + G('belly').center[1] * 0.6, G('hips').center[2] + 0.015]) } : {}) }; state.person = { ...state.person, motion: 2, way, girth, ...own };
   // the second pair's fingers get hinges like the first pair's: they curl toward the palm that faces down as drawn
   const by = new Map(state.bones.map((b) => [b.name, b]));
   for (const s of ['L', 'R']) { const h = by.get(`handB.${s}`), i = by.get(`indexB1.${s}`), l = by.get(`littleB1.${s}`); if (!h || !i || !l) continue;
     const A = norm(sub(h.tail, h.head)), W = sub(i.head, l.head), palm = norm(cross(A, W)), down = palm[1] < 0 ? palm : scale(palm, -1), side = norm(sub(W, scale(A, dot(W, A))));
     for (const f of ['thumb', 'index', 'middle', 'ring', 'little']) for (const k of [1, 2, 3]) { const b = by.get(`${f}B${k}.${s}`); if (!b || b.joint) continue; const d = norm(sub(b.tail, b.head)), to = f === 'thumb' ? norm(add(scale(down, 0.55), scale(side, -0.85))) : down, [min, max] = LIMITS[f === 'thumb' ? 'thumb' : 'finger'][k - 1]; b.joint = { type: 'hinge', axis: rv(norm(cross(d, sub(to, scale(d, dot(to, d)))))), min, max }; } }
   for (const b of state.bones) if (b.role === 'finger' && b.joint) b.slack = true;
-  for (const c of state.clips) if (c.motion === 2) Object.assign(c, { way: c.ownWay || way, girth });
+  for (const c of state.clips) if (c.motion === 2) { for (const k of EXTRA) delete c[k]; Object.assign(c, { way: c.ownWay || way, girth, ...own }); }
   for (const k of kinds) if (!state.clips.some((c) => c.name === k)) state.clips.push(motionClip(state, { kind: k }));
 }
 export function motionClip(state, p) {
-  const c = { name: p.name || p.kind, procedural: p.kind, speed: p.speed ?? 1, amount: p.amount ?? 1, loop: true, planted: true, motion: 2, way: p.way || state.person.way, girth: state.person.girth, ...(p.way ? { ownWay: p.way } : {}) };
+  const c = { name: p.name || p.kind, procedural: p.kind, speed: p.speed ?? 1, amount: p.amount ?? 1, loop: true, planted: true, motion: 2, way: p.way || state.person.way, girth: state.person.girth, ...Object.fromEntries(EXTRA.filter((k) => state.person[k] != null).map((k) => [k, state.person[k]])), ...(p.way ? { ownWay: p.way } : {}) }; if (c.way === 'strut') grown(state.person.age, 'strut');
   const m = personMotion(c.procedural, new Map(state.bones.map((b) => [b.name, b])), c); if (!m) throw new Error(`${c.name}: this skeleton lost a bone that walking needs (hips, spine, chest, neck, head, both arms and legs)`);
   return Object.assign(c, { ground: { stride: m.stride, speed: m.speed } });
 }

@@ -8,6 +8,7 @@
 // core/bakepool.js can share the tasks between threads. With no threads there is one task, the whole job.
 import zlib from 'node:zlib';
 import { hyp3 } from './math.js';
+import { skinShade, skinHair } from './skinmap.js';
 import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { applyTexture } from './textures.js';
@@ -91,20 +92,21 @@ function aoTasks({ parts, rays, strength, reach, eps, out, chunk }, bvh) {
 // fur: {cfg: [furConfig or null per material index], inBase}: strands along each part's .flow (core/fur.js) shade the
 // base colour (inBase false = not applied here: the caller applies .fur.mul itself, after a painted texture) and
 // light a sheen colour texture. -> also texelMat (the material index of every texel, -1 = none).
+// skin: {cfg: [skinTexel or null per material index], seeds: growSeeds()}: add_skin (core/skinmap.js), from each part's .sk.
 // finish: {cfg: [finishConfig or null per material index], edges: wearEdges(parts)}: wood grain / brushing along each
 // part's .grain and edge wear, grime and scratches (core/finish.js). Grain shares fur's multiplier (.fur.mul).
 const TEX_THREADED = 256; // atlas size: smaller bakes stay on the main thread
 export function bakeTextures(parts, opts = {}) {
   return (opts.size ?? 1024) < TEX_THREADED ? texturesWith(parts, opts, null) : withThreads((run) => texturesWith(parts, opts, run));
 }
-function texturesWith(parts, { size = 1024, ao = null, dilate = 8, textures = null, sdfOf = null, matIndexOf = null, fur = null, finish = null } = {}, run) {
+function texturesWith(parts, { size = 1024, ao = null, dilate = 8, textures = null, sdfOf = null, matIndexOf = null, fur = null, finish = null, skin = null } = {}, run) {
   const S = size, N = S * S, f3 = () => alloc(Float32Array, N * 3, run);
   let lo = Infinity, hi = -Infinity;
   for (const p of parts) for (const x of p.positions) { lo = Math.min(lo, x); hi = Math.max(hi, x); }
   // uvDepth (paper atlas): where triangles share texels, the shallowest surface keeps them (within depthTol of it)
-  const J = { S, parts, ao, textures, sdfOf, matIndexOf, fur, finish, dilate, far: (hi - lo) * 0.01, bands: bands(S, run),
+  const J = { S, parts, ao, textures, sdfOf, matIndexOf, fur, finish, skin, dilate, far: (hi - lo) * 0.01, bands: bands(S, run),
     base: f3(), orm: f3(), emi: f3(), wpos: f3(), owner: alloc(Int32Array, N, run).fill(-1), texelMat: alloc(Int16Array, N, run).fill(-1),
-    furMul: fur || finish ? alloc(Float32Array, N, run).fill(1) : null, shn: fur ? f3() : null,
+    furMul: fur || finish || skin ? alloc(Float32Array, N, run).fill(1) : null, shn: fur || skin?.hair ? f3() : null,
     zbuf: parts.some((p) => p.uvDepth) ? alloc(Float32Array, N, run).fill(Infinity) : null };
   const go = (name, kernel, job, data, n) => { const task = kernel(job); return run ? run(name, data, n, task) : Array.from({ length: n }, (_, i) => task(i)); };
   const R = go('colour', colourTasks, J, () => packColour(J), J.bands.length);
@@ -118,17 +120,18 @@ function texturesWith(parts, { size = 1024, ao = null, dilate = 8, textures = nu
   const imgs = D.bytes.filter(Boolean), Z = { S, imgs }, pngs = go('png', pngTasks, Z, () => Z, imgs.length).map((b) => Buffer.from(b.buffer, b.byteOffset, b.byteLength));
   return {
     base: pngs[0], orm: pngs[1], emissive: anyEmissive ? pngs[2] : null, sheen: anySheen ? pngs.at(-1) : null,
-    fur: J.furMul ? { mul: J.furMul, texels: sum('furTexels'), feathers: sum('featherTexels'), grain: sum('grainTexels'), wear: sum('wearTexels'), worn: sum('wornTexels') } : null, texelMat: J.texelMat,
+    fur: J.furMul ? { mul: J.furMul, texels: sum('furTexels'), feathers: sum('featherTexels'), grain: sum('grainTexels'), wear: sum('wearTexels'), worn: sum('wornTexels'), ...(skin ? { skin: sum('skinTexels') } : {}) } : null, texelMat: J.texelMat,
     stats: { size: S, covered: Math.round((covered / N) * 1000) / 1000, overlapTexels: sum('overlap'), ...(texelShaded ? { perTexel: true } : {}) },
   };
 }
 // what a thread needs of the colour job: shapes hold functions, so they are packed (core/sdf.js) and prepared again there
 function packColour(J) {
-  return { ...J, parts: pick(J.parts, ['uv', 'indices', 'colors', 'pbr', 'emis', 'positions', 'normals', 'mats', 'uvDepth', 'flow', 'grain', 'fsize']),
+  return { ...J, parts: pick(J.parts, ['uv', 'indices', 'colors', 'pbr', 'emis', 'positions', 'normals', 'mats', 'uvDepth', 'flow', 'grain', 'fsize', 'sk']), ...(J.skin ? { skin: { ...J.skin, seeds: sharedSeeds(J.skin.seeds) } } : {}),
     ao: J.ao && J.ao.map(shared), textures: J.textures && J.textures.map(sharedTex),
     sdfOf: J.sdfOf && J.sdfOf.map((s) => (s ? { edge: s.edge, fleshMat: s.fleshMat, ...packShapes(s.shapes, s.shell) } : null)),
     finish: J.finish && { ...J.finish, edges: J.finish.edges ? J.finish.edges.map((e) => (e ? e.data : null)) : null } };
 }
+export const sharedSeeds = (g) => (g?.n ? { ...g, D: shared(g.D), table: shared(g.table), items: shared(g.items), levels: shared(g.levels) } : null);
 const colourKernel = (J) => colourTasks({ ...J, sdfOf: J.sdfOf && J.sdfOf.map((s) => (s ? { ...s, ...unpackShapes(s) } : null)),
   finish: J.finish && { ...J.finish, edges: J.finish.edges && J.finish.edges.map((e) => (e ? { dist: edgeDist(e) } : null)) } });
 // the triangles' image rows [first, last] per part, so a band skips the others quickly
@@ -141,14 +144,14 @@ export function triRows(parts, S) {
 }
 // one band of rows: every triangle in order, so a texel that two triangles claim ends as it would in one pass
 function colourTasks(J) {
-  const { S, parts, ao, textures, sdfOf, matIndexOf, fur, finish, far, base, orm, emi, wpos, owner, texelMat, furMul, shn, zbuf } = J;
+  const { S, parts, ao, textures, sdfOf, matIndexOf, fur, finish, skin, far, base, orm, emi, wpos, owner, texelMat, furMul, shn, zbuf } = J;
   const rows = triRows(parts, S);
   return (task) => {
   const [Y0, Y1] = J.bands[task];
   const anyTex = textures && textures.some(Boolean);
   const gap = (lo, hi, bb) => hyp3(Math.max(bb[0][0] - hi[0], 0, lo[0] - bb[1][0]), Math.max(bb[0][1] - hi[1], 0, lo[1] - bb[1][1]), Math.max(bb[0][2] - hi[2], 0, lo[2] - bb[1][2]));
   let texelShaded = 0;
-  let furTexels = 0, featherTexels = 0, anySheen = false, grainTexels = 0, wearTexels = 0, wornTexels = 0;
+  let furTexels = 0, featherTexels = 0, anySheen = false, grainTexels = 0, wearTexels = 0, wornTexels = 0, skinTexels = 0;
   const unit = (F, v, w) => { const a = [w[0] * F[v[0] * 3] + w[1] * F[v[1] * 3] + w[2] * F[v[2] * 3], w[0] * F[v[0] * 3 + 1] + w[1] * F[v[1] * 3 + 1] + w[2] * F[v[2] * 3 + 1], w[0] * F[v[0] * 3 + 2] + w[1] * F[v[1] * 3 + 2] + w[2] * F[v[2] * 3 + 2]], l = hyp3(a[0], a[1], a[2]) || 1; a[0] /= l; a[1] /= l; a[2] /= l; return a; };
   // Overlap = a texel claimed by two surface points far apart (two charts on top of each other); neighbouring
   // triangles of one chart sharing an edge texel don't count.
@@ -221,6 +224,11 @@ function colourTasks(J) {
             furMul[o] = featherShade(wp, unit(Fl, v, w), unit(Nn, v, w), cls, tc); featherTexels++;
             if (tc.sheen > 0) { for (let k = 0; k < 3; k++) shn[o * 3 + k] = tc.sheen * (0.45 + 0.55 * base[o * 3 + k]); anySheen = true; }
           }
+          const kc = skin && mi >= 0 && p.sk && Fl ? skin.cfg[mi] : null; // add_skin (core/skinmap.js)
+          if (kc) {
+            furMul[o] = skinShade(skin.seeds, kc, p, v, w, wp, unit(Fl, v, w), unit(Nn, v, w), base, orm, o); skinTexels++;
+            const hr = shn ? skinHair() * 0.3 : 0; if (hr > 0.01) { anySheen = true; for (let k = 0; k < 3; k++) shn[o * 3 + k] = hr * (0.45 + 0.55 * base[o * 3 + k]); }
+          }
           const nc = finish && mi >= 0 ? finish.cfg[mi] : null;
           if (nc) {
             const gd = Gr ? unit(Gr, v, w) : null;
@@ -231,8 +239,8 @@ function colourTasks(J) {
       }
     }
   });
-  if (furMul && (fur || finish).inBase !== false) for (let o = Y0 * S; o < Y1 * S; o++) if (furMul[o] !== 1) for (let k = 0; k < 3; k++) base[o * 3 + k] *= furTint(furMul[o], k);
-  return { overlap, anyEmissive, anySheen, texelShaded, furTexels, featherTexels, grainTexels, wearTexels, wornTexels };
+  if (furMul && (fur || finish || skin).inBase !== false) for (let o = Y0 * S; o < Y1 * S; o++) if (furMul[o] !== 1) for (let k = 0; k < 3; k++) base[o * 3 + k] *= furTint(furMul[o], k);
+  return { overlap, anyEmissive, anySheen, texelShaded, furTexels, featherTexels, grainTexels, wearTexels, wornTexels, skinTexels };
   };
 }
 // one band of rows: dilated and turned into bytes. It works on a copy with `dilate` more rows on each side. Another

@@ -163,8 +163,20 @@ MOST LIFELIKE: style:'real' (30k tris) is a natural person groomed for close-ups
 shows it. A three.js game needs two files for it, web/people.js and web/people.jpg (export_glb replies with their path): copy
 both and run const look = await peopleLook(gltf) once per loaded GLB. Other engines show the same person in plain colours.
 Leave settings.textures at 'vertex' for it. single:true and rig:'static' keep the look (garments, hair and eyes stay apart). One such face near the camera costs little; far away, look.setHair(0).
+STRIKING LOOKS (heroic, glamorous, imposing; grown-ups only, 18 and up): build 'hero' (V of shoulders and waist)|'strongman'|'athlete'|
+'film_star'|'statuesque' (full figured)|'elegant' (tall, slender), with buildStrength 0..1.5 (1 = the look, 0.5 = a hint). Any build
+goes with any sex, skin, style and species. Size is the smaller half of it. The rest is a face ('chiselled'|'soft'|'striking'|
+'rugged'|'noble'|'elfin', or a mix such as {soft:0.5, noble:0.5}; each has its own brows and lids and rests in a hint of a smile; expression and features change it), makeup 0..1, a stance for idle ('ease'|'power'|'contrapposto'|'hand_on_hip'|'hands_on_hips'), the
+walk (a build brings its own; way 'bold'|'swagger'|'strut'|'poised') and clothes that follow the figure: dress 'sheath'|'mermaid', top
+'bodysuit', shoes 'heels', hair 'glamour'|'slick', fit 0..1. Always dressed. Vary them: one body twice is dull. (check's flex warning on a long or narrow skirt is its 60 degree leg test: leave it.) A graceful alien with
+a human face: species 'starborn'. For the widest builds, natural and real show muscle best; lowpoly shows only the outline.
+SOFT MOVEMENT (jiggle physics) is OFF unless you ask for it: add_person {soft: true} (natural, 0.5), soft: 0..1, or by region
+soft: {hair: 0.7, belly: 0.4, clothes: 0.5} (hair, chest, belly, seat, limbs, clothes, parts = tails, ears, trunks; all). Only turn
+it on when the user wants it, and say how to turn it off. It is baked into every clip and plays anywhere; {live: true} puts settings in
+the GLB instead, for a strength slider in three.js (web/soft.js, off until strength is set). Body regions are for ages 18 and
+up; hair and clothes are for everyone. Off adds no bones and no data.
 HOW PEOPLE MOVE: clips ['idle','walk','run','stroll','turn'] picks the built-in ones; way sets the manner (easy, child, brisk,
-spring, narrow, gentle, stout, smooth, heavy, prowl, stiff, waddle; picked from age, build and species when left out). Tails,
+spring, narrow, gentle, stout, smooth, heavy, prowl, stiff, waddle; bold, swagger, strut, poised; picked from age, build and species when left out). Tails,
 ears, trunks, wings, tentacles, snakes and hems move by themselves. info gives each walk's ground speed: move the model
 that fast and the feet do not slide. Hands hang half curled in every clip that leaves them alone; do not key fingers for that.
 A gesture on a person starts from standing at ease and shapes its raised hand itself (point points, fist_shake is a fist).
@@ -177,8 +189,8 @@ finished clothes: bow_tie, tie, cravat, buttons, double_buttons, epaulettes, aig
 pearls, brooch, name_badge, cuff_rings, apron. Never model these by hand. White tie: {over:'tailcoat', waistcoat:'#f4f2ea',
 trims:['bow_tie','buttons']}. Chef: {hat:'toque', trims:['double_buttons','apron']}.
 ALIEN GUESTS, beast folk in clothes: add_person {species} keeps the human body, hands, clothes, clips and skeleton and
-swaps the rest: elephantine, cephalopod, avian, stone, moth, four_armed, scaled, fungal; accent is its second colour.
-Mouth and brow blend shapes are for human faces (and four_armed).
+swaps the rest: elephantine, cephalopod, avian, stone, moth, four_armed, scaled, fungal, starborn; accent is its second colour.
+Mouth and brow blend shapes are for human faces (and four_armed, starborn).
 FANTASY MONSTERS (humanoid): one op each, add_person {species:'ogre', style:'lowpoly', seed}. goblin hobgoblin bugbear orc
 ogre troll cyclops kobold lizardfolk gnoll minotaur werewolf ratfolk deep_one satyr dark_elf vampire hag gorgon zombie
 ghoul mummy skeleton lich wraith banshee demon imp gargoyle stone_golem flesh_golem. Each sets its own build, clothes and
@@ -263,7 +275,31 @@ the root bone or rescale a whole doc by hand. The export reply gives each walk's
 A CREATURE'S HEAD: add_creature_head {kind:'dragon'|'lizard'|'crocodile'|'trex'|'dog'|'cat'|'bear'|'frog'|'horse',
 parent:'neck', color} is skull, snout, a mouth that opens, tongue, teeth, eyes, lids, ears and horns in one op, on any neck;
 bone:'head' replaces a template's starter head. The reply carries keys for open_mouth and blink: paste them into add_clip.
+A REALISTIC one (a hero dragon, a monster): the same op with style:'real' and settings {textures:'bake', textureSize:4096}. Do not default
+to a long snout: pick the skull first. Short and deep: dragon (heavy brow, cheek blades, swept horns), brute (flat bulldog face, tusks,
+ram horns), beaked (hooked beak, sail crest), maned (lion muzzle, mane, beard, antlers), armoured (blunt box, faceted plates), finned
+(fine, whiskers, webbed fans). Long: wyvern, crocodile, lizard, trex, viper (folding fangs), celestial, abyss (no eyes, needles).
+Then make it its own: mix:{kind:'trex', amount:0.4}, snout:{length:0.7}, horns, hornSize, frills:1.4, beard, spikes, seed, color,
+jawColor, iris. front:[0,-0.3,1] tips the nose down: right for an upright neck. The neck: ONE loft in the reply's material, its end
+radius the reply's neckRadius. The keys of the reply also have sleepy, glare and look.
+ITS FACE: face_clip {mood:'snarl'} makes a clip, face_clip {mood:'fury', into:'roar'} lays the mood on a clip you have. Do this for every
+realistic head: a roar without a snarl looks like a yawn. Moods: snarl, fury, frown, glare, sneer (side:'R'), disgust, grin, smug, worried, sad,
+afraid, surprised, pain, sleepy; amount:0..1.5, at, in, hold, out, loop:true, set:{brow_down:0.4, lid:0.5}. The lips lift off the teeth, the
+nose wrinkles, brows, lids, jaw and frill move together. add_expressions {strength, only} sets how far the skin goes, or fewer shapes.
 A second head: another one with as:'h2', or copy_body {from:'neck', as:'h2', move} for neck and head with their clips.
+A FEATHERED WING (bird, griffin, angel, feathered dragon): add_feathered_wing {name:'wing.L', style:'eagle', on:'chest', at:[0.12,1.1,0.1],
+span:1.6, mirror:true}, then wing_clip {kind:'flap'}, also glide, rest, fold, unfold, display. Never flat panels or feathers placed one by one.
+It makes the arm bones (or dresses wing_1..3 of a template), the arm and every feather in one mesh. at = the shoulder, just inside the skin;
+span = shoulder to tip. The feathers fan and fold by themselves: in clips of your own turn only wing_1, wing_2, wing_3. Styles: eagle, falcon,
+swan, owl, angel (upright bodies: the feathers hang down), swift. Its own look: colors:['#c8201c','#f0b51e','#1c56b8'] shoulder to tip, or by row;
+bars, tips, edge, eyes (peacock), wash, iridescence, glow, ragged, long, tipLong, finger. Big animal: dense:1.6. Standing: wing_clip {kind:'rest', into:'idle'}.
+THE SKIN OF A WING, FIN OR FRILL: add_membrane {name:'wing.L', rays:'finger*_1.L', veins:'bat', colors:['#5b2a20','#9c4a30'],
+opacity:[1,0.85], fray:0.3, mirror:true}. Never a hull, a wide tube or thin flesh. rays are bone chains in order across the web
+(each match runs down its own chain, so give a finger or fin ray two bones); it makes the web and a tapered rod on every ray,
+weighted alike, so they fold together. Sewn to the body: end rays with {bones:['chest'], points:[on the flank...]}. Rays that are
+flesh already: rods:false. Looks: veins fin|bat|insect|glass, edge scallop|points|straight|round, bands, spots, rim, tears, glow, iridescence.
+Stained glass: veins:'glass', panes:{size:0.17, long:2, accents:['#c01f35']}, veinColor:'#1b1712', veinStrength:1, opacity:0.85, through:1.
+Its picture is its own in every textures mode. The same name again replaces it. three.js: web/webs.js lets light shine through.
 A WHOLE BODY AGAIN: copy_body {from:'root', as:'b', move:[1,0,0], turn:30, scale:0.8, delay:0.3, recolor} copies the
 bones below from, with flesh, solids, joints, springs, sockets and every clip (a herd, a litter, twins, a second arm).
 JAWS AND EYELIDS turn INSIDE the head on purpose: set_joint {bone:'jaw', type:'hinge', axis:'x', min:0, max:60,
@@ -324,7 +360,13 @@ add_material {furLength, furContrast, furSheen}; fur:false on a material or in s
 material:'wood' has grain along the part and 'brushed' fine brushing; 'worn_metal' (rubbed edges, grime, scratches) and
 'chipped_paint' (paint chipped to bare steel on its edges) are worn; add_material {wear:0..1, wearUnder} wears any
 material. Edge wear needs sharp edges (solids), not smooth skin. material:'plumage' gives overlapping feathers along the body
-(larger on bones named wing/tail, smaller on head/neck) and 'scaly' scales; add_material {feathers|scales, featherSize}. Keep a shell >= 2 voxels thick (settings.groupDetail).
+(larger on bones named wing/tail, smaller on head/neck) and 'scaly' scales, one size all over; add_material {feathers|scales, featherSize}. Keep a shell >= 2 voxels thick (settings.groupDetail).
+SKIN THAT CHANGES OVER THE BODY (dragon, reptile, fish, elephant, cow): add_skin {name:'hide', kind:'dragon', on:'hide', size:0.03,
+zones:[{where:'belly', color:'#d8c090'}, {where:'neck', on:'back', kind:'plate', size:3}], mottle:{color:'#2c3a22', amount:0.35}},
+after the flesh (on:'hide' dresses all but eyes, teeth, horns, claws), or material:'hide' on new shapes. kind is the animal it starts from (crocodile, snake, lizard, fish, elephant, frog, cattle) or one
+kind all over. Zones lie over it, in order: where a zone word, a bone pattern or a place; kind plate|scale|pebble|scute|hair|bare; size,
+height, length are multiples, wrinkle 0..1 is creases, metal 0..1 gilds the scales. Each scale is placed by itself and takes one colour, so painted markings follow
+the scales. size is a scale's width in metres; 2048 px for a whole body. Baked only (it sets that); render shows it.
 
 FACES (not for add_person, which has its own): add_head {lips, rouge, iris, brows, eyeSize, mouthWidth, smile, jaw, cheeks, gaze, ears} replaces the starter
 head with an anatomical one (separate glossy eyes, lids, nose with nostrils, lips, painted brows and lashes) in its own
@@ -1108,6 +1150,8 @@ doc '${r.name}' written (${r.ops.length} ops): render it, edit it like any doc (
         lods = { embed: rest.lods.embed, coverage: rest.lods.coverage, levels: rest.lods.levels.map((L) => ({ level: L.level, tris: L.tris, ...(L.deviation ? { maxDevMm: +(L.deviation.max * 1000).toFixed(1), p95DevMm: +(L.deviation.p95 * 1000).toFixed(1), worst: L.deviation.worstBone || L.deviation.worstPart, ...(L.deviation.flipped ? { flippedPct: +(L.deviation.flipped * 100).toFixed(2) } : {}) } : {}), ...(L.notes ? { notes: L.notes } : {}), ...(files.find((f) => f.level === L.level) ? { file: files.find((f) => f.level === L.level).path, kb: files.find((f) => f.level === L.level).kb } : {}) })) };
         delete rest.lods;
       }
+      if (rest.soft?.live) rest.soft = { bones: rest.soft.bones, live: true, file: path.join(ROOT, 'web', 'soft.js'), use: "three.js: copy the file into the game, import { softBody } from './soft.js', const soft = softBody(gltf), then soft.update(dt) after mixer.update(dt). It starts off: soft.strength = 0.5 turns it on" };
+      if (rest.webs) rest.webs = { parts: rest.webs.map((w) => `${w.part} ${w.picture.join('x')} ${w.alpha}`), file: path.join(ROOT, 'web', 'webs.js'), use: "three.js: copy the file into the game, import { websLook } from './webs.js', then websLook(gltf) once after loading and after castShadow is set: light from behind shines through the skin. Without it the web is an ordinary two-sided surface" };
       if (rest.people) rest.people = { files: ['people.js', 'people.jpg'].map((f) => path.join(ROOT, 'web', f)), use: "three.js: copy both files next to each other into the game, import { peopleLook } from './people.js', then await peopleLook(gltf) once after loading: skin, hair and cloth as render shows them. Without it: the same person in plain colours." };
       const sockets = rest.sockets; delete rest.sockets;
       const rigInfo = rest.rig; delete rest.rig;

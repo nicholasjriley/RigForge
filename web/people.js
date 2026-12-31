@@ -29,7 +29,7 @@ export function loadDetail(url = new URL('./people.jpg', import.meta.url).href) 
 }
 
 const HEAD = `
-uniform mediump sampler2DArray tD;uniform float uLook,uScale,uKind,uTile,uRib,uWeave,uFold,uSpan,uAge,uFreck,uStub,uBrowH;uniform vec3 uEye,uNose,uLip,uHair;uniform vec4 uBrow[5];
+uniform mediump sampler2DArray tD;uniform float uLook,uScale,uKind,uTile,uRib,uWeave,uFold,uSpan,uAge,uFreck,uStub,uBrowH,uFlush;uniform vec3 uEye,uNose,uLip,uHair;uniform vec4 uBrow[5];
 varying vec3 vLP;varying vec3 vLN;varying float vSc;varying float vEd;
 vec3 dF1,dF2;
 vec3 dS(vec2 uv,vec2 a,vec2 b,float l){return textureGrad(tD,vec3(uv,l),a,b).rgb;}
@@ -45,7 +45,7 @@ const BODY = {
   skin: `float a0=box3(vLP,sN,${SKIN}.,1./.055,sG),b0=box3(vLP+.3,sN,${BLOTCH}.,1./.19,g2),c0=box3(vLP,sN,${BLOTCH}.,1./.045,g3);sB=.34;sR=.56;
     vec3 fp=(vLP-uEye)/uSpan;fp.x=abs(fp.x);float face=smoothstep(5.,3.,length(fp));vec3 sk=diffuseColor.rgb;float lum=dot(sk,vec3(.3,.6,.1)),pale=smoothstep(.05,.4,lum);
     // warm cheeks, nose and ears; a little tired round the eyes
-    float red=face*(exp(-dot((fp-vec3(1.25,-1.25,.35))*vec3(.9,1.1,.7),(fp-vec3(1.25,-1.25,.35))*vec3(.9,1.1,.7))*1.2)*.75+exp(-dot((fp-uNose)*1.5,(fp-uNose)*1.5))*.9+smoothstep(1.9,2.4,fp.x)*.7*smoothstep(1.5,-.5,fp.y)*smoothstep(-3.,-1.4,fp.y))+(b0-.5)*.9+.12;
+    float red=uFlush*face*(exp(-dot((fp-vec3(1.25,-1.25,.35))*vec3(.9,1.1,.7),(fp-vec3(1.25,-1.25,.35))*vec3(.9,1.1,.7))*1.2)*.75+exp(-dot((fp-uNose)*1.5,(fp-uNose)*1.5))*.9+smoothstep(1.9,2.4,fp.x)*.7*smoothstep(1.5,-.5,fp.y)*smoothstep(-3.,-1.4,fp.y))+(b0-.5)*.9*uFlush+.12;
     sk*=mix(vec3(1.),vec3(1.1,.72,.64),clamp(red,0.,1.)*(.35+.4*pale));sk*=1.+(a0-.5)*.3+(c0-.5)*.24;sk*=mix(vec3(1.),vec3(.78,.7,.76),face*uAge*exp(-dot((fp-vec3(1.02,-.42,.3))*vec3(1.1,2.6,.8),(fp-vec3(1.02,-.42,.3))*vec3(1.1,2.6,.8))*1.4));
     if(uFreck>0.){float fk=max(speck(vLP,sN,230.),.85*speck(vLP+.37,sN,360.))*smoothstep(.15,.45,b0+.1);sk=mix(sk,sk*vec3(.56,.36,.25),fk*uFreck*face*exp(-pow((fp.y+.95)*.75,2.)));}
     // the scalp shows its roots, and so do a jaw and two eyebrows
@@ -118,7 +118,7 @@ export async function peopleLook(gltf, { hair = 12, age, freckles, stubble, text
   for (const top of all) {
     const F = top.userData.people; if (top.userData.dressed) continue; top.userData.dressed = true;
     const k = F.scale || 1, v = (a, s = 1) => new THREE.Vector3(...a).divideScalar(s), look = { value: 1 }, face = {
-      uLook: look, uScale: { value: k }, uEye: { value: v(F.eye, k) }, uSpan: { value: F.span / k }, uNose: { value: v(F.nose) }, uLip: { value: v(F.lip) }, uAge: { value: age ?? F.age ?? 0 }, uFreck: { value: freckles ?? F.freckles ?? 0 }, uStub: { value: stubble ?? F.stubble ?? 0 },
+      uLook: look, uScale: { value: k }, uEye: { value: v(F.eye, k) }, uSpan: { value: F.span / k }, uNose: { value: v(F.nose) }, uLip: { value: v(F.lip) }, uAge: { value: age ?? F.age ?? 0 }, uFreck: { value: freckles ?? F.freckles ?? 0 }, uFlush: { value: F.flush ?? 1 }, uStub: { value: stubble ?? F.stubble ?? 0 },
       uHair: { value: new THREE.Color(...F.hair) }, uBrow: { value: (F.brow || [0, 1, 2, 3, 4].map((x) => [x, -99, 0, 0])).map((b) => new THREE.Vector4(...b).divideScalar(k)) }, uBrowH: { value: (F.browH || 0) / k } };
     shared.push(look); const mats = new Map(), meshes = []; top.traverse((o) => { if (o.isMesh && o.geometry.userData.part) meshes.push(o); });
     for (const m of meshes) {

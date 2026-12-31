@@ -4,7 +4,7 @@
 // makes a curve and never opens a gap (a solid per bone, or per stretch of a curve, shows a step at every joint).
 import { add, sub, scale, dot, cross, norm, len } from './math.js';
 
-export const TUBE_FIELDS = ['radii', 'rings', 'tipColor', 'tipFrom', 'sideColors', 'edgeColor', 'closed'];
+export const TUBE_FIELDS = ['radii', 'rings', 'tipColor', 'tipFrom', 'sideColors', 'edgeColor', 'colors', 'closed'];
 // ready outlines, [side, front]; edge: the sides edgeColor paints
 export const PROFILES = {
   blade: { points: [[-0.8, 0], [0.8, 0], [1, 0.45], [0, 1], [-1, 0.45]], edge: [2, 3] }, // the path is its back, the cutting edge one width to the front
@@ -57,6 +57,7 @@ export function checkTube(p) {
   if (p.rings != null && !(Number.isInteger(p.rings) && p.rings >= 1 && p.rings <= 16)) throw new Error('tube.rings: rings per stretch of the path, 1..16 (default 2)');
   if (p.tipFrom != null && !(p.tipFrom > 0 && p.tipFrom < 1)) throw new Error('tube.tipFrom: how far along tipColor starts, 0..1 (default 0.7)');
   if (p.tipFrom != null && p.tipColor == null) throw new Error('tube.tipFrom goes with tipColor');
+  if (p.colors != null) { if (!Array.isArray(p.colors) || p.colors.length < 2 || p.colors.length > 12 || p.colors.some((c) => c == null)) throw new Error("tube.colors: 2 to 12 colours from root to tip, evenly spread, each shading into the next: ['#c9b48a', '#8a6f4a', '#2a1f18']"); for (const k of ['tipColor', 'edgeColor', 'sideColors']) if (p[k] != null) throw new Error(`tube: colors or ${k}, not both`); if (p.closed) throw new Error('tube.colors: a closed tube has no root and tip'); }
   if (p.closed && p.tipColor != null) throw new Error('tube.tipColor: a closed tube has no tip');
   if (p.edgeColor != null && !PROFILES[p.profile]?.edge) throw new Error(`tube.edgeColor goes with profile ${Object.keys(PROFILES).filter((k) => PROFILES[k].edge).map((k) => `'${k}'`).join(' or ')}; for an outline of your own give sideColors`);
   if (p.sideColors != null) {

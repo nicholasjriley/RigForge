@@ -10,10 +10,15 @@ import { LOD_OPS } from './lod.js';
 import { HAND_OPS } from './hands.js';
 import { HEAD_OPS } from './heads.js';
 import { PEOPLE_OPS, usePeopleColors, usePeopleOps, motionClip, PERSON_WAYS, PERSON_MOVES } from './people/index.js';
+import { makeMembraneOps, isWeb } from './membrane.js';
+import { makeWingOps } from './plumage.js';
+import { makeFaceOps } from './faces.js';
+import { makeSkinOps } from './skinmap.js';
 import { checkTube, mirrorTube } from './tube.js';
 import { INCLUDE_OPS, setReplay } from './include.js';
 import { makeCopyOps } from './copybody.js';
 import { makeCreatureHeadOps } from './creaturehead.js';
+import { checkIris, IRIS_DOC } from './iris.js';
 import { BUILDING_OPS } from './building.js';
 import { DESTRUCT_OPS } from './destruct-ops.js';
 import { CITY_OPS } from './city.js';
@@ -84,6 +89,7 @@ const shapeParams = {
   via: { type: 'array', desc: 'loft: points (joint refs allowed) the axis bends through on its way from `from` to `to`: a smooth curve instead of a straight line, sections spaced by length along it and turning with it. ONE loft through a neck\'s or tail\'s joints (with bones: [its bones]) is smooth where a capsule or loft per bone swells at every joint.' },
   folds: { type: 'object', desc: 'loft drape: {count, depth, from, to, phase}: the outline ripples `count` times round the axis by `depth` (0.05 = 5% of the radius), growing from t=`from` (none) to t=`to` (full): skirt and coat hems.' },
   camber: { type: 'number', desc: 'loft: a thin sheet (small rz) bows across its width: the middle of each section sits camber x its half-width rx toward front (negative = away), the side edges stay put. A sail, a wing panel, a cupped leaf or a curved plate without shifting stations. -1 to 1.' },
+  iris: { type: 'object', desc: IRIS_DOC },
   displace: { type: 'object', desc: 'Push the surface in and out with noise: {amp (m), scale (m, default 4 x amp), octaves, stretch:[x,y,z], seed}: fur clumps, rumpled cloth, rough rock.' },
   mode: { type: 'enum', enum: ['add', 'subtract', 'intersect', 'paint'], default: 'add', desc: 'add = smooth-union flesh; subtract = carve (eye sockets, mouth); intersect; paint = colour and/or material only (bands, spots, a glowing panel), no geometry change.' },
   blend: { type: 'number', desc: 'Smooth-blend radius in metres (default 0.02 at any size; 0.05+ for soft organic joins). A shape smaller than its blend melts into its neighbours: give small parts (eyes, buttons, thin rods) about 0.4 x their radius (check warns blend-melts).' },
@@ -164,6 +170,8 @@ const solidParams = {
   radii: { type: 'array', desc: 'tube: the radius at each point of the path, a number or [side, front] for a flat one ([half the thickness, width] for a blade or strap profile); 0 for the last (or the first too: a crescent) = a sharp tip.' },
   rings: { type: 'number', desc: 'tube: rings per stretch of the path (default 2): more = a rounder curve; triangles = about 2 x sides x rings x stretches.' },
   tipColor: { type: 'color', desc: 'tube: the colour of the last part (a dark horn tip), on the same skin.' }, tipFrom: { type: 'number', desc: 'tube: how far along tipColor starts, 0..1 (default 0.7).' },
+  colors: { type: 'array', desc: "tube: 2 to 12 colours from root to tip, each shading smoothly into the next: a horn ['#c9b48a','#7a6244','#1f1712'], a tooth yellow at the gum, a feather." },
+  stretchy: { type: 'bool', desc: 'A soft solid on several bones that is meant to stretch (the skin at the corner of a mouth, a throat pouch): check judges it by the clips, as it does a wing, not by bending one bone to its limit.' },
   edgeColor: { type: 'color', desc: "tube with profile 'blade' or 'sword': the colour of the ground edge, on the same skin." }, sideColors: { type: 'array', desc: 'tube: a colour per side, null for its own color: side i runs from point i of the profile to the next (a striped tail, a lined cape).' },
   closed: { type: 'bool', desc: 'tube: join the last point to the first (a shield rim, a hoop, a chain link, a belt that is not round). Do not repeat the first point.' },
   bones: { type: 'array', desc: "tube: a chain of bones, root first, in place of bone: ['tail_1', 'tail_2', 'tail_3']. A bone may come twice (a strap up the front and down the back). The skin is weighted from one to the next, so the whole tube bends as one piece. Give the path the chain's joints (first head .. last tail) as its points." },
@@ -623,7 +631,7 @@ export const OPS = {
       if (p.bone) req(state, p.bone);
       const need = { sphere: ['center', 'radius'], ellipsoid: ['center', 'radii'], capsule: ['from', 'to', 'radius'], cone: ['from', 'to', 'radius'], box: ['center', 'size'], cylinder: ['from', 'to', 'radius'], torus: ['center', 'radius', 'thickness'], loft: ['from', 'to', 'sections'] }[p.kind];
       for (const k of need) if (p[k] == null) throw new Error(`${p.kind} needs '${k}' (needs: ${need.join(', ')})`);
-      checkShapeExtras(p);
+      checkShapeExtras(p); checkIris(p, parseColor);
       for (const b of p.bones || []) req(state, b);
       if (p.bones && p.bone) throw new Error('give bone (one owner) or bones (several candidates), not both');
       parseColor(p.color);
@@ -686,7 +694,7 @@ export const OPS = {
       }
       if (('mesh' in set || 'via' in set) && s.mesh === 'solid' && s.via?.length) throw new Error(MESH_VIA);
       if ('camber' in set && set.camber != null) checkShapeExtras({ kind: s.kind, camber: s.camber });
-      checkFacet(s.facet);
+      checkFacet(s.facet); checkIris(s, parseColor);
       checkMaterialFields(state, s, parseColor);
     }),
   },
@@ -868,7 +876,7 @@ export const OPS = {
         if (q.count > 1 && !q.step && !q.axis) throw new Error('pattern: give step:[dx,dy,dz] (a row) or axis + center (round an axis)');
         if (q.center != null) checkRef(state, q.center);
       }
-      for (const c of [p.color, p.tipColor, p.edgeColor, ...(p.sideColors || [])]) if (c != null) parseColor(c);
+      for (const c of [p.color, p.tipColor, p.edgeColor, ...(p.sideColors || []), ...(Array.isArray(p.colors) ? p.colors : [])]) if (c != null) parseColor(c);
       checkMaterialFields(state, p, parseColor);
       if (p.pose != null) {
         if (!p.bone) throw new Error(`solid '${p.name}': pose needs a bone (the part that carries it back to the bind pose)`);
@@ -888,9 +896,9 @@ export const OPS = {
       const prim = { ...p }; delete prim.mirror; delete prim.op; delete prim.bone; delete prim.bones; delete prim.name; delete prim.color; delete prim.switchable; delete prim.off; delete prim.grainFit;
       if (p.pose != null) prim.poseBone = p.bone;
       for (const k of MATERIAL_FIELDS) delete prim[k];
-      delete prim.smooth;
+      delete prim.smooth; delete prim.stretchy; if (p.stretchy && !p.bones?.length) throw new Error(`solid '${p.name}': stretchy goes with bones (the two or more it is stretched between)`);
       const mat = Object.fromEntries(MATERIAL_FIELDS.filter((k) => p[k] != null).map((k) => [k, p[k]]));
-      state.solids.push({ name: p.name, csg: { prim }, color: p.color, bone: p.bone || null, ...(p.bones ? { bones: p.bones } : {}), ...mat, ...(p.smooth ? { smooth: true } : {}), ...(lamp ? { lamp } : {}), ...(p.grainFit ? { grainFit: true } : {}) });
+      state.solids.push({ name: p.name, csg: { prim }, color: p.color, bone: p.bone || null, ...(p.bones ? { bones: p.bones } : {}), ...mat, ...(p.smooth ? { smooth: true } : {}), ...(p.stretchy ? { stretchy: true } : {}), ...(lamp ? { lamp } : {}), ...(p.grainFit ? { grainFit: true } : {}) });
     }),
   },
   add_pose: {
@@ -1024,6 +1032,7 @@ export const OPS = {
     apply: withMirror((state, p) => {
       req(state, p.target, 'solid'); req(state, p.tool, 'solid');
       const t = state.solids.find((s) => s.name === p.target), u = state.solids.find((s) => s.name === p.tool);
+      for (const s of [t, u]) if (isWeb(s)) throw new Error(`boolean: '${s.name}' is a web (add_membrane), a thin skin that cannot be cut or joined. Shape it with edge, from, reach, fray and tears`);
       for (const s of [t, u]) if (s.bones) throw new Error(`boolean: '${s.name}' is a tube that bends along bones, which cannot be combined with another solid. Give it one bone, or let the two overlap`);
       const posed = (n, f) => { if (n.prim) { if (n.prim.pose != null) f(n.prim); } else for (const c of Object.values(n)[0]) posed(c, f); };
       for (const n of [t.csg, u.csg]) posed(n, (q) => { if (q.poseBone !== t.bone) throw new Error(`boolean: '${p.tool}' or '${p.target}' was authored in pose '${q.pose}' on bone '${q.poseBone}', but the result rides '${t.bone}'. Author both on the same bone`); });
@@ -1082,6 +1091,7 @@ export const OPS = {
       req(state, p.name, 'solid');
       if (!p.set && !p.translate) throw new Error('edit_solid needs set and/or translate');
       const s = state.solids.find((x) => x.name === p.name);
+      if (isWeb(s)) { const w = s.csg.prim.kind === 'feathers' ? ['a feathered wing', 'add_feathered_wing'] : ['a web', 'add_membrane']; throw new Error(`edit_solid: '${p.name}' is ${w[0]}. Run ${w[1]} again with name '${p.name}' and what should change: it replaces the old one (or set_ops its ${w[1]})`); }
       if (s.csg.prim?.kind === 'torus' && p.set?.facing != null) { p = { ...p, set: { ...p.set, rotation: ringTurn(p.set, p.name) } }; delete p.set.facing; }
       const geo = ['center', 'size', 'from', 'to', 'radius', 'tipRadius', 'rotation', 'chamfer', 'round', 'profile', 'depth', 'taper', 'degrees', 'points', 'pattern', 'text', 'height', 'weight', 'spacing', 'align', 'facing', 'along', 'sections', 'sides', 'phase', 'front', 'edges', 'turns', 'pitch', 'thickness', 'radii', 'rings', 'tipColor', 'tipFrom', 'edgeColor', 'sideColors', 'closed'];
       const prims = [];
@@ -1100,6 +1110,7 @@ export const OPS = {
         else if (k === 'bones') { if (s.csg.prim?.kind !== 'tube') throw new Error('bones is for tube solids'); if (v == null) delete s.bones; else { for (const b of v) req(state, b); s.bones = v; s.bone = null; } }
         else if (k === 'segments') { for (const q of prims) if (v == null) delete q.segments; else q.segments = v; }
         else if (k === 'grainFit') { if (v) s.grainFit = true; else delete s.grainFit; }
+        else if (k === 'stretchy') { if (v) s.stretchy = true; else delete s.stretchy; }
         else if (k === 'smooth') { if (v) s.smooth = true; else delete s.smooth; }
         else if (k === 'off') { if (!s.lamp) throw new Error(`solid '${p.name}' is not switchable: 'off' is a light's dark colour`); parseColor(v); s.lamp.off = v; }
         else if (k === 'switchable') throw new Error(`edit_solid cannot set switchable: remove_solid '${p.name}' and add it again with switchable:true (or set_ops the add_solid)`);
@@ -1126,7 +1137,7 @@ export const OPS = {
       if (s.csg.prim) {
         for (const k of SOLID_NEED[s.csg.prim.kind] || []) if (s.csg.prim[k] == null) throw new Error(`${s.csg.prim.kind} solid needs '${k}'`);
         if (s.csg.prim.kind === 'hull' && s.csg.prim.points == null && s.csg.prim.sections == null) throw new Error('hull solid needs points or sections');
-        if (s.csg.prim.kind !== 'tube') checkRingHull(s.csg.prim); checkTube({ ...s.csg.prim, bones: s.bones }); for (const c of [s.csg.prim.tipColor, s.csg.prim.edgeColor, ...(s.csg.prim.sideColors || [])]) if (c != null) parseColor(c);
+        if (s.csg.prim.kind !== 'tube') checkRingHull(s.csg.prim); checkTube({ ...s.csg.prim, bones: s.bones }); for (const c of [s.csg.prim.tipColor, s.csg.prim.edgeColor, ...(s.csg.prim.sideColors || []), ...(s.csg.prim.colors || [])]) if (c != null) parseColor(c);
         if (s.csg.prim.kind === 'text') checkTextPrim(s.csg.prim);
         else { checkBevel(s.csg.prim); checkHelix(s.csg.prim, state); }
         const q = s.csg.prim; if (q.kind === 'torus' && !(q.thickness > 0 && q.thickness < q.radius)) throw new Error(`torus ${p.name}: thickness (tube radius) must be > 0 and under radius (${q.radius})`);
@@ -1258,6 +1269,7 @@ export const OPS = {
       return { material: p.name };
     },
   },
+  ...makeSkinOps(parseColor, { resolvePoint: (st, a) => resolvePoint(st, a), MATERIAL_PRESETS }),
   assign_material: {
     group: 'materials',
     summary: 'Give a material (and/or metal/rough/emissive/glow) to many shapes and solids at once: by id/name pattern (* and ? wildcards) and/or by colour (both = must match both).',
@@ -1322,6 +1334,8 @@ export const OPS = {
       hideScale: { type: 'number', desc: "For engines that dislike singular matrices (Godot's 'det == 0' errors, NaN normals, zero-size colliders): export writes any scale under this value (a clip's zero-scale step that hides a part, a bone with rest 'hidden' at rest) as this value instead of 0, e.g. 1e-4 (at most 0.01). The part still vanishes (a 1 m part becomes a 0.1 mm speck at its bone's head). Bounds and culling are as with 0: a skinned mesh's bounds are its bind pose in most engines (three.js, Unity's imported bounds), so a part hidden by scale still counts in them either way, and an engine that measures the animated pose sees a speck at the bone head instead of a point. Only the GLB changes; check and render treat it as hidden. Default 0 (as keyed); check zero-scale (info) names the keys." },
       springs: { type: 'bool', desc: 'false = bake every clip without secondary motion (spring bones follow the animation rigidly). Default true.' },
       groupDetail: { type: 'object', desc: 'Per-group voxel size in metres, e.g. {fine: 0.002}: a group of tiny parts (antennae, feeders, fingers) gets a finer mesh without slowing the whole body. Merged with earlier groupDetail settings; null for a group removes it.' },
+      groupBones: { type: 'object', desc: "The only bones a flesh group may follow, by group: {skull: ['neck2', 'head']} keeps an upper lip from being pulled along by the jaw under it. null removes one." },
+      groupTexels: { type: 'object', desc: "textures 'bake': how much sharper a mesh group or solid is drawn than the rest, by name or pattern, e.g. {eyes: 4, head: 1.6, 'tooth*': 1.5}: a small part everybody looks at (an eye, a face) gets more of the texture. The rest gets a little less." },
       groupTris: { type: 'object', desc: 'Reserve a triangle budget for a group, e.g. {head: 8000}: a face needs more density than its share of maxTris by area gives it. The reservation comes OFF maxTris: every other group shares what is left, so it gets less (the build notes say how much); raise maxTris by as much to keep their share. Merged; null removes. The simplifier may not reach it on a fine voxel: check then warns (tri-cap) with the voxel that would; groupTrisHard makes it a cap. For ONE cap on the whole model use contract {budget: {tris: N}}.' },
       paintEdges: { type: 'any', desc: "true (every group) or a list of group names (['body', 'wing.L']: only those) = colour-aware meshing: after each group is simplified its triangles are cut along every paint shape's edge, so bands, bars and spots keep their outline in vertex colours however coarse the mesh is (a paint in the middle of a simplified panel otherwise all but vanishes or washes the whole panel). Costs the triangles the cuts add (check.geometry paintTris; capped at the group's own count). Default false: existing docs build the same triangles. A coarser detail does not remove these triangles: list only the groups whose paint must stay crisp, or use mark for a few identifying marks." },
       unfold: { type: 'bool', desc: "true = after simplifying, long triangles laid back over their neighbours (dark hairlines on cloth and other smooth flesh: check 'fold-over') are opened by flipping an edge, or else split (a few extra triangles). Default false: existing docs build the same triangles." },
@@ -1353,6 +1367,14 @@ export const OPS = {
           const gd = { ...(state.settings.groupDetail || {}) };
           for (const [g, v] of Object.entries(p.groupDetail)) { if (v == null) delete gd[g]; else if (!(v > 0)) throw new Error(`groupDetail.${g} must be a positive voxel size in metres`); else gd[g] = v; }
           state.settings.groupDetail = gd;
+        } else if (k === 'groupBones') { // (joined, as groupTris)
+          const gb = { ...(state.settings.groupBones || {}) };
+          for (const [g, v] of Object.entries(p.groupBones)) { if (v == null) { delete gb[g]; continue; } if (!Array.isArray(v) || !v.length) throw new Error(`groupBones.${g}: a list of bone names, or null`); for (const b of v) req(state, b); gb[g] = v; }
+          state.settings.groupBones = gb;
+        } else if (k === 'groupTexels') { // (joined, as groupTris)
+          const gx = { ...(state.settings.groupTexels || {}) };
+          for (const [g, v] of Object.entries(p.groupTexels)) { if (v == null) delete gx[g]; else if (!(v >= 0.1 && v <= 16)) throw new Error(`groupTexels.${g} is how many times sharper than the rest, 0.1 to 16 (got ${v})`); else gx[g] = v; }
+          state.settings.groupTexels = gx;
         } else if (k === 'groupTris') {
           const gt = { ...(state.settings.groupTris || {}) };
           for (const [g, v] of Object.entries(p.groupTris)) { if (v == null) delete gt[g]; else if (!(v >= 50)) throw new Error(`groupTris.${g} must be a triangle count (>= 50)`); else gt[g] = Math.round(v); }
@@ -1548,6 +1570,9 @@ export const OPS = {
   ...PEOPLE_OPS, // add_person (core/people/)
   ...HEAD_OPS, // add_head (core/heads.js)
   ...makeCreatureHeadOps((state, op) => OPS[op.op].apply(state, validate(op.op, op)), (c) => parseColor(c)), // add_creature_head (core/creaturehead.js)
+  ...makeMembraneOps((state, op) => OPS[op.op].apply(state, validate(op.op, op)), (c) => parseColor(c), { mirrorName, MATERIAL_FIELDS }), // add_membrane (core/membrane.js)
+  ...makeWingOps((state, op) => OPS[op.op].apply(state, validate(op.op, op)), (c) => parseColor(c), { mirrorName, MATERIAL_FIELDS, resolvePoint, sampler: clipSampler }), // add_feathered_wing, wing_clip (core/plumage.js)
+  ...makeFaceOps((state, op) => OPS[op.op].apply(state, validate(op.op, op)), { sampler: clipSampler }), // add_expressions, face_clip (core/faces.js)
   ...INCLUDE_OPS, // include (core/include.js)
   ...makeCopyOps((c) => parseColor(c)), // copy_body (core/copybody.js)
   ...BUILDING_OPS, // add_building (core/building.js)

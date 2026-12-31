@@ -10,7 +10,8 @@ import { quatRotate, r4 } from './math.js';
 const FRAMES = 6, SAMPLES = 300, MIN_CORNERS = 3;
 // by bone name or role (or a spring): beard_1, ear.L, tail_3, tentacle2.L, hair... (not forearm, not tailfin)
 const HANGS = /^(beard|whisker|moustache|hair|mane|braid|ponytail|pony|tail|tentacle|trunk|ear|antenna|feeler|tongue|wattle|dewlap|plume|crest|ribbon|scarf|cape|cloak|skirt|tie|sash|tassel)(?![a-z])/i;
-const hangs = (b) => !!(b.spring || HANGS.test(b.name) || HANGS.test(b.role || ''));
+// (not a person's soft movement: skin is cut away under clothes, so "inside" means nothing there; it swings a few degrees)
+const hangs = (b) => b.role !== 'soft' && !!(b.spring || HANGS.test(b.name) || HANGS.test(b.role || ''));
 
 // the part's corners carried to a pose (linear blend skinning, as the GLB plays it)
 function posed(part, world, bones) {

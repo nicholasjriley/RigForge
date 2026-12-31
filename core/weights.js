@@ -80,7 +80,7 @@ function cg(A, b, x, iters = 400, tol = 1e-6) {
 // targeted at one of those bones, their parents or their children (falls back to the old nearest-visible rule).
 // wall: thickness of a hollow shell (a garment). A bone inside the garment is hidden from the outer surface only by
 // the garment's own wall, so the visibility ray starts past it.
-export function heatWeights({ positions, normals, indices, bones, hints, near = null, nearExact = null, parentIdx = null, fleshed = null, ownership = 1, wall = 0 }) {
+export function heatWeights({ positions, normals, indices, bones, hints, near = null, nearExact = null, parentIdx = null, fleshed = null, ownership = 1, wall = 0, only = null }) {
   const n = positions.length / 3, B = bones.length;
   const geom = new THREE.BufferGeometry();
   geom.setAttribute('position', new THREE.BufferAttribute(positions, 3));
@@ -101,7 +101,7 @@ export function heatWeights({ positions, normals, indices, bones, hints, near = 
     const nrm = [normals[i * 3], normals[i * 3 + 1], normals[i * 3 + 2]];
     const p = [v[0] - nrm[0] * 1e-3, v[1] - nrm[1] * 1e-3, v[2] - nrm[2] * 1e-3]; // nudge inside
     // (control bones - IK targets, handles - never take skin by being near: only a shape that names one does)
-    let ds = bones.map((b, j) => [dist(v, segClosest(v, b.head, b.tail)[1]), j]).filter((x) => !bones[x[1]].control && !bones[x[1]].fx && !bones[x[1]].noSkin).sort((a, b) => a[0] - b[0]);
+    let ds = bones.map((b, j) => [dist(v, segClosest(v, b.head, b.tail)[1]), j]).filter((x) => !bones[x[1]].control && !bones[x[1]].fx && !bones[x[1]].noSkin && (!only || only.has(x[1]))).sort((a, b) => a[0] - b[0]);
     if (!ds.length) ds = bones.map((b, j) => [dist(v, segClosest(v, b.head, b.tail)[1]), j]).sort((a, b) => a[0] - b[0]);
     let pick = null, owned = false;
     const hint = hints ? hints[i] : -1;

@@ -15,7 +15,7 @@ T. rex that roars on the run, a robot that welds as it rolls) and save any of th
 <tr>
 <td align="center"><img src="docs/anim/trex.gif" width="270" alt="T. rex: a dinosaur base, roaring"><br><b>T. rex</b><br>a dinosaur base, roaring</td>
 <td align="center"><img src="docs/anim/detective.gif" width="270" alt="Detective: a lifelike person from one op"><br><b>Detective</b><br>a lifelike person from one op</td>
-<td align="center"><img src="docs/anim/cerberus.gif" width="270" alt="Cerberus: a ready-made dog head, copied twice"><br><b>Cerberus</b><br>a ready-made dog head, copied twice</td>
+<td align="center"><img src="docs/anim/dragon_moods.gif" width="270" alt="Dragon moods: a realistic head in a fury"><br><b>Dragon moods</b><br>a realistic head in a fury</td>
 </tr>
 <tr>
 <td align="center"><img src="docs/anim/skeleton_butler.gif" width="270" alt="Skeleton butler: one of 31 fantasy monsters"><br><b>Skeleton butler</b><br>one of 31 fantasy monsters</td>
@@ -43,7 +43,7 @@ Every model above ships in [`examples/`](examples), and each is a plain list of 
 More of them, with numbers: **[docs/SHOWCASE.md](docs/SHOWCASE.md)**.
 
 - **People in one step:** age, build, face, hair and clothes, with a skeleton, clips and expressions, in four styles from low
-  poly to lifelike. 31 fantasy monsters and 8 kinds of alien wear the same clothes and play the same clips
+  poly to lifelike. 31 fantasy monsters and 9 kinds of alien wear the same clothes and play the same clips
   ([docs/PEOPLE.md](docs/PEOPLE.md)).
 - **Creature heads and copies:** a finished dragon, dog, cat, bear, frog or horse head for any neck, and whole animals copied
   into a herd with all their clips.
@@ -269,6 +269,12 @@ A bone with a `set_joint` hinge or slide is keyed with one number instead (degre
 | `core/normals.js` | Normal-map bake: per-vertex tangents, SDF-gradient detail + material bump (grain, weave, fur, hair, ribs, leather, noise, or an image's brightness), tangent-space PNG |
 | `core/heads.js` | `add_head`: anatomical head and face in head units, separate glossy eyes, painted brows / lashes / rouge, `smile` |
 | `core/creaturehead.js` | `add_creature_head`: an animal or monster head on any neck (mouth, teeth, eyes, lids, ears, horns), nine kinds |
+| `core/realhead.js` | `add_creature_head {style:'real'}`: thirteen kinds built like an animal's skull, as tables of measurements |
+| `core/iris.js` | the iris paint of an eye: fibres, a dark ring, a round, slit or bar pupil |
+| `core/faces.js` | `add_expressions` and `face_clip`: the muscles of a realistic head as blend shapes, and the moods made of them |
+| `core/plumage.js` | `add_feathered_wing` and `wing_clip`: feather layout, mesh and picture, the solver that fans the feathers (`solveFans`), and the wing motions |
+| `core/membrane.js` | `add_membrane`: the skin of a wing, fin or frill between bone chains, with its rods, weights and painted veins (`web/webs.js`: light through it) |
+| `core/skinmap.js` | `add_skin`: hide that changes over a body (plates, scales, pebbles, scutes, hair, bare and creased skin), every scale placed by itself |
 | `core/copybody.js` | `copy_body`: a finished body again (bones, flesh, solids, joints, sockets, every clip), moved, turned, scaled, recoloured |
 | `core/jointkinds.js` | `set_joint {kind: 'mouth' \| 'lid'}`: which overlaps a jaw or an eyelid is allowed |
 | `core/restclip.js` | `add_clip {holdRest}`: a clip of the rest pose (a shut door) keeps its channels; check `clip-empty` |
@@ -1278,11 +1284,13 @@ bottom: 'jeans', shoes: 'boots', expression: 'smile', seed: 7}` (or `new_model {
   does not reach them. Cloth does not simulate. Shape settings such as `voxel`, `detail` and paint shapes do not apply to
   the person, only to flesh you add. Under-18s are always clothed, and `bust`, `buttocks-volume` and `stomach-pregnant` are refused for them.
 - **Formal wear (Dec 23):** tailcoat, dinner jacket, frock coat, tunic, waistcoat, gloves, tall hats and 15 `trims` (bow tie, medals, apron...).
-- **Species (Dec 23):** `species` puts eight kinds of alien on the same body, clothes and skeleton (`core/people/species.js`).
+- **Species (Dec 23):** `species` puts nine kinds of alien on the same body, clothes and skeleton (`core/people/species.js`).
 - **Monsters (Dec 24):** 31 fantasy monsters work the same way, best with `style: 'lowpoly'` (`core/people/monsters.js`).
 - **Movement (Dec 24):** heel-to-toe walks in 12 manners (`way`), `run`, `stroll`, `turn`, relaxed hands and moving tails, ears and wings
   (`core/people/motion.js`). New people get it (`motion: 2`); saved docs keep their old clips.
-- Test: `npm test -- --only=people`, or `node tools/people.test.mjs core|real|hair|wardrobe|species|monsters|motion` side by side.
+- **Builds (Dec 29):** six heroic and glamorous grown-up `build`s with `face`, `stance` and clothes to match (`core/people/builds.js`), and
+  soft movement, `soft`, which is off by default (`core/people/soft.js`; played live by `web/soft.js`). See [Builds and looks](docs/PEOPLE.md#builds-and-looks).
+- Test: `npm test -- --only=people`, or `node tools/people.test.mjs core|real|hair|wardrobe|species|monsters|motion|builds|soft` side by side.
 
 ### Humanoid and quadruped starters, and planted walks (Dec 12)
 
@@ -2910,6 +2918,81 @@ Fifty dragons built in Rig Forge needed the same scripts again and again. Each o
 - **`textureFormat: 'jpeg'`** writes 4:4:4 baseline JPEG (quality 88) with the empty atlas space filled from its neighbours. An
   atlas with alpha stays PNG.
 - **`pace`** in the export reply follows the soles while they are down. A walk whose feet skate by themselves gets no number.
+
+## Realistic heads (Dec 31)
+
+The nine cartoon heads are a ball with a snout. `style: 'real'` builds one the way a skull is built. Tests:
+`node tools/test.mjs --only=realhead` (`tools/realhead.test.mjs`).
+
+- **A kind is a table** (`REAL_HEADS` in `core/realhead.js`): rows of half width, crown, lip line and squareness along the skull, rows for the
+  jaw, and where the eye, nostril, mouth corner and teeth sit, all as shares of the head's length. Bone round the eye, brow, cheekbone,
+  jaw muscle, lids, lips, gums, palate and tongue follow from it. `mix` blends two tables row by row, so any two kinds give a third.
+- **Six are short and deep** (dragon, brute, beaked, maned, armoured, finned), seven long (wyvern, crocodile, lizard, trex, viper, celestial,
+  abyss). `short` in a table, or `snout: {length}`, shortens the muzzle and leaves the skull; `size` stays the whole length.
+- **What a kind can carry**: `leaves` (blades of hide in rows round the skull, or a mane), `browfin`, `chin`, `beard` (locks on bones), `beak`,
+  `tusks`, `frill` and `crest` (`add_membrane` on rays of their own), `folds`, horns with growth rings, folding viper fangs. `frills` scales the blades and webs.
+- **Both sides are one side**: a place on the skin is found once and mirrored. Finding it again for the right side went wrong, because
+  the left one had been carved by then (a nostril came loose, always the right one).
+- **It writes these settings** where the doc has none: `groupDetail`, `groupTris`, `groupTexels` (a group's share of the texture: eyes 4 times sharper),
+  `groupBones` (which bones a flesh group may follow: the snout never the jaw), `aoSplit` (an open mouth without the shade of the shut one), `unfold` and `mergeByMaterial`.
+- **Its face moves.** `face_clip {mood, into}` plays a mood, `add_expressions` makes the muscles (`core/faces.js`). Tests: `--only=faces`.
+  A muscle is a set of pulls on the finished surface, along a curve or at a point, with ridges where the skin bunches up. No shape is edited, so nothing
+  tears, and each normal is turned by the slope of the same field. The upper lip slides off the gum and leaves teeth and palate where they are; plates and
+  thorns ride the skin at their root as stiff pieces. The two sides of the face share the middle, so both at once do not pull it twice. Targets are
+  stored sparse (only the vertices that move) and the op sets `vertices: 'weld'`. `beaked` has no lip to lift, `abyss` no brows.
+- **Tubes** gained `colors` (root to tip, each shading into the next) and `stretchy` (skin meant to stretch between bones: judged by the clips, as a web is).
+
+## Wings and fins (Dec 30)
+
+Three stress-test dragons showed there was no good way to make a web: a tube with a wide outline drifts off its rays, changes colour in
+hard zigzags and has no veins or worn edge. Tests: `node tools/test.mjs --only=membrane` (`tools/membrane.test.mjs`).
+
+- **`add_membrane {name, rays, ...}`** (`core/membrane.js`). `rays` is a pattern (`'finger*_1.L'`: each match runs down its only children)
+  or a list of first bones, bone lists, or `{bones, points, rod: false}` for an edge sewn to the body. The web is one two-sided sheet;
+  a vertex takes the weights its two rays have at that height, blended straight across. The rods use the same rule.
+- **Its picture** (colour with alpha, a normal map, a glow map) is painted at export from the web's rest shape, in every
+  `settings.textures` mode, outside the baked atlas and the paint template. A mirrored pair shares one. Worn leather is alpha-masked;
+  `opacity` under 1 is blended. An atlas saved as JPEG leaves it PNG.
+- **`veins: 'glass'`** paints leaded panes, each one colour: `panes: {size, long, accents, amount}`. With `opacity` under 1 and `through: 1`
+  a wing is a stained-glass window.
+- **Bones** that carry only a rod no longer take skin from the body beside them (no `bone-outside`).
+- **`check`** leaves webs out of the one-bone flex test and measures them in the clips instead (`web-stretch`, past 2.6x).
+- **Detail levels** build the web again on fewer steps, with a smaller picture.
+- **`web/webs.js`** (three.js): light from behind shines through, by `through`, and shadows follow the frayed edge.
+
+## Feathered wings (Dec 31)
+
+A feathered wing was three flat panels, or hundreds of blades placed by hand (the angel of the stress test had 286). Tests:
+`node tools/test.mjs --only=plumage` (`tools/plumage.test.mjs`).
+
+- **`add_feathered_wing {name, style, ...}`** (`core/plumage.js`) makes three arm bones from `on`, `at` and `span`, or dresses the ones a template or
+  `bones` gives (a template's flat panels go). Primaries, secondaries, tertials, a thumb, and rows of coverts above and below are one two-sided,
+  alpha-masked mesh of about 6,000 triangles a wing.
+- **Feathers find their own place.** Eleven fan bones a side carry them. Each points between "back along the body" and "along the hand", by its own share
+  (`bone.fan`, `solveFans`, called last in `core/rig.js solveConstraints`). Bend the wrist and the fan closes. Any clip that turns `wing_1..3` gets it, and the GLB
+  holds the solved rotations, so it plays in every engine. A fan bone's own keys are a trim on top.
+- **Its picture**: sixteen feathers side by side with colour, alpha, a normal map and, with `glow`, a glow map. Painted at export in every textures mode; a mirrored pair shares it.
+  `COLOR_0` holds each feather's own shade, the shadow under the row above, and `wash`.
+- **`trail`**: `'back'` for a flying animal, `'down'` for an upright body, chosen from the skeleton.
+- **`wing_clip {kind, into, ...}`** turns only the arm bones, with a little give at the feather tips. `flap` bends the wrist on the way up and takes its time from the size.
+- **Not there yet:** a single feather does not bend along its length during a beat; it keeps its curve.
+
+## Skin that changes over a body (Dec 30)
+
+`scaly` has one tile at one size everywhere, and a repeated texture shows its repeat. A real hide changes from place to place.
+Tests: `node tools/test.mjs --only=skinmap` (`tools/skin.test.mjs`).
+
+- **`add_skin {name, kind, size, zones, ...}`** (`core/skinmap.js`) makes a material. `kind` is an animal (dragon, crocodile, snake, lizard, fish,
+  elephant, frog, cattle) or one kind all over; `zones` lie over it in order. It turns on `settings.textures: 'bake'`.
+- **Zones** come from the skeleton: back and belly from the way each bone runs away from the nose, joints from shared weights, head, neck,
+  limbs, feet and tail from bone names, the snout from the nose, eyes from eye shapes. Also a bone pattern or `{at, radius}`.
+- **Every scale is placed by itself**, in rows that grow over the surface along the body, each as large as its own spot asks. A scale has one
+  kind, one size and one colour, so borders run between scales and markings follow them. One left alone joins its neighbours. The
+  detail levels use the same scales. At most 140,000; past that all are made larger.
+- **A zone's `metal`** (0 to 1) gilds its scales and leaves the gaps between them dull.
+- **The colour and the normal map** ask the same function which scale is on top, so they line up. Hair, creases and pores are per texel.
+- **`check`**: `skin-unused`, `skin-unbaked`, `skin-fine` (scales the texture cannot draw), `skin-zone` (a zone that covers nothing). The export reply's
+  `bake.skin` counts the scales.
 
 ## Roadmap (from the Nov 2026 library survey)
 
