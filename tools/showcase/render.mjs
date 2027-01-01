@@ -29,7 +29,7 @@ try {
       try {
         const fg = openDoc(doc); await fg.glb();
         const opt = { views: 1, view: s.view || '3/4', width: s.width || 800, height: s.height || 800, zoom: s.zoom ?? 1, out: path.join(OUT, `${s.name}.png`), hash: fg.hash() };
-        for (const k of ['yaw', 'pitch', 'clip', 't']) if (s[k] != null) opt[k] = s[k];
+        for (const k of ['yaw', 'pitch', 'clip', 't', 'dark']) if (s[k] != null) opt[k] = s[k];
         await render(srv.address().port, doc, opt);
         ok++; process.stdout.write(`${s.name} `); break;
       } catch (e) {

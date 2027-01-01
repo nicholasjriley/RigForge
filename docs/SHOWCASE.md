@@ -10,7 +10,7 @@ one skin, and play back in three.js exactly as Rig Forge solved it.
 
 Thirteen models to turn, animate and save, in one file with nothing to install: [download the viewer](https://github.com/nicholasjriley/RigForge/releases/latest/download/rig-forge-viewer.html).
 
-Fifteen of them moving: the top of the [README on GitHub](https://github.com/nicholasjriley/RigForge#readme).
+Eighteen of them moving: the top of the [README on GitHub](https://github.com/nicholasjriley/RigForge#readme).
 
 The numbers come from one fresh Node process per model on the development laptop, run through `tools/lock-run.mjs`
 (`check {flex:true}`, build, GLB, then the three.js playback compare). Nothing was cached. Times are seconds for all of it.
@@ -23,6 +23,10 @@ The numbers come from one fresh Node process per model on the development laptop
 | [orc](#monsters-and-aliens) | monster: tusks, a topknot, rough clothes, a laugh | 94 | 13,933 | 57 | 4 | 4 | 1.9 MB |
 | [ambassador](#monsters-and-aliens) | alien: a cephalopod in dress uniform, tentacles that move | 88 | 23,479 | 70 | 4 | 9 | 1.5 MB |
 | [dragon_moods](#dragon-moods-a-realistic-head) | creature: a realistic dragon head, ten clips of moods | 100 | 36,040 | 14 | 10 | 38 | 12.0 MB |
+| [lantern_fish](#lantern-fish-skin-one-sees-into) | creature: see-through skin with bones, veins and lit organs, glowing fins, waves of light | 100 | 24,882 | 13 | 1 | 11 | 5.6 MB |
+| [wrecking_crane](#wrecking-crane-ropes-and-chains) | machine: a ball on a chain and a slack hose, both worked out from one turning joint | 100 | 5,936 | 30 | 1 | 1 | 0.8 MB |
+| [acrobat](#acrobat-a-body-in-the-air) | person: a somersault whose arc and spin come from her weight | 100 | 12,998 | 54 | 3 | 3 | 1.5 MB |
+| [cloud_whale](#cloud-whale-clouds) | creature: the whale base in a bank of cloud, with cloud for breath | 94 | 20,326 | 12 | 1 | 7 | 1.7 MB |
 | [cerberus](#cerberus-and-the-duck-family-heads-and-copies) | creature: a ready-made dog head on the starter body, neck and head copied twice | 100 | 30,316 | 54 | 3 | 10 | 1.8 MB |
 | [duck_family](#cerberus-and-the-duck-family-heads-and-copies) | group: one duck base copied, scaled, recolored and out of step | 94 | 47,792 | 88 | 3 | 16 | 1.9 MB |
 | [trex](#t-rex-eagle-and-battle-tank-finished-bases) | dinosaur: scaled hide, teeth, planted walk and run, attack, roar | 100 | 8,422 | 32 | 5 | 9 | 2.9 MB |
@@ -83,6 +87,32 @@ person, so one wardrobe and one set of gestures fits them all. The butler's hat 
 
 One `add_creature_head` op with `style: 'real'` makes the skull, lips, gums, teeth, lids and horns. Each mood is one `face_clip` op: a snarl, a
 frown, a sneer, a grin, worry, sorrow, surprise, sleep, and a fury laid into the roar.
+
+## Lantern fish (skin one sees into)
+![](anim/lantern_fish.gif)
+
+One `add_insides` op lays a skeleton with ribs, branching veins, a heart and a gut inside the finished body, and paints them into
+the skin as they show through it. The heart and gut glow and carry real lamps. `glow_clip` runs a wave of light from head to tail
+in step with the swimming. The wave plays in three.js; other engines show the glow steady. The fins are `add_membrane`.
+
+## Wrecking crane (ropes and chains)
+![](anim/wrecking_crane.gif)
+
+The clip keys one thing: the turret turns, stops, and turns back. Two `add_rope` ops do the rest. The chain carries a heavy ball on its
+free end, which swings out and lags behind; the hose is tied at both ends and hangs slack between them. In the GLB it is all plain
+bone rotation.
+
+## Acrobat (a body in the air)
+![](anim/acrobat.gif)
+
+The somersault clip keys poses only: crouch, stretch, tuck, open. `airborne_clip` weighs her and works out how the whole body travels and
+turns from the moment her toes leave the floor until her feet land. The time in the air sets the height, and the tuck spins faster.
+
+## Cloud whale (clouds)
+![](anim/cloud_whale.gif)
+
+The ready-made whale and two `add_cloud` ops: a heap of cumulus to lie in, and a wisp for breath that follows the blowhole. Any engine shows
+these soft puffs. In three.js, `web/clouds.js` can draw the same clouds as true volume.
 
 ## Cerberus and the duck family (heads and copies)
 ![](anim/cerberus.gif) ![](showcase/duck_family.png)

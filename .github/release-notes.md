@@ -5,20 +5,31 @@ Rig Forge is an AI-first 3D modeling and rigging tool. Your AI app builds, rigs,
 | You use | Download |
 |---|---|
 | Nothing yet, I just want to look | `rig-forge-viewer.html`, then double-click it. Thirteen models with their levels of detail and animation blends, no install |
-| Claude Desktop | `rig-forge-0.13.0.mcpb`, then double-click it |
-| Windows 10/11 | `rig-forge-0.13.0-windows-x64.zip` |
+| Claude Desktop | `rig-forge-0.14.0.mcpb`, then double-click it |
+| Windows 10/11 | `rig-forge-0.14.0-windows-x64.zip` |
 | Mac with Apple silicon (M1 and later) | [`rig-forge-0.7.1-macos-arm64.zip`](https://github.com/nicholasjriley/RigForge/releases/download/v0.7.1/rig-forge-0.7.1-macos-arm64.zip) |
-| Intel Mac | `rig-forge-0.13.0-macos-x64.zip` |
-| Linux on x86-64 | `rig-forge-0.13.0-linux-x64.zip` |
-| Linux on ARM | `rig-forge-0.13.0-linux-arm64.zip` |
-| Gemini CLI | `rig-forge-gemini-0.13.0.zip` (needs Node.js) |
-| Google Antigravity | `rig-forge-antigravity-0.13.0.zip` (needs Node.js) |
+| Intel Mac | `rig-forge-0.14.0-macos-x64.zip` |
+| Linux on x86-64 | `rig-forge-0.14.0-linux-x64.zip` |
+| Linux on ARM | `rig-forge-0.14.0-linux-arm64.zip` |
+| Gemini CLI | `rig-forge-gemini-0.14.0.zip` (needs Node.js) |
+| Google Antigravity | `rig-forge-antigravity-0.14.0.zip` (needs Node.js) |
 
 The Windows, Mac and Linux packages bring their own Node.js. Unzip one somewhere it can stay, then double-click **Setup**. With Node.js you can also use a git clone. All the steps are in [INSTALL.md](https://github.com/nicholasjriley/RigForge/blob/main/INSTALL.md).
 
-There is no new package for Macs with Apple silicon in this release, so that link is the 0.7.1 one. For 0.13.0 on such a Mac, use a git clone or one of the extensions.
+There is no new package for Macs with Apple silicon in this release, so that link is the 0.7.1 one. For 0.14.0 on such a Mac, use a git clone or one of the extensions.
 
 The packages are not code-signed, so Windows or macOS may warn you the first time. `READ ME FIRST.txt` in each package says what to do. `SHA256SUMS.txt` lists the checksums.
+
+## New in 0.14.0
+
+- Ropes, chains, reins, leashes and cables: `add_rope` ties a line at both ends, or hangs a weight on a free one. In every clip it sags, drags on the floor, slides over the body and goes tight, and it plays as ordinary bone rotation in any engine.
+- Jumps, falls, somersaults and bodies in space: `airborne_clip` keeps the poses you give it and works out how the whole body travels and turns from its weight. A jump follows its arc, a tuck spins faster, and thrusters can push.
+- Skin you can see into: `add_insides` shows bones, ribs, veins and organs through the skin of a cave fish, a glass frog or a ghost. Organs can glow and light the room, and `glow_clip` sends waves of light through the body (the waves play in three.js; other engines show a steady glow).
+- Clouds, mist, smoke and steam: `add_cloud` makes a bank to lie on or a trail that streams behind. Any engine shows soft puffs; three.js can draw the same cloud as true volume.
+- Wings, fans and sails from `add_membrane` can gather in folds as they close (`pleats`), or be crumpled metal foil.
+- `render` has a dark room, to judge anything that glows.
+- Four new examples: a lantern fish, a wrecking crane, an acrobat and a whale in a cloud.
+- Models you saved with an earlier version build as they did.
 
 ## New in 0.13.0
 

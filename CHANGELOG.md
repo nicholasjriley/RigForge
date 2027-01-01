@@ -4,6 +4,24 @@ Rig Forge's releases. Each version is the `version` in package.json; the portabl
 extension (`.mcpb`) and the Gemini / Antigravity zips carry the same number. Saved docs (`*.rig.json`) from any earlier
 version replay unchanged: new behaviour only goes into new ops (core/defaults.js `newDefaults`).
 
+## 0.14.0 (2027-01-01)
+
+- `add_cloud {name, style}`: cloud, mist, smoke or steam that belongs to a model. A bank to lie on (`at`, `size`) or a trail that bends with its bones (`points`, `radius`,
+  `bones`: a cloud mane, a comet's tail). `cumulus`, `storm`, `wisp` or `mist`. Soft puffs in any engine; `web/clouds.js` draws the same cloud as true volume in three.js,
+  with bodies sinking into it, a storm level and lightning. `check` gains the hint `hand-cloud`.
+- `add_insides {material, organs}`: skin one sees into. Bones, ribs, veins and organs are laid inside the finished body and painted into its skin, sharp near the surface and soft
+  deeper down; an organ with `glow` shines through the flesh, and with `light` carries real lamps. `glow_clip` runs waves of light through the body in step with a clip
+  (three.js: `web/glow.js`). `check` gains the hints `see-through-flesh` and `glow-clip`.
+- `add_rope {name, from, to, length, look}`: ropes, chains, reins, leashes and cords held at both ends, or with a weight on a free one. In every clip they sag, drag on the floor, slide over
+  the body and go tight, and the GLB plays it as plain bone turns. `remove_rope` takes one away. `check` gains `rope-short` and the hint `hand-rope`.
+- `airborne_clip {clip, gravity, from, to, spin, pushes}`: jumps, falls, somersaults, thrown things and bodies in space. It keeps the poses of a clip and works out how the whole body
+  turns and travels from its mass, so momentum is kept, a jump follows its arc and a tuck spins faster. Thruster pushes travel in the GLB. `check` gains the hint `hang-time`.
+- `add_membrane {pleats}`: a wing, fan or sail gathers in folds as it closes instead of shrinking; `veins: 'foil'`: crumpled metal foil. `check` gains the hint `web-shrinks`.
+- `render {dark: true}`: a black room, to judge anything that glows.
+- `web/webs.js` adds to a material's own shader changes instead of replacing them, so it works together with `web/glow.js`.
+- New examples: `lantern_fish`, `wrecking_crane`, `acrobat` and `cloud_whale`.
+- Long curved lofts (`via`: a serpent's body, a neck, a tail) build faster; the result is the same to the bit.
+
 ## 0.13.0 (2026-12-31)
 
 - `add_creature_head {style: 'real'}`: heads built like an animal's skull, with a brow and cheekbones, lips, gums, seated uneven teeth, a tongue

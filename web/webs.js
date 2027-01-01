@@ -25,8 +25,8 @@ export function websLook(gltf) {
     const m = o.isMesh && !Array.isArray(o.material) ? o.material : null, w = m?.userData?.web; if (!w) return; webs.push(o); o.receiveShadow = false;
     if (m.map) { const cut = { map: m.map, alphaTest: 0.35, side: m.side }; o.customDepthMaterial = new MeshDepthMaterial({ depthPacking: RGBADepthPacking, ...cut }); o.customDistanceMaterial = new MeshDistanceMaterial(cut); }
     if (done.has(m)) return; const u = { value: w.through ?? 0.5 }; done.set(m, [u, u.value]);
-    m.onBeforeCompile = (s) => { s.uniforms.uThrough = u; s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', DIRECT); };
-    m.customProgramCacheKey = () => 'rf-webs'; m.needsUpdate = true;
+    const was = m.onBeforeCompile, key = m.customProgramCacheKey.bind(m); m.onBeforeCompile = (s, r) => { was?.call(m, s, r); s.uniforms.uThrough = u; s.fragmentShader = s.fragmentShader.replace('#include <lights_physical_pars_fragment>', DIRECT); };
+    m.customProgramCacheKey = () => 'rf-webs' + key(); m.needsUpdate = true;
   });
   return { webs, get strength() { return strength; }, set strength(v) { strength = v; for (const [u, v0] of done.values()) u.value = v0 * v; } };
 }

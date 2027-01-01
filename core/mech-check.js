@@ -166,7 +166,7 @@ export function clashCtx(built, allowed = [], forcedPairs = [], free = []) {
   const parts = [];
   for (const p of built.unmerged || built.parts) {
     if (!p.rigid || !byName.has(p.rigid)) continue;
-    const own = byName.get(p.rigid), fx = !!(own.fx || own.hideAtRest);
+    const own = byName.get(p.rigid), fx = !!(own.fx || own.hideAtRest || own.ropeOf); // (links lie in their ring and on what they touch: add_rope keeps them off the body)
     if (fx && !forcedName(p.name)) continue; // effect parts (fx bones, bones hidden at rest) pass through things by design
     const solid = testable(p, byName.get(p.rigid));
     if (!solid) continue;

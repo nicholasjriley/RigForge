@@ -340,5 +340,45 @@
     "ops": ["add_feathered_wing", "wing_clip"],
     "text": "Never place feathers by hand. add_feathered_wing {name:'wing.L', style:'eagle', on:'chest', at, span, mirror:true}, then wing_clip {kind:'flap'}. Turn only wing_1..3 yourself: the feathers follow.",
     "profile": "full"
+  },
+  {
+    "date": "2026-12-31",
+    "run": "dragon stress test",
+    "title": "Clouds, mist and smoke: add_cloud",
+    "ops": ["add_cloud", "add_spring"],
+    "text": "Never heap see-through balls. add_cloud {name:'bank', at, size, on:'root'} is a bank to lie on; {style:'wisp', points, radius, bones} is a trail or mane that bends with its bones (add add_spring).",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-31",
+    "run": "dragon stress test",
+    "title": "Glassy or glowing bodies: add_insides",
+    "ops": ["add_insides", "glow_clip"],
+    "text": "Never use opacity on flesh. On pale wet skin, add_insides {material:'hide', organs:[{points, radius, color, glow:1.5, light:3}]} shows bones, ribs, veins and organs through it, lit from inside; glow_clip runs waves.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-31",
+    "run": "dragon stress test",
+    "title": "Jumps, falls and space: airborne_clip",
+    "ops": ["airborne_clip", "add_clip"],
+    "text": "Never key the turning or height of a body in the air. Key the poses, then airborne_clip {clip:'leap', gravity:9.81, from:0.35, to:0.95} (space: only {clip}): arc, spin and counter-turn come from its weight.",
+    "profile": "full"
+  },
+  {
+    "date": "2026-12-31",
+    "run": "dragon stress test",
+    "title": "A wing or sail that folds: pleats",
+    "ops": ["add_membrane"],
+    "text": "A web whose rays close shrinks like rubber. Model it open and give add_membrane pleats:2: it gathers in folds by itself in every clip. veins:'foil' is crumpled metal foil.",
+    "profile": "full"
+  },
+  {
+    "date": "2027-01-01",
+    "run": "dragon stress test",
+    "title": "Chains, reins and leashes: add_rope",
+    "ops": ["add_rope", "add_spring"],
+    "text": "Springs let go of the far end. add_rope {name:'chain', look:'chain', from:'wall_ring', to:{bone:'neck', at}, length:3} holds both, drags on the floor, slides over the body. Free end: hang:0.3 (lamp, keys).",
+    "profile": "full"
   }
 ]

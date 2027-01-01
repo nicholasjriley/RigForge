@@ -17,5 +17,9 @@
  {"name": "skeleton_butler", "clip": "walk", "zoom": 1.1},
  {"name": "ambassador", "clip": "wave", "zoom": 1.1},
  {"name": "orc", "clip": "laugh", "zoom": 1.1},
- {"name": "duck_family", "clip": "walk", "zoom": 0.95, "view": "right", "pitch": 16}
+ {"name": "duck_family", "clip": "walk", "zoom": 0.95, "view": "right", "pitch": 16},
+ {"name": "wrecking_crane", "clip": "swing", "zoom": 1.25, "frames": 48, "speed": 1.2},
+ {"name": "acrobat", "clip": "somersault", "view": "right", "zoom": 1.12, "frames": 40},
+ {"name": "lantern_fish", "clip": "swim", "zoom": 1.05, "dark": true, "frames": 36},
+ {"name": "cloud_whale", "clip": "swim", "zoom": 1.3, "frames": 36}
 ]

@@ -112,7 +112,7 @@ export const previewTextureSize = (settings) => (settings.textures === 'bake' &&
 export function viewUrl(port, doc, o = {}) {
   // a view on its own (view: 'right', no views) is one picture: the 4-view sheet ignored it without a word (round 1)
   const q = new URLSearchParams({ doc, hud: '0', views: String(o.views ?? (o.view || o.yaw != null ? 1 : 4)) });
-  for (const k of ['mode', 'bone', 'clip', 't', 'flex', 'axis', 'deg', 'yaw', 'view', 'pitch', 'zoom', 'quad', 'morph', 'fbox', 'fbones', 'cols', 'textures', 'textureSize', 'cut']) if (o[k] != null && o[k] !== '') q.set(k, String(o[k]));
+  for (const k of ['mode', 'bone', 'clip', 't', 'flex', 'axis', 'deg', 'yaw', 'view', 'pitch', 'zoom', 'quad', 'morph', 'fbox', 'fbones', 'cols', 'textures', 'textureSize', 'cut', 'dark']) if (o[k] != null && o[k] !== '') q.set(k, String(o[k]));
   // a contact sheet: cells [{clip, t, view}] -> one tile each (one page load for clips x times x views)
   if (Array.isArray(o.sheet) && o.sheet.length) q.set('sheet', o.sheet.map((c) => `${c.clip || ''}@${c.t ?? 0}@${c.view || '3/4'}`).join(';'));
   if (o.labels) q.set('labels', '1');

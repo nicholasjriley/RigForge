@@ -8,7 +8,8 @@ import { clipFrames, hasSprings } from './springs.js';
 import { softClashes } from './softclash.js';
 import { foldedSkin } from './foldcheck.js';
 import { prepShape, makeField } from './sdf.js';
-import { OPS, resolvePoint, parseColor } from './ops.js';
+import { OPS, resolvePoint, parseColor, densityOf } from './ops.js';
+import { hangTime, massLumps } from './airborne.js';
 import { applyWeightEdits } from './build.js';
 import { jointMotions, mechCheck } from './mech-check.js';
 import { zfightCheck } from './zfight.js';
@@ -372,10 +373,13 @@ function leakTest(ctx) {
 // ---------- clips ----------
 function clipTest(ctx, state) {
   const { sk, bones, size } = ctx;
-  const res = [];
+  const res = [], byN = new Map(bones.map((b) => [b.name, b]));
+  // webs without pleats, by the distance between the tips of their rays
+  const folding = (state.solids || []).filter((s) => s.csg?.prim?.kind === 'membrane' && !s.csg.prim.pleats && s.bones?.length).map((s) => { let o = 0; const tips = s.csg.prim.rows.map((r) => { const l = s.bones.slice(o, (o += r.bones)); return l.length > 1 ? byN.get(l.at(-1)) : null; }).filter(Boolean), width = (at) => { let w = 0; for (let i = 1; i < tips.length; i++) w += Math.hypot(...sub(at(tips[i]), at(tips[i - 1]))); return w; }; return { name: s.name, width, rest: tips.length > 2 ? width((b) => b.tail) : 0 }; }).filter((s) => s.rest > 0);
   for (const clip of state.clips) {
     // with spring bones, the clip is stateful: test the simulated frames the GLB will carry
     const sim = hasSprings(bones, state.settings) ? clipFrames(bones, clip, { settings: state.settings }) : null;
+    for (const r of sim?.ropes || []) if (r.over > Math.max(0.004, r.length * 0.01)) res.ropes = [...(res.ropes || []), { clip: clip.name, ...r }];
     const { fn, duration } = sim ? { duration: clip.duration } : clipSampler(clip, bones.map((b) => b.name));
     let worst = null, web = null;
     const N = 16;
@@ -386,6 +390,7 @@ function clipTest(ctx, state) {
       if (!worst || m.stretch > worst.stretch) worst = { ...m, t, world };
       for (const w of ctx.webs || []) { const e = measure([w], bones, world, null, size); if (!web || e.stretch > web.stretch) web = { stretch: r4(e.stretch), t: r4(t), part: w.part.name, near: e.hot?.at.map(r4) || null, bones: (e.hot?.owners || []).map((o) => o.bone) }; }
     }
+    for (const s of folding) { let low = null; for (let i = 0; i <= N; i++) { const W = sim ? sim.worlds[Math.round((i / N) * (sim.worlds.length - 1))] : worldPose(bones, fn((duration * i) / N)), k = s.width((n) => { const b = W.get(n.name); return b.p.map((x, j) => x + quatRotate(b.q, sub(n.tail, n.head))[j]); }) / s.rest; if (!low || k < low.k) low = { k: r4(k), t: r4((duration * i) / N) }; } if (low.k < 0.35 && !(res.shrunk || []).some((x) => x.part === s.name)) res.shrunk = [...(res.shrunk || []), { clip: clip.name, part: s.name, ...low }]; }
     if (web && res) res.webs = [...(res.webs || []), { clip: clip.name, ...web }];
     if (worst) res.push({ clip: clip.name, t: r4(worst.t), stretch: r4(worst.stretch), squash: r4(worst.squash), near: worst.hot?.at.map(r4) || null, owners: worst.hot?.owners || [], _w: worst });
   }
@@ -650,7 +655,7 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
     byGroup.get(g).push(prepShape(r));
   }
   const weightedBones = new Set(), skinnedBones = new Set(), chained = new Set(state.solids.filter((s) => s.bones?.length > 1).map((s) => s.name)); // (a tube on a chain of bones is weighted by hand, not by being near)
-  for (const p of parts) for (let i = 0; i < p.weights.length; i++) if (p.weights[i] > 0.05) { weightedBones.add(p.joints[i]); if (!p.rigid && !chained.has(p.name)) skinnedBones.add(p.joints[i]); }
+  for (const p of parts) for (let i = 0; i < p.weights.length; i++) if (p.weights[i] > 0.05) { weightedBones.add(p.joints[i]); if (!p.rigid && !p.web && !chained.has(p.name)) skinnedBones.add(p.joints[i]); }
   // (a hollow garment counts as solid here: a bone inside a coat is inside, so use the shapes before its add_shell)
   const fields = [...byGroup.values()].filter((sh) => sh.some((s) => s.mode === 'add')).map((sh) => { const si = sh.findIndex((s) => s.mode === 'shell'); return makeField(si < 0 ? sh : sh.slice(0, si)); });
   if (fields.length) {
@@ -759,12 +764,30 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
       if (best < Infinity && out > 0 && best > (state.solids.some((s) => s.web === w.name && s !== w) ? 0.1 : 0.02) * A) P('warn', 'wing-loose', `The shoulder of '${w.name}' (${b.name}.head, ${JSON.stringify(b.head.map(r4))}) is ${r4(best)} m outside the body: the wing floats beside it. Move 'at' into the body, about ${r4(best + 0.03 * A)} m nearer, and run add_feathered_wing again.`);
     }
   }
+  { // flesh made see-through with opacity: an empty bag (a hint, no score cost), and light for a clip that is not there
+    const seen = new Map(); for (const s of state.shapes || []) { const m = s.material && state.materials?.[s.material]; if (s.mode === 'add' && m?.opacity < 0.95 && m.opacity > 0.02) { const e = seen.get(s.material) || { ids: [], on: new Set() }; e.ids.push(s.id); [s.bone, ...(s.bones || [])].flat().forEach((b) => b && e.on.add(b.name || b)); seen.set(s.material, e); } }
+    for (const [m, e] of seen) if (e.on.size >= 3) P('info', 'see-through-flesh', `The flesh of '${m}' (${e.ids.slice(0, 3).join(', ')}${e.ids.length > 3 ? ' ...' : ''}) is see-through by opacity: an empty bag whose far side shows and flickers. For a cave fish, a glass frog or a ghost that looks alive run the fix: bones, ribs and veins show through a skin that stays opaque. Then name what glows or lies inside: organs:[{name:'gut', points, radius, color, glow:1}].`, { op: 'add_insides', material: m }, { cost: 0 });
+    for (const c of Object.keys(state.glowClips || {})) if (!(state.clips || []).some((x) => x.name === c)) P('warn', 'glow-clip', `glow_clip '${c}': there is no clip '${c}', so this light never plays. Clips: ${(state.clips || []).map((x) => x.name).join(', ') || 'none'}.`);
+  }
+  { // a jump that hangs in the air or snaps back, on a body with legs and no wings; and a web that shrinks to nothing when its rays close (hints, no score cost)
+    const legs = bones.some((b) => /^leg|^foot|^paw|^toe/.test(b.role || '') || /(foot|paw|hoof|shin|calf|leg)/i.test(b.name)), wings = bones.some((b) => /^wing/.test(b.role || '') || /wing/i.test(b.name)) || (state.solids || []).some((s) => s.csg?.prim?.kind === 'feathers'); let lumps = null;
+    if (legs && !wings) for (const c of state.clips || []) { const h = hangTime(state, bones, c, () => (lumps ||= massLumps(state, { resolvePoint, density: (n, d) => densityOf(state, n, d) }))); if (h) P('info', 'hang-time', `Clip '${c.name}' is off the ground from ${h.from} to ${h.to} s. A body in the air that long rises ${h.real} m; this one rises ${h.rise} m, so it ${h.rise < h.real ? 'seems to hang there' : 'seems yanked back down'}. The fix op keeps the poses and gives it the arc and the turning that its weight asks for${h.rise < h.real ? '' : ' (a much lower arc: for the same height give it more time in the air)'}. Meant as a cartoon jump or on another world: leave it, or set gravity.`, { op: 'airborne_clip', clip: c.name, gravity: 9.81, from: h.from, to: h.to }, { cost: 0 }); }
+  }
+  { // a cloud heaped up from balls (a hint, no score cost)
+    const named = /cloud|mist\b|fog|smoke|vapou?r|steam/i, all = [...(state.solids || []).filter((s) => !s.web && named.test(s.name || '') && ['sphere', 'ellipsoid'].includes(s.csg?.prim?.kind)).map((s) => ({ n: s.name, on: s.bone, c: s.csg.prim.center, r: s.csg.prim.radii || [0, 0, 0].fill(s.csg.prim.radius) })), ...(state.shapes || []).filter((s) => named.test(s.id || '') && ['sphere', 'ellipsoid'].includes(s.kind) && s.mode === 'add').map((s) => ({ n: s.id, on: s.bone, c: s.center, r: s.radii || [0, 0, 0].fill(s.radius) }))].filter((b) => Array.isArray(b.c) && b.r.every(Number.isFinite)), heaps = new Map(); for (const b of all) heaps.set(b.on, [...(heaps.get(b.on) || []), b]);
+    const B = [...heaps.values()].sort((a, b) => b.length - a.length)[0] || []; // (bone by bone: two far-off puffs of gun smoke are not one heap)
+    if (B.length >= 4 && !(state.solids || []).some((s) => s.csg?.prim?.kind === 'cloud')) { const lo = [0, 1, 2].map((i) => Math.min(...B.map((b) => b.c[i] - b.r[i]))), hi = [0, 1, 2].map((i) => Math.max(...B.map((b) => b.c[i] + b.r[i])));
+      const ends = bones.flatMap((b) => [b.head, b.tail]), span = Math.max(...[0, 1, 2].map((i) => Math.max(...ends.map((p) => p[i])) - Math.min(...ends.map((p) => p[i]))));
+      if (Math.max(...[0, 1, 2].map((i) => hi[i] - lo[i])) > 0.03 * span) // (a speck of balls on a big model is an effect that a clip blows up, gun smoke, not a cloud in the scene)
+      P('info', 'hand-cloud', `${B.length} balls make a cloud (${B[0].n} ...). One op makes a real one, soft at the edges and solid inside: remove the balls and run the fix. A trail or mane that bends: add_cloud {style:'wisp', points, radius, bones}.`, { op: 'add_cloud', name: 'cloudbank', at: [(lo[0] + hi[0]) / 2, lo[1], (lo[2] + hi[2]) / 2].map(r4), size: [0, 1, 2].map((i) => r4(hi[i] - lo[i])), ...(B[0].on ? { on: B[0].on } : {}) }, { cost: 0 }); }
+  }
   if (unused.length) P('info', 'unused-bones', `${unused.length} bones drive no vertices: ${unused.slice(0, 12).join(', ')}${unused.length > 12 ? '...' : ''}`);
 
   // symmetry of sided bones
   for (const b of bones) {
     if (!/\.L$/.test(b.name) || b.turned) continue; // (turned: a copy_body turned away from the axes)
     const m = byName.get(mirrorName(b.name));
+    if (b.ropeOf) continue; // (a rope lies as it falls)
     if (!m) { P('warn', 'symmetry', `'${b.name}' has no '${mirrorName(b.name)}' partner.`); continue; }
     const err = (cx) => Math.max(dist(b.head, [2 * cx - m.head[0], m.head[1], m.head[2]]), dist(b.tail, [2 * cx - m.tail[0], m.tail[1], m.tail[2]]));
     let e = err(0);
@@ -846,6 +869,9 @@ export function check(state00, built, { flex = true, fixes = true, clips: only =
     }
 
     for (const w of clips.webs || []) if (w.stretch > LIMITS.webStretch) P('warn', 'web-stretch', `The ${state.solids?.some((s) => s.name === w.part) ? 'skin' : 'web'} '${w.part}' is pulled to ${w.stretch}x its rest size in clip '${w.clip}' at t=${w.t}s${w.near ? ` near ${JSON.stringify(w.near)} (${w.bones.join(', ')})` : ''}: real skin gives about 2x. Spread those rays less there, build the wing more open at rest, or move the ray it is sewn to nearer.`);
+    { const B = bones.filter((b) => b.spring && /(^|_)(chain|rope|leash|rein|cable|cord|tether|lanyard)s?(_|\d|\.|$)/i.test(b.name)); if (B.length >= 3) P('info', 'hand-rope', `${B[0].name} .. ${B.at(-1).name} are spring bones. A spring is held at its root only: its far end drifts off what it is tied to and falls through the floor. For a rope, chain, rein or leash remove these bones and run add_rope {name, look:'chain', from, to, length}: both ends held, it drags on the floor and slides over the body in every clip.`, undefined, { cost: 0 }); }
+    for (const r of clips.ropes || []) P('warn', 'rope-short', `Clip '${r.clip}' pulls the ends of '${r.rope}' ${r.reach} m apart at t=${r.at}s, but it is ${r.length} m long and a rope does not stretch: its end comes ${r.over} m off what it is tied to. Stop the body sooner in that clip (a leash stops an animal), tie it nearer, or give add_rope length:${Math.ceil(r.reach * 102) / 100}.`);
+    for (const w of clips.shrunk || []) P('info', 'web-shrinks', `The web '${w.part}' closes to ${Math.round(w.k * 100)}% of its width in clip '${w.clip}' at t=${w.t}s and shrinks to a strip, as if it were rubber. Cloth, foil and wing skin gather in folds: run its add_membrane again with pleats:2 (1 = an umbrella).`, undefined, { cost: 0 });
     ms.clips = Date.now() - tm; tm = Date.now();
     // flesh through flesh (a beard into a belly): the mechanical tests only take rigid parts. No score cost: models
     // that passed before still do.

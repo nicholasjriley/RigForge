@@ -6161,6 +6161,10 @@ if (section('skinmap', ['skinmap'])) { const { runSkinTests } = await import('./
 if (section('realhead', ['realhead'])) { const { runRealHeadTests } = await import('./realhead.test.mjs'); await runRealHeadTests(ok); }
 if (section('faces', ['faces'])) { const { runFaceTests } = await import('./faces.test.mjs'); await runFaceTests(ok); }
 if (section('plumage', ['plumage'])) { const { runPlumageTests } = await import('./plumage.test.mjs'); await runPlumageTests(ok); }
+if (section('insides', ['insides'])) { const { runInsideTests } = await import('./insides.test.mjs'); await runInsideTests(ok); }
+if (section('ropes', ['ropes'])) { const { runRopeTests } = await import('./ropes.test.mjs'); await runRopeTests(ok); }
+if (section('airborne', ['airborne'])) { const { runAirborneTests } = await import('./airborne.test.mjs'); await runAirborneTests(ok); }
+if (section('clouds', ['clouds'])) { const { runCloudTests } = await import('./clouds.test.mjs'); await runCloudTests(ok); }
 if (section('membrane', ['membrane'])) { const { runMembraneTests } = await import('./membrane.test.mjs'); await runMembraneTests(ok); }
 if (section('dragons7', ['dragons7'])) { const { runSevenTests } = await import('./seven.test.mjs'); await runSevenTests(ok); }
 // ---------- what the review of the asset packs found: rest-pose clips, cut-off moves, joint kinds, layering, real people in one mesh

@@ -162,7 +162,7 @@ function include(state, p) {
       scaleDims(q, k);
       for (const f of ['tipColor', 'edgeColor']) if (q[f] != null) q[f] = recolor(q[f]);
       for (const f of ['sideColors', 'colors']) if (q[f]) q[f] = q[f].map(recolor);
-      if (q.kind === 'membrane' || q.kind === 'feathers') recolorWeb(q, recolor);
+      if (q.kind === 'membrane' || q.kind === 'feathers' || q.kind === 'cloud') recolorWeb(q, recolor);
       if (f0) {
         const AX = { x: [1, 0, 0], y: [0, 1, 0], z: [0, 0, 1], '-x': [-1, 0, 0], '-y': [0, -1, 0], '-z': [0, 0, -1] }, turn = (f) => vec(typeof f === 'string' ? AX[f] : f);
         q.front = Array.isArray(f0) && typeof f0[0] !== 'number' ? f0.map(turn) : turn(f0);
@@ -191,6 +191,7 @@ function include(state, p) {
   }
   if (Object.keys(gd).length) state.settings.groupDetail = { ...gd, ...(state.settings.groupDetail || {}) };
   if (Object.keys(gt).length) state.settings.groupTris = { ...gt, ...(state.settings.groupTris || {}) };
+  if (S.insides?.length) notes.push(`the insides of '${p.doc}' (add_insides) were not carried over: run add_insides here on the included material`);
   if (S.morphs?.length) notes.push(`${S.morphs.length} morphs of '${p.doc}' were not carried over`);
   if (prop && S.bones.length > 1) notes.push(`'${p.doc}' has ${S.bones.length} bones of its own; as a baked-in prop it rides '${propBone}' in one piece (attach it at runtime to keep its moving parts)`);
   state.includes = [...(state.includes || []), { doc: p.doc, as, mtime: src.mtime }, ...(S.includes || [])]; // (and whatever it included)

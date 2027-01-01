@@ -12,6 +12,10 @@ import { HEAD_OPS } from './heads.js';
 import { PEOPLE_OPS, usePeopleColors, usePeopleOps, motionClip, PERSON_WAYS, PERSON_MOVES } from './people/index.js';
 import { makeMembraneOps, isWeb } from './membrane.js';
 import { makeWingOps } from './plumage.js';
+import { makeCloudOps } from './clouds.js';
+import { makeInsideOps } from './insides.js';
+import { makeAirborneOps } from './airborne.js';
+import { makeRopeOps } from './ropes.js';
 import { makeFaceOps } from './faces.js';
 import { makeSkinOps } from './skinmap.js';
 import { checkTube, mirrorTube } from './tube.js';
@@ -218,6 +222,8 @@ export function parseRef(ref) {
   if (m) return { bone: m[1], t: Number(m[2]) };
   return null;
 }
+// kg per cubic metre of a material by name (its own, or that of what it was made from); d = the preset when there is none
+export function densityOf(state, n, d) { for (let k = 0, m = state.materials?.[n]; k < 9; k++) { if (m?.density != null) return m.density; if (MATERIAL_PRESETS[n]) return MATERIAL_PRESETS[n].density ?? 1000; if (!m?.base) break; n = m.base; m = state.materials?.[n]; } return MATERIAL_PRESETS[d].density; }
 export function resolvePoint(bonesByName, ref) {
   if (ref == null) return null;
   if (Array.isArray(ref)) return ref.map(Number);
@@ -1032,7 +1038,7 @@ export const OPS = {
     apply: withMirror((state, p) => {
       req(state, p.target, 'solid'); req(state, p.tool, 'solid');
       const t = state.solids.find((s) => s.name === p.target), u = state.solids.find((s) => s.name === p.tool);
-      for (const s of [t, u]) if (isWeb(s)) throw new Error(`boolean: '${s.name}' is a web (add_membrane), a thin skin that cannot be cut or joined. Shape it with edge, from, reach, fray and tears`);
+      for (const s of [t, u]) if (isWeb(s)) throw new Error(s.csg.prim.kind === 'cloud' ? `boolean: '${s.name}' is a cloud (add_cloud), which cannot be cut or joined. Shape it with size, points, radius, lump and puffs` : `boolean: '${s.name}' is a web (add_membrane), a thin skin that cannot be cut or joined. Shape it with edge, from, reach, fray and tears`);
       for (const s of [t, u]) if (s.bones) throw new Error(`boolean: '${s.name}' is a tube that bends along bones, which cannot be combined with another solid. Give it one bone, or let the two overlap`);
       const posed = (n, f) => { if (n.prim) { if (n.prim.pose != null) f(n.prim); } else for (const c of Object.values(n)[0]) posed(c, f); };
       for (const n of [t.csg, u.csg]) posed(n, (q) => { if (q.poseBone !== t.bone) throw new Error(`boolean: '${p.tool}' or '${p.target}' was authored in pose '${q.pose}' on bone '${q.poseBone}', but the result rides '${t.bone}'. Author both on the same bone`); });
@@ -1091,7 +1097,7 @@ export const OPS = {
       req(state, p.name, 'solid');
       if (!p.set && !p.translate) throw new Error('edit_solid needs set and/or translate');
       const s = state.solids.find((x) => x.name === p.name);
-      if (isWeb(s)) { const w = s.csg.prim.kind === 'feathers' ? ['a feathered wing', 'add_feathered_wing'] : ['a web', 'add_membrane']; throw new Error(`edit_solid: '${p.name}' is ${w[0]}. Run ${w[1]} again with name '${p.name}' and what should change: it replaces the old one (or set_ops its ${w[1]})`); }
+      if (isWeb(s)) { const w = s.csg.prim.kind === 'feathers' ? ['a feathered wing', 'add_feathered_wing'] : s.csg.prim.kind === 'cloud' ? ['a cloud', 'add_cloud'] : ['a web', 'add_membrane']; throw new Error(`edit_solid: '${p.name}' is ${w[0]}. Run ${w[1]} again with name '${p.name}' and what should change: it replaces the old one (or set_ops its ${w[1]})`); }
       if (s.csg.prim?.kind === 'torus' && p.set?.facing != null) { p = { ...p, set: { ...p.set, rotation: ringTurn(p.set, p.name) } }; delete p.set.facing; }
       const geo = ['center', 'size', 'from', 'to', 'radius', 'tipRadius', 'rotation', 'chamfer', 'round', 'profile', 'depth', 'taper', 'degrees', 'points', 'pattern', 'text', 'height', 'weight', 'spacing', 'align', 'facing', 'along', 'sections', 'sides', 'phase', 'front', 'edges', 'turns', 'pitch', 'thickness', 'radii', 'rings', 'tipColor', 'tipFrom', 'edgeColor', 'sideColors', 'closed'];
       const prims = [];
@@ -1571,6 +1577,10 @@ export const OPS = {
   ...HEAD_OPS, // add_head (core/heads.js)
   ...makeCreatureHeadOps((state, op) => OPS[op.op].apply(state, validate(op.op, op)), (c) => parseColor(c)), // add_creature_head (core/creaturehead.js)
   ...makeMembraneOps((state, op) => OPS[op.op].apply(state, validate(op.op, op)), (c) => parseColor(c), { mirrorName, MATERIAL_FIELDS }), // add_membrane (core/membrane.js)
+  ...makeCloudOps((c) => parseColor(c), { mirrorName }), // add_cloud (core/clouds.js)
+  ...makeInsideOps((c) => parseColor(c), { resolvePoint }), // add_insides, glow_clip (core/insides.js)
+  ...makeAirborneOps({ resolvePoint, densityOf }), // airborne_clip (core/airborne.js)
+  ...makeRopeOps((state, op) => OPS[op.op].apply(state, validate(op.op, op)), { resolvePoint, densityOf }), // add_rope, remove_rope (core/ropes.js)
   ...makeWingOps((state, op) => OPS[op.op].apply(state, validate(op.op, op)), (c) => parseColor(c), { mirrorName, MATERIAL_FIELDS, resolvePoint, sampler: clipSampler }), // add_feathered_wing, wing_clip (core/plumage.js)
   ...makeFaceOps((state, op) => OPS[op.op].apply(state, validate(op.op, op)), { sampler: clipSampler }), // add_expressions, face_clip (core/faces.js)
   ...INCLUDE_OPS, // include (core/include.js)

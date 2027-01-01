@@ -15,6 +15,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { peopleLook, cloneMaterial } from './people.js';
 import { websLook } from './webs.js';
+import { glowLook } from './glow.js';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { initEdit } from './edit.js';
@@ -27,7 +28,7 @@ import { pointerTracks } from './mattrack.js';
 const Q = new URLSearchParams(location.search);
 const opt = {
   doc: Q.get('doc'), glb: Q.get('glb'), views: Number(Q.get('views') || 1), mode: Q.get('mode') || 'shaded', bone: Q.get('bone') || '',
-  clip: Q.get('clip') || '', t: Q.has('t') ? Number(Q.get('t')) : null, play: Q.get('play') === '1', labels: Q.get('labels') === '1',
+  clip: Q.get('clip') || '', t: Q.has('t') ? Number(Q.get('t')) : null, play: Q.get('play') === '1', labels: Q.get('labels') === '1', dark: Q.get('dark') === 'true' || Q.get('dark') === '1',
   hud: Q.get('hud') !== '0', flex: Q.get('flex'), axis: Number(Q.get('axis') || 0), deg: Number(Q.get('deg') || 70), yaw: Number(Q.get('yaw') || 0),
   view: Q.get('view') || '', pitch: Q.has('pitch') ? Number(Q.get('pitch')) : null, zoom: Number(Q.get('zoom') || 1), quad: Q.get('quad') || 'turn', cut: Q.get('cut') === 'true' || Q.get('cut') === '1',
   fbones: (Q.get('fbones') || '').split(',').filter(Boolean), fbox: Q.has('fbox') ? Q.get('fbox').split(',').map(Number) : null,
@@ -181,7 +182,7 @@ const look = { bg: '#2a2e36', light: 'studio', exposure: 1, grid: true, shadow: 
 const cam = new THREE.PerspectiveCamera(30, 1, 0.01, 100);
 const controls = new OrbitControls(cam, canvas);
 let docOps = [], editor = null, unfold = null;
-let people = null, model = null, mixer = null, actions = {}, summary = null, skel = null, boneLines = null, origColors = new Map(), colliderWires = [], socketGizmos = [];
+let people = null, glow = null, model = null, mixer = null, actions = {}, summary = null, skel = null, boneLines = null, origColors = new Map(), colliderWires = [], socketGizmos = [];
 let restHidden = []; // effect bones that rest at scale 0 (skeleton.pose() would put them back to 1)
 const restPose = () => { skel.pose(); for (const b of restHidden) b.scale.setScalar(0); };
 let frame = { center: new THREE.Vector3(0, 0.9, 0), size: 2 };
@@ -360,6 +361,8 @@ async function present(gltf, bytes, keep) {
     if (o.userData?.lod >= 1) o.visible = false;
   });
   websLook(gltf); // (add_membrane: light through a wing or fin)
+  if (opt.dark) { Object.assign(look, { bg: '#05060a', light: 'dark', grid: false }); applyLook(); }
+  glow = glowLook(gltf); // (add_insides, glow_clip: light that runs through a body; nothing for other models)
   // sockets: small axes (x red, y green, z blue = the attached prop's axes) shown with the bones; attach= parents
   // other docs' GLBs to them (a sword in grip.R) so a render shows how a prop sits and follows the clip
   socketGizmos = [];
@@ -613,6 +616,8 @@ function updateBoneLines() {
   boneLines.geometry.attributes.position.needsUpdate = true;
 }
 
+// the light of the clip that is on (glow_clip), before each picture
+function glowNow() { if (!glow?.materials.length && !glow?.lamps.length) return; const on = Object.entries(actions).find(([, a]) => a.isScheduled()); glow.update(on?.[0], on ? on[1].time : 0); }
 // one contact-sheet cell's pose: that clip at that time (or the bind pose)
 function poseCell(cell) {
   for (const a of Object.values(actions)) a.stop();
@@ -801,7 +806,7 @@ function render() {
       frameBox = whole;
       fromBelow(pre[1] < -30);
       renderer.setViewport(x, H - y - ch, cw, ch); renderer.setScissor(x, H - y - ch, cw, ch);
-      renderer.render(scene, c);
+      glowNow(); renderer.render(scene, c);
       drawLabels(c, x, y, cw, ch);
       lx.fillStyle = '#fff9'; lx.font = 'bold 12px system-ui'; lx.textBaseline = 'middle';
       lx.fillText(`${cell.clip || 'bind'}${cell.clip ? ` t=${+cell.t.toFixed(3)}` : ''}  ${cell.view}`, x + 8, y + 14);
@@ -820,7 +825,7 @@ function render() {
       const c = camFor(yaw, pitch, hw / hh);
       fromBelow(pitch < -30);
       renderer.setViewport(x, H - y - hh, hw, hh); renderer.setScissor(x, H - y - hh, hw, hh);
-      renderer.render(scene, c);
+      glowNow(); renderer.render(scene, c);
       drawLabels(c, x, y, hw, hh);
       lx.fillStyle = '#fff9'; lx.font = 'bold 12px system-ui'; lx.fillText(label, x + 8, y + 16);
     });
@@ -832,7 +837,7 @@ function render() {
     fromBelow(rel.y < -0.5 * rel.length()); // looking up from more than 30 deg below
     if (opt.cut && frameBox) cutAway(cam, frameBox, rel.clone().normalize(), rel.length());
     renderer.setViewport(0, 0, W, H);
-    renderer.render(scene, cam);
+    glowNow(); renderer.render(scene, cam);
     drawLabels(cam, 0, 0, W, H);
   }
 }
@@ -1008,6 +1013,7 @@ const LIGHTS = {
   soft: { hemi: 2.1, sun: 1.1, fill: 0.9, rim: 0.4, shadow: 0.2, env: 0.6 },
   flat: { hemi: 3.2, sun: 0, fill: 0, rim: 0, shadow: 0, env: 0.8 },
   dramatic: { hemi: 0.35, sun: 4.2, fill: 0.05, rim: 2.2, shadow: 0.55, env: 0.25 },
+  dark: { hemi: 0.012, sun: 0, fill: 0, rim: 0.1, shadow: 0, env: 0.008 }, // (render dark:true: only what shines by itself, and a thread of rim light for the outline)
 };
 function applyLook() {
   scene.background = new THREE.Color(look.bg);

@@ -11,14 +11,15 @@ import { add, sub, scale, cross, dot, len, norm, lerp as mixV } from './math.js'
 import { curveAt, tubeWeights } from './tube.js';
 import { png } from './bake.js';
 import { wingPart, wingPicture, recolorWing } from './plumage.js';
+import { cloudPart, cloudPicture, recolorCloud } from './clouds.js';
 
 function vertexNormals(pos, idx) { const N = new Float32Array(pos.length); for (let t = 0; t < idx.length; t += 3) { const [a, b, c] = [idx[t], idx[t + 1], idx[t + 2]].map((v) => [pos[v * 3], pos[v * 3 + 1], pos[v * 3 + 2]]), n = cross(sub(b, a), sub(c, a)); for (let k = 0; k < 3; k++) for (let e = 0; e < 3; e++) N[idx[t + k] * 3 + e] += n[e]; } for (let i = 0; i < N.length; i += 3) { const l = Math.hypot(N[i], N[i + 1], N[i + 2]) || 1; N[i] /= l; N[i + 1] /= l; N[i + 2] /= l; } return N; }
 
-export const VEINS = ['fin', 'bat', 'insect', 'glass', 'none'], EDGES = ['scallop', 'straight', 'points', 'round'];
-const LOOK = ['edge', 'edgeDepth', 'from', 'reach', 'billow', 'colors', 'veins', 'veinColor', 'veinStrength', 'rim', 'bands', 'spots', 'opacity', 'fray', 'tears', 'iridescence', 'glow', 'glowOn', 'through', 'panes', 'textureSize', 'seed'];
+export const VEINS = ['fin', 'bat', 'insect', 'glass', 'foil', 'none'], EDGES = ['scallop', 'straight', 'points', 'round'];
+const LOOK = ['edge', 'edgeDepth', 'from', 'reach', 'billow', 'colors', 'veins', 'veinColor', 'veinStrength', 'rim', 'bands', 'spots', 'opacity', 'fray', 'tears', 'iridescence', 'glow', 'glowOn', 'through', 'panes', 'textureSize', 'seed', 'pleats'];
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, ss = (a, b, x) => { const t = clamp((x - a) / (b - a || 1e-9)); return t * t * (3 - 2 * t); };
 const r5 = (x) => Math.round(x * 1e5) / 1e5;
-export const isWeb = (s) => s?.csg?.prim?.kind === 'membrane' || s?.csg?.prim?.kind === 'feathers'; // (a feathered wing, core/plumage.js: also one part with its own picture)
+export const isWeb = (s) => s?.csg?.prim?.kind === 'membrane' || s?.csg?.prim?.kind === 'feathers' || s?.csg?.prim?.kind === 'cloud'; // (a feathered wing, core/plumage.js, and a cloud, core/clouds.js: also parts with their own picture)
 export const noWebs = (parts) => (parts.some((p) => p.web) ? parts.filter((p) => !p.web) : parts);
 // the webs of a detail level: the same sheet on fewer steps
 export function webLevel(parts, ratio, lod) { return parts.filter((p) => p.web).map((p) => { const [s, a] = p[SRC], o = webPart(s, a, Math.sqrt(ratio)), d = [0, 1, 2].map((k) => p.positions[k] - o.positions[k]); for (let i = 0; i < o.positions.length; i++) o.positions[i] += d[i % 3]; return { ...o, lod }; }); } // (d: settings.settle moved the mesh)
@@ -41,8 +42,9 @@ function sheetPoint(q, R, i, t, v) {
 }
 // -> a build part: positions, normals, uv, tangents, indices, joints, weights. k < 1: a coarser copy for a level of detail
 export function webPart(s, { points, index, rgb, mat, mi, parse }, k = 1) {
+  if (s.csg.prim.kind === 'cloud') { const a = { points, index, rgb, mat, mi, parse }; return { ...cloudPart(s, a, k), [SRC]: [s, a] }; }
   if (s.csg.prim.kind === 'feathers') { const a = { points, index, rgb, mat, mi, parse }; return { ...wingPart(s, a, k), [SRC]: [s, a] }; }
-  const q = s.csg.prim, R = rowsOf(q, points), np = R.length - 1, A = Math.max(1, Math.round((q.across ?? 6) * k)), L = Math.max(2, Math.round((q.along ?? 14) * k)), cols = np * A + 1, n = cols * (L + 1);
+  const q = s.csg.prim, R = rowsOf(q, points), np = R.length - 1, N0 = Math.abs(q.pleats || 0), A0 = Math.max(1, Math.round((q.across ?? 6) * k)), A = N0 ? Math.ceil(A0 / (4 * N0)) * 4 * N0 : A0 /* (a crest, a valley and a wall between them) */, L = Math.max(2, Math.round((q.along ?? 14) * k)), cols = np * A + 1, n = cols * (L + 1);
   const positions = new Float32Array(n * 3), uv = new Float32Array(n * 2), joints = new Uint16Array(n * 4), weights = new Float32Array(n * 4), idx = [], own = [];
   { let b = 0; q.rows.forEach((r) => { own.push((s.bones || []).slice(b, b + r.bones).map((x) => index.get(x))); b += r.bones; }); }
   const solo = s.bone != null ? index.get(s.bone) : 0;
@@ -61,14 +63,32 @@ export function webPart(s, { points, index, rgb, mat, mi, parse }, k = 1) {
     const o = c * (L + 1) + j, N = [normals[o * 3], normals[o * 3 + 1], normals[o * 3 + 2]], du = sub(at(Math.min(cols - 1, c + 1) * (L + 1) + j), at(Math.max(0, c - 1) * (L + 1) + j)), dv = sub(at(c * (L + 1) + Math.min(L, j + 1)), at(c * (L + 1) + Math.max(0, j - 1)));
     let T = sub(du, scale(N, dot(du, N))); if (len(T) < 1e-9) T = cross(dv, N); T = len(T) < 1e-9 ? [1, 0, 0] : norm(T); tangents.set([...T, dot(cross(N, T), dv) < 0 ? 1 : -1], o * 4); // (up in the picture is towards the root)
   }
+  const fold = N0 ? pleatShape(s, q, R, { A, L, cols, np, positions, normals, joints, weights }) : null;
   const colors = new Float32Array(n * 3), pbr = new Float32Array(n * 2), emis = new Float32Array(n * 3), mats = new Uint16Array(n).fill(mi);
   for (let o = 0; o < n; o++) { colors.set(rgb, o * 3); pbr[o * 2] = mat.metal; pbr[o * 2 + 1] = mat.rough; }
   const canon = s.name.endsWith('.R') ? R.map((r) => r.map(([x, y, z]) => [-x, y, z])) : R; // (a mirrored pair shares one picture)
-  return { name: s.name, kind: 'solid', bone: null, positions, colors, pbr, emis, mats, normals, uv, tangents, indices, joints, weights, smooth: true,
+  return { name: s.name, kind: 'solid', bone: null, positions, colors, pbr, emis, mats, normals, uv, tangents, indices, joints, weights, smooth: true, ...(fold || {}),
     web: { look: Object.fromEntries([['color', s.color], ...LOOK.filter((x) => q[x] != null).map((x) => [x, q[x]])]), rays: canon , mat }, [SRC]: [s, { points, index, rgb, mat, mi }] };
 }
 
+// ---------- pleats: cloth cannot shrink. As two rays close, the sheet between them gathers into N folds as deep as the width it lost
+// (a blend shape, so the rods' weights stay as they are; the export works out how far it is folded in each frame of each clip: pleatWeight)
+function pleatShape(s, q, R, { A, L, cols, np, positions, normals, joints, weights }) {
+  const N = Math.abs(q.pleats), side = Math.sign(q.pleats) * (q._flip ? -1 : 1), n = cols * (L + 1), dp = new Float32Array(n * 3), dn = new Float32Array(n * 3), ends = [], flat = { ...q, billow: 0 };
+  const near = (o) => ({ p: [positions[o * 3], positions[o * 3 + 1], positions[o * 3 + 2]], j: [...joints.subarray(o * 4, o * 4 + 4)], w: [...weights.subarray(o * 4, o * 4 + 4)] });
+  for (let i = 0; i < np; i++) for (let j = 0; j <= L; j++) {
+    const v = j / L, a = sheetPoint(flat, R, i, 0, v).p, b = sheetPoint(flat, R, i, 1, v).p, e0 = sub(b, a), wide = len(e0), e = norm(e0), up = sub(sheetPoint(flat, R, i, 0.5, Math.min(1, v + 0.03)).p, sheetPoint(flat, R, i, 0.5, Math.max(0, v - 0.03)).p), d = scale(norm(cross(e0, up)), side); if (!(wide > 1e-9) || !d.every(Number.isFinite)) continue;
+    if (j === Math.round(L * 0.5) || j === Math.round(L * 0.85)) ends.push([near(i * A * (L + 1) + j), near((i + 1) * A * (L + 1) + j)]);
+    for (let c = 1; c < A; c++) { const o = (i * A + c) * (L + 1) + j, t = c / A, ph = (t * N) % 1, tri = 1 - Math.abs(2 * ph - 1), P = [positions[o * 3], positions[o * 3 + 1], positions[o * 3 + 2]], F = sheetPoint(flat, R, i, t, v).p; dp.set(add(sub(F, P), scale(d, (tri * wide) / (2 * N))), o * 3); // (the slack goes into the folds too)
+      const M = [normals[o * 3], normals[o * 3 + 1], normals[o * 3 + 2]], wall = tri > 0.01 && tri < 0.99 ? (ph < 0.5 ? -1 : 1) : 0; if (wall) dn.set(sub(norm(add(scale(e, wall * (dot(M, d) < 0 ? -1 : 1)), scale(M, 0.35))), M), o * 3); } }
+  const name = `pleat_${s.name}`; return { morphs: [{ name, dp, dn }], pleat: { name, ends } };
+}
+// 0 = spread as modelled (or wider), 1 = shut: the depth of a fold whose walls keep their width
+export function pleatWeight(pleat, skin) { let now = 0, was = 0; for (const [a, b] of pleat.ends) { was += len(sub(a.p, b.p)); now += len(sub(skin(a), skin(b))); } const c = was > 1e-12 ? Math.min(1, now / was) : 1, w = Math.sqrt(1 - c * c); return w < 0.02 ? 0 : w; }
+
 // ---------- the picture
+// crumpled foil: flat facets that meet in sharp creases. -> [height, how close to a crease 0..1, a shade of its own]
+function crumple(x, y, s) { const X = Math.floor(x), Y = Math.floor(y); let hi = -9, h2 = -9, lo = 9, id = 0; for (let j = -2; j < 3; j++) for (let i = -2; i < 3; i++) { const a = X + i, b = Y + j, r = (k) => hash(a, b, s + k), px = a + r(1), py = b + r(2), dx = x - px, dy = y - py, fall = 0.32 * (dx * dx + dy * dy), h = (r(3) - 0.5) * 0.7 + (r(4) - 0.5) * 1.3 * dx + (r(5) - 0.5) * 1.3 * dy; if (h - fall > hi) { h2 = hi; hi = h - fall; id = r(6); } else if (h - fall > h2) h2 = h - fall; if (h * 0.8 + fall < lo) lo = h * 0.8 + fall; } return [hi + lo, ss(0.1, 0, hi - h2), id]; }
 const hash = (x, y, z) => { let h = Math.imul(x, 374761393) ^ Math.imul(y, 668265263) ^ Math.imul(z, 2147483647 ^ 0x5bd1e995); h = Math.imul(h ^ (h >>> 13), 1274126177); return ((h ^ (h >>> 16)) >>> 0) / 4294967296; };
 function noise3(x, y, z) { const X = Math.floor(x), Y = Math.floor(y), Z = Math.floor(z), f = (t) => t * t * (3 - 2 * t), u = f(x - X), v = f(y - Y), w = f(z - Z), h = (a, b, c) => hash(X + a, Y + b, Z + c); return mix(mix(mix(h(0, 0, 0), h(1, 0, 0), u), mix(h(0, 1, 0), h(1, 1, 0), u), v), mix(mix(h(0, 0, 1), h(1, 0, 1), u), mix(h(0, 1, 1), h(1, 1, 1), u), v), w); }
 const fbm = (p, f, o = 3) => { let s = 0, a = 0.5, t = 0; for (let i = 0; i < o; i++) { s += a * noise3(p[0] * f + i * 17.3, p[1] * f + 5.1, p[2] * f - i * 9.7); t += a; a /= 2; f *= 2.03; } return s / t; };
@@ -80,10 +100,10 @@ function paneAt(x, y) { const X = Math.floor(x), S = []; for (let i = -2; i < 3;
 // Bones that carry a rod and no flesh take no skin from the body beside them (add_membrane, and include when it brings a web)
 export function freeRays(state, names) { for (const n of new Set(names)) if (!state.shapes.some((s) => s.bone === n || s.bones?.includes(n) || ['center', 'from', 'to', 'via'].some((k) => s[k] != null && JSON.stringify(s[k]).includes(`"${n}.`)))) state.bones.find((b) => b.name === n).noSkin = true; }
 // a web's own colours through a colour swap (copy_body and include recolor)
-export function recolorWeb(q, f) { if (q.kind === 'feathers') return recolorWing(q, f); if (q.colors) q.colors = q.colors.map(f); for (const k of ['veinColor', 'rim']) if (typeof q[k] === 'string') q[k] = f(q[k]); if (q.panes?.accents) q.panes = { ...q.panes, accents: q.panes.accents.map(f) }; for (const k of ['bands', 'spots', 'rim']) if (q[k]?.color) q[k] = { ...q[k], color: f(q[k].color) }; }
+export function recolorWeb(q, f) { if (q.kind === 'feathers') return recolorWing(q, f); if (q.kind === 'cloud') return recolorCloud(q, f); if (q.colors) q.colors = q.colors.map(f); for (const k of ['veinColor', 'rim']) if (typeof q[k] === 'string') q[k] = f(q[k]); if (q.panes?.accents) q.panes = { ...q.panes, accents: q.panes.accents.map(f) }; for (const k of ['bands', 'spots', 'rim']) if (q[k]?.color) q[k] = { ...q[k], color: f(q[k].color) }; }
 const cache = new Map();
 export function webPicture(web, parseColor) {
-  if (web.feathers) return wingPicture(web, parseColor);
+  if (web.feathers) return wingPicture(web, parseColor); if (web.cloudy) return cloudPicture(web, parseColor);
   const key = JSON.stringify([web.look, web.rays.map((r) => r.map((p) => p.map((x) => Math.round(x * 1e4) / 1e4)))]); if (cache.has(key)) return { ...cache.get(key), key };
   const q = web.look, R = web.rays, np = R.length - 1, G = 48, H8 = 10, rgbOf = (c) => parseColor(c), seed = (q.seed ?? 1) * 13.7;
   const grid = (i, a, b) => sheetPoint({ ...q, billow: 0 }, R, i, a / H8, b / G).p, P = Array.from({ length: np }, (_, i) => Array.from({ length: (H8 + 1) * (G + 1) }, (_, k) => grid(i, Math.floor(k / (G + 1)), k % (G + 1))));
@@ -114,17 +134,18 @@ export function webPicture(web, parseColor) {
       let D = 9; const lv = [0.16, 0.44, 0.7], L = v < lv[0] ? 0 : v < lv[1] ? 1 : v < lv[2] ? 2 : 3, N = 2 ** L, kk = Math.min(N - 1, Math.floor(t * N)); for (let e = Math.max(0, kk - 1); e <= Math.min(N - 1, kk + 1); e++) { const c = (e + 0.5) / N, par = L ? (Math.floor(e / 2) + 0.5) / (N / 2) : c; D = Math.min(D, Math.abs(t - mix(par, c, L ? ss(lv[L - 1], lv[L - 1] + 0.2, v) : 1) - (big - 0.5) * 0.05 * t * (1 - t) * 4) * across); }
       const r = thick * 0.6 * 0.74 ** L; m = Math.max(m, ss(r + px * 1.2, r * 0.25, D) * 0.9);
     } else if (kind === 'insect') { const D = netAt((dot(p, e2) + (big - 0.5) * 0.12 * pane) * nf * 4.2, dot(p, e1) * nf * 2.7) / (nf * 3.4), r = Math.max(px * 1.5, thick * mix(1, 0.5, v)); clear = ss(r, r * 5, D); m = Math.max(m, ss(r + px, r - px, D)); }
+    let foil = null; if (kind === 'foil') { const fx = dot(p, e2) * nf, fy = dot(p, e1) * nf, [a, c1, s1] = crumple(fx * 5, fy * 4, 11), [b, c2, s2] = crumple(fx * 13 + a, fy * 11, 37), [e, c3, s3] = crumple(fx * 34 + b, fy * 29 + a, 53); foil = { h: (a / 5.5 + b / 17 + e / 52) / nf, shade: 0.84 + 0.1 * s1 + 0.12 * s2 + 0.1 * s3 }; m = Math.max(c1 * 0.5, c2 * 0.3, c3 * 0.16); }
     let glass = null; if (G0) { const sy = G0.size * G0.long, [D0, , cy, a, b] = paneAt(dot(p, e2) / G0.size, dot(p, e1) / sy), D = D0 * G0.size, r = Math.max(px * 1.2, thick * 0.5); m = Math.max(m, ss(r + px, r - px, D), ss(0.985, 0.99, v), ss(r * 1.4 + px, r * 1.4 - px, Math.min(t, 1 - t) * across)); glass = { v: clamp(v + ((cy * sy - dot(p, e1)) / long)), a, b, D: ss(r, r + G0.size * 0.35, D) }; }
     const run = (q.from ?? 0) + (reachAt(q, t) - (q.from ?? 0)) * v; let c = glass ? at(glass.v + (glass.b - 0.5) * 0.34) : at(mix(v, run, 0.85) + (big - 0.5) * 0.22); if (glass) { if (G0.accents.length && glass.a < G0.amount) c = G0.accents[Math.floor((glass.a / Math.max(1e-6, G0.amount)) * G0.accents.length * 0.9999)]; c = scale(c, (0.82 + 0.36 * glass.b) * (0.78 + 0.22 * glass.D) * (0.9 + 0.2 * fbm([p[0] * 0.5, p[1] * 2.2, p[2] * 0.5], 2.4 * nf, 3))); } if (bandC) c = mixV(c, bandC, (q.bands.strength ?? 0.8) * ss(0.42, 0.62, 0.5 + 0.5 * Math.sin((run + (big - 0.5) * 0.14 + 0.012 * Math.sin(t * Math.PI)) * Math.PI * 2 * q.bands.count)));
     if (spotC) { const f = 1 / (q.spots.size ?? pane * 0.3), [a, , id] = cells(p[0] * f, p[1] * f, p[2] * f); if (id < (q.spots.amount ?? 0.4)) c = mixV(c, spotC, ss(0.36, 0.22, a) * 0.9); }
-    if (rim) c = mixV(c, rim, ss(0.93 - (big - 0.5) * 0.08, 0.99, v)); c = scale(c, 0.9 + fine * 0.2); c = mixV(c, vc, m * vs); alpha = mix(alpha, 1, m * 0.75); if (clear && !solid) alpha *= mix(1, 0.75, clear);
+    if (rim) c = mixV(c, rim, ss(0.93 - (big - 0.5) * 0.08, 0.99, v)); c = scale(c, (0.9 + fine * 0.2) * (foil ? foil.shade : 1)); c = mixV(c, vc, m * vs); alpha = mix(alpha, 1, m * 0.75); if (clear && !solid) alpha *= mix(1, 0.75, clear);
     // worn away at the free edge, more between the veins than on them, and torn in from it
     if (fray > 0) { const bite = fray * 0.42 * clamp((fbm(p, 2.6 * nf, 4) - 0.36) * 2.1) * (1 - m * 0.75) * mix(0.12, 1, ss(0, 0.22, Math.min(t, 1 - t))); alpha *= ss(-1.2 / h, 1.2 / h, 1 - bite - v); }
     if (fray > 0 && y >= h - 2) alpha = 0;
     for (const T of tears) if (T.i === i && v > T.v) { const e = T.w * ((v - T.v) / (1 - T.v)) ** 1.3 - Math.abs(t - T.t - (fine - 0.5) * 0.07 - 0.03 * Math.sin(v * 21 + T.t * 40)); alpha *= 1 - ss(-1.5 * np / w, 1.5 * np / w, e); }
     for (let k = 0; k < 3; k++) base[o * 4 + k] = Math.round(255 * clamp(c[k])); base[o * 4 + 3] = Math.round(255 * clamp(alpha));
     if (lit) { const g = q.glowOn === 'veins' ? m : q.glowOn === 'edge' ? ss(0.6, 1, v) : 1; for (let k = 0; k < 3; k++) lit[o * 3 + k] = Math.round(255 * clamp((q.glowOn === 'veins' ? vc : c)[k] * g)); }
-    high[o] = glass ? thick * (m * 1.6 + (big - 0.5) * 0.9 + (glass.a - 0.5) * 0.5) : thick * (m * 0.5 + (big - 0.5) * 1.8 + (fine - 0.5) * 0.45);
+    high[o] = foil ? foil.h * 0.34 : glass ? thick * (m * 1.6 + (big - 0.5) * 0.9 + (glass.a - 0.5) * 0.5) : thick * (m * 0.5 + (big - 0.5) * 1.8 + (fine - 0.5) * 0.45);
   }
   const nrm = Buffer.alloc(w * h * 3); for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const o = y * w + x, i = Math.min(np - 1, Math.floor((x * np) / w)), mx = Math.max(px * 0.5, colMetres[i * h + y]), dx = (high[y * w + Math.min(w - 1, x + 1)] - high[y * w + Math.max(0, x - 1)]) / (2 * mx), dy = (high[Math.min(h - 1, y + 1) * w + x] - high[Math.max(0, y - 1) * w + x]) / (2 * px), N = norm([-dx, dy, 1]); for (let k = 0; k < 3; k++) nrm[o * 3 + k] = Math.round(127.5 + 127.5 * N[k]); }
@@ -170,8 +191,9 @@ export const makeMembraneOps = (run, parseColor, { mirrorName, MATERIAL_FIELDS }
       edgeDepth: { type: 'number', desc: 'How far the edge dips or bulges, as a share of the ray (scallop 0.16, points 0.2, round 0.05).' },
       from: { type: 'number', desc: 'Where the web starts along the rays, 0..0.9 (default 0).' }, reach: { type: 'number', desc: 'Where it ends along the rays, 0.1..1 (default 0.97: the rod tips just show).' },
       billow: { type: 'number', desc: "Slack: how far the web bellies out between rays, as a share of the gap (default 0.05; 0.2 a loose sail; negative the other way)." },
+      pleats: { type: 'number', desc: 'Folds per gap when the rays close: a folded wing, fan, umbrella or sail gathers its web like cloth instead of shrinking it to nothing (1 = umbrella, 2 or 3 = a fan; negative = to the other side). Model it OPEN and fold it with the rays\' bones in a clip; the depth of the folds follows by itself (a blend shape the GLB animates).' },
       color: { ...COLOR, desc: 'One colour.' }, colors: { type: 'array', desc: 'Two to six colours from root to edge, blended softly.' },
-      veins: { type: 'enum', enum: VEINS, default: 'fin', desc: "fin (soft rays that split in two toward the edge), bat (wandering vessels and fine cords), insect (a net of cells), glass (leaded panes, each one colour: a stained-glass window; see panes), none." },
+      veins: { type: 'enum', enum: VEINS, default: 'fin', desc: "fin (soft rays that split in two toward the edge), bat (wandering vessels and fine cords), insect (a net of cells), glass (leaded panes, each one colour: a stained-glass window; see panes), foil (crumpled metal foil, creases in veinColor: with metal 0.6 a solar sail, a rescue blanket), none." },
       panes: { type: 'any', desc: "For veins 'glass': {size: pane width in metres, long: how much taller than wide (1.7), accents: ['#c02030', '#f0b020'] colours that some panes take instead of colors, amount: how many of them 0..1 (0.3)}. veinColor is the lead. Use opacity under 1 and through 1." },
       veinColor: { ...COLOR, desc: 'Default: a dark shade of the root colour.' }, veinStrength: { type: 'number', desc: '0..1 (0.65).' }, rim: { ...COLOR, desc: 'A border colour along the free edge.' },
       bands: { type: 'any', desc: 'Soft wavy cross-bands: {count, color, strength}.' }, spots: { type: 'any', desc: 'Spots: {color, size (metres), amount 0..1}.' },
@@ -187,7 +209,7 @@ export const makeMembraneOps = (run, parseColor, { mirrorName, MATERIAL_FIELDS }
     },
     example: { op: 'add_membrane', name: 'wing.L', rays: 'finger*_1.L', veins: 'bat', colors: ['#5b2a20', '#9c4a30'], opacity: [1, 0.85], fray: 0.3, mirror: true },
     apply(state, p) {
-      num(p.from, 0, 0.9, 'from'); num(p.reach, 0.1, 1, 'reach'); num(p.billow, -1, 1, 'billow'); num(p.edgeDepth, 0, 0.8, 'edgeDepth'); num(p.fray, 0, 1, 'fray'); num(p.tears, 0, 40, 'tears'); num(p.veinStrength, 0, 1, 'veinStrength'); num(p.iridescence, 0, 1, 'iridescence'); num(p.glow, 0, 20, 'glow'); num(p.through, 0, 1, 'through'); num(p.across, 1, 32, 'across'); num(p.along, 2, 64, 'along'); num(p.textureSize, 128, 4096, 'textureSize');
+      num(p.from, 0, 0.9, 'from'); num(p.reach, 0.1, 1, 'reach'); num(p.billow, -1, 1, 'billow'); num(p.edgeDepth, 0, 0.8, 'edgeDepth'); num(p.fray, 0, 1, 'fray'); num(p.tears, 0, 40, 'tears'); num(p.veinStrength, 0, 1, 'veinStrength'); num(p.iridescence, 0, 1, 'iridescence'); num(p.glow, 0, 20, 'glow'); num(p.through, 0, 1, 'through'); num(p.across, 1, 32, 'across'); num(p.pleats, -6, 6, 'pleats'); if (p.pleats != null && !Number.isInteger(p.pleats)) throw new Error(`add_membrane.pleats: a whole number of folds per gap, 1 to 6 (got ${p.pleats})`); num(p.along, 2, 64, 'along'); num(p.textureSize, 128, 4096, 'textureSize');
       if ((p.from ?? 0) >= (p.reach ?? 0.97) - (p.edgeDepth ?? 0.2)) throw new Error('add_membrane: the web ends before it starts: lower from or edgeDepth, or raise reach');
       if (p.opacity != null) for (const x of [p.opacity].flat()) num(x, 0, 1, 'opacity'); if (Array.isArray(p.opacity) && p.opacity.length !== 2) throw new Error('add_membrane.opacity: a number or [root, edge]');
       if (p.colors != null && !(Array.isArray(p.colors) && p.colors.length && p.colors.length <= 6)) throw new Error('add_membrane.colors: one to six colours, root to edge');

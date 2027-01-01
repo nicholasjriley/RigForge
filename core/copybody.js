@@ -89,6 +89,7 @@ function copyBody(state, p, parseColor) {
       if (turn && j.limits) delete j.limits;
     }
     if (b.spring && typeof c.spring === 'object') for (const [f, v] of Object.entries(c.spring)) if (typeof v === 'string' && set.has(v)) c.spring[f] = nm(v);
+    if (b.ropeOf) { const all = state.bones.filter((x) => x.ropeOf === b.ropeOf).every((x) => set.has(x.name)); if (!all) { delete c.rope; delete c.ropeOf; } else { c.ropeOf = nm(b.ropeOf); if (b.rope) { const q = b.rope; c.rope = { ...c.rope, name: nm(q.name), bones: q.bones.map(nm), radius: q.radius * k, to: q.to && { bone: to(q.to.bone), at: set.has(q.to.bone) ? T(q.to.at) : q.to.at }, caps: q.caps.map((v) => (set.has(v.bone) ? { bone: nm(v.bone), a: T(v.a), b: T(v.b), r: v.r * k } : v)) }; } } } // (add_rope: the copy's own chain hangs by itself)
     bones.push(c);
   }
 
@@ -143,7 +144,7 @@ function copyBody(state, p, parseColor) {
       if (k !== 1) { scaleDims(q, k); if (q.kind === 'text' && q.height != null) q.height = r5(q.height * k); }
       if (f0) { const t = (f) => turnVec(typeof f === 'string' ? AX[f] : f); q.front = Array.isArray(f0) && typeof f0[0] !== 'number' ? f0.map(t) : t(f0); }
       if (turn && (q.rotation || DIRECTED.includes(q.kind))) q.rotation = euler(q.rotation);
-      dress(q); if (q.kind === 'membrane' || q.kind === 'feathers') recolorWeb(q, color);
+      dress(q); if (q.kind === 'membrane' || q.kind === 'feathers' || q.kind === 'cloud') recolorWeb(q, color);
     }
     dress(d); solids.push(d);
   }
@@ -197,6 +198,8 @@ function copyBody(state, p, parseColor) {
   // the moods of a realistic head (add_expressions) go along: points in space, so they are moved, turned and scaled like the rest
   const group = (g) => (own(g) ? nm(g) : g), faces = (state.morphs || []).filter((m) => m.face && set.has(m.face.head)).map((m) => ({ ...m, name: nm(m.name), face: copyFace(m.face, { point: (q) => T(q).map(r7), dir: (v) => vec(v).map(r7), k, name: nm, group }) }));
   for (const h of [...(state.faceTools?.keys() || [])]) if (set.has(h)) { const t = state.faceTools.get(h); state.faceTools.set(nm(h), { ...t, copyOf: h, pre: `${as}_${t.pre}`, head: nm(h), jaw: nm(t.jaw), X: vec(t.X), Y: vec(t.Y) }); }
+  // what lies inside the flesh (add_insides): each organ whose nearest bone is copied gets a twin; the copy's skeleton and veins are laid by themselves
+  for (const q of state.insides || []) q.organs = [...q.organs, ...q.organs.filter((o) => { const c = resolveRef(by, o.points[0]); let best = Infinity, on = null; for (const b of state.bones) { const d = [0, 1, 2].map((i) => b.tail[i] - b.head[i]), v = [0, 1, 2].map((i) => c[i] - b.head[i]), u = Math.min(1, Math.max(0, (v[0] * d[0] + v[1] * d[1] + v[2] * d[2]) / (d[0] ** 2 + d[1] ** 2 + d[2] ** 2 || 1))), l = Math.hypot(...[0, 1, 2].map((i) => v[i] - d[i] * u)); if (l < best) { best = l; on = b.name; } } return set.has(on); }).map((o) => ({ ...o, name: nm(o.name), points: o.points.map(pt), radius: o.radius.map((r) => r5(r * k)), ...(o.reach ? { reach: r5(o.reach * k) } : {}), ...(o.light ? { light: r5(o.light * k * k) } : {}) }))];
   const morphs = (state.morphs || []).length - faces.length; if (morphs) notes.push(`${morphs} morphs were not copied (blend shapes belong to the original's flesh)`);
   if ((state.hands || []).some((h) => set.has(h.name))) notes.push('hand_clip works on the original\'s hands only (its clips made before this op are copied)');
   if (joined.size) notes.push(`flesh on ${[...joined].map((g) => `'${g}'`).join(', ')} was copied into the same mesh group (the rest of that group is not part of the copy), so it blends with it`);

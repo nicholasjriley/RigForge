@@ -33,14 +33,14 @@ START HERE: new_model {doc:'rover', type:'vehicle'} builds a working base in one
   crystal (a floating being of faceted crystals), or a creature: person (a believable human: face, hair, clothes), humanoid (a goblin, a toy),
   quadruped, bird, fish, serpent, spider, crab, insect, octopus. Robots and mechs: walker or vehicle, not humanoid. size:[width, height, length] in metres. Then add to it (steps 3-8).
 
-STEPS - one small step per call. Every reply has the score, the problems that matter and a "next" hint: read it.
+STEPS - one small step per call. Replies have the score, the main problems and a "next" hint: read it.
 1 SKELETON, by hand instead of new_model (bones are the pieces that move).
   Machine: apply_ops {doc:'cart', ops:[{op:'add_bone', name:'root', head:[0,0,0], tail:[0,0.3,0]},
            {op:'add_bone', name:'body', parent:'root', head:[0,0.6,0], tail:[0,0.6,0.5]}]}
   Creature: apply_ops {doc:'wolf', ops:[{op:'new_skeleton', template:'quadruped', flesh:true}]} gives bones AND a body.
            templates: ${Object.keys(TEMPLATES).join(', ')}.
-  Head: {op:'add_creature_head', kind:'dragon'} (style:'real': then face_clip). Wings: add_feathered_wing, add_membrane. Scales: add_skin.
-  The animal again: {op:'copy_body', from:'hips', as:'b', move:[1,0,0], scale:0.7}.
+  Head: {op:'add_creature_head', kind:'dragon'} (style:'real': face_clip). Wings: add_feathered_wing, add_membrane. Scales: add_skin. Cloud: add_cloud. Glass skin: add_insides.
+  Again: {op:'copy_body', from:'hips', as:'b', move:[1,0,0], scale:0.7}.
 2 SHAPE. Machines: add_solid on a bone, e.g. {op:'add_solid', name:'hull', kind:'box', center:[0,0.8,0],
   size:[1.2,0.5,2.4], bone:'body', chamfer:0.03}. kinds: box {center,size}, cylinder {from,to,radius},
   sphere {center,radius}, cone {from,to,radius}, hull {points:[[x,y,z],...]} wraps points (sloped armour, cabs),
@@ -55,22 +55,24 @@ STEPS - one small step per call. Every reply has the score, the problems that ma
   hinge = degrees about an axis, slide = metres along it, fixed. add_part wheels, turrets, hatches come jointed.
 5 ANIMATION: {op:'add_clip', name:'drive', duration:2, keys:{'wheel_f.L':[[0,0],[2,360]], turret:[[0,0],[1,30],[2,0]]}}
   a key is [seconds, value]. Creatures: {op:'procedural_clip', kind:'walk'} (idle, walk, run, trot, wave...).
-  GESTURES do the animation for you by name: {op:'gesture', kind:'wave'}, {op:'gesture', kind:'nod', into:'walk'},
+  GESTURES by name: {op:'gesture', kind:'wave'}, {op:'gesture', kind:'nod', into:'walk'},
   {op:'gesture', kind:'drip', from:'tap.tail'}, {op:'gesture', kind:'smoke', from:'chimney.tail'}. 138 kinds
-  (people, goblins, machines, footprints, liquids, plants, smoke...): guide {ops:['gesture']}. Try one before add_clip.
-  A LIGHT that turns on: add_solid {switchable:true, bone} then add_clip {lights:{<solid name>:[[0,0],[0.4,1]]}}.
-  A PART that appears or vanishes (a flash, a panel, debris): add_clip {visible:{<solid or 'name_*'>:[[0,true],[0.5,false]]}}.
+  (people, machines, liquids...): guide {ops:['gesture']}.
+  A LIGHT: add_solid {switchable:true, bone} then add_clip {lights:{<solid name>:[[0,0],[0.4,1]]}}.
+  A PART that appears or vanishes (a flash, debris): add_clip {visible:{<solid or 'name_*'>:[[0,true],[0.5,false]]}}.
   LAYERS (doors, lights, damage playing at once): add_clip {layer:'Mechanical'}; check warns layer-clash if two layers key one bone.
   A GLOW that pulses or a FADE: add_clip {materials:{<material>:{emissiveStrength:[[0,1],[0.5,0],[1,1]], opacity:[[0,1],[1,0]]}}}
-  (not every engine plays these: an on/off that must work everywhere is a switchable light).
-6 SEE IT: look {doc} = text views (front/side/top letter maps, sizes); render {doc} = a picture.
+  (not in every engine; a switchable light is).
+  A JUMP or fall: pose it, then {op:'airborne_clip', clip, gravity:9.81, from, to}.
+  A ROPE, chain, leash: {op:'add_rope', name, look:'chain', from, to, length}, ends held.
+6 SEE IT: look {doc} = text views (letter maps, sizes); render {doc} = a picture.
 7 check {doc}: score 0-100 and problems, each with its fix. Fix the first one, check again.
 8 export_glb {doc} once the score is ${EXPORT_MIN_SCORE}+.
 
 FIXING: undo {doc} takes back your last step (a whole add_part or apply_ops call). A name can be used once; edit_solid {name, set:{...}} changes a solid.
 get_doc {doc} lists bones, parts and clips. guide {ops:['add_solid']} gives one op's exact params.
-EXAMPLES: example {} lists finished models; example {name} shows one's ops to copy and adapt.
-QUALITY: stand it on the ground (lowest point y = 0). Keep left and right symmetric (mirror:true). Make every part
+EXAMPLES: example {} lists finished models; example {name} shows one's ops to copy.
+QUALITY: stand it on the ground (y = 0). Keep left and right symmetric (mirror:true). Make every part
 touch the one it hangs on. Give every moving bone a joint with limits. Add at least one clip. Check before export.`;
 
 const TOPICS = {

@@ -18,6 +18,11 @@ T. rex that roars on the run, a robot that welds as it rolls) and save any of th
 <td align="center"><img src="docs/anim/dragon_moods.gif" width="270" alt="Dragon moods: a realistic head in a fury"><br><b>Dragon moods</b><br>a realistic head in a fury</td>
 </tr>
 <tr>
+<td align="center"><img src="docs/anim/lantern_fish.gif" width="270" alt="Lantern fish: skin one sees into, lit from inside"><br><b>Lantern fish</b><br>skin one sees into, lit from inside</td>
+<td align="center"><img src="docs/anim/wrecking_crane.gif" width="270" alt="Wrecking crane: the chain and ball swing by themselves"><br><b>Wrecking crane</b><br>the chain and ball swing by themselves</td>
+<td align="center"><img src="docs/anim/acrobat.gif" width="270" alt="Acrobat: her weight decides the arc and the spin"><br><b>Acrobat</b><br>her weight decides the arc and the spin</td>
+</tr>
+<tr>
 <td align="center"><img src="docs/anim/skeleton_butler.gif" width="270" alt="Skeleton butler: one of 31 fantasy monsters"><br><b>Skeleton butler</b><br>one of 31 fantasy monsters</td>
 <td align="center"><img src="docs/anim/eagle.gif" width="270" alt="Eagle: feathered wings, in flight"><br><b>Eagle</b><br>feathered wings, in flight</td>
 <td align="center"><img src="docs/anim/battle_tank.gif" width="270" alt="Battle tank: turret, gun and tracks"><br><b>Battle tank</b><br>turret, gun and tracks</td>
@@ -35,7 +40,7 @@ T. rex that roars on the run, a robot that welds as it rolls) and save any of th
 <tr>
 <td align="center"><img src="docs/anim/rts_worker.gif" width="270" alt="RTS worker: one of a robot army, with nine game clips"><br><b>RTS worker</b><br>one of a robot army, with nine game clips</td>
 <td align="center"><img src="docs/anim/tank_2126.gif" width="270" alt="Tank of 2126: tracks on legs, a rail gun"><br><b>Tank of 2126</b><br>tracks on legs, a rail gun</td>
-<td align="center"><img src="docs/anim/claw_machine.gif" width="270" alt="Claw machine: from a capsule hotel kit"><br><b>Claw machine</b><br>from a capsule hotel kit</td>
+<td align="center"><img src="docs/anim/cloud_whale.gif" width="270" alt="Cloud whale: at rest in a soft bank of cloud"><br><b>Cloud whale</b><br>at rest in a soft bank of cloud</td>
 </tr>
 </table>
 
@@ -45,13 +50,16 @@ More of them, with numbers: **[docs/SHOWCASE.md](docs/SHOWCASE.md)**.
 - **People in one step:** age, build, face, hair and clothes, with a skeleton, clips and expressions, in four styles from low
   poly to lifelike. 31 fantasy monsters and 9 kinds of alien wear the same clothes and play the same clips
   ([docs/PEOPLE.md](docs/PEOPLE.md)).
-- **Creature heads and copies:** a finished dragon, dog, cat, bear, frog or horse head for any neck, and whole animals copied
-  into a herd with all their clips.
+- **Creatures, cartoon or lifelike:** finished heads for any neck, with lips, teeth and 14 moods; feathered wings that fan and
+  fold, bat wings and fins; scales that change over the body. Copy a whole animal into a herd with all its clips.
+- **Motion that obeys physics:** ropes, chains, reins and leashes that sag, drag and snap tight. Jumps, falls and somersaults
+  whose arc and spin come from the body's own weight. You give the poses, Rig Forge works out the rest.
+- **Light and weather:** glassy skin with bones, veins and glowing organs inside, and banks or trails of cloud, mist and steam.
 - **Levels of detail for everything**, people too: the same skeleton and clips with fewer triangles.
 - **129 ready-made starting models**, from dinosaurs and birds to wizards, vehicles and buildings ([docs/BASES.md](docs/BASES.md)).
 - **Checks its own work:** every build is scored for floating parts, clashes, sliding feet and joints that tear, and most
   problems come with a suggested fix. The AI also gets pictures to look at.
-- **Animation built in:** walk cycles, IK, springs, tracks, gears, destruction and a library of named gestures.
+- **Animation built in:** walk cycles, IK, springs, tracks, gears, destruction and a library of 138 named gestures.
 
 ![The detective at four levels of detail: 30,083, 15,134, 7,616 and 3,164 triangles](docs/anim/levels.jpg)
 
@@ -273,6 +281,10 @@ A bone with a `set_joint` hinge or slide is keyed with one number instead (degre
 | `core/iris.js` | the iris paint of an eye: fibres, a dark ring, a round, slit or bar pupil |
 | `core/faces.js` | `add_expressions` and `face_clip`: the muscles of a realistic head as blend shapes, and the moods made of them |
 | `core/plumage.js` | `add_feathered_wing` and `wing_clip`: feather layout, mesh and picture, the solver that fans the feathers (`solveFans`), and the wing motions |
+| `core/clouds.js` | `add_cloud`: banks, trails, storms and mist: the balls, the soft puffs and opaque inside, and the painted picture (`web/clouds.js`: the same cloud as true volume) |
+| `core/airborne.js` | `airborne_clip`: mass lumps from flesh and solids, and the motion of a body that touches nothing (momentum kept, an arc, pushes) worked out from its poses |
+| `core/ropes.js` | `add_rope` / `remove_rope`: ropes and chains held at both ends, worked out over each clip (gravity, floor, friction, the body under them) and baked into bone turns; called by `clipFrames` |
+| `core/insides.js` | `add_insides` and `glow_clip`: bones, ribs, veins and organs laid inside the finished body and painted as they show through the skin, lamps and light waves (`web/glow.js`: the moving light) |
 | `core/membrane.js` | `add_membrane`: the skin of a wing, fin or frill between bone chains, with its rods, weights and painted veins (`web/webs.js`: light through it) |
 | `core/skinmap.js` | `add_skin`: hide that changes over a body (plates, scales, pebbles, scutes, hair, bare and creased skin), every scale placed by itself |
 | `core/copybody.js` | `copy_body`: a finished body again (bones, flesh, solids, joints, sockets, every clip), moved, turned, scaled, recoloured |
@@ -2959,6 +2971,62 @@ hard zigzags and has no veins or worn edge. Tests: `node tools/test.mjs --only=m
 - **`check`** leaves webs out of the one-bone flex test and measures them in the clips instead (`web-stretch`, past 2.6x).
 - **Detail levels** build the web again on fewer steps, with a smaller picture.
 - **`web/webs.js`** (three.js): light from behind shines through, by `through`, and shadows follow the frayed edge.
+
+## Bodies in the air and in space (Dec 31)
+
+A keyed clip also keys, by accident, how the whole body turns and travels. With nothing to push against, that is not free to choose. Tests: `node tools/test.mjs --only=airborne`
+(`tools/airborne.test.mjs`; one of them against a sum done by hand).
+
+- **`airborne_clip {clip, gravity, from, to, spin, drift, pushes, land, travel, mass, as}`** (`core/airborne.js`) keeps every pose and replaces the motion of the root bones. The body is
+  weighed (volume x material density, webs by area; `mass` multiplies bones), its angular momentum stays what it was, and its centre of mass goes straight or along a parabola.
+  So a tuck spins faster, a cat rights itself by twisting, a swung tail turns the trunk, and a jump is as high as its time in the air says.
+- **`from`, `to`**: only that window flies. A jump and a loop arrive in the pose they have at the end: the one steady spin that brings them there is solved for.
+- **`pushes`**: thrusters at a socket, or plain `{spin, drift}`. The GLB's scene extras hold `pushes: {clip: [{t, dur, node, dir, speed}]}`, so a game can draw the puffs.
+- **Limits**: the result is ordinary keys, so blending two such clips in an engine is not physics any more. Not for procedural walks or layered clips. Springs are not weighed.
+- **`add_membrane pleats`**: a closing web gathers in folds instead of shrinking like rubber (a blend shape `pleat_<name>`, keyed from the distance between its rays). `veins: 'foil'` is crumpled metal foil.
+- `check` hints `hang-time` (a jump that hangs or snaps back, with the op that settles it) and `web-shrinks`.
+
+## Ropes and chains (Jan 1)
+
+A row of spring bones is held at its root only: on a chained animal the far end strayed 4 to 8 m from the collar and hung 3 m under the floor. Tests: `node tools/test.mjs --only=ropes`
+(`tools/ropes.test.mjs`; a catenary and a pendulum against their formulas).
+
+- **`add_rope {name, from, to, length | slack, look, radius, width, count, colors, material, bend, load, hang, floor, friction, drag, avoid, mirror}`** (`core/ropes.js`) ties a line to a bone,
+  a socket or a fixed point at each end. Every clip, made before or after, gets its motion: it sags, drags on the floor with friction, slides over the body and goes tight.
+- **`look`**: `rope` (one skinned cord), `chain` (a real link on each bone) or `none` (bones only, for parts of your own).
+- **A free end**: leave out `to`. `load` weighs it down; `hang` adds a last bone as long as the thing on it (keys, a lamp, a flail head).
+- **The body**: a capsule per bone, as thick as the flesh it carries when the op runs, so run it after the flesh. `avoid` narrows it down or turns it off.
+- It is ordinary bone rotation in the GLB. Pieces keep their exact length; a clip that pulls the ends too far apart leaves a gap, and `check` says `rope-short` with the length it needs.
+- **Limits**: the rope does not pull the body (stop the animal yourself when its leash is out), does not touch other ropes or itself, and two blended clips blend its bones, not its physics.
+- `check` hint `hand-rope`: springs named like a rope.
+
+## Skin one sees into (Dec 31)
+
+See-through flesh was `opacity` on a material: an empty bag whose far side shows through and flickers. Tests: `node tools/test.mjs --only=insides` (`tools/insides.test.mjs`).
+
+- **`add_insides {material, depth, skeleton, veins, organs}`** (`core/insides.js`) lays a skeleton (vertebrae under the back, ribs under the skin, limb bones), branching veins
+  and the organs you name inside the finished body, measured from its real surface, and paints them into the baked skin: sharp just under it, blurred and faded with depth.
+  The skin stays opaque, so nothing needs sorting and every engine shows it.
+- **Light from inside**: an organ with `glow` shines through the flesh, takes on its colour on the way (`flesh`), and has the ribs dark in front of it. `light` also hangs real lamps
+  on the bones (KHR_lights_punctual), so the creature lights the room it is in.
+- **`glow_clip {clip, level, waves}`** sends waves of light along the body in step with a clip, by each organ's `phase`. It plays in three.js: `glowLook(gltf).update(clip, seconds)`
+  from `web/glow.js`, which also keeps lamps from burning the creature's own legs white (`near`), and has `pulse()` for a wave at any moment. Other engines show a steady glow.
+- **`render {dark: true}`** is a black room: only what shines by itself and a faint outline. The studio light drowns a glow.
+- **Limits**: baked exports only; painted as seen from straight in front of each spot, so the bones do not shift as the camera moves; no skull is drawn.
+- `check` hints `see-through-flesh`, with the op that replaces it, and `glow-clip` when the light belongs to a clip that is not there.
+
+## Clouds (Dec 31)
+
+A cloud was a heap of see-through balls. Tests: `node tools/test.mjs --only=clouds` (`tools/clouds.test.mjs`).
+
+- **`add_cloud {name, style, ...}`** (`core/clouds.js`): a heap with a flat base (`at` + `size`) or a trail along `points` with a `radius` list, on one bone or along
+  several (`bones`, weighted like a tube), so a cloud mane streams with `add_spring`. Styles `cumulus`, `storm`, `wisp`, `mist`; `color`, `shade`, `opacity`, `glow`, `lump`, `puffs`.
+- **What any engine shows**: soft puffs with one painted picture (four puffs marched through noise, lit from above; clouds of one look share it), shaded as one round body.
+  Cumulus and storm also have an opaque inside, `<name>_core`, so the far side never shows through; their puffs lie on it, facing out. It looks painted, not photographed.
+- **What three.js can show**: the balls travel in the GLB (node extras `cloud`), and `web/clouds.js` draws them as volume: `cloudVolume(renderer, gltf, {sun})`, then
+  `clouds.render(scene, camera, seconds)`. Bodies sink in, light fades inside, the sun's shadows fall on it, `storm` darkens it, `lamps` are lightning. The grain follows the bones.
+  A slice of the volume holds 90 balls; past that it warns in the console and leaves some out.
+- **Detail levels** keep fewer puffs. `check` hints `hand-cloud` at a cloud made of balls, with the op that replaces it.
 
 ## Feathered wings (Dec 31)
 

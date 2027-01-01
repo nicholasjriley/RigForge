@@ -109,15 +109,22 @@ function curvedLoft(s, at, st) {
   for (let i = 1; i < M; i++) { const q = Z[i - 1], z = q.map((v, k) => v - T[i][k] * dot(q, T[i])); Z.push(len(z) < 1e-6 ? q : nrm(z)); }
   const X = T.map((t, i) => crossV(t, Z[i]));
   // nearest point on the polyline: segment and u (not clamped below 0 on the first segment or above 1 on the last)
+  // (runs of eight segments in a ball each: a run that is farther than some point of the curve cannot hold the nearest one, so a long
+  // serpent looks at a few runs, not at all of it. The runs left are searched in the same order, so the answer is the same to the bit)
+  const RUN = 8, runs = []; for (let a = 0; a < M - 1; a += RUN) { const b = Math.min(M - 1, a + RUN), c = pts[(a + b) >> 1]; let r = 0; for (let i = a; i <= b; i++) r = Math.max(r, len(sub(pts[i], c))); runs.push(c[0], c[1], c[2], r * (1 + 1e-9) + 1e-9, a, b); }
+  const nr = runs.length, far = new Float64Array(nr / 6);
   const near = (p) => {
-    let bd = Infinity, bi = 0, bu = 0;
-    for (let i = 0; i < M - 1; i++) {
+    let bd = Infinity, bi = 0, bu = 0, ub = Infinity;
+    for (let k = 0, j = 0; k < nr; k += 6, j++) { const x = p[0] - runs[k], y = p[1] - runs[k + 1], z = p[2] - runs[k + 2], q = Math.sqrt(x * x + y * y + z * z); far[j] = q - runs[k + 3]; if (q < ub) ub = q; }
+    ub = ub * (1 + 1e-9) + 1e-9;
+    for (let k = 0, j = 0; k < nr; k += 6, j++) { if (far[j] > ub && j && k + 6 < nr) continue; const e = runs[k + 5];
+    for (let i = runs[k + 4]; i < e; i++) {
       const a = pts[i], d = D[i], px = p[0] - a[0], py = p[1] - a[1], pz = p[2] - a[2];
       let u = (px * d[0] + py * d[1] + pz * d[2]) / l2[i];
       if (u < 0 && i > 0) u = 0; else if (u > 1 && i < M - 2) u = 1;
       const cx = px - d[0] * u, cy = py - d[1] * u, cz = pz - d[2] * u, dd = cx * cx + cy * cy + cz * cz;
       if (dd < bd) { bd = dd; bi = i; bu = u; }
-    }
+    } }
     return [bi, bu];
   };
   const axial = (p) => { const [i, u] = near(p); return cum[i] + u * seg[i]; };

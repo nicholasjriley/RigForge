@@ -32,5 +32,9 @@
  {"name": "skeleton_butler", "title": "Skeleton butler", "tag": "monster", "view": "3/4", "clip": "walk", "t": 0.3, "zoom": 1.1},
  {"name": "ambassador", "title": "Ambassador", "tag": "alien guest", "view": "3/4", "clip": "wave", "t": 0.9, "zoom": 1.1},
  {"name": "orc", "title": "Orc", "tag": "monster", "view": "3/4", "clip": "laugh", "t": 0.8, "zoom": 1.1},
- {"name": "duck_family", "title": "Duck family", "tag": "copy_body", "view": "right", "clip": "walk", "t": 0.2, "zoom": 0.92}
+ {"name": "duck_family", "title": "Duck family", "tag": "copy_body", "view": "right", "clip": "walk", "t": 0.2, "zoom": 0.92},
+ {"name": "wrecking_crane", "title": "Wrecking crane", "tag": "add_rope", "view": "3/4", "clip": "swing", "t": 2, "zoom": 1.25},
+ {"name": "acrobat", "title": "Acrobat", "tag": "airborne_clip", "view": "right", "clip": "somersault", "t": 1, "zoom": 1.1},
+ {"name": "lantern_fish", "title": "Lantern fish", "tag": "add_insides", "view": "3/4", "clip": "swim", "t": 1.2, "zoom": 1.05, "dark": true},
+ {"name": "cloud_whale", "title": "Cloud whale", "tag": "add_cloud", "view": "3/4", "clip": "swim", "t": 2, "zoom": 1.25}
 ]

@@ -12,9 +12,12 @@
 // bake rate: looping clips run three cycles and keep the last (a seamless steady-state loop). Export, check's clip
 // test and tools/glbcheck all read these same frames.
 import { clipSampler, worldPose } from './anim.js';
+import { hasRopes, simulateRopes } from './ropes.js';
 import { add, sub, dot, cross, len, norm, quatMul, quatInv, quatRotate, slerp, mirrorName, closestName } from './math.js';
 
-export const hasSprings = (bones, settings) => settings?.springs !== false && bones.some((b) => b.spring && b.parent);
+const springy = (bones, settings) => settings?.springs !== false && bones.some((b) => b.spring && b.parent);
+// does a clip have to be worked out frame by frame (springs, ropes), or can any moment of it be sampled on its own?
+export const hasSprings = (bones, settings) => springy(bones, settings) || hasRopes(bones);
 const DEFAULTS = { stiffness: 0.5, damping: 0.3, gravity: 0, limit: 70 };
 
 // stiffness 0..1 -> natural frequency 0.5 Hz (floppy) .. 6 Hz (stiff)
@@ -32,7 +35,7 @@ const cache = new WeakMap(); // clip object -> { bones, fps, out }
 export function clipFrames(bones, clip, { fps: forced = null, settings = null } = {}) {
   const fps = forced ?? clip.fps ?? settings?.fps ?? 30;
   const hit = cache.get(clip);
-  if (hit && hit.bones === bones && hit.fps === fps && hit.springsOn === (settings?.springs !== false)) return hit.out;
+  if (hit && (hit.bones === bones || (hit.out.ropes && hit.bones.length === bones.length && bones.every((b, i) => b === hit.bones[i]))) && hit.fps === fps && hit.springsOn === (settings?.springs !== false)) return hit.out;
   const { fn, duration } = clipSampler(clip, bones);
   const n0 = Math.max(2, Math.round(duration * fps) + 1);
   let T = Array.from({ length: n0 }, (_, f) => (f / (n0 - 1)) * duration);
@@ -44,9 +47,10 @@ export function clipFrames(bones, clip, { fps: forced = null, settings = null } 
   // add_clip springs: false = this clip bakes no secondary motion; 'moved' = only spring bones the clip moves (keyed
   // themselves or carried by a bone that moves): an overlay roar that keys the upper body leaves the tail at rest
   // instead of baking gravity sag into tail channels that would override the walk's tail when layered
-  let on = hasSprings(bones, settings) && clip.springs !== false, only = null;
+  let on = springy(bones, settings) && clip.springs !== false, only = null;
   if (on && clip.springs === 'moved') { only = movedBones(bones, anim); on = bones.some((b, i) => b.spring && b.parent && only.has(i)); }
   const out = { times, worlds: on ? simulate(bones, anim, duration / (n - 1), clip.loop !== false, only) : anim, springs: on };
+  if (hasRopes(bones)) { const r = simulateRopes(bones, times, out.worlds, clip.loop !== false); out.worlds = r.worlds; out.ropes = r.report; out.springs = true; } // (core/ropes.js)
   cache.set(clip, { bones, fps, springsOn: settings?.springs !== false, out });
   return out;
 }

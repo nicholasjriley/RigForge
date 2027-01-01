@@ -13,6 +13,7 @@ import * as THREE from 'three';
 import { MeshBVH } from 'three-mesh-bvh';
 import { applyTexture } from './textures.js';
 import { surfaceAt, packShapes, unpackShapes } from './sdf.js';
+import { insideGrid, insideShade } from './insides.js';
 import { furShade, furTint } from './fur.js';
 import { grainValue, applyWear, edgeDist } from './finish.js';
 import { featherShade } from './feathers.js';
@@ -99,12 +100,12 @@ const TEX_THREADED = 256; // atlas size: smaller bakes stay on the main thread
 export function bakeTextures(parts, opts = {}) {
   return (opts.size ?? 1024) < TEX_THREADED ? texturesWith(parts, opts, null) : withThreads((run) => texturesWith(parts, opts, run));
 }
-function texturesWith(parts, { size = 1024, ao = null, dilate = 8, textures = null, sdfOf = null, matIndexOf = null, fur = null, finish = null, skin = null } = {}, run) {
+function texturesWith(parts, { size = 1024, ao = null, dilate = 8, textures = null, sdfOf = null, matIndexOf = null, fur = null, finish = null, skin = null, insides = null } = {}, run) {
   const S = size, N = S * S, f3 = () => alloc(Float32Array, N * 3, run);
   let lo = Infinity, hi = -Infinity;
   for (const p of parts) for (const x of p.positions) { lo = Math.min(lo, x); hi = Math.max(hi, x); }
   // uvDepth (paper atlas): where triangles share texels, the shallowest surface keeps them (within depthTol of it)
-  const J = { S, parts, ao, textures, sdfOf, matIndexOf, fur, finish, skin, dilate, far: (hi - lo) * 0.01, bands: bands(S, run),
+  const J = { S, parts, ao, textures, sdfOf, matIndexOf, fur, finish, skin, insides, dilate, far: (hi - lo) * 0.01, bands: bands(S, run),
     base: f3(), orm: f3(), emi: f3(), wpos: f3(), owner: alloc(Int32Array, N, run).fill(-1), texelMat: alloc(Int16Array, N, run).fill(-1),
     furMul: fur || finish || skin ? alloc(Float32Array, N, run).fill(1) : null, shn: fur || skin?.hair ? f3() : null,
     zbuf: parts.some((p) => p.uvDepth) ? alloc(Float32Array, N, run).fill(Infinity) : null };
@@ -145,7 +146,7 @@ export function triRows(parts, S) {
 // one band of rows: every triangle in order, so a texel that two triangles claim ends as it would in one pass
 function colourTasks(J) {
   const { S, parts, ao, textures, sdfOf, matIndexOf, fur, finish, skin, far, base, orm, emi, wpos, owner, texelMat, furMul, shn, zbuf } = J;
-  const rows = triRows(parts, S);
+  const rows = triRows(parts, S), within = J.insides ? insideGrid(J.insides) : null;
   return (task) => {
   const [Y0, Y1] = J.bands[task];
   const anyTex = textures && textures.some(Boolean);
@@ -236,6 +237,7 @@ function colourTasks(J) {
             if (nc.grain && gd) { const s = grainValue(wp, gd, nc.grain); furMul[o] = 1 + nc.grain.contrast * s; orm[o * 3 + 1] = Math.max(0.04, Math.min(1, orm[o * 3 + 1] + nc.grain.rough * s)); grainTexels++; }
           }
         }
+        if (within && insideShade(within, mi, wp, unit(Nn, v, w), base, emi, o)) anyEmissive = true; // add_insides (core/insides.js)
       }
     }
   });

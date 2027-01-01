@@ -11,7 +11,7 @@ import { destructionData } from './destruct-ops.js';
 import { loadTexture } from './textures.js';
 import { computeTangents, bakeNormals, bumpFn } from './normals.js';
 import { romFor } from './check.js';
-import { sub, quatMul, quatInv, quatRotate } from './math.js';
+import { add, scale as times3, sub, quatMul, quatInv, quatRotate } from './math.js';
 import { unwrapAtlas } from './uv.js';
 import { slimPart, VERTEX_MODES } from './slim.js';
 import { applyRigMode, applyCrowd, RIG_MODES } from './rigmode.js';
@@ -21,7 +21,7 @@ import { warmPool } from './bakepool.js';
 import { atlasKey, paintedBase, paintMeta } from './template.js';
 import { paperAtlas } from './papercraft.js';
 import { decodePng } from './textures.js';
-import { KHRMaterialsSheen, KHRMaterialsEmissiveStrength, KHRMaterialsIridescence } from '@gltf-transform/extensions';
+import { KHRMaterialsSheen, KHRMaterialsEmissiveStrength, KHRMaterialsIridescence, KHRLightsPunctual } from '@gltf-transform/extensions';
 import { furConfig, furFlow, furTint } from './fur.js';
 import { finishConfig, grainDirs, wearEdges } from './finish.js';
 import { featherConfig, featherSizes } from './feathers.js';
@@ -31,8 +31,9 @@ import { visBones, patchVisibility } from './visibility.js';
 import { layerGroups } from './layers.js';
 import { heldAtRest } from './restclip.js';
 import { personLook, softLook } from './people/index.js';
-import { webPicture, noWebs } from './membrane.js';
-import { parseColor } from './ops.js';
+import { webPicture, noWebs, pleatWeight } from './membrane.js';
+import { parseColor, resolvePoint } from './ops.js';
+import { layInsides, phaseOf } from './insides.js';
 import { trackedMaterials, prepTracked, addMaterialTracks, patchPointers } from './mattrack.js';
 
 const toLinear = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -203,12 +204,13 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
     const lod = p.lod || 0, q = p.web.look, pic = webPicture(lod ? { ...p.web, look: { ...q, textureSize: Math.max(128, (q.textureSize ?? 1024) >> lod) } } : p.web, parseColor), k = `${pic.key}|${p.web.mat.rough}|${p.web.mat.metal}`; if (webMats.has(k)) return webMats.get(k);
     let nm = p.name.replace(/\.[LR]$/, ''), i = 2; const n0 = nm; while (usedNames.has(nm)) nm = `${n0}_${i++}`; usedNames.add(nm);
     const tex = (n, b) => doc.createTexture(`${nm}_${n}`).setImage(new Uint8Array(b)).setMimeType('image/png').setURI(`${nm}_${n}.png`);
-    const m = doc.createMaterial(nm).setBaseColorTexture(tex('web', pic.base)).setNormalTexture(tex('web_normal', pic.normal)).setMetallicFactor(p.web.mat.metal).setRoughnessFactor(p.web.mat.rough).setDoubleSided(true).setExtras({ web: { through: q.through ?? 0.5 } });
-    for (const t of [m.getBaseColorTextureInfo(), m.getNormalTextureInfo()]) t.setWrapS(33071).setWrapT(33071); // (clamped: a repeat bleeds the root row into the free edge)
+    const m = doc.createMaterial(nm).setBaseColorTexture(tex('web', pic.base)).setMetallicFactor(p.web.mat.metal).setRoughnessFactor(p.web.mat.rough).setDoubleSided(!p.web.cloudy).setExtras(p.web.cloudy ? { cloud: q.cloud } : { web: { through: q.through ?? 0.5 } }); if (pic.normal) m.setNormalTexture(tex('web_normal', pic.normal));
+    if (pic.self) m.setEmissiveTexture(m.getBaseColorTexture()).setEmissiveFactor([1, 1, 1].map(() => Math.min(1, pic.self))); if (pic.self > 1) m.setExtension('KHR_materials_emissive_strength', emStr(pic.self));
+    for (const t of [m.getBaseColorTextureInfo(), m.getNormalTextureInfo(), pic.self && m.getEmissiveTextureInfo()]) t?.setWrapS(33071).setWrapT(33071); // (clamped: a repeat bleeds the root row into the free edge)
     if (!pic.solid) m.setAlphaMode('BLEND'); else if (pic.holes) m.setAlphaMode('MASK').setAlphaCutoff(0.5);
     if (pic.glow) { const g = q.glow; m.setEmissiveTexture(tex('web_glow', pic.glow)); m.getEmissiveTextureInfo().setWrapS(33071).setWrapT(33071); m.setEmissiveFactor([1, 1, 1].map((x) => Math.min(1, g))); if (g > 1) m.setExtension('KHR_materials_emissive_strength', emStr(g)); }
     if (q.iridescence) m.setExtension('KHR_materials_iridescence', (iriExt ||= doc.createExtension(KHRMaterialsIridescence)).createIridescence().setIridescenceFactor(q.iridescence).setIridescenceIOR(1.35).setIridescenceThicknessMinimum(180).setIridescenceThicknessMaximum(420));
-    webMats.set(k, m); (info.webs ||= []).push({ part: p.name, picture: [pic.w, pic.h], alpha: m.getAlphaMode() }); return m;
+    webMats.set(k, m); (p.web.cloudy ? (info.clouds ||= []) : (info.webs ||= [])).push({ part: p.name, picture: [pic.w, pic.h], alpha: m.getAlphaMode() }); return m;
   };
   const surfaces = (all0, size, tag = '') => {
     const parts0 = noWebs(all0), webs = parts0 === all0 ? [] : all0.filter((p) => p.web);
@@ -278,7 +280,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
         const wc = ncfg.find((c) => c?.wear);
         if (wc) edges = wearEdges(parts, wc.wear.width * 1.6);
       }
-      const tx = bakeTextures(parts, { size, ao, dilate: Math.max(4, Math.round(size / 128)), textures: texs, sdfOf: parts0.map((p) => p.sdf || null), matIndexOf, fur: fcfg ? { cfg: fcfg, feat: tcfg, inBase: !paintName } : null, finish: ncfg ? { cfg: ncfg, edges, inBase: !paintName } : null, skin });
+      const tx = bakeTextures(parts, { size, ao, dilate: Math.max(4, Math.round(size / 128)), textures: texs, sdfOf: parts0.map((p) => p.sdf || null), matIndexOf, fur: fcfg ? { cfg: fcfg, feat: tcfg, inBase: !paintName } : null, finish: ncfg ? { cfg: ncfg, edges, inBase: !paintName } : null, skin, ...(insides ? { insides: { D: insides.D, looks: insides.looks, skins: insides.skins } } : {}) });
       bake = { ...tx.stats, ao: !!ao, ...(ao && state.settings?.aoSplit ? { aoSplit: true } : {}), emissive: !!tx.emissive, ms: Date.now() - t0 };
       if (skin) bake.skin = { texels: tx.fur.skin, scales: s1.n || 0, ...s1.said };
       if (ncfg) bake.finish = { grainTexels: tx.fur.grain, wearTexels: tx.fur.wear, wornThrough: tx.fur.worn, ...(edges ? { sharpEdges: edges.segments } : {}) };
@@ -317,6 +319,8 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
     }
     return { parts, baked, atlas, bake };
   };
+  // add_insides (core/insides.js): laid out once in the full model, for every detail level
+  const insides = mode === 'bake' && state.insides?.length ? layInsides(state, bones, noWebs(built.parts), table, { parseColor, resolvePoint }) : null;
   let paperAt = null, s1 = null;
   function seedsFor() {
     if (s1) return s1;
@@ -344,6 +348,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
   const taken = new Set(bones.map((b) => b.name));
   const uniq = (n) => { let u = taken.has(n) ? `${n}_mesh` : n, i = 2; while (taken.has(u)) u = `${n}_mesh${i++}`; taken.add(u); return u; };
   const holder = parts.length > 1 || embed !== 'none' ? doc.createNode(uniq(embed === 'nodes' ? `${name}_LOD0` : name)) : null; // groups the part nodes under the doc name
+  const pleats = []; // webs that gather as their rays close (add_membrane pleats)
   const morphNodes = []; // [{node, names}] meshes with blend shapes, for weight tracks
   if (holder) scene.addChild(holder);
   // settings.vertices (core/slim.js): 'weld' merges identical vertices, 'flat' also drops NORMAL from faceted parts
@@ -359,7 +364,8 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
       const kept = baked && keepIdx.size && p.mats && !p.proxy && p.mats.length && p.mats.every((m) => keepIdx.has(m));
       if (kept && !suffix) keptParts.push(p.name);
       if ((mode !== 'bake' || kept) && !p.proxy && !p.web) { const lin = new Float32Array(p.colors.length); for (let i = 0; i < lin.length; i++) lin[i] = toLinear(p.colors[i]); attrs.COLOR_0 = acc('VEC3', lin); }
-      if (p.webTint) attrs.COLOR_0 = acc('VEC3', p.webTint); // (feathers: each its own shade, darker where the row above lies on it)
+      if (p.webTint) attrs.COLOR_0 = acc(p.webTint.length === p.positions.length ? 'VEC3' : 'VEC4', p.webTint); // (feathers: each its own shade, darker where the row above lies on it)
+      if (insides?.phased && !p.web && !kept && baked) attrs._GLOW = acc('SCALAR', phaseOf(insides, p, p.mats?.some((m) => insides.skins.some((s) => s.mi.includes(m))))); // (web/glow.js: when a wave of light gets here)
       if (p.edge && attrs.COLOR_0) attrs._EDGE = acc('SCALAR', p.edge); // (style 'real' people: web/people.js)
       if (p.uv && !kept) attrs.TEXCOORD_0 = acc('VEC2', p.uv);
       if (p.tangents && !kept) attrs.TANGENT = acc('VEC4', p.tangents);
@@ -386,8 +392,9 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
         prim.setExtras({ part: p.name, kind: p.kind, ...(p.rigid ? { rigid: p.rigid } : {}), material: mat.getName(), ...(p.lod ? { lod: p.lod } : {}) });
         mesh.addPrimitive(prim);
       }
-      const node = doc.createNode(nm).setMesh(mesh);
+      const node = doc.createNode(nm).setMesh(mesh); if (p.cloud || p.cloudCore) node.setExtras({ cloud: p.cloud || 'core' }); // (web/clouds.js draws it as volume)
       if (visOn?.has(p0.rigid)) visNodes.push([nm, p0.rigid]); // (settings.nodeVisibility: a part add_clip visible toggles)
+      if (p.pleat) pleats.push(p.pleat);
       if (morphAcc.length) { mesh.setWeights(morphAcc.map(() => 0)); morphNodes.push({ node, names: morphAcc.map((m) => m.name) }); }
       if (skin) node.setSkin(skin);
       parent.addChild(node);
@@ -434,6 +441,16 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
     if (fit.controller) (holder || scene).addChild(doc.createNode('collider_controller').setTranslation(fit.controller.center).setExtras({ collider: { ...fit.controller.shape, controller: true } }));
     info.colliders = { format: fit.format, bodies: fit.bodies.length, totalMass: fit.totalMass, controller: !!fit.controller, joints: fit.joints.length, ignorePairs: fit.ignorePairs.length };
     info.physics = fit; // the whole fit, for the sidecar <doc>.colliders.json
+  }
+  // where and when a body in free flight pushes itself (airborne_clip pushes), for the engine's puffs and flames
+  { const jets = Object.fromEntries((state.clips || []).filter((c) => c.airborne?.pushes && !skip.includes(c.name)).map((c) => [c.name, c.airborne.pushes])); if (Object.keys(jets).length) scene.setExtras({ ...(scene.getExtras() || {}), pushes: jets }); }
+  // lamps on the body (add_insides organs with light) and the clips' light
+  if (insides) {
+    const lx = insides.lamps.length ? doc.createExtension(KHRLightsPunctual) : null;
+    for (const l of insides.lamps) { const bone = bones.find((x) => x.name === l.bone), nm = uniq(`lamp_${l.name}`); nodes.get(l.bone).addChild(doc.createNode(nm).setTranslation(sub(l.at, bone.head)).setExtras({ lamp: { phase: Math.round(l.phase * 1e4) / 1e4, power: l.power * k * k } }).setExtension('KHR_lights_punctual', lx.createLight(nm).setType('point').setColor(l.rgb.map(toLinear)).setIntensity(l.power * k * k))); }
+    const gc = Object.fromEntries(Object.entries(state.glowClips || {}).filter(([c]) => (state.clips || []).some((x) => x.name === c)));
+    if (insides.phased || lx) scene.setExtras({ ...(scene.getExtras() || {}), glow: { clips: gc } });
+    info.insides = { ...insides.said, ...(Object.keys(gc).length ? { clips: Object.keys(gc) } : {}), ...(insides.phased ? { look: 'web/glow.js' } : {}) };
   }
   // sockets (add_socket / template_sockets): an empty node per socket under its bone, turned so a prop parented to it
   // (modelled +Y up, front +Z, origin at its grip) sits right; extras.socket names it for engines and tools
@@ -502,6 +519,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
       const dur = times[n - 1];
       const blinkAt = (t) => { const c = dur * 0.62, w = Math.min(0.09, dur * 0.06); return Math.max(0, 1 - Math.abs(t - c) / w); };
       const W = Array.from(times, (t) => { const m = { ...(fn(t).morphs || {}) }; for (const b of blinks) if (m[b] == null) m[b] = blinkAt(t); return m; });
+      for (const q of pleats) W.forEach((m, f) => { const Wd = worlds[f]; m[q.name] = pleatWeight(q, ({ p, j, w }) => { let o = [0, 0, 0]; for (let e = 0; e < 4; e++) if (w[e] > 0) { const b = bones[j[e]], x = Wd.get(b.name); o = add(o, times3(add(x.p, quatRotate(x.q, sub(p, b.head))), w[e])); } return o; }); });
       for (const { node, names: nn } of morphNodes) {
         if (!nn.some((k) => W.some((m) => m[k]))) continue; // this clip never moves this mesh's morphs
         const out = new Float32Array(n * nn.length);
@@ -575,7 +593,7 @@ export async function exportGLB(state, built, { name = 'model', fps = null, repo
     if (meta) scene.setExtras({ ...scene.getExtras(), rigforge: { ...meta, exportScale: k } }), info.meta = { ...meta, exportScale: k };
   }
   if (report) Object.assign(report, info);
-  let bytes = await new NodeIO().registerExtensions([KHRMaterialsSheen, KHRMaterialsEmissiveStrength, KHRMaterialsIridescence]).setVertexLayout(VertexLayout.SEPARATE).writeBinary(doc);
+  let bytes = await new NodeIO().registerExtensions([KHRMaterialsSheen, KHRMaterialsEmissiveStrength, KHRMaterialsIridescence, KHRLightsPunctual]).setVertexLayout(VertexLayout.SEPARATE).writeBinary(doc);
   if (info.materialTracks?.channels) bytes = patchPointers(bytes);
   if (fit) bytes = patchPhysics(bytes, fit);
   if (embed === 'msft') bytes = patchLods(bytes, { lod0: holder.getName(), levels: lodHolders, coverage: info.lods.coverage });
